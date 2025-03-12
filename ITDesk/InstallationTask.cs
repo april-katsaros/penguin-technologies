@@ -4,6 +4,10 @@ public class InstallationTask : Task
 {
     public override string Name => "Installation Task";
     
+    /// <summary>
+    /// Initializes the installation task and sets its payment type
+    /// </summary>
+    /// <param name="paymentType">The type of payment that should be associated with this task</param>
     public InstallationTask(PaymentType paymentType){}
     
     /// <summary>

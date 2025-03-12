@@ -1,6 +1,9 @@
 namespace ITDesk;
-
-public class User {
+/// <summary>
+/// Author: April Katsaros
+/// This abstract class holds information for a user, which can either be an admin, client or employee 
+/// </summary>
+public abstract class User {
 
     private string _username;
     private byte[] _hash;

@@ -1,5 +1,8 @@
 namespace ITDesk;
-
-public class Admin : IUser {
+/// <summary>
+/// Author: April Katsaros
+/// This class represents an admin and extends User
+/// </summary>
+public class Admin : User {
     
 }

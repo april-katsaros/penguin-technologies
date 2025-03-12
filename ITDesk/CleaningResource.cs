@@ -9,6 +9,9 @@ public class CleaningResource : Resource {
     /// <summary>
     /// Constructor for a Cleaning Resource which takes in a list of products
     /// </summary>
+    /// <param name="id">Unique id of the resource</param>
+    /// <param name="name">The name of the resource</param>
+    /// <param name="usedTimeSlot">The time slot that the resource will be reserved for</param>
     /// <param name="products">The products that this cleaning resource keeps</param>
-    public CleaningResource(List<ProductInfo> products) {}
+    public CleaningResource(string id, string name, WorkTime? usedTimeSlot, List<ProductInfo> products) {}
 }

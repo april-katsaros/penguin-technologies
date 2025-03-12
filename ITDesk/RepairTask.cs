@@ -1,0 +1,19 @@
+namespace ITDesk;
+
+public class RepairTask
+{
+    public override string Name => "Repair Task";
+    
+    /// <summary>
+    /// initializes the repair task and sets its payment type
+    /// </summary>
+    /// <param name="paymentType">The type of payment that should be associated with this task</param>
+    public RepairTask(PaymentType paymentType){}
+    
+    /// <summary>
+    /// Calulcates the cost of a repair task, factoring in the payment type and type of task.
+    /// However does not consider the locality of the task
+    /// </summary>
+    /// <returns>The total cost of the task</returns>
+    public override double CalculateCost(){}
+}

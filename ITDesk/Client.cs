@@ -1,5 +1,5 @@
 namespace ITDesk;
 
-public class Client : IUser {
+public class Client : User {
     
 }

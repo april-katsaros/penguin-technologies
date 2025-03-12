@@ -3,12 +3,15 @@ namespace ITDesk;
 public class MaintenanceTask : Task
 {
     public override string Name => "Maintenance Task";
+    private readonly MaintainType _maintainType;
+    public MaintainType MaintainType => _maintainType;
     
     /// <summary>
-    /// initializes the maintenance task and sets its payment type
+    /// initializes the maintenance task, by setting up the payment type and the type of maintenance
     /// </summary>
     /// <param name="paymentType">The type of payment that should be associated with this task</param>
-    public MaintenanceTask(PaymentType paymentType){}
+    /// <param name="maintainType">The type of maintainance the client is requesting</param>
+    public MaintenanceTask(PaymentType paymentType, MaintainType maintainType){}
     
     /// <summary>
     /// Calulcates the cost of a maintenance task, factoring in the payment type and type of task.

@@ -14,6 +14,6 @@ public class InstallationTask : Task
     /// Calulcates the cost of a installation task, factoring in the payment type and type of task.
     /// However does not consider the locality of the task
     /// </summary>
-    /// <returns></returns>
+    /// <returns>The total cost of the task</returns>
     public override double CalculateCost(){}
 }

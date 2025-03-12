@@ -4,7 +4,7 @@ namespace ITDesk;
 /// Author: April Katsaros
 /// Represents an employee
 /// </summary>
-public class Employee {
+public class Employee : User{
 
     private Task[] _specialties;
     private List<WorkTime> _workingHours;

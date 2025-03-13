@@ -4,7 +4,16 @@ namespace ITDesk;
 /// This class represents an admin and extends User
 /// </summary>
 public class Admin : User {
-    public Admin() {
-        
+
+/// <summary>
+/// Admin constructor which takes in all necessary information to make an instance of the object
+/// </summary>
+/// <param name="username">user's username</param>
+/// <param name="firstName">user's first name</param>
+/// <param name="lastName">user's last name</param>
+/// <param name="dateOfBirth">user's date of birth which will be used to calculate their age</param>
+/// <param name="description">short description of the user</param>
+    public Admin(string username, string firstName, string lastName, string dateOfBirth, string description) {
+        base(username, firstName, lastName, dateOfBirth, description);
     }
 }

@@ -5,8 +5,11 @@ namespace ITDesk;
 /// </summary>
 public class WorkTime {
     private WeekDay _day;
+    public WeekDay Day {get; set;}
     private double _startTime;
+    public double StartTime {get; set;}
     private double _duration;
+    public double Duration {get; set;}
 
     /// <summary>
     /// WorkTime constructor which takes all necessary information to create an instance of the object

@@ -1,5 +1,6 @@
 namespace ITDesk;
 /// <summary>
+/// Author: April Katsaros
 /// This class represents the time of a single day when and employee is available
 /// </summary>
 public class WorkTime {

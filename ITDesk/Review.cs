@@ -19,6 +19,6 @@ public class Review {
     public Review(Client reviewer, string text, double starRating) {
         Reviewer = reviewer;
         Text = text;
-        StarRating = starRating;
+        _starRating = starRating;
     }
 }

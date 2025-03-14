@@ -29,7 +29,7 @@ public class ResourceManager {
     /// </summary>
     /// <param name="user">User to check if they are an admin or not</param>
     /// <param name="resource">Resource that will be inserted</param>
-    public void InsertResource(IUser user, Resource resource) {}
+    public void InsertResource(User user, Resource resource) {}
 
     /// <summary>
     /// Returns a resource to a list once it is finished being used in a task

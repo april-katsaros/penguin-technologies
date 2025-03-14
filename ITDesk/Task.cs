@@ -2,6 +2,7 @@ namespace ITDesk;
 
 /// <summary>
 /// Author: Khymari Sandy
+/// This class allows us to easily itterate over all different task types to easily see the cost of each one and choose the type of payment depending on the task type
 /// Can most likely be an interface
 /// </summary>
 public abstract class Task

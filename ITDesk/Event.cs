@@ -2,6 +2,7 @@ namespace ITDesk;
 
 /// <summary>
 /// Author: Khymari Sandy
+/// This is the class that is in charge of handling all the information related to a specific event
 /// </summary>
 public class Event
 {

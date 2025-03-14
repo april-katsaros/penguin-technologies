@@ -1,5 +1,9 @@
 namespace ITDesk;
 
+/// <summary>
+/// Author: Khymari Sandy
+/// This class is used to calculate the cost and handle tasks that are of the setup type
+/// </summary>
 public class SetupTask
 {
     public override string Name => "Setup Task";

@@ -1,5 +1,9 @@
 namespace ITDesk;
 
+/// <summary>
+/// Author: Khymari Sandy
+/// This class is used to calculate the cost and handle tasks that are of the repair type
+/// </summary>
 public class RepairTask
 {
     public override string Name => "Repair Task";

@@ -1,5 +1,9 @@
 namespace ITDesk;
 
+/// <summary>
+/// Author: Khymari Sandy
+/// This class is used to calculate the cost and handle tasks that are of the installation type
+/// </summary>
 public class InstallationTask : Task
 {
     public override string Name => "Installation Task";

@@ -1,5 +1,9 @@
 namespace ITDesk;
 
+/// <summary>
+/// Author: Khymari Sandy
+/// This class is used to calculate the cost and handle tasks that are of the maintenance type
+/// </summary>
 public class MaintenanceTask : Task
 {
     public override string Name => "Maintenance Task";

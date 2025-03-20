@@ -16,9 +16,15 @@ public class Employee : User{
     /// <summary>
     /// Employee constructor which sets their star rating to null and creates an empty list of reviews
     /// </summary>
+    /// <param name="username">user's username</param>
+    /// <param name="firstName">user's first name</param>
+    /// <param name="lastName">user's last name</param>
+    /// <param name="dateOfBirth">user's date of birth which will be used to calculate their age</param>
+    /// <param name="description">short description of the user</param>
     /// <param name="specialties">a List of tasks which the employee specializes in</param>
     /// <param name="workingHours">a List of WorkTime that shows whenever an employee is available</param>
-    public Employee(List<Task> specialties, List<WorkTime> workingHours) {
+    public Employee(string username, string firstName, string lastName, string dateOfBirth, string description, List<Task> specialties, List<WorkTime> workingHours) {
+        base(username, firstName, lastName, dateOfBirth, description);
         _specialties = specialties;
         _workingHours = workingHours;
         _starRating = null;

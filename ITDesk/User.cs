@@ -5,7 +5,8 @@ namespace ITDesk;
 /// </summary>
 public abstract class User {
 
-    public string Username {get; set;}
+    private readonly string _username;
+    public string Username => _username;
     private byte[] _hash;
     private string _firstName;
     private string _lastName;

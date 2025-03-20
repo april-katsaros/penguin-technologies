@@ -15,8 +15,8 @@ public class CarResource : Resource {
     /// </summary>
     /// <param name="id">Unique id of the resource</param>
     /// <param name="name">The name of the resource</param>
-    /// <param name="usedTimeSlot">The time slot that the resource will be reserved for</param>
+    /// <param name="workTimes">A list of the available work times</param>
     /// <param name="gasCost">Determines the cost of gas needed for the resource</param>
     /// <param name="availableGas">Determines the initial amount of available gas</param>
-    public CarResource(string id, string name, WorkTime? usedTimeSlot, double gasCost, double availableGas) {}
+    public CarResource(string id, string name, List<string> workTimes, double gasCost, double availableGas) {}
 }

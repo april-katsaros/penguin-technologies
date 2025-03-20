@@ -1,0 +1,15 @@
+namespace ITDeskTest;
+/// <summary>
+/// Author: April Katsaros
+/// This class holds all necessary tests for the Admin class
+/// </summary>
+[TestClass]
+public class AdminTest{
+    /// <summary>
+    /// 
+    /// </summary>
+    [TestMethod]
+    public void Test() {
+
+    }
+}

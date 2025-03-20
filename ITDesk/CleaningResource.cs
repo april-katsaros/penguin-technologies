@@ -11,14 +11,15 @@ public class CleaningResource : Resource {
     /// </summary>
     /// <param name="id">Unique id of the resource</param>
     /// <param name="name">The name of the resource</param>
-    /// <param name="usedTimeSlot">The time slot that the resource will be reserved for</param>
+    /// <param name="workTimes">A list of the available work times</param>
     /// <param name="products">The products that this cleaning resource keeps</param>
-    public CleaningResource(string id, string name, WorkTime? usedTimeSlot, List<ProductInfo> products) {}
+    public CleaningResource(string id, string name, List<string> workTime, List<ProductInfo> products) {}
 
     /// <summary>
-    /// Updates the remaining amount of a product in the product list
-    /// also does validation to see if the product is in there or if the product amount is already 0
+    /// Lowers the remaining amount of a product in the product list
+    /// also does validation to see if the product is in the list or not
     /// </summary>
     /// <param name="product">Product to update</param>
-    public void UpdateRemainingAmount(Product product){}
+    /// <exception cref="ArgumentException">Thrown when the given product is not in the list</exception>
+    public void LowerRemainingAmount(Product product){}
 }

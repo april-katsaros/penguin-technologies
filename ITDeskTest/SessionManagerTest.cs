@@ -1,5 +1,8 @@
 namespace ITDeskTest;
-
+/// <summary>
+/// Author: April Katsaros
+/// This class holds necessary tests for the SessionManager class
+/// </summary>
 [TestClass]
 public class SessionManagerTest {
     /// <summary>

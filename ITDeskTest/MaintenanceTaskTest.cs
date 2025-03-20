@@ -19,7 +19,7 @@ public class MaintenanceTaskTest
     /// </summary>
     /// <returns></returns>
     [TestMethod]
-    public void TestNeeededProducts(){}
+    public void TestNeededProducts(){}
     
     /// <summary>
     /// Tests if the name is correctly overriden

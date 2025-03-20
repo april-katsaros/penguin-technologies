@@ -8,10 +8,9 @@ public class ResourceManager {
     private IList<Resource> _resources;
     
     /// <summary>
-    /// Takes in a list of resources that would be passed in from the database manager
-    /// to initialize the _resources field
+    /// Takes in a list of resources that to initialize the _resources field
     /// </summary>
-    /// <param name="resources">List of resources from the database manager</param>
+    /// <param name="resources">List of resources</param>
     public ResourceManager(IList<Resource> resources) {}
     
     /// <summary>
@@ -24,18 +23,15 @@ public class ResourceManager {
     public Resource? GetResource(string id) {}
 
     /// <summary>
-    /// Inserts a resource to the resource list and updates the resource list in the database as well
-    /// Only works if the user is an admin
+    /// Inserts a resource to the resource list
+    /// Only works for admins and employees
     /// </summary>
-    /// <param name="user">User to check if they are an admin or not</param>
+    /// <param name="User">The user inserting the resource</param>
     /// <param name="resource">Resource that will be inserted</param>
+    /// <exception cref="ArgumentException">
+    /// Thrown when the user is not an admin or employee
+    /// </exception>
     public void InsertResource(User user, Resource resource) {}
-
-    /// <summary>
-    /// Returns a resource to a list once it is finished being used in a task
-    /// </summary>
-    /// <param name="resource">Resource that will be returned</param>
-    public void ReturnResourceToList(Resource resource) {}
 
     /// <summary>
     /// Returns a copy of the list of resources for ui purposes

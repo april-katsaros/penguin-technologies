@@ -5,7 +5,7 @@ namespace ITDesk;
 /// </summary>
 public abstract class User {
 
-    private string _username;
+    public string Username {get; set;}
     private byte[] _hash;
     private string _firstName;
     private string _lastName;
@@ -16,7 +16,7 @@ public abstract class User {
     // Use dateOfBirth to calculate age in expression body
     private int Age {get; set;}
     private string _description;
-    private bool _isActive;
+    public bool IsActive {get; set;}
     
     /// <summary>
     /// User constructor which takes necessary information to create an instance of the object

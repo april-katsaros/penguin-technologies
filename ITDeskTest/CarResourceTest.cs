@@ -17,4 +17,10 @@ public class CarResourceTest {
     /// </summary>
     [TestMethod]
     public void TestCheckAvailabilityInvalidTime(){}
+
+    /// <summary>
+    /// Tests if the gas cost returned from the CalculateGasCost is correct
+    /// </summary>
+    [TestMethod]
+    public void TestCalculateGasCost(){}
 }

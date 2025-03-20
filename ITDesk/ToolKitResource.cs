@@ -11,8 +11,8 @@ public class ToolKitResource : Resource {
     /// </summary>
     /// <param name="id">Unique id of the resource</param>
     /// <param name="name">The name of the resource</param>
-    /// <param name="usedTimeSlot">The time slot that the resource will be reserved for</param>
+    /// <param name="workTimes">A list of the available work times</param>
     /// <param name="tools">The tools that this cleaning toolkit resource keeps</param>
-    public ToolKitResource(string id, string name, WorkTime? usedTimeSlot, List<Tool> tools) {}
+    public ToolKitResource(string id, string name, List<string> workTimes, List<Tool> tools) {}
 
 }

@@ -5,10 +5,16 @@ namespace ITDesk;
 /// Class that represents a car resource
 /// </summary>
 public class CarResource : Resource {
-    private double _gasCost;
-    public double GasCost {get; set;}
     private double _availableGas;
-    public double AvailableGas {get; set;}
+    public double AvailableGas {
+        get {
+            return this._availableGas;
+        }
+        set {
+            if(value < 0) return new ArgumentException("Cannot set available gas to be less than 0.");
+            this._availableGas = value;
+        }
+    }
 
     /// <summary>
     /// Constructor for a car resource that takes in the basic resource parameters as well as ones that deal with gas
@@ -18,7 +24,7 @@ public class CarResource : Resource {
     /// <param name="workTimes">A list of the available work times</param>
     /// <param name="availableGas">Determines the initial amount of available gas</param>
     public CarResource(string id, string name, List<string> workTimes, double availableGas) : base(id, name, workTimes) {
-        this._availableGas = availableGas;
+        this.AvailableGas = availableGas;
     }
 
     /// <summary>
@@ -26,7 +32,7 @@ public class CarResource : Resource {
     /// </summary>
     /// <param name="other">The car resource that this is copying from</param>
     public CarResource(CarResource other) : base(other) {
-        this._availableGas = other._availableGas;
+        this.AvailableGas = other._availableGas;
     }
 
     /// <summary>

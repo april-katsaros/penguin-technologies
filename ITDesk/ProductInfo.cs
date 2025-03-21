@@ -5,14 +5,26 @@ namespace ITDesk;
 /// Class that represents a product and its remaining amount
 /// </summary>
 public class ProductInfo {
-    public Product Product {get;}
-    private double? _remainingAmount;
-    public double? RemainingAmount {get; set;}
+    public Product Product {get; init;}
+    private int _remainingAmount;
+    public int RemainingAmount {
+        get {
+            return _remainingAmount;
+        }
+        set {
+            if(value < 0) throw new ArgumentException("Cannot set the remaining amount to be less than 0.");
+            _remainingAmount = value;
+        }
+    }
 
     /// <summary>
     /// Constructor for the productinfo that sets the product type it is and the amount remaining it has
     /// </summary>
     /// <param name="product">The type of product we are tracking</param>
     /// <param name="remainingAmount">The amount to start with</param>
-    public ProductInfo(Product product, double? remainingAmount) {}
+    public ProductInfo(Product product, int remainingAmount) {
+        this.Product = product;
+        this.RemainingAmount = remainingAmount;
+    }
+
 }

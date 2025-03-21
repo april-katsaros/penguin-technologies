@@ -30,7 +30,7 @@ public abstract class Resource {
         this._workTimes = copyWorkTimes(other._workTimes);
     }
 
-    private List<string> copyWorkTimes(IList<string> workTimes) {
+    private List<string> CopyWorkTimes(IList<string> workTimes) {
         IList<string> copyWorkTimesList = new List<string>();
         foreach(string workTime in workTimes) copyWorkTimesList.Add(workTime);
         return copyWorkTimesList;

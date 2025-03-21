@@ -22,5 +22,5 @@ public class CarResourceTest {
     /// Tests if the gas cost returned from the CalculateGasCost is correct
     /// </summary>
     [TestMethod]
-    public void TestCalculateGasCost(){}
+    public void TestGetGasCost(){}
 }

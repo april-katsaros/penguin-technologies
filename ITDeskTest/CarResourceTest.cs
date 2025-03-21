@@ -10,13 +10,13 @@ public class CarResourceTest {
     /// Tests if the CheckAvailability method returns true given a time that is available in the worktimes list 
     /// </summary>
     [TestMethod]
-    public void TestCheckAvailability(){}
+    public void TestCheckAvailability_ValidTime(){}
     
     /// <summary>
     /// Tests if the CheckAvailability method returns false given a time that is unavailable in the worktimes list
     /// </summary>
     [TestMethod]
-    public void TestCheckAvailabilityInvalidTime(){}
+    public void TestCheckAvailability_InvalidTime(){}
 
     /// <summary>
     /// Tests if the gas cost returned from the CalculateGasCost is correct

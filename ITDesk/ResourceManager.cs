@@ -39,7 +39,7 @@ public class ResourceManager {
     /// Thrown when the user is not an admin or employee
     /// </exception>
     public void InsertResource(User user, Resource resource) {
-        if(!(user is Employee || user is Admin)) throw new ArgumentException("User must be an Administrator or an Employee to insert a resource");
+        if(user is Client) throw new ArgumentException("User must be an Administrator or an Employee to insert a resource");
         this._resources.Add(resource);
     }
 

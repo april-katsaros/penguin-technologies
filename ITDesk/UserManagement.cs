@@ -15,8 +15,13 @@ public class UserManagement {
     /// <summary>
     /// This method allows a user to update their description
     /// </summary>
-    public void UpdateDescription() {
-
+    public void UpdateDescription(User user, string description) {
+        try {
+            user.Description = description;
+        }
+        catch (ArgumentOutOfRangeException e) {
+            Console.Log(e.Message)
+        }
     }
 
     /// <summary>

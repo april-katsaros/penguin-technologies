@@ -1,5 +1,6 @@
 namespace ITDesk;
 /// <summary>
+/// Author: April Katsaros
 /// This class deals with logging users in and out
 /// </summary>
 public class SessionManager {
@@ -8,7 +9,7 @@ public class SessionManager {
     /// </summary>
     /// <param name="username">user to be logged in</param>
     public void LoginUser(string username) {
-
+        username.IsActive = true;
     }
 
     /// <summary>
@@ -16,7 +17,7 @@ public class SessionManager {
     /// </summary>
     /// <param name="username">user to be logged out</param>
     public void LogoutUser(string username) {
-
+        username.IsActive = false;
     }
     
     /// <summary>

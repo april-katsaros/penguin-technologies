@@ -13,7 +13,7 @@ public class Admin : User {
 /// <param name="lastName">user's last name</param>
 /// <param name="dateOfBirth">user's date of birth which will be used to calculate their age</param>
 /// <param name="description">short description of the user</param>
-    public Admin(string username, string firstName, string lastName, string dateOfBirth, string description) {
-        base(username, firstName, lastName, dateOfBirth, description);
+    public Admin(string username, string firstName, string lastName, string dateOfBirth, string description) : base(username, firstName, lastName, dateOfBirth, description) {
+
     }
 }

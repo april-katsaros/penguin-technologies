@@ -12,7 +12,7 @@ public abstract class User {
     private byte[] _hash;
     private string _firstName;
     private string _lastName;
-    private string Name => _firstName + " " _lastName
+    private string Name => _firstName + " " + _lastName
     private string _dateOfBirth;
     private int _age;
     // Use dateOfBirth to calculate age in expression body

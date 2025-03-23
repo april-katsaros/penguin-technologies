@@ -10,6 +10,7 @@ public class FileLoader : ILoader
     
     public List<User> LoadUsers()
     {
+        List<User> users = new List<User>();
         string[] rawUserData = File.ReadAllLines(_userLocation);
         foreach (string data in rawUserData)
         {
@@ -30,6 +31,7 @@ public class FileLoader : ILoader
                     throw new Exception($"Unknown user type: {seperatedUserData[0]}");
             }
         }
+        return users;
     }
 
     public List<Resource> LoadResources()

@@ -51,7 +51,8 @@ public class FileLoader : ILoader
         string dateofBirth = rawUserData[4]; //Change to dateTime later
         string description = rawUserData[5];
         List<Task> specialties = GenerateSpecialties(rawUserData[6]);
-        List<WorkTime> workTimes = GenerateWorkTimes(rawUserData[7]);
+        List<WorkTime> workingHours = GenerateWorkTimes(rawUserData[7]);
+        return new Employee(username, firstname, lastname, dateofBirth, description, specialties, workingHours);
     }
 
     private List<Task> GenerateSpecialties(string identifiers)

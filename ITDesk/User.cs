@@ -6,14 +6,13 @@ namespace ITDesk;
 /// This abstract class holds information for a user, which can either be an admin, client or employee 
 /// </summary>
 public abstract class User {
-
+    private readonly int _id;
     private readonly string _username;
     public string Username => _username;
     private byte[] _hash;
     private string _firstName;
     private string _lastName;
-
-    private string Name => _firstName + " " _lastName
+    private string Name => _firstName + " " + _lastName;
     private string _dateOfBirth;
     private int _age;
     // Use dateOfBirth to calculate age in expression body
@@ -29,11 +28,16 @@ public abstract class User {
     /// <param name="lastName">user's last name</param>
     /// <param name="dateOfBirth">user's date of birth which will be used to calculate their age</param>
     /// <param name="description">short description of the user</param>
-    public User(string username, string firstName, string lastName, string dateOfBirth, string description) {
+    public User(int id, string username, string firstName, string lastName, string dateOfBirth, string description) {
+        _id = id;
         _username = username;
         _firstName = firstName;
         _lastName = lastName;
         _dateOfBirth = dateOfBirth;
         _description = description;
+    }
+
+    public override string ToString() {
+        return $"{Username} ({Name}) - {Description}"
     }
 }

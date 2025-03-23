@@ -26,4 +26,9 @@ public abstract class Task
     /// </summary>
     /// <returns>A double representing the cost the client would need to pay</returns>
     public abstract double CalculateCost();
+
+    public override string ToString()
+    {
+        return $"Task type is: {Name}";
+    }
 }

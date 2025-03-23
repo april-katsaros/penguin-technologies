@@ -8,13 +8,13 @@ public class Client : User {
     /// <summary>
     /// Client constructor which takes in all necessary information to make an instance of the object
     /// </summary>
+    /// <param name="id">user's unique id</param>
     /// <param name="username">user's username</param>
     /// <param name="firstName">user's first name</param>
     /// <param name="lastName">user's last name</param>
     /// <param name="dateOfBirth">user's date of birth which will be used to calculate their age</param>
     /// <param name="description">short description of the user</param>
-    public Client(int id, string username, string firstName, string lastName, string dateOfBirth, string description) {
-        base(id, username, firstName, lastName, dateOfBirth, description);
+    public Client(int id, string username, string firstName, string lastName, string dateOfBirth, string description) : base(id, username, firstName, lastName, dateOfBirth, description) {
     }
 }
 }

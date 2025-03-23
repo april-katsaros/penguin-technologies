@@ -17,4 +17,3 @@ public class Client : User {
     public Client(int id, string username, string firstName, string lastName, string dateOfBirth, string description) : base(id, username, firstName, lastName, dateOfBirth, description) {
     }
 }
-}

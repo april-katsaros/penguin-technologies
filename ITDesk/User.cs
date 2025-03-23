@@ -7,13 +7,11 @@ namespace ITDesk;
 /// </summary>
 public abstract class User {
     private readonly int _id;
-
     private readonly string _username;
     public string Username => _username;
     private byte[] _hash;
     private string _firstName;
     private string _lastName;
-
     private string Name => _firstName + " " _lastName
     private string _dateOfBirth;
     private int _age;
@@ -37,5 +35,9 @@ public abstract class User {
         _lastName = lastName;
         _dateOfBirth = dateOfBirth;
         _description = description;
+    }
+
+    public override string ToString() {
+        return $"{Username} ({Name}) - {Description}"
     }
 }

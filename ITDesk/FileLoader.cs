@@ -21,10 +21,10 @@ public class FileLoader : ILoader
                     current = GenerateEmployee(seperatedUserData);
                     break;
                 case "C":
-                    current = GenerateClient(seperatedUserData);
+                    current = GenerateClientAdmin(seperatedUserData, "C");
                     break;
                 case "A":
-                    current = GenerateAdmin(seperatedUserData);
+                    current = GenerateClientAdmin(seperatedUserData, "A");
                     break;
                 default:
                     throw new Exception($"Unknown user type: {seperatedUserData[0]}");
@@ -41,6 +41,20 @@ public class FileLoader : ILoader
     public List<Event> LoadEvents()
     {
         string[] rawEventData = File.ReadAllLines(_eventLocation);
+    }
+
+    private User GenerateClientAdmin(string[] seperatedUserData, string type)
+    {
+        string username = seperatedUserData[1];
+        string firstName = seperatedUserData[2];
+        string lastName = seperatedUserData[3];
+        string dateOfBirth = seperatedUserData[4]; //Change to datetime later
+        string description = seperatedUserData[5];
+        if (type.Equals("C"))
+            return new Client(username, firstName, lastName, dateOfBirth, description);
+        if (type.Equals("A"))
+            return new Admin(username, firstName, lastName, dateOfBirth, description);
+        throw new Exception($"Unknown user type: {type}");
     }
 
     private Employee GenerateEmployee(string[] rawUserData)

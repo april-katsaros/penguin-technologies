@@ -38,6 +38,6 @@ public abstract class User {
     }
 
     public override string ToString() {
-        return $"{Username} ({Name}) - {Description}"
+        return $"{Username} ({Name}) - {Description}";
     }
 }

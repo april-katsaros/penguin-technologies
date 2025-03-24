@@ -1,0 +1,23 @@
+namespace ITDesk;
+
+/// <summary>
+/// Author: Khymari Sandy
+/// This class is used to calculate the cost and handle tasks that are of the installation type
+/// </summary>
+public class InstallationTask : Task
+{
+    public override string Name => "Installation Task";
+    
+    /// <summary>
+    /// Initializes the installation task and sets its payment type
+    /// </summary>
+    /// <param name="paymentType">The type of payment that should be associated with this task</param>
+    public InstallationTask(PaymentType paymentType){}
+    
+    /// <summary>
+    /// Calulcates the cost of a installation task, factoring in the payment type and type of task.
+    /// However does not consider the locality of the task
+    /// </summary>
+    /// <returns>The total cost of the task</returns>
+    public override double CalculateCost(){}
+}

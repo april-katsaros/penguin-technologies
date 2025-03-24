@@ -70,9 +70,9 @@ public class FileLoader : ILoader
     {
         string id = seperatedResourceData[1];
         string name = seperatedResourceData[2];
-        string workTimes = seperatedResourceData[3]; //Change to use DateTime and helper methods below
+        List<WorkTime> workTimes = GenerateWorkTimes(seperatedResourceData[3]); 
         double availableGas = double.Parse(seperatedResourceData[4]);
-        return new CarResource(id, name, workTimes, availableGas);
+        return new CarResource(id, name, workTimes, availableGas); //Error will be fixed when constructor in CarResource gets updated
     }
 
     private User GenerateClientAdmin(string[] seperatedUserData, string type)

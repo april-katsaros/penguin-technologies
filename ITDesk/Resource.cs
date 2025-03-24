@@ -59,7 +59,7 @@ public abstract class Resource {
         // https://learn.microsoft.com/en-us/dotnet/standard/datetime/performing-arithmetic-operations
         foreach(WorkTime workTime in this._workTimes) {
             // If the given time conflicts with any work time in the list, then it is not available
-            bool conflicting = givenTime.StartDate.CompareTo(workTime.StartDate) > 0 && givenTime.EndDate.CompareTo(workTime.EndDate) < 0;
+            bool conflicting = givenTime.StartTime.CompareTo(workTime.StartTime) > 0 && givenTime.EndTime.CompareTo(workTime.EndTime) < 0;
             if(conflicting) return false;
         }
         return true;

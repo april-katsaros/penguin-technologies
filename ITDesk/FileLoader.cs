@@ -7,10 +7,11 @@ using System.IO;
 /// </summary>
 public class FileLoader : IDataManager
 {
-    string _userLocation = "./assets/data/users.txt";
-    string _resouceLocation = "./assets/data/resource.txt";
-    string _eventLocation = "./assets/data/events.txt";
-    string _productLocation = "./assets/data/products.txt";
+    static string _userLocation = "./assets/data/users.txt";
+    static string _resouceLocation = "./assets/data/resource.txt";
+    static string _eventLocation = "./assets/data/events.txt";
+    static string _productLocation = "./assets/data/products.txt";
+    static string _reviewLocation = "./assets/data/reviews.txt";
     
     /// <summary>
     /// Author: Khymari Sandy
@@ -94,7 +95,7 @@ public class FileLoader : IDataManager
             string[] seperatedEventData = data.Split('~');
             Event current;
             string id = seperatedEventData[0];
-            User client = RetrieveClientForEvent(users, seperatedEventData[1]);
+            User client = RetrieveClient(users, seperatedEventData[1]);
             Task task = GenerateTask(seperatedEventData[3]);
             string description = seperatedEventData[4];
             if (seperatedEventData[2].Equals("true"))
@@ -160,7 +161,7 @@ public class FileLoader : IDataManager
     /// <param name="clientusername">The username that we wish to correlate to a specific User for the Event</param>
     /// <returns>The user with the same username as the param</returns>
     /// <exception cref="InvalidDataException">In the case that the client could not be found this exception is thrown</exception>
-    private User RetrieveClientForEvent(List<User> users, string clientusername)
+    private User RetrieveClient(List<User> users, string clientusername)
     {
         User client = users.Find(x => x.Username == clientusername);
         if (client == null)
@@ -380,7 +381,40 @@ public class FileLoader : IDataManager
         string description = rawUserData[5];
         List<Task> specialties = GenerateSpecialties(rawUserData[6]);
         List<WorkTime> workingHours = GenerateWorkTimes(rawUserData[7]);
-        return new Employee(username, firstname, lastname, dateofBirth, description, specialties, workingHours);
+        List<Review> reviews = GenerateReviews(username);
+        return new Employee(username, firstname, lastname, dateofBirth, description, specialties, workingHours, reviews);
+    }
+
+    /// <summary>
+    /// Author: Khymari Sandy
+    /// This is a helper method that creates a list of Review that correlate to the given employee username
+    /// </summary>
+    /// <param name="username">The employees username</param>
+    /// <returns>The list of reviews that a given employee has</returns>
+    private List<Review> GenerateReviews(string username)
+    {
+        List<User> users = LoadUsers();
+        string[] reviews = File.ReadAllLines(_reviewLocation);
+        List<Review> reviewList = new List<Review>();
+        foreach (string line in reviews)
+        {
+            string[] seperatedReviewData = line.Split('~');
+            Review current;
+            if (seperatedReviewData[0].Equals(username))
+            {
+                Client client = (Client)users.Find(x => x.Username == seperatedReviewData[1]);
+                if (client == null)
+                {
+                    Console.WriteLine("Could not find client");
+                    continue;
+                }
+                string description = seperatedReviewData[2];
+                double starRating = double.Parse(seperatedReviewData[3]);
+                current = new Review(client, description, starRating);
+                reviewList.Add(current);
+            }
+        }
+        return reviewList;
     }
 
     /// <summary>

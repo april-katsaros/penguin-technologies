@@ -23,7 +23,7 @@ public class CarResource : Resource {
     /// <param name="name">The name of the resource</param>
     /// <param name="workTimes">A list of the available work times</param>
     /// <param name="availableGas">Determines the initial amount of available gas</param>
-    public CarResource(string id, string name, List<string> workTimes, double availableGas) : base(id, name, workTimes) {
+    public CarResource(string id, string name, List<WorkTime> workTimes, double availableGas) : base(id, name, workTimes) {
         this.AvailableGas = availableGas;
     }
 
@@ -80,6 +80,14 @@ public class CarResource : Resource {
         }
         else Console.WriteLine("Failed to get a request from the api");
         return null;
+    }
+
+    /// <summary>
+    /// Returns the string representation of the car resource
+    /// </summary>
+    /// <returns>String representation for the car resource</returns>
+    public override string ToString() {
+        return base().ToString() + $"\nAvailable Gas: {this.AvailableGas}";
     }
 
 }

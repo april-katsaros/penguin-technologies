@@ -1,5 +1,3 @@
-[assembly: InternalsVisibleTo("UserTest")] // gives UserTest access to private fields within this class
-
 namespace ITDesk;
 /// <summary>
 /// Author: April Katsaros

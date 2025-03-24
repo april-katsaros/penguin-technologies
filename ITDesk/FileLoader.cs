@@ -103,7 +103,6 @@ public class FileLoader : ILoader
 
     private List<Task> GenerateSpecialties(string identifiers)
     {
-        //Fix to make sure duplicate Tasks are not added to the specialties
         List<Task> tasks = new List<Task>();
         string[] seperatedIds = identifiers.Split(',');
         foreach (string id in seperatedIds)

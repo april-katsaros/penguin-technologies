@@ -18,6 +18,15 @@ public abstract class User {
     // Use dateOfBirth to calculate age in expression body
     private int Age {get; set;}
     private string _description;
+    public string Description {
+        get => _description;
+        set {
+            if (value.Length > 150) {
+                throw new ArgumentOutOfRangeException("Description cannot exceed 150 characters!");
+            }
+            _description = value;
+        }
+    }
     public bool IsActive {get; set;}
     
     /// <summary>

@@ -1,5 +1,7 @@
 namespace ITDesk;
 
+using System.Text;
+
 /// <summary>
 /// Author: Tin Tran
 /// Class that represents a toolkit resource, which holds specific tools
@@ -13,7 +15,7 @@ public class ToolKitResource : Resource {
     /// <param name="name">The name of the resource</param>
     /// <param name="workTimes">A list of the available work times</param>
     /// <param name="tools">The tools that this cleaning toolkit resource keeps</param>
-    public ToolKitResource(string id, string name, List<string> workTimes, List<Tool> tools) : base(id, name, workTimes) {
+    public ToolKitResource(string id, string name, List<WorkTime> workTimes, List<Tool> tools) : base(id, name, workTimes) {
         this._tools = tools;
     }
 
@@ -23,6 +25,24 @@ public class ToolKitResource : Resource {
     /// <param name="other">The other toolkit resource that will be copied from</param>
     public ToolKitResource(ToolKitResource other) : base(other) {
         this._tools = other._tools;
+    }
+
+    /// <summary>
+    /// Returns the string representation of the toolkit resource
+    /// </summary>
+    /// <returns>String representation of the toolkit resource</returns>
+    public override string ToString() {
+        return base().ToString() + "\n" + ToolsToString();
+    }
+
+    /// <summary>
+    /// Returns the string representation of all the tools being used by the toolkit resource
+    /// </summary>
+    /// <returns>String representation of all the tools in the tools list</returns>
+    private string ToolsToString() {
+        StringBuilder builder = new();
+        foreach(Tool tool in this._tools) builder.Append($"{tool}\n");
+        return builder.ToString();
     }
 
 }

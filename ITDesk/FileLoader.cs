@@ -98,9 +98,9 @@ public class FileLoader : IDataManager
             Task task = GenerateTask(seperatedEventData[3]);
             string description = seperatedEventData[4];
             if (seperatedEventData[2].Equals("true"))
-                current = new Event(id, client, task, description);
+                current = new Event(id, client, task, description);//Fixed after merge
             else if (seperatedEventData[2].Equals("false"))
-                current = new Event(id, client, task, description, seperatedEventData[5]);
+                current = new Event(id, client, task, description, seperatedEventData[5]);//Fixed after merge
             else
                 throw new InvalidDataException($"Locality must be true/false not {seperatedEventData[2]}");
             
@@ -119,7 +119,7 @@ public class FileLoader : IDataManager
     private Task GenerateTask(string data)
     {
         string[] seperatedTaskData = data.Split(',');
-        switch (seperatedTaskData[0])
+        switch (seperatedTaskData[0])//Will be fixed after merge
         {
             case "I":
                 return new InstallationTask();
@@ -135,14 +135,14 @@ public class FileLoader : IDataManager
 
     /// <summary>
     /// Author: Khymari Sandy
-    /// This is a helper method that will create 
+    /// This is a helper method that will create a maintenance task depending on the given value
     /// </summary>
-    /// <param name="data"></param>
+    /// <param name="data">The maintaintype as a string</param>
     /// <returns></returns>
-    /// <exception cref="InvalidDataException"></exception>
+    /// <exception cref="InvalidDataException">In the case that the maintaintype does not exist this error will be thrown</exception>
     private MaintenanceTask GenerateMaintenanceTask(string data)
     {
-        switch (data)
+        switch (data)//Will be fixed after merge
         {
             case "ApplyThermalPaste":
                 return new MaintenanceTask(MaintainType.ApplyThermalPaste);
@@ -152,6 +152,14 @@ public class FileLoader : IDataManager
         throw new InvalidDataException($"Unknown maintenance type: {data}");
     }
 
+    /// <summary>
+    /// Author: Khymari Sandy
+    /// This is a helper method that is needed to get which client is needed for a given event
+    /// </summary>
+    /// <param name="users">The list of all users</param>
+    /// <param name="clientusername">The username that we wish to correlate to a specific User for the Event</param>
+    /// <returns>The user with the same username as the param</returns>
+    /// <exception cref="InvalidDataException">In the case that the client could not be found this exception is thrown</exception>
     private User RetrieveClientForEvent(List<User> users, string clientusername)
     {
         User client = users.Find(x => x.Username == clientusername);
@@ -160,16 +168,29 @@ public class FileLoader : IDataManager
         return client;
     }
 
+    /// <summary>
+    /// Author: Khymari Sandy
+    /// This is a helper method used to create a tool kit with the data provided 
+    /// </summary>
+    /// <param name="data">The information that will be used for creating the toolkit</param>
+    /// <returns>A toolkit resource with all the data filled in</returns>
     private Resource GenerateToolKit(string[] data)
     {
         string id = data[1];
         string name = data[2];
         List<WorkTime> workTimes = GenerateWorkTimes(data[3]);
-        List<Tool> tools = GenerateTools(data[4]);
-        return new ToolKitResource(id, name, workTimes, tools);
+        List<Tool> tools = GenerateTools(data[4]);//Will be fixed after merge
+        return new ToolKitResource(id, name, workTimes, tools);//Will be fixed after Resource gets updated
     }
 
-    private List<Tool> GenerateTools(string data)
+    /// <summary>
+    /// Author: Khymari Sandy
+    /// This is a helper method that is needed to create all the tools a given toolkit will contain
+    /// </summary>
+    /// <param name="data">The tools that we will need for a toolkit</param>
+    /// <returns>A List of tools</returns>
+    /// <exception cref="InvalidDataException">In the case that tool type is not valid this exception will be thrown</exception>
+    private List<Tool> GenerateTools(string data) //Error with Tool will be fixed after merge
     {
         List<Tool> tools = new List<Tool>();
         string[] toolData = data.Split(",");
@@ -200,6 +221,12 @@ public class FileLoader : IDataManager
         return tools;
     }
 
+    /// <summary>
+    /// Author: Khymari Sandy
+    /// This is a helper method that is used to create a CleaningResource with the given data
+    /// </summary>
+    /// <param name="data">The data that will be used to generate a cleaning resource</param>
+    /// <returns>A CleaningResource with all the information from the data param</returns>
     private Resource GenerateCleaning(string[] data)
     {
         string[] rawProductData = File.ReadAllLines(_productLocation);
@@ -207,9 +234,18 @@ public class FileLoader : IDataManager
         string name = data[2];
         List<WorkTime> workTimes = GenerateWorkTimes(data[3]);
         List<ProductInfo> productInfos = GenerateProductInfos(id, rawProductData);
-        return new CleaningResource(id, name, workTimes, productInfos);
+        return new CleaningResource(id, name, workTimes, productInfos);//Error will be fixed when Resource is changed
     }
 
+    /// <summary>
+    /// Author: Khymari Sandy
+    /// This is a helper class that is used to generate all the ProductInfos that will be needed for an individual CleaningResource
+    /// from the information provided by correlating the ids from the individual files together
+    /// </summary>
+    /// <param name="id">The id of the cleaningresource</param>
+    /// <param name="data">The file represented as a string array</param>
+    /// <returns>The list of productinfo for a specific cleaningresource</returns>
+    /// <exception cref="InvalidDataException">In case the Product type is invalid, this exception will be thrown</exception>
     private List<ProductInfo> GenerateProductInfos(string id, string[] data)
     {
         List<ProductInfo> productInfos = new List<ProductInfo>();
@@ -251,7 +287,15 @@ public class FileLoader : IDataManager
         return productInfos;
     }
 
-    private bool DoesToolAlreadyExist(string tool, List<Tool> tools)
+    /// <summary>
+    /// Author: Khymari Sandy
+    /// This is a helper method that checks if the tool we wish to add to the list already exists in the list.
+    /// This is needed to ensure no duplicate tools are added
+    /// </summary>
+    /// <param name="tool">The tool we wish to check in the tool list</param>
+    /// <param name="tools">The tool list</param>
+    /// <returns>True if the tool already exists, false otherwise</returns>
+    private bool DoesToolAlreadyExist(string tool, List<Tool> tools) //Error will be fixed when merged
     {
         if (tools.Count() == 0)
             return false;
@@ -263,6 +307,15 @@ public class FileLoader : IDataManager
         return false;
     }
 
+    
+    /// <summary>
+    /// Author: Khymari Sandy
+    /// This is a helper method used to check if the product we wish to add to the list already exists in the list.
+    /// This is needed to ensure no duplicate products are added to the list
+    /// </summary>
+    /// <param name="productString">The product we wish to check in the tool list</param>
+    /// <param name="productInfos">The productInfo list</param>
+    /// <returns>True if the tool already exists, false otherwise</returns>
     private bool DoesProductAlreadyExist(string productString, List<ProductInfo> productInfos)
     {
         if (productInfos.Count() == 0)
@@ -275,6 +328,12 @@ public class FileLoader : IDataManager
         return false;
     }
 
+    /// <summary>
+    /// Author: Khymari Sandy
+    /// This is a helper method that is used to create a new car with the information provided
+    /// </summary>
+    /// <param name="seperatedResourceData">The line in the file representing the car data</param>
+    /// <returns>A new car with the desired data</returns>
     private Resource GenerateCar(string[] seperatedResourceData)
     {
         string id = seperatedResourceData[1];
@@ -284,6 +343,14 @@ public class FileLoader : IDataManager
         return new CarResource(id, name, workTimes, availableGas); //Error will be fixed when constructor in CarResource gets updated
     }
 
+    /// <summary>
+    /// Author: Khymari Sandy
+    /// This is a helper method used to create an Admin or client with the given information
+    /// </summary>
+    /// <param name="seperatedUserData">The data for the user as an array</param>
+    /// <param name="type">The type of user we wish to create</param>
+    /// <returns>A Client type or an Admin type with the given data</returns>
+    /// <exception cref="InvalidDataException">In the event that the type provided is invalid, this exception will be thrown</exception>
     private User GenerateClientAdmin(string[] seperatedUserData, string type)
     {
         string username = seperatedUserData[1];
@@ -297,7 +364,13 @@ public class FileLoader : IDataManager
             return new Admin(username, firstName, lastName, dateOfBirth, description);
         throw new InvalidDataException($"Unknown user type: {type}");
     }
-
+    
+    /// <summary>
+    /// Author: Khymari Sandy
+    /// This is a helper method that will be used to create an employee with the given data
+    /// </summary>
+    /// <param name="rawUserData">The data we wish to use upon the employee</param>
+    /// <returns>An Employee with the given data filled in</returns>
     private Employee GenerateEmployee(string[] rawUserData)
     {
         string username = rawUserData[1];
@@ -310,6 +383,13 @@ public class FileLoader : IDataManager
         return new Employee(username, firstname, lastname, dateofBirth, description, specialties, workingHours);
     }
 
+    /// <summary>
+    /// Author: Khymari Sandy
+    /// This is a helper method that is used to generate all the specialties that an employee may have
+    /// </summary>
+    /// <param name="identifiers">The character identifiers for each type of task</param>
+    /// <returns>A list of tasks representing the specialties of an employee</returns>
+    /// <exception cref="InvalidDataException">In case the identifier is invalid, this exception will be thrown</exception>
     private List<Task> GenerateSpecialties(string identifiers)
     {
         List<Task> tasks = new List<Task>();
@@ -346,8 +426,14 @@ public class FileLoader : IDataManager
         return tasks;
     }
     
-    
-
+    /// <summary>
+    /// Author: Khymari Sandy
+    /// This is a helper method that is used to generate all the different type of maintenance tasks an employee may be good at
+    /// The loop starts at 1 to skip over the 'M' in the array as that is just an identifier for Maintenance task
+    /// </summary>
+    /// <param name="identifiers">The maintaintypes that the employee can do</param>
+    /// <returns>A list of different Maintenance tasks the employee can do</returns>
+    /// <exception cref="InvalidDataException">In the event that the identifier is not valid, this exception is thrown</exception>
     private List<Task> GenerateMaintenanceTasks(string identifiers)
     {
         List<Task> tasks = new List<Task>();
@@ -373,6 +459,13 @@ public class FileLoader : IDataManager
         return tasks;
     }
 
+    /// <summary>
+    /// Author: Khymari Sandy
+    /// This is a helper class that is needed to ensure we do not accidentally create multiple maintenance tasks that have the same maintainType
+    /// </summary>
+    /// <param name="typename">The maintaintype represented as a string</param>
+    /// <param name="tasks">The current list of maintenance tasks</param>
+    /// <returns>True if the maintaintype already exists in a task, false otherwise</returns>
     private bool DoesMaintenanceTaskAlreadyExists(string typename, List<Task> tasks)
     {
         if (tasks.Count() == 0)
@@ -385,6 +478,14 @@ public class FileLoader : IDataManager
         return false;
     }
     
+    /// <summary>
+    /// Author: Khymari Sandy
+    /// This is a helper class that is used to check if the task we wish to add does not already exist in the list
+    /// This does not conflict with multiple Maintenance tasks as it is not called between the creation of maintenance tasks
+    /// </summary>
+    /// <param name="tasks">The developping list of specialties for an employee</param>
+    /// <param name="id">The character representation for the type of task</param>
+    /// <returns>True if the task already exists, false otherwise</returns>
     private bool DoesSpecialtyAlreadyExists(List<Task> tasks, string id)
     {
         if (tasks.Count == 0)
@@ -397,6 +498,12 @@ public class FileLoader : IDataManager
         return false;
     }
 
+    /// <summary>
+    /// Author: Khymari Sandy
+    /// This is a helper class that is needed to create multiple WorkTimes for a variety of different parent objects
+    /// </summary>
+    /// <param name="times">A string representing the work times to be added</param>
+    /// <returns>A list of WorkTime with the desired information</returns>
     private List<WorkTime> GenerateWorkTimes(string times)
     {
         List<WorkTime> workTimes = new List<WorkTime>();
@@ -411,6 +518,12 @@ public class FileLoader : IDataManager
         return workTimes;
     }
 
+    /// <summary>
+    /// Author: Khymari Sandy
+    /// This is a helper method that will be used to convert a string date to a DateTime
+    /// </summary>
+    /// <param name="date">The date as a string. Format (yyyy,mm,dd,hh,mm)</param>
+    /// <returns>A DateTime with the desired information</returns>
     private DateTime GenerateDateTime(string date)
     {
         int[] values = Array.ConvertAll(date.Split(','), int.Parse);

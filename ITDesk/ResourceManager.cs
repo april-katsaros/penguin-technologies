@@ -1,5 +1,7 @@
 namespace ITDesk;
 
+using System.Text;
+
 /// <summary>
 /// Author: Tin Tran
 /// Manages and handles a list of resources
@@ -54,6 +56,16 @@ public class ResourceManager {
             copyResourcesList.Add(copyResource);
         }
         return copyResourcesList;
+    }
+
+    /// <summary>
+    /// Returns the string representations of all the resource being managed by the resource manager
+    /// </summary>
+    /// <returns>String representations of the resources</returns>
+    public override string ToString() {
+        StringBuilder builder = new();
+        foreach(Resource resource in this._resources) builder.Append($"{resource}\n");
+        return builder.ToString();
     }
 
 }

@@ -1,5 +1,3 @@
-[assembly: InternalsVisibleTo("UserTest")] // gives UserTest access to private fields within this class
-
 namespace ITDesk;
 /// <summary>
 /// Author: April Katsaros
@@ -38,6 +36,6 @@ public abstract class User {
     }
 
     public override string ToString() {
-        return $"{Username} ({Name}) - {Description}"
+        return $"{Username} ({Name}) - {Description}";
     }
 }

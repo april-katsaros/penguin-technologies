@@ -24,11 +24,12 @@ public class Employee : User{
     /// <param name="description">short description of the user</param>
     /// <param name="specialties">a List of tasks which the employee specializes in</param>
     /// <param name="workingHours">a List of WorkTime that shows whenever an employee is available</param>
-    public Employee(int id, string username, string firstName, string lastName, string dateOfBirth, string description, List<Task> specialties, List<WorkTime> workingHours) : base(id, username, firstName, lastName, dateOfBirth, description) {
+    /// <param name="reviews">a list of reviews about the employee made by clients</param>
+    public Employee(int id, string username, string firstName, string lastName, string dateOfBirth, string description, List<Task> specialties, List<WorkTime> workingHours, List<Review> reviews) : base(id, username, firstName, lastName, dateOfBirth, description) {
         _specialties = specialties;
         _workingHours = workingHours;
         _starRating = null;
-        _reviews = new List<Review>();
+        _reviews = reviews;
     }
     /// <summary>
     /// This method returns a list of pending requests

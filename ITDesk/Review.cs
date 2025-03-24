@@ -6,11 +6,11 @@ namespace ITDesk;
 /// </summary>
 public class Review {
     public Client Reviewer {get; set;}
-    private string _text;
-    public string Text {
+    private string? _text;
+    public string? Text {
         get => _text;
         set {
-            if (value > 300) {
+            if (value?.Length > 300) {
                 throw new ArgumentOutOfRangeException("Text cannot exceed 300 characters!");
             }
             _text = value;
@@ -18,13 +18,14 @@ public class Review {
     }
     private double _starRating;
     public double StarRating {
-        get => _starRating
+        get => _starRating;
         set {
             if (value < 0.5 || value > 5.0) {
                 throw new ArgumentOutOfRangeException("Star rating must be between 0.5 and 5 stars!");
             }
             _starRating = value;
         }
+    }
     
     /// <summary>
     /// Review constructor which takes all necessary information to make an instance of a Review
@@ -32,24 +33,24 @@ public class Review {
     /// <param name="reviewer">Client writing the review</param>
     /// <param name="text">text content of the review</param>
     /// <param name="starRating">double representing their star rating of the employee</param>
-    public Review(Client reviewer, string text, double starRating) {
+    public Review(Client reviewer, string? text, double starRating) {
         Reviewer = reviewer;
         Text = text;
         StarRating = starRating;
     }
 
-    public string getStarRatingString() {
-        string starRatingBuilder;
+    public string GetStarRatingString() {
+        string starRatingBuilder = "";
         for (int i = 0; i < StarRating; i++) {
-            starRatingBuilder += "*"
+            starRatingBuilder += "*";
         }
-        starRatingBuilder += " / *****"
+        starRatingBuilder += " / *****";
         return starRatingBuilder;
     }
-    public int getBorderLength() {
+    public int GetBorderLength() {
         int textLength = Text.Length;
         int nameLength = Reviewer.Name.Length;
-        int starRatingLength = getStarRatingString().Length;
+        int starRatingLength = GetStarRatingString().Length;
 
         int borderLength = textLength;
 
@@ -66,13 +67,13 @@ public class Review {
     public int getMarginLength() {
         return 2;
     }
-    public string getBorder() {
-        int BothMarginsLength = getMarginLength()*2;
-        string borderBuilder;
+    public string GetBorder() {
+        int BothMarginsLength = GetBorderLength()*2;
+        string borderBuilder = "\n";
         for (int i = 0; i < BothMarginsLength; i++) {
-            borderBuilder += "-"
+            borderBuilder += "-";
         }
-        for (int i = 0; i < getBorderLength(); i++) {
+        for (int i = 0; i < GetBorderLength(); i++) {
             borderBuilder += "-";
         }
 
@@ -80,11 +81,11 @@ public class Review {
     }
 
     public override string ToString() {
-        string reviewInformation = $"{Reviewer.Name}\n{StarRating}\n{Text}"
-        string reviewBorder = ;
+        string reviewInformation = $"{Reviewer.Name}\n{StarRating}\n{Text}";
+        string reviewBorder = GetBorder();
         foreach (char c in reviewInformation) {
-            reviewBorder += '-'
+            reviewBorder += '-';
         } 
-        return reviewBorder + reviewInformation + 
+        return reviewBorder + reviewInformation + reviewBorder;
     }
 }

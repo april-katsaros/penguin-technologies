@@ -1,5 +1,7 @@
 namespace ITDesk;
 
+using System.Text;
+
 /// <summary>
 /// Author: Tin Tran
 /// Class that represents a resource that is used for cleaning, which holds specific cleaning products
@@ -13,7 +15,7 @@ public class CleaningResource : Resource {
     /// <param name="name">The name of the resource</param>
     /// <param name="workTimes">A list of the available work times</param>
     /// <param name="products">The products that this cleaning resource keeps</param>
-    public CleaningResource(string id, string name, List<string> workTime, List<ProductInfo> products) : base(id, name, workTime) {
+    public CleaningResource(string id, string name, List<WorkTime> workTime, List<ProductInfo> products) : base(id, name, workTime) {
         this._products = products;
     }
 
@@ -53,4 +55,23 @@ public class CleaningResource : Resource {
         }
         throw new ArgumentException("Product was not found in the list.");
     }
+
+    /// <summary>
+    /// Returns the string representation for the cleaning resource
+    /// </summary>
+    /// <returns>String representation of the cleaning resource</returns>
+    public override string ToString() {
+        base().ToString() + GetProductsToString();
+    }
+
+    /// <summary>
+    /// Returns the string representations of all the product info objects in the products list
+    /// </summary>
+    /// <returns>String representation of the products list</returns>
+    private string GetProductsToString() {
+        StringBuilder builder = new();
+        foreach(ProductInfo productInfo in this._products) builder.Append("\n"+productInfo.ToString());
+        return builder.ToString();
+    }
+
 }

@@ -38,11 +38,41 @@ public class FileLoader : ILoader
     {
         string[] rawResourceData = File.ReadAllLines(_resouceLocation);
         string[] rawProductData = File.ReadAllLines(_productLocation);
+        List<Resource> resources = new List<Resource>();
+        foreach (string data in rawResourceData)
+        {
+            string[] seperatedResourceData = data.Split('~');
+            Resource current;
+            switch (seperatedResourceData[0])
+            {
+                case "Ca":
+                    current = GenerateCar(seperatedResourceData);
+                    break;
+                case "Cl":
+                    current = GenerateCleaning(seperatedResourceData);
+                    break;
+                case "To":
+                    current = GenerateToolKit(seperatedResourceData);
+                    break;
+                default:
+                    throw new Exception($"Unknown resource type: {seperatedResourceData[0]}");
+            }
+        }
+        return resources;
     }
 
     public List<Event> LoadEvents()
     {
         string[] rawEventData = File.ReadAllLines(_eventLocation);
+    }
+
+    private Resource GenerateCar(string[] seperatedResourceData)
+    {
+        string id = seperatedResourceData[1];
+        string name = seperatedResourceData[2];
+        string workTimes = seperatedResourceData[3]; //Change to use DateTime and helper methods below
+        double availableGas = double.Parse(seperatedResourceData[4]);
+        return new CarResource(id, name, workTimes, availableGas);
     }
 
     private User GenerateClientAdmin(string[] seperatedUserData, string type)
@@ -73,10 +103,13 @@ public class FileLoader : ILoader
 
     private List<Task> GenerateSpecialties(string identifiers)
     {
+        //Fix to make sure duplicate Tasks are not added to the specialties
         List<Task> tasks = new List<Task>();
         string[] seperatedIds = identifiers.Split(',');
         foreach (string id in seperatedIds)
         {
+            if (DoesSpecialtyAlreadyExists(tasks, id))
+                continue;
             Task current;
             switch (id)
             {
@@ -98,6 +131,18 @@ public class FileLoader : ILoader
             tasks.Add(current);
         }
         return tasks;
+    }
+
+    private bool DoesSpecialtyAlreadyExists(List<Task> tasks, string id)
+    {
+        if (tasks.Count == 0)
+            return false;
+        foreach (Task @task in tasks)
+        {
+            if (@task.Name[0].Equals(Convert.ToChar(id)))
+                return true;
+        }
+        return false;
     }
 
     private List<WorkTime> GenerateWorkTimes(string times)

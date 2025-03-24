@@ -1,6 +1,6 @@
 namespace ITDesk;
 
-public interface ILoader
+public interface IDataManager
 {
     public List<User> LoadUsers();
     public List<Resource> LoadResources();

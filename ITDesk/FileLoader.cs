@@ -1,13 +1,24 @@
 namespace ITDesk;
 using System.IO;
 
-public class FileLoader : ILoader
+/// <summary>
+/// Author: Khymari Sandy and Tin Tran
+/// This class is what we will use if we wish to load data from a file
+/// </summary>
+public class FileLoader : IDataManager
 {
     string _userLocation = "./assets/data/users.txt";
     string _resouceLocation = "./assets/data/resource.txt";
     string _eventLocation = "./assets/data/events.txt";
     string _productLocation = "./assets/data/products.txt";
     
+    /// <summary>
+    /// Author: Khymari Sandy
+    /// This method will use the users file and format each line into a User object with the correct late binding type depending
+    /// on whether the user is an Admin, Employee, or Client
+    /// </summary>
+    /// <returns>A list of all users</returns>
+    /// <exception cref="InvalidDataException">In the case that the Type of user is not correct the exception will be thrown</exception>
     public List<User> LoadUsers()
     {
         List<User> users = new List<User>();
@@ -28,12 +39,19 @@ public class FileLoader : ILoader
                     current = GenerateClientAdmin(seperatedUserData, "A");
                     break;
                 default:
-                    throw new Exception($"Unknown user type: {seperatedUserData[0]}");
+                    throw new InvalidDataException($"Unknown user type: {seperatedUserData[0]}");
             }
         }
         return users;
     }
 
+    /// <summary>
+    /// Author: Khymari Sandy
+    /// This method is what will be used to load all the resources with the correct late binding type from the
+    /// resource file
+    /// </summary>
+    /// <returns>A list of all Resources</returns>
+    /// <exception cref="InvalidDataException">In the case that the type of resource given is invalid this exception will be thrown</exception>
     public List<Resource> LoadResources()
     {
         string[] rawResourceData = File.ReadAllLines(_resouceLocation);
@@ -54,12 +72,18 @@ public class FileLoader : ILoader
                     current = GenerateToolKit(seperatedResourceData);
                     break;
                 default:
-                    throw new Exception($"Unknown resource type: {seperatedResourceData[0]}");
+                    throw new InvalidDataException($"Unknown resource type: {seperatedResourceData[0]}");
             }
         }
         return resources;
     }
 
+    /// <summary>
+    /// Author: Khymari Sandy
+    /// This method is what will be used to load all events from the event file by reading a singular event as a line in the file
+    /// </summary>
+    /// <returns>A list of all Events</returns>
+    /// <exception cref="InvalidDataException">In the case that the locality of the event is not true or false in the file this exception will be thrown</exception>
     public List<Event> LoadEvents()
     {
         string[] rawEventData = File.ReadAllLines(_eventLocation);
@@ -78,13 +102,20 @@ public class FileLoader : ILoader
             else if (seperatedEventData[2].Equals("false"))
                 current = new Event(id, client, task, description, seperatedEventData[5]);
             else
-                throw new Exception($"Locality must be true/false not {seperatedEventData[2]}");
+                throw new InvalidDataException($"Locality must be true/false not {seperatedEventData[2]}");
             
             events.Add(current);
         }
         return events;
     }
 
+    /// <summary>
+    /// Author: Khymari Sandy
+    /// This method is a helper method used in LoadEvents to make a task with the given information
+    /// </summary>
+    /// <param name="data">The information that will be used to create the task</param>
+    /// <returns>A task with the information given in data</returns>
+    /// <exception cref="InvalidDataException">In the case that the type of task is invalid this error will be thrown</exception>
     private Task GenerateTask(string data)
     {
         string[] seperatedTaskData = data.Split(',');
@@ -99,9 +130,16 @@ public class FileLoader : ILoader
             case "M":
                 return GenerateMaintenanceTask(seperatedTaskData[1]);
         }
-        throw new Exception($"Unknown task type: {seperatedTaskData[0]}");
+        throw new InvalidDataException($"Unknown task type: {seperatedTaskData[0]}");
     }
 
+    /// <summary>
+    /// Author: Khymari Sandy
+    /// This is a helper method that will create 
+    /// </summary>
+    /// <param name="data"></param>
+    /// <returns></returns>
+    /// <exception cref="InvalidDataException"></exception>
     private MaintenanceTask GenerateMaintenanceTask(string data)
     {
         switch (data)
@@ -111,14 +149,14 @@ public class FileLoader : ILoader
             case "DeepClean":
                 return new MaintenanceTask(MaintainType.DeepClean);
         }
-        throw new Exception($"Unknown maintenance type: {data}");
+        throw new InvalidDataException($"Unknown maintenance type: {data}");
     }
 
     private User RetrieveClientForEvent(List<User> users, string clientusername)
     {
         User client = users.Find(x => x.Username == clientusername);
         if (client == null)
-            throw new Exception($"User {clientusername} not found");
+            throw new InvalidDataException($"User {clientusername} not found");
         return client;
     }
 
@@ -155,7 +193,7 @@ public class FileLoader : ILoader
                     current = Tool.PowerDrill;
                     break;
                 default:
-                    throw new Exception($"Unknown tool type: {tool}");
+                    throw new InvalidDataException($"Unknown tool type: {tool}");
             }
             tools.Add(current);
         }
@@ -198,7 +236,7 @@ public class FileLoader : ILoader
                     product = Product.IsopropylAlcohol;
                     break;
                 default:
-                    throw new Exception($"Product type {seperatedProductData[1]} is not valid");
+                    throw new InvalidDataException($"Product type {seperatedProductData[1]} is not valid");
             }
 
             try
@@ -257,7 +295,7 @@ public class FileLoader : ILoader
             return new Client(username, firstName, lastName, dateOfBirth, description);
         if (type.Equals("A"))
             return new Admin(username, firstName, lastName, dateOfBirth, description);
-        throw new Exception($"Unknown user type: {type}");
+        throw new InvalidDataException($"Unknown user type: {type}");
     }
 
     private Employee GenerateEmployee(string[] rawUserData)
@@ -301,7 +339,7 @@ public class FileLoader : ILoader
                     //A new method that makes a list and use tasks.AddRange()
                     break;
                 default:
-                    throw new Exception($"Unknown speciality type: {id}");
+                    throw new InvalidDataException($"Unknown speciality type: {id}");
             }
             
         }
@@ -328,7 +366,7 @@ public class FileLoader : ILoader
                     current = new MaintenanceTask(MaintainType.DeepClean);
                     break;
                 default:
-                    throw new Exception($"Unknown maintain type: {seperatedIds[i]}");
+                    throw new InvalidDataException($"Unknown maintain type: {seperatedIds[i]}");
             }
             tasks.Add(current);
         }

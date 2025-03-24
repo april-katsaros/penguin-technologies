@@ -32,7 +32,7 @@ public class ProductInfo {
     /// </summary>
     /// <returns>String representation of the product info</returns>
     public override string ToString() {
-        return $"Product Type: {nameof(this.Product)}, Amount Remaining: {this.RemainingAmount}";
+        return $"Product Type: {this.Product}, Amount Remaining: {this.RemainingAmount}";
     }
 
 }

@@ -30,12 +30,14 @@ public class Event
     /// Creates a new Event for the currently logged-in user with all their specifications
     /// Automatically sets _location to our headquarters and IsLocal to true 
     /// </summary>
+    /// <param name="id">The id of the event</param>
     /// <param name="client">The client that is currently logged-in</param>
     /// <param name="task">The task that shall be associated with this event</param>
     /// <param name="description">The clients description on the issue at hand</param>
-    public Event(User client, Task task, string description)
+    public Event(string id, User client, Task task, string description)
     {
         if (client.GetType() != typeof(Client)) throw new ArgumentException("The User must be a client");
+        _id = id;
         _client = client;
         _task = task;
         _description = description;
@@ -47,13 +49,15 @@ public class Event
     /// Creates a new Event for the currently logged-in user with all their specification
     /// Meant for an event that will not take place at headquarters
     /// </summary>
+    /// <param name="id">The id of the event</param>
     /// <param name="client">The client that is currently logged-in</param>
     /// <param name="task">The task that shall be associated with this event</param>
     /// <param name="description">The description of the issue at hand</param>
     /// <param name="location">The location the client requests the task be completed</param>
-    public Event(User client, Task task, string description, string location)
+    public Event(string id, User client, Task task, string description, string location)
     {
         if (client.GetType() != typeof(Client)) throw new ArgumentException("The User must be a client");
+        _id = id;
         _client = client;
         _task = task;
         _description = description;
@@ -80,8 +84,8 @@ public class Event
         return "------ Event ------" +
                "Id: " + Id +
                "Date: " + Date +
-               "Client: " + Client.Id +
-               "Employee: " + Employee.Id +
+               "Client: " + Client.Username +
+               "Employee: " + Employee.Username +
                "Address: " + Location +
                "Task Type: " + Task.Name +
                "Payment Type: " + Task.PaymentType +

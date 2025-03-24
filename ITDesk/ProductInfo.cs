@@ -27,4 +27,12 @@ public class ProductInfo {
         this.RemainingAmount = remainingAmount;
     }
 
+    /// <summary>
+    /// Returns the string representation of the product info class
+    /// </summary>
+    /// <returns>String representation of the product info</returns>
+    public override string ToString() {
+        return $"Product Type: {nameof(this.Product)}, Amount Remaining: {this.RemainingAmount}";
+    }
+
 }

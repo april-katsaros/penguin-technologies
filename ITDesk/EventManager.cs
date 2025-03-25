@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace ITDesk;
 
 /// <summary>
@@ -23,12 +25,12 @@ public class EventManager {
     public void AddEvent(User client, Event newevent)
     {
         if (client.GetType() == typeof(Client)) throw new Exception("You must be a client to add an event");
-        if (client.HasOutstandingEvents()) throw new Exception("You cannot add an event when the client has outstanding events");
+        if (HasOutstandingEvents(client)) throw new Exception("You cannot add an event when the client has outstanding events");
         _events.Add(newevent);
     }
 
     /// <summary>
-    /// Assignes the current logged in employee to the given event as long as it does not conflict with any of their other events, fits in their schedule and the needed resources are available for the requested time
+    /// Assigns the current logged in employee to the given event as long as it does not conflict with any of their other events, fits in their schedule and the needed resources are available for the requested time
     /// <param name="employee"> The currently logged in employee</param>
     /// <param name="eventid"> The event the employee wishes to be assigned to</param>
     /// <param name="resources"> The selected resources the employee will need</param>
@@ -74,17 +76,17 @@ public class EventManager {
 
     /// <summary>
     /// Will gather all the events that a specific employee manages
-    /// <param name="employee_id"> The id of the employee we wish to check</param>
+    /// <param name="employeeUsername"> The username of the employee we wish to check</param>
     /// <returns>
     /// The list representing all the events the employee is assigned to
     /// </returns>
     /// </summary>
-    public List<Event> ViewEmployeeEvents(string employee_id)
+    public List<Event> ViewEmployeeEvents(string employeeUsername)
     {
         List<Event> events = new List<Event>();
         foreach (Event @event in _events)
         {
-            if (@event.Employee.Id == employee_id) events.Add(@event);
+            if (@event.Employee != null && @event.Employee.Username == employeeUsername) events.Add(@event);
         }
         return events;
     }
@@ -153,7 +155,7 @@ public class EventManager {
     /// <summary>
     /// Will display all events that are on a specific date
     /// <param name="employee">The currently logged in user</param>
-    /// <param name="date"> The date dd/MM/YYYY</param>
+    /// <param name="date"> The date dd/MM/yyyy</param>
     /// <returns>
     /// A list of events filtered to match the date
     /// </returns>
@@ -164,9 +166,47 @@ public class EventManager {
         List<Event> events = new List<Event>();
         foreach (Event @event in _events)
         {
-            if (@event.Date.DayOnly() == date)
+            if (@event.Date.StartTime.ToString("dd/MM/yyyy") == date)
                 events.Add(@event);
         }
         return events;
+    }
+
+    /// <summary>
+    /// This method will check if there are any outstanding events a client may have
+    /// </summary>
+    /// <param name="client">The client we wish to check</param>
+    /// <returns>True if they have an outstanding event, false otherwise</returns>
+    private bool HasOutstandingEvents(User client)
+    {
+        foreach (Event @event in _events)
+        {
+            if (@event.Client == client && !IsEventToDoOrCompleted(@event)) return true;
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// This method is to determine if the status of a given event is to do or completed
+    /// </summary>
+    /// <param name="event">The event we wish to check</param>
+    /// <returns>True if the status is to do or completed false otherwise</returns>
+    private bool IsEventToDoOrCompleted(Event @event)
+    {
+        if (@event.Status == Status.Completed || @event.Status == Status.ToDo) return true;
+        return false;
+    }
+
+    /// <summary>
+    /// Will set all events to be overdue if more than 24hrs have passed since the due end time
+    /// </summary>
+    private void UpdateEventStatuses()
+    {
+        foreach (Event @event in _events)
+        {
+            DateTime checkDate = @event.Date.EndTime.AddDays(1);
+            if (checkDate <= DateTime.Now)
+                @event.Status = Status.Overdue;
+        }
     }
 }

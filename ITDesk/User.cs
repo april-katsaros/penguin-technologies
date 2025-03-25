@@ -9,8 +9,26 @@ public abstract class User {
     public string Username => _username;
     private byte[] _hash;
     private string _firstName;
+    public string FirstName {
+        get => _firstName;
+        set {
+            if (value.Trim().Length < 1) {
+                throw new ArgumentOutOfRangeException("First name cannot be empty");
+            }
+            _firstName = value;
+        }
+    }
     private string _lastName;
-    private string Name => _firstName + " " + _lastName;
+    public string LastName {
+        get => _lastName;
+        set {
+            if (value.Trim().Length < 1) {
+                throw new ArgumentOutOfRangeException("Last name cannot be empty");
+            }
+            _lastName = value;
+        }
+    }
+    public string Name => _firstName + " " + _lastName;
     private string _dateOfBirth;
     private int _age;
     // Use dateOfBirth to calculate age in expression body
@@ -37,11 +55,11 @@ public abstract class User {
     /// <param name="description">short description of the user</param>
     public User(int id, string username, string firstName, string lastName, string dateOfBirth, string description) {
         _id = id;
-        _username = username;
-        _firstName = firstName;
-        _lastName = lastName;
+        Username = username;
+        FirstName = firstName;
+        LastName = lastName;
         _dateOfBirth = dateOfBirth;
-        _description = description;
+        Description = description;
     }
 
     public override string ToString() {

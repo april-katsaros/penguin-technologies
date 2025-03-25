@@ -7,17 +7,17 @@ public class SessionManager {
     /// <summary>
     /// This method logs in a user by changing their IsActive boolean to true
     /// </summary>
-    /// <param name="username">user to be logged in</param>
-    public void LoginUser(string username) {
-        username.IsActive = true;
+    /// <param name="user">user to be logged in</param>
+    public void LoginUser(User user) {
+        user.IsActive = true;
     }
 
     /// <summary>
     /// This method logs out a user by changing their IsActive boolean to false
     /// </summary>
-    /// <param name="username">user to be logged out</param>
-    public void LogoutUser(string username) {
-        username.IsActive = false;
+    /// <param name="user">user to be logged out</param>
+    public void LogoutUser(User user) {
+        user.IsActive = false;
     }
     
     /// <summary>

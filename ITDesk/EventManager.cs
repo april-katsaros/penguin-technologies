@@ -8,9 +8,11 @@ public class EventManager {
     public List<Event> _events;
 
     /// <summary>
-    /// Initializes the _event variable to be that of the values from the database
+    /// Initializes the _event variable to be that of the values from the database or another source
+    /// <param name="loader">The loader that will be used to fill the needed data into _events</param>
     /// </summary>
-    public EventManager() {
+    public EventManager(ILoader loader) {
+        _events = loader.LoadEvents();
     }
 
     /// <summary>
@@ -18,14 +20,41 @@ public class EventManager {
     /// <param name="client"> The currently logged in user</param>
     /// <param name="newevent"> The new event to be added to the list</param>
     /// </summary>
-    public void AddEvent(User client, Event newevent) {}
+    public void AddEvent(User client, Event newevent)
+    {
+        if (client.GetType() == typeof(Client)) throw new Exception("You must be a client to add an event");
+        if (client.HasOutstandingEvents()) throw new Exception("You cannot add an event when the client has outstanding events");
+        _events.Add(newevent);
+    }
 
     /// <summary>
-    /// Assignes the current logged in employee to the given event as long as it does not conflict with any of their other events, fits in their schedule and the needed resources are available
+    /// Assignes the current logged in employee to the given event as long as it does not conflict with any of their other events, fits in their schedule and the needed resources are available for the requested time
     /// <param name="employee"> The currently logged in employee</param>
     /// <param name="eventid"> The event the employee wishes to be assigned to</param>
+    /// <param name="resources"> The selected resources the employee will need</param>
+    /// <param name="date"> The date the employee will do the event</param>
     /// </summary>
-    public void MarkEventAsActive(Employee employee, string eventid) {}
+    public void MarkEventAsActive(User employee, string eventid, List<Resource> resources, WorkTime date)
+    {
+        if (employee.GetType() != typeof(Employee))
+            throw new Exception("You must be an employee to mark an event as active");
+
+        if (!employee.FitsInSchedule(date)) throw new Exception("The given time does not fit in the schedule of the current employee");
+        foreach (Resource @resource in resources)
+        {
+            if (!@resource.CheckAvailability(date))
+                throw new Exception(@resource.Name + " does not fit in the schedule");
+        }
+        foreach (Event @event in _events)
+        {
+            if (@event.Id == eventid)
+            {
+                @event.Employee = employee;
+                @event.Resources = resources;
+                @event.Date = date;
+            }
+        }
+    }
 
     /// <summary>
     /// Adds all the events in the list to a string in a readable way
@@ -33,7 +62,15 @@ public class EventManager {
     /// A string representing all the evnets
     /// </returns>
     /// </summary>
-    public override string ToString() {}
+    public override string ToString()
+    {
+        string events = "";
+        foreach (Event @event in _events)
+        {
+            events += @event + "\n";
+        }
+        return events;
+    }
 
     /// <summary>
     /// Will gather all the events that a specific employee manages
@@ -42,33 +79,94 @@ public class EventManager {
     /// The list representing all the events the employee is assigned to
     /// </returns>
     /// </summary>
-    public List<Event> ViewEmployeeEvents(string employee_id) {}
+    public List<Event> ViewEmployeeEvents(string employee_id)
+    {
+        List<Event> events = new List<Event>();
+        foreach (Event @event in _events)
+        {
+            if (@event.Employee.Id == employee_id) events.Add(@event);
+        }
+        return events;
+    }
 
     /// <summary>
-    /// Will Simply change the employee the current event is assigned to
+    /// Will make the currently logged in employee the new assignee as long as the previous employee forfeited the event
     /// <param name="employee"> The currently logged in employee</param>
     /// <param name="event_id"> The id of the event you wish to change the employee of</param>
     /// </summary>
-    public void ChangeEventAsignee(User employee, string event_id) {}
+    public void ChangeEventAsignee(User employee, string event_id)
+    {
+        if (employee.GetType() != typeof(Employee)) throw new Exception("User must be an employee to edit the assignee of an event");
+        foreach (Event @event in _events)
+        {
+            if (@event.Id == event_id)
+            {
+                if(@event.Employee != null) throw new Exception("An employee is already assigned to this event");
+                @event.Employee = employee;
+            }
+        }
+        throw new Exception("Can not find event with id: " + event_id);
+    }
 
     /// <summary>
-    /// Helper method to be used in ChangeEventAsignee that simply removes the old asignee beforehand
+    ///  This method will remove the employee of an event only if the logged in user is the same employee
+    /// <param name="employee">The currently logged in employee</param>
     /// <param name="event_id">The id of the event you wish to change the employee of</param>
     /// </summary>
-    private void RemoveCurrentEmployee(string event_id) {}
+    public void RemoveCurrentEmployee(User employee, string event_id)
+    {
+        if (employee.GetType() != typeof(Employee)) throw new Exception("User must be an employee to delete the assignee of an event");
+        foreach (Event @event in _events)
+        {
+            if ((@event.Employee == employee) && (@event.Id == event_id))
+            {
+                @event.Employee = null;
+                return;
+            }
+        }
+        throw new Exception("Event with id " + event_id + " was not found");
+    }
 
     /// <summary>
     /// Will display all events requiring a specific type of resource, only works for employees
+    /// <param name="employee">The currently logged in user</param>
     /// <param name="resource"> The type of resource you want to view</param>
     /// </summary>
-    public List<Event> ViewResourceEvents(User employee, IResource resource) {}
+    public List<Event> ViewResourceEvents(User employee, Resource resource)
+    {
+        if (employee.GetType() != typeof(Employee)) throw new Exception("To view all events using a specific resource you must be an employee.");
+        List<Event> events = new List<Event>();
+        foreach (Event @event in _events)
+        {
+            foreach (Resource @eventResource in @event.Resources)
+            {
+                if (@eventResource.Id == resource.Id)
+                {
+                    events.Add(@event);
+                    break;
+                }
+            }
+        }
+        return events;
+    }
 
     /// <summary>
     /// Will display all events that are on a specific date
+    /// <param name="employee">The currently logged in user</param>
     /// <param name="date"> The date dd/MM/YYYY</param>
     /// <returns>
     /// A list of events filtered to match the date
     /// </returns>
     /// </summary>
-    public List<Event> ViewEventsAtTime(string date) {}
+    public List<Event> ViewEventsOnADay(User employee, string date)
+    {
+        if (employee.GetType() != typeof(Employee)) throw new Exception("To view all events at a specific time you must be an employee.");
+        List<Event> events = new List<Event>();
+        foreach (Event @event in _events)
+        {
+            if (@event.Date.DayOnly() == date)
+                events.Add(@event);
+        }
+        return events;
+    }
 }

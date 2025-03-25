@@ -1,5 +1,3 @@
-[assembly: InternalsVisibleTo("UserTest")] // gives UserTest access to private fields within this class
-
 namespace ITDesk;
 /// <summary>
 /// Author: April Katsaros
@@ -18,6 +16,15 @@ public abstract class User {
     // Use dateOfBirth to calculate age in expression body
     private int Age {get; set;}
     private string _description;
+    public string Description {
+        get => _description;
+        set {
+            if (value.Length > 150) {
+                throw new ArgumentOutOfRangeException("Description cannot exceed 150 characters!");
+            }
+            _description = value;
+        }
+    }
     public bool IsActive {get; set;}
     
     /// <summary>
@@ -38,6 +45,6 @@ public abstract class User {
     }
 
     public override string ToString() {
-        return $"{Username} ({Name}) - {Description}"
+        return $"{Username} ({Name}) - {Description}";
     }
 }

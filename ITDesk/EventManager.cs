@@ -41,7 +41,7 @@ public class EventManager {
         if (employee.GetType() != typeof(Employee))
             throw new Exception("You must be an employee to mark an event as active");
 
-        if (!employee.FitsInSchedule(date)) throw new Exception("The given time does not fit in the schedule of the current employee");
+        if (!FitsInSchedule((Employee)employee, date)) throw new Exception("The given time does not fit in the schedule of the current employee");
         foreach (Resource @resource in resources)
         {
             if (!@resource.CheckAvailability(date))
@@ -208,5 +208,20 @@ public class EventManager {
             if (checkDate <= DateTime.Now)
                 @event.Status = Status.Overdue;
         }
+    }
+
+    /// <summary>
+    /// Checks if a given WorkTime fits in the schedule of an employee
+    /// </summary>
+    /// <param name="employee">The employee we wish to check</param>
+    /// <param name="date">The WorkTime we want see fits in the employee schedule</param>
+    /// <returns>True if the date fits in the schedule, false otherwise</returns>
+    private bool FitsInSchedule(Employee employee, WorkTime date)
+    {
+        foreach (WorkTime wt in employee.WorkingHours)
+        {
+            if (date.StartTime >= wt.StartTime && date.EndTime <= wt.EndTime) return true;
+        }
+        return false;
     }
 }

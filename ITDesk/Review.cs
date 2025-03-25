@@ -42,11 +42,14 @@ public class Review {
     public string GetStarRatingString() {
         string starRatingBuilder = "";
         for (int i = 0; i < StarRating; i++) {
-            starRatingBuilder += "*";
+            starRatingBuilder += "★";
+            if (StarRating - i == 0.5) {
+                starRatingBuilder += "⯨";
+            }
         }
-        starRatingBuilder += " / *****";
         return starRatingBuilder;
     }
+
     public int GetBorderLength() {
         int textLength = Text.Length;
         int nameLength = Reviewer.Name.Length;
@@ -64,15 +67,17 @@ public class Review {
         return borderLength;
     }
 
-    public int getMarginLength() {
-        return 2;
-    }
-    public string GetBorder() {
-        int BothMarginsLength = GetBorderLength()*2;
-        string borderBuilder = "\n";
-        for (int i = 0; i < BothMarginsLength; i++) {
-            borderBuilder += "-";
+    public int GetMargin(int length, char character) {
+        string marginBuilder = "";
+        for (int i = 0; i < length; i++) {
+            marginBuilder += character;
         }
+        return marginBuilder;
+    }
+
+    public string GetBorder() {
+        string borderBuilder = GetMargin(4, '-');
+        
         for (int i = 0; i < GetBorderLength(); i++) {
             borderBuilder += "-";
         }
@@ -81,11 +86,10 @@ public class Review {
     }
 
     public override string ToString() {
-        string reviewInformation = $"{Reviewer.Name}\n{StarRating}\n{Text}";
+        string emptyMargin = GetMargin(2, ' ');
+        string starRatingString = GetStarRatingString();
         string reviewBorder = GetBorder();
-        foreach (char c in reviewInformation) {
-            reviewBorder += '-';
-        } 
-        return reviewBorder + reviewInformation + reviewBorder;
+        string reviewInformation = $"{emptyMargin}{Reviewer.Name}\n{emptyMargin}{starRatingString}\n{emptyMargin}{Text}";
+        return $"\n{reviewBorder}\n{reviewInformation}\n{reviewBorder}";
     }
 }

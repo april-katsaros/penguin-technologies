@@ -9,7 +9,17 @@ public class ReviewTest {
     /// 
     /// </summary>
     [TestMethod]
-    public void Test() {
+    public void TestToString() {
+        Client c = new Admin(1, "test", "test", "test", "test", "test");
+        Review r = new Review(c, "test", 1);
 
+        string expected = @"-------------
+          test test
+          ★
+          test
+        -------------";
+        string actual = r.ToString();
+
+        Assert.IsTrue(expected, actual);
     }
 }

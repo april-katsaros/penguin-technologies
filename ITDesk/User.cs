@@ -17,15 +17,17 @@ public abstract class User {
             if (value.Trim().Length < 1) {
                 throw new ArgumentOutOfRangeException("First name cannot be empty");
             }
+            _firstName = value;
         }
     }
     private string _lastName;
     public string LastName {
-        get => _lirstName;
+        get => _lastName;
         set {
             if (value.Trim().Length < 1) {
                 throw new ArgumentOutOfRangeException("Last name cannot be empty");
             }
+            _lastName = value;
         }
     }
     public string Name => _firstName + " " + _lastName;

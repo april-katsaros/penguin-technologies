@@ -8,9 +8,9 @@ public class Employee : User{
 
     private List<Task> _specialties;
     private List<WorkTime> _workingHours;
-    private double _starRating;
+    private double? _starRating;
     // average of reviews to be set through expression body
-    public double StarRating {get; private set;}
+    public double? StarRating {get; private set;}
     private List<Review> _reviews;
 
     /// <summary>
@@ -35,7 +35,7 @@ public class Employee : User{
     /// This method returns a list of pending requests
     /// </summary>
     /// <returns>List<Request></returns>
-    public List<Request> GetPendingRequests() {
-
+    public List<Event> GetPendingRequests() {
+        return null;
     }
 }

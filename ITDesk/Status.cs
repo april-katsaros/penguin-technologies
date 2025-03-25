@@ -10,5 +10,5 @@ public enum Status
     InProgress, // When an event has an assigned employee
     Completed, // When an event has been marked as completed by the assigned employee
     Overdue, // When the date for the event has passed and it is not completed
-    Canceled, // When the client has chosen to cancel their request before it got completed
+    Cancelled // When the client has chosen to cancel their request before it got completed
 }

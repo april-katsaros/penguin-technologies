@@ -1,6 +1,6 @@
 namespace ITDesk;
 using System.IO;
-
+using System.Text;
 /// <summary>
 /// Author: Khymari Sandy and Tin Tran
 /// This class is what we will use if we wish to load data from a file
@@ -564,4 +564,65 @@ public class FileLoader : IDataManager
         DateTime dateT = new DateTime(values[0], values[1], values[2], values[3], values[4],0);
         return dateT;
     }
+
+    /// <summary>
+    /// Author: Tin Tran
+    /// Exports the users to the users.txt file in the assets folder
+    /// </summary>
+    public void ExportUsers(List<User> users) {
+        List<string> userStrings = new List<string>();
+        foreach(User user in users) {
+            List<string> userInfo = new List<string>();
+            // Gets the first letter of the type
+            string userTypeLetter = user.GetType().ToString()[0].ToString();
+            userInfo.Add(userTypeLetter);
+            userInfo.Add(user.Username);
+            userInfo.Add(user.FirstName);
+            userInfo.Add(user.LastName);
+            userInfo.Add(user.DateOfBirth);
+            userInfo.Add(user.Description);
+            if(userTypeLetter != "E") continue;
+            List<string> specialtiesInfo = new List<string>();
+            List<string> maintainTypeList = new List<string>();
+            foreach(Task task in user.Specialties) {
+                specialtiesInfo.Add(task.Name[0].ToString());
+                if(task is MaintenanceTask) maintainTypeList.Add(task.MaintainType);
+            }
+            List<string> workTimeList = new List<string>();
+            StringBuilder builder = new StringBuilder();
+            List<string> workTimes = new List<string>();
+            for(int i = 0; i < user.WorkingHours.Length; i++) {
+                builder.Clear();
+                if(i > 0) builder.Append("[");
+                WorkTime workTime = user.WorkingHours[i];
+                workTimeList.Clear();
+                workTimeList.Add(workTime.StartTime.Year.ToString());
+                workTimeList.Add(workTime.StartTime.Month.ToString());
+                workTimeList.Add(workTime.StartTime.Day.ToString());
+                workTimeList.Add(workTime.StartTime.Hour.ToString());
+                workTimeList.Add(workTime.StartTime.Minute.ToString());
+                builder.Append(string.Join(",", workTimeList));
+                workTimeList.Clear();
+                builder.Append("]");
+                workTimeList.Add(workTime.EndTime.Year.ToString());
+                workTimeList.Add(workTime.EndTime.Month.ToString());
+                workTimeList.Add(workTime.EndTime.Day.ToString());
+                workTimeList.Add(workTime.EndTime.Hour.ToString());
+                workTimeList.Add(workTime.EndTime.Minute.ToString());
+                workTimes.Add(builder.ToString());
+            }
+            string userInfoStr= string.Join("~", userInfo);
+            string specialtiesInfoStr = string.Join(",", specialtiesInfo);
+            string workTimesStr = string.Join("", workTimes);
+            string userString =  userInfoStr + "~" + specialtiesInfoStr + "~" + workTimesStr;
+            userStrings.Add(userString);
+        }
+        // https://learn.microsoft.com/en-us/dotnet/standard/io/how-to-write-text-to-a-file
+        using(StreamWriter writeText = new StreamWriter(_userLocation)) {
+            foreach(string line in userStrings) {
+                writeText.WriteLine(line);
+            }
+        }
+    }
+
 }

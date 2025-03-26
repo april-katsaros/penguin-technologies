@@ -1,12 +1,15 @@
 namespace ITDesk;
 
 using System.Text;
+using Newtonsoft.Json;
 
 /// <summary>
 /// Author: Tin Tran
 /// Manages and handles a list of resources
 /// </summary>
 public class ResourceManager {
+    
+    [JsonProperty]
     private List<Resource> _resources;
     
     /// <summary>

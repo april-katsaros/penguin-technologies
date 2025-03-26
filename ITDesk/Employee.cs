@@ -1,5 +1,7 @@
 namespace ITDesk;
 
+using Newtonsoft.Json;
+
 /// <summary>
 /// Author: April Katsaros
 /// Represents an employee

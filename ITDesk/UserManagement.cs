@@ -20,7 +20,7 @@ public class UserManagement {
             user.Description = description;
         }
         catch (ArgumentOutOfRangeException e) {
-            Console.Log(e.Message)
+            Console.WriteLine(e.Message);
         }
     }
 

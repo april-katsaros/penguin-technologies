@@ -16,15 +16,12 @@ public class Event
     private readonly User _client;
     public User Client => _client;
     public List<Resource> Resources { get; set; }
-    
     private readonly string _description;
     public string Description => _description;
-    
-    
-    
     private readonly string _location;
     public string Location => _location;
     public WorkTime Date { get; set; }
+    public Status Status { get; set; }
 
     /// <summary>
     /// Creates a new Event for the currently logged-in user with all their specifications
@@ -34,7 +31,9 @@ public class Event
     /// <param name="client">The client that is currently logged-in</param>
     /// <param name="task">The task that shall be associated with this event</param>
     /// <param name="description">The clients description on the issue at hand</param>
-    public Event(string id, User client, Task task, string description)
+    /// <param name="status">The status as a string of the event</param>
+    /// <exception cref="ArgumentException">In case the type of client is not Client, this exception will be thrown</exception>
+    public Event(string id, User client, Task task, string description, string status)
     {
         if (client.GetType() != typeof(Client)) throw new ArgumentException("The User must be a client");
         _id = id;
@@ -42,6 +41,62 @@ public class Event
         _task = task;
         _description = description;
         _location = "3040 Sherbrooke St W, Montreal, Quebec H3Z 1A4";
+        Status = SetStatus(status);
+        _isLocal = true;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="id">The id of the event</param>
+    /// <param name="client">The client that is currently logged-in</param>
+    /// <param name="task">The task that shall be associated with this event</param>
+    /// <param name="description">The description of the issue at hand</param>
+    /// <param name="location">The location the client requests the task be completed</param>
+    /// <param name="status">The status as a string of the event</param>
+    /// <param name="employee">The employee associated with this event</param>
+    /// <param name="date">The Worktime for the event to take place</param>
+    /// <exception cref="ArgumentException">In case the type of client is not Client or employee is not Employee type, this exception will be thrown</exception>
+    public Event(string id, User client, Task task, string description, string status, Employee employee, WorkTime date)
+    {
+        if (client.GetType() != typeof(Client)) throw new ArgumentException("The User must be a client");
+        if (employee.GetType() != typeof(Employee)) throw new ArgumentException("The Employee must be a employee");
+        _id = id;
+        _client = client;
+        _task = task;
+        _description = description;
+        _location = "3040 Sherbrooke St W, Montreal, Quebec H3Z 1A4";
+        Status = SetStatus(status);
+        Employee = employee;
+        Date = date;
+        _isLocal = true;
+    }
+
+    /// <summary>
+    /// Creates a new Event for the currently logged-in user with all their specification
+    /// Meant for an event that will not take place at headquarters and that has an assigned employee
+    /// </summary>
+    /// <param name="id">The id of the event</param>
+    /// <param name="client">The client that is currently logged-in</param>
+    /// <param name="task">The task that shall be associated with this event</param>
+    /// <param name="description">The description of the issue at hand</param>
+    /// <param name="location">The location the client requests the task be completed</param>
+    /// <param name="status">The status as a string of the event</param>
+    /// <param name="employee">The employee associated with this event</param>
+    /// <param name="date">The Worktime for the event to take place</param>
+    /// <exception cref="ArgumentException">In case the type of client is not Client or employee is not Employee type, this exception will be thrown</exception>
+    public Event(string id, User client, Task task, string description, string location, string status, Employee employee, WorkTime date)
+    {
+        if (client.GetType() != typeof(Client)) throw new ArgumentException("The User must be a client");
+        if (employee.GetType() != typeof(Employee)) throw new ArgumentException("The Employee must be a employee");
+        _id = id;
+        _client = client;
+        _task = task;
+        _description = description;
+        _location = location;
+        Status = SetStatus(status);
+        Employee = employee;
+        Date = date;
         _isLocal = true;
     }
 
@@ -54,7 +109,9 @@ public class Event
     /// <param name="task">The task that shall be associated with this event</param>
     /// <param name="description">The description of the issue at hand</param>
     /// <param name="location">The location the client requests the task be completed</param>
-    public Event(string id, User client, Task task, string description, string location)
+    /// <param name="status">The status as a string of the event</param>
+    /// <exception cref="ArgumentException">In case the type of client is not Client, this exception will be thrown</exception>
+    public Event(string id, User client, Task task, string description, string location, string status)
     {
         if (client.GetType() != typeof(Client)) throw new ArgumentException("The User must be a client");
         _id = id;
@@ -62,6 +119,7 @@ public class Event
         _task = task;
         _description = description;
         _location = location;
+        Status = SetStatus(status);
         _isLocal = false;
     }
 
@@ -81,18 +139,25 @@ public class Event
 
             resources += Resources[Resources.Count() - 1].Name;
         }
-        return "------ Event ------" +
-               "Id: " + Id +
-               "Date: " + Date +
-               "Client: " + Client.Username +
-               "Employee: " + Employee.Username +
-               "Address: " + Location +
-               "Task Type: " + Task.Name +
-               "Payment Type: " + Task.PaymentType +
-               "Resources: " + resources +
-               "Description: " + Description;
+
+        return
+            $"------ Event ------\n" +
+            $"Id: {Id}\n" +
+            $"Date: {Date.StartTime}-{Date.EndTime}\n" +
+            $"Client: {Client}\n" +
+            $"Employee: {Employee.Username}\n" +
+            $"Address: {Location}\n" +
+            $"Task Type: {Task.Name}\n" +
+            $"Payment Type:{Task.PaymentType}\n" +
+            $"Resources: {resources}\n" +
+            $"Description: {Description}";
     }
 
+    /// <summary>
+    /// This is the method that will get the total cost of the event
+    /// This includes taxes as well as gas cost if the event will not be held at headquarters
+    /// </summary>
+    /// <returns>A double representing the cost</returns>
     public double TotalCost()
     {
         double cost = _task.CalculateCost();
@@ -102,5 +167,22 @@ public class Event
             // add it to cost
         }
         return cost + (cost * 0.15);
+    }
+
+    /// <summary>
+    /// This method is used to set the status of an event from a given string
+    /// </summary>
+    /// <param name="status">The desired status as a string</param>
+    /// <returns>The desired status as Status type</returns>
+    /// <exception cref="ArgumentException">If the desired status could not be located</exception>
+    private Status SetStatus(string status)
+    {
+        foreach (Status s in Enum.GetValues(typeof(Status)))
+        {
+            if (s.ToString() == status)
+                return s;
+        }
+
+        throw new ArgumentException($"{status} is not a valid status");
     }
 }

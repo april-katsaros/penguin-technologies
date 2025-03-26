@@ -27,7 +27,7 @@ public class JsonEventConverter : JsonConverter
     /// <param name="existingValue"></param>
     /// <param name="serializer"></param>
     /// <returns>An Event with all desired data from the JSON</returns>
-    /// <exception cref="NotImplementedException">In the case that an invalid task type is put</exception>
+    /// <exception cref="InvalidDataException">In the case that an invalid task type is put</exception>
     public override Event ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
     {
         JObject jObject = JObject.Load(reader);
@@ -40,7 +40,7 @@ public class JsonEventConverter : JsonConverter
             "Installation Task" => new InstallationTask(),
             "Repair Task" => new RepairTask(),
             "Maintenance Task" => new MaintenanceTask((MaintainType)jObject["maintenancetype"].Value<int>()),
-            _ => throw new NotImplementedException($"Unknown task type {jObject["tasks"]}.")
+            _ => throw new InvalidDataException($"Unknown task type {jObject["tasks"]}.")
         };
         @event.Task = eventTask;
         return @event;

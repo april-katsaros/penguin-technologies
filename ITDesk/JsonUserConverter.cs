@@ -47,12 +47,12 @@ public class JsonUserConverter : JsonConverter
     /// <param name="jObject">The current JSON object</param>
     /// <param name="serializer">decodes the data of the current JSON object for a client/admin object</param>
     /// <returns>A client or admin with User early binding</returns>
-    /// <exception cref="NotImplementedException">In the event that the usertype is wrong this error is thrown</exception>
+    /// <exception cref="InvalidDataException">In the event that the usertype is wrong this error is thrown</exception>
     private User NotEmployee(JObject jObject, JsonSerializer serializer)
     {
         if (jObject["usertype"].Value<string>().Equals("Client")) return jObject.ToObject<Client>(serializer);
         if (jObject["usertype"].Value<string>().Equals("Admin")) return jObject.ToObject<Admin>(serializer);
-        throw new NotImplementedException($"User type {jObject["usertype"].Value<string>()} is not implemented.");
+        throw new InvalidDataException($"User type {jObject["usertype"].Value<string>()} is not valid.");
     }
 
     /// <summary>
@@ -62,7 +62,7 @@ public class JsonUserConverter : JsonConverter
     /// <param name="jObject">The current JSON object</param>
     /// <param name="serializer">decodes the data of the current JSON object for an employee object</param>
     /// <returns>An employee with User early binding</returns>
-    /// <exception cref="NotImplementedException">In the event that the specialty type is wrong this error is thrown</exception>
+    /// <exception cref="InvalidDataException">In the event that the specialty type is wrong this error is thrown</exception>
     private User IsEmployee(JObject jObject, JsonSerializer serializer)
     {
         Employee employee = jObject.ToObject<Employee>(serializer);
@@ -77,7 +77,7 @@ public class JsonUserConverter : JsonConverter
                 "Setup Task" => new SetupTask(),
                 "Repair Task" => new RepairTask(),
                 "Maintenance Task" => new MaintenanceTask((MaintainType)specialty["maintainType"].Value<int>()),
-                _ => throw new NotImplementedException($"User type {specialty["type"].Value<string>()} is not implemented.")
+                _ => throw new InvalidDataException($"User type {specialty["type"].Value<string>()} is not valid.")
             };
             employee.Specialties.Add(currentTask);
         }

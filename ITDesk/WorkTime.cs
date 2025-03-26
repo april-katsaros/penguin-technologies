@@ -15,7 +15,16 @@ public class WorkTime {
     /// <param name="startTime">date and time representing when an employee's shift starts</param>
     /// <param name="endTime">date and time representing when an employee's shift ends</param>
     public WorkTime(DateTime startTime, DateTime endTime) {
-        _startTime = startTime;
-        _endTime = endTime;
+        StartTime = startTime;
+        EndTime = endTime;
+    }
+
+    /// <summary>
+    /// Copy constructor for WorkTime
+    /// </summary>
+    /// <param name="workTime">previous WorkTime object to be copied</param>
+    public WorkTime(WorkTime workTime) {
+        StartTime = workTime.StartTime;
+        EndTime = workTime.EndTime;
     }
 }

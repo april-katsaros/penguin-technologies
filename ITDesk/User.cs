@@ -4,9 +4,17 @@ namespace ITDesk;
 /// This abstract class holds information for a user, which can either be an admin, client or employee 
 /// </summary>
 public abstract class User {
-    private readonly int _id;
-    private readonly string _username;
-    public string Username => _username;
+    private readonly string _id;
+    private string _username;
+    public string Username {
+        get => _username;
+        set {
+            if (value.Trim().Length < 3 || value.Trim().Length > 15) {
+                throw new ArgumentOutOfRangeException("Username must be between 3 and 15 characters!");
+            }
+            _username = value;
+        }
+    }
     private byte[] _hash;
     private string _firstName;
     public string FirstName {
@@ -29,10 +37,28 @@ public abstract class User {
         }
     }
     public string Name => _firstName + " " + _lastName;
-    private string _dateOfBirth;
+    private string _pronouns;
+    public string Pronouns {
+        get => _pronouns;
+        set {
+            if (value.Trim().Length < 1) {
+                throw new ArgumentOutOfRangeException("Pronouns cannot be empty");
+            }
+            _pronouns = value;
+        }
+    }
+    private readonly DateTime _dateOfBirth;
     private int _age;
     // Use dateOfBirth to calculate age in expression body
-    private int Age {get; set;}
+    public int Age {
+        get => _age;
+        set {
+            if (value < 1 || value > 125) {
+                throw new ArgumentOutOfRangeException("Age must be between 1 and 125 years old!");
+            }
+            _age = value;
+        }
+    }
     private string _description;
     public string Description {
         get => _description;
@@ -53,16 +79,17 @@ public abstract class User {
     /// <param name="lastName">user's last name</param>
     /// <param name="dateOfBirth">user's date of birth which will be used to calculate their age</param>
     /// <param name="description">short description of the user</param>
-    public User(int id, string username, string firstName, string lastName, string dateOfBirth, string description) {
+    public User(string id, string username, string firstName, string lastName, string pronouns, DateTime dateOfBirth, string description) {
         _id = id;
         Username = username;
         FirstName = firstName;
         LastName = lastName;
+        Pronouns = pronouns;
         _dateOfBirth = dateOfBirth;
         Description = description;
     }
 
     public override string ToString() {
-        return $"{Username} ({Name}) - {Description}";
+        return $"{Username}, {Name} ({Pronouns}) - {Description}";
     }
 }

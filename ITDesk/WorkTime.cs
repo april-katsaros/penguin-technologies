@@ -5,9 +5,23 @@ namespace ITDesk;
 /// </summary>
 public class WorkTime {
     private DateTime _startTime;
-    public DateTime StartTime {get; set;}
+    public DateTime StartTime {
+        get => _startTime;
+        set {
+            if (DateTime.Compare(value, EndTime) !< 0) {
+                throw new ArgumentOutOfRangeException("Start time cannot be after end time!");
+            }
+        }
+    }
     private DateTime _endTime;
-    public DateTime EndTime {get; set;}
+    public DateTime EndTime {
+        get => _endTime;
+        set {
+            if (DateTime.Compare(value, StartTime) !> 0) {
+                throw new ArgumentOutOfRangeException("End time cannot be before start time!");
+            }
+        }
+    }
 
     /// <summary>
     /// WorkTime constructor which takes all necessary information to create an instance of the object

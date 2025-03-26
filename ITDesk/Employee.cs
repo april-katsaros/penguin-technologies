@@ -1,16 +1,21 @@
 namespace ITDesk;
 
+using Newtonsoft.Json;
+
 /// <summary>
 /// Author: April Katsaros
 /// Represents an employee
 /// </summary>
 public class Employee : User{
 
+    [JsonProperty]
     private List<Task> _specialties;
+    [JsonProperty]
     private List<WorkTime> _workingHours;
     private double? _starRating;
     // average of reviews to be set through expression body
     public double? StarRating {get; private set;}
+    [JsonProperty]
     private List<Review> _reviews;
 
     /// <summary>

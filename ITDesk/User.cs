@@ -1,9 +1,14 @@
 namespace ITDesk;
+
+using Newtonsoft.Json;
+
 /// <summary>
 /// Author: April Katsaros
 /// This abstract class holds information for a user, which can either be an admin, client or employee 
 /// </summary>
 public abstract class User {
+    
+    [JsonProperty]
     private readonly string _id;
     private string _username;
     public string Username {
@@ -15,6 +20,8 @@ public abstract class User {
             _username = value;
         }
     }
+    
+    [JsonProperty]
     private byte[] _hash;
     private string _firstName;
     public string FirstName {
@@ -47,6 +54,8 @@ public abstract class User {
             _pronouns = value;
         }
     }
+    
+    [JsonProperty]
     private readonly DateTime _dateOfBirth;
     private int _age;
     // Use dateOfBirth to calculate age in expression body

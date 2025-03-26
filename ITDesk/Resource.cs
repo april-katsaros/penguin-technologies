@@ -31,7 +31,7 @@ public abstract class Resource {
     public Resource(string id, string name) {
         this.Id = id;
         this.Name = name;
-        this.WorkTimes = new List<WorkTime>;
+        this.WorkTimes = new List<WorkTime>();
     }
     
     /// <summary>
@@ -41,11 +41,11 @@ public abstract class Resource {
     public Resource(Resource other) {
         this.Id = other.Id;
         this.Name = other.Name;
-        this.WorkTimes = copyWorkTimes(other.WorkTimes);
+        this.WorkTimes = CopyWorkTimes(other.WorkTimes);
     }
 
     private List<WorkTime> CopyWorkTimes(IList<WorkTime> workTimes) {
-        IList<WorkTime> copyWorkTimesList = new List<WorkTime>();
+        List<WorkTime> copyWorkTimesList = new List<WorkTime>();
         foreach(WorkTime workTime in workTimes) copyWorkTimesList.Add(new WorkTime(workTime));
         return copyWorkTimesList;
     }
@@ -57,7 +57,7 @@ public abstract class Resource {
     /// <returns>Whether or not the resource is available at the given time</returns>
     public bool CheckAvailability(WorkTime givenTime) {
         // https://learn.microsoft.com/en-us/dotnet/standard/datetime/performing-arithmetic-operations
-        foreach(WorkTime workTime in this._workTimes) {
+        foreach(WorkTime workTime in this.WorkTimes) {
             // If the given time conflicts with any work time in the list, then it is not available
             bool conflicting = givenTime.StartTime.CompareTo(workTime.StartTime) > 0 && givenTime.EndTime.CompareTo(workTime.EndTime) < 0;
             if(conflicting) return false;

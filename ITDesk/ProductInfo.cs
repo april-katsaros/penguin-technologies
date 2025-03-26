@@ -28,6 +28,15 @@ public class ProductInfo {
     }
 
     /// <summary>
+    /// Copy Constructor for the productinfo class
+    /// </summary>
+    /// <param name="other">The product info object that is being copied from</param>
+    public ProductInfo(ProductInfo other) {
+        this.Product = other.Product;
+        this._remainingAmount = other._remainingAmount;
+    }
+
+    /// <summary>
     /// Returns the string representation of the product info class
     /// </summary>
     /// <returns>String representation of the product info</returns>

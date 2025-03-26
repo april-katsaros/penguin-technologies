@@ -25,7 +25,7 @@ public class Employee : User{
     /// <param name="specialties">a List of tasks which the employee specializes in</param>
     /// <param name="workingHours">a List of WorkTime that shows whenever an employee is available</param>
     /// <param name="reviews">a list of reviews about the employee made by clients</param>
-    public Employee(string id, string username, string firstName, string lastName, string pronouns, string dateOfBirth, string description, List<Task> specialties, List<WorkTime> workingHours, List<Review> reviews) : base(id, username, firstName, lastName, string pronouns, dateOfBirth, description) {
+    public Employee(string id, string username, string firstName, string lastName, string pronouns, DateTime dateOfBirth, string description, List<Task> specialties, List<WorkTime> workingHours, List<Review> reviews) : base(id, username, firstName, lastName, pronouns, dateOfBirth, description) {
         _specialties = specialties;
         _workingHours = workingHours;
         _starRating = null;

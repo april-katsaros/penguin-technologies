@@ -14,6 +14,6 @@ public class Client : User {
     /// <param name="lastName">user's last name</param>
     /// <param name="dateOfBirth">user's date of birth which will be used to calculate their age</param>
     /// <param name="description">short description of the user</param>
-    public Client(string id, string username, string firstName, string lastName, string pronouns, string dateOfBirth, string description) : base(id, username, firstName, lastName, string pronouns, dateOfBirth, description) {
+    public Client(string id, string username, string firstName, string lastName, string pronouns, DateTime dateOfBirth, string description) : base(id, username, firstName, lastName, pronouns, dateOfBirth, description) {
     }
 }

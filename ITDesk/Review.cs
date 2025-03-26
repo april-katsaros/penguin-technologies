@@ -1,3 +1,5 @@
+using System.Text.RegularExpressions;
+
 namespace ITDesk;
 
 /// <summary>
@@ -39,7 +41,7 @@ public class Review {
         StarRating = starRating;
     }
 
-    public string GetStarRatingString() {
+    public string BuildStarRatingString() {
         string starRatingBuilder = "";
         for (int i = 0; i < StarRating; i++) {
             starRatingBuilder += "★";
@@ -51,23 +53,19 @@ public class Review {
     }
 
     public int GetBorderLength() {
-        int textLength = Text.Length;
+        int textLength = 0;
+        if (Text != null) {
+            textLength = Text.Length;
+        }
         int nameLength = Reviewer.Name.Length;
-        int starRatingLength = GetStarRatingString().Length;
+        int starRatingLength = BuildStarRatingString().Length;
 
-        int borderLength = textLength;
-
-        if (nameLength > borderLength) {
-            borderLength = nameLength;
-        }
-        else if (starRatingLength > borderLength) {
-            borderLength = starRatingLength;
-        }
+        int borderLength = Math.Max(textLength, Math.Max(nameLength, starRatingLength));
 
         return borderLength;
     }
 
-    public int GetMargin(int length, char character) {
+    public string BuildMargin(int length, char character) {
         string marginBuilder = "";
         for (int i = 0; i < length; i++) {
             marginBuilder += character;
@@ -75,8 +73,8 @@ public class Review {
         return marginBuilder;
     }
 
-    public string GetBorder() {
-        string borderBuilder = GetMargin(4, '-');
+    public string BuildBorder() {
+        string borderBuilder = BuildMargin(4, '-');
         
         for (int i = 0; i < GetBorderLength(); i++) {
             borderBuilder += "-";
@@ -86,9 +84,9 @@ public class Review {
     }
 
     public override string ToString() {
-        string emptyMargin = GetMargin(2, ' ');
-        string starRatingString = GetStarRatingString();
-        string reviewBorder = GetBorder();
+        string emptyMargin = BuildMargin(2, ' ');
+        string starRatingString = BuildStarRatingString();
+        string reviewBorder = BuildBorder();
         string reviewInformation = $"{emptyMargin}{Reviewer.Name}\n{emptyMargin}{starRatingString}\n{emptyMargin}{Text}";
         return $"\n{reviewBorder}\n{reviewInformation}\n{reviewBorder}";
     }

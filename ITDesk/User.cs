@@ -5,8 +5,16 @@ namespace ITDesk;
 /// </summary>
 public abstract class User {
     private readonly string _id;
-    private readonly string _username;
-    public string Username => _username;
+    private string _username;
+    public string Username {
+        get => _username;
+        set {
+            if (value.Trim().Length < 3 || value.Trim().Length > 15) {
+                throw new ArgumentOutOfRangeException("Username must be between 3 and 15 characters!");
+            }
+            _username = value;
+        }
+    }
     private byte[] _hash;
     private string _firstName;
     public string FirstName {

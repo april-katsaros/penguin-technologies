@@ -11,6 +11,7 @@ public class WorkTime {
             if (DateTime.Compare(value, EndTime) !< 0) {
                 throw new ArgumentOutOfRangeException("Start time cannot be after end time!");
             }
+            _startTime = value;
         }
     }
     private DateTime _endTime;
@@ -20,6 +21,7 @@ public class WorkTime {
             if (DateTime.Compare(value, StartTime) !> 0) {
                 throw new ArgumentOutOfRangeException("End time cannot be before start time!");
             }
+            _endTime = value;
         }
     }
 

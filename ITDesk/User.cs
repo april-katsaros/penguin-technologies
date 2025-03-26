@@ -47,10 +47,18 @@ public abstract class User {
             _pronouns = value;
         }
     }
-    private string _dateOfBirth;
+    private readonly DateTime _dateOfBirth;
     private int _age;
     // Use dateOfBirth to calculate age in expression body
-    private int Age {get; set;}
+    public int Age {
+        get => _age;
+        set {
+            if (value < 1 || value > 125) {
+                throw new ArgumentOutOfRangeException("Age must be between 1 and 125 years old!");
+            }
+            _age = value;
+        }
+    }
     private string _description;
     public string Description {
         get => _description;

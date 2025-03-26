@@ -87,11 +87,13 @@ public class ResourceManager {
     /// <param name="resource">Resource that will be copied</param>
     /// <returns>Copy of the resource given</returns>
     private Resource ParseResource(Resource resource) {
-        Resource copyResource = null;
-        if(resource is CleaningResource) copyResource = new CleaningResource(resource); 
-        if(resource is CarResource) copyResource = new CarResource(resource);
-        if(resource is ToolKitResource) copyResource = new ToolKitResource(resource);
-        return copyResource;
+        if(resource is CleaningResource) {
+            return new CleaningResource((CleaningResource)resource);
+        }
+        else if(resource is CarResource) {
+            return new CarResource((CarResource)resource);
+        } 
+        return new ToolKitResource((ToolKitResource)resource);
     }
 
     /// <summary>

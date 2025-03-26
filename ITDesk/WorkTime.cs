@@ -5,9 +5,25 @@ namespace ITDesk;
 /// </summary>
 public class WorkTime {
     private DateTime _startTime;
-    public DateTime StartTime {get; set;}
+    public DateTime StartTime {
+        get => _startTime;
+        set {
+            if (DateTime.Compare(value, EndTime) !< 0) {
+                throw new ArgumentOutOfRangeException("Start time cannot be after end time!");
+            }
+            _startTime = value;
+        }
+    }
     private DateTime _endTime;
-    public DateTime EndTime {get; set;}
+    public DateTime EndTime {
+        get => _endTime;
+        set {
+            if (DateTime.Compare(value, StartTime) !> 0) {
+                throw new ArgumentOutOfRangeException("End time cannot be before start time!");
+            }
+            _endTime = value;
+        }
+    }
 
     /// <summary>
     /// WorkTime constructor which takes all necessary information to create an instance of the object
@@ -15,7 +31,20 @@ public class WorkTime {
     /// <param name="startTime">date and time representing when an employee's shift starts</param>
     /// <param name="endTime">date and time representing when an employee's shift ends</param>
     public WorkTime(DateTime startTime, DateTime endTime) {
-        _startTime = startTime;
-        _endTime = endTime;
+        StartTime = startTime;
+        EndTime = endTime;
+    }
+
+    /// <summary>
+    /// Copy constructor for WorkTime
+    /// </summary>
+    /// <param name="workTime">previous WorkTime object to be copied</param>
+    public WorkTime(WorkTime workTime) {
+        StartTime = workTime.StartTime;
+        EndTime = workTime.EndTime;
+    }
+
+    public override string ToString(){
+        return $"{StartTime} - {EndTime}";
     }
 }

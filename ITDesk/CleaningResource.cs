@@ -1,12 +1,14 @@
 namespace ITDesk;
 
 using System.Text;
+using Newtonsoft.Json;
 
 /// <summary>
 /// Author: Tin Tran
 /// Class that represents a resource that is used for cleaning, which holds specific cleaning products
 /// </summary>
 public class CleaningResource : Resource {
+    [JsonProperty]
     private List<ProductInfo> _products;
     
     /// <summary>

@@ -13,7 +13,7 @@ public class EventManager {
     /// Initializes the _event variable to be that of the values from the database or another source
     /// <param name="loader">The loader that will be used to fill the needed data into _events</param>
     /// </summary>
-    public EventManager(ILoader loader) {
+    public EventManager(IDataManager loader) {
         _events = loader.LoadEvents();
     }
 

@@ -29,6 +29,16 @@ public abstract class User {
         }
     }
     public string Name => _firstName + " " + _lastName;
+    private string _pronouns;
+    public string Pronouns {
+        get => _pronouns;
+        set {
+            if (value.Trim().Length < 1) {
+                throw new ArgumentOutOfRangeException("Pronouns cannot be empty");
+            }
+            _pronouns = value;
+        }
+    }
     private string _dateOfBirth;
     private int _age;
     // Use dateOfBirth to calculate age in expression body
@@ -53,16 +63,17 @@ public abstract class User {
     /// <param name="lastName">user's last name</param>
     /// <param name="dateOfBirth">user's date of birth which will be used to calculate their age</param>
     /// <param name="description">short description of the user</param>
-    public User(string id, string username, string firstName, string lastName, string dateOfBirth, string description) {
+    public User(string id, string username, string firstName, string lastName, string pronouns, string dateOfBirth, string description) {
         _id = id;
         Username = username;
         FirstName = firstName;
         LastName = lastName;
+        Pronouns = pronouns;
         _dateOfBirth = dateOfBirth;
         Description = description;
     }
 
     public override string ToString() {
-        return $"{Username} ({Name}) - {Description}";
+        return $"{Username}, {Name} ({Pronouns}) - {Description}";
     }
 }

@@ -7,7 +7,8 @@ namespace ITDesk;
 /// This class holds all the events in the database and allows us to manage and edit them easily
 /// </summary>
 public class EventManager {
-    public List<Event> _events;
+    private List<Event> _events;
+    public List<Event> Events => _events;
 
     /// <summary>
     /// Initializes the _event variable to be that of the values from the database or another source
@@ -42,17 +43,19 @@ public class EventManager {
             throw new Exception("You must be an employee to mark an event as active");
 
         if (!FitsInSchedule((Employee)employee, date)) throw new Exception("The given time does not fit in the schedule of the current employee");
+        List<string> resourceStrings = new List<string>();
         foreach (Resource @resource in resources)
         {
             if (!@resource.CheckAvailability(date))
                 throw new Exception(@resource.Name + " does not fit in the schedule");
+            resourceStrings.Add(@resource.Id);
         }
         foreach (Event @event in _events)
         {
             if (@event.Id == eventid)
             {
-                @event.Employee = employee;
-                @event.Resources = resources;
+                @event.Employee = employee.Id;
+                @event.Resources = resourceStrings;
                 @event.Date = date;
             }
         }
@@ -76,17 +79,17 @@ public class EventManager {
 
     /// <summary>
     /// Will gather all the events that a specific employee manages
-    /// <param name="employeeUsername"> The username of the employee we wish to check</param>
+    /// <param name="employeeId"> The username of the employee we wish to check</param>
     /// <returns>
     /// The list representing all the events the employee is assigned to
     /// </returns>
     /// </summary>
-    public List<Event> ViewEmployeeEvents(string employeeUsername)
+    public List<Event> ViewEmployeeEvents(string employeeId)
     {
         List<Event> events = new List<Event>();
         foreach (Event @event in _events)
         {
-            if (@event.Employee != null && @event.Employee.Username == employeeUsername) events.Add(@event);
+            if (@event.Employee != null && @event.Employee == employeeId) events.Add(@event);
         }
         return events;
     }
@@ -104,7 +107,7 @@ public class EventManager {
             if (@event.Id == event_id)
             {
                 if(@event.Employee != null) throw new Exception("An employee is already assigned to this event");
-                @event.Employee = employee;
+                @event.Employee = employee.Id;
             }
         }
         throw new Exception("Can not find event with id: " + event_id);
@@ -120,7 +123,7 @@ public class EventManager {
         if (employee.GetType() != typeof(Employee)) throw new Exception("User must be an employee to delete the assignee of an event");
         foreach (Event @event in _events)
         {
-            if ((@event.Employee == employee) && (@event.Id == event_id))
+            if ((@event.Employee == employee.Id) && (@event.Id == event_id))
             {
                 @event.Employee = null;
                 return;
@@ -140,9 +143,9 @@ public class EventManager {
         List<Event> events = new List<Event>();
         foreach (Event @event in _events)
         {
-            foreach (Resource @eventResource in @event.Resources)
+            foreach (string @eventResource in @event.Resources)
             {
-                if (@eventResource.Id == resource.Id)
+                if (@eventResource == resource.Id)
                 {
                     events.Add(@event);
                     break;
@@ -181,7 +184,7 @@ public class EventManager {
     {
         foreach (Event @event in _events)
         {
-            if (@event.Client == client && !IsEventToDoOrCompleted(@event)) return true;
+            if (@event.Client == client.Id && !IsEventToDoOrCompleted(@event)) return true;
         }
         return false;
     }

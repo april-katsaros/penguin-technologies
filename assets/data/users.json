@@ -1,0 +1,71 @@
+[
+  {
+    "usertype": "Client",
+    "_id": "UC001",
+    "_username": "CoolGuy1",
+    "_firstName": "Thomas",
+    "_lastName": "Andy",
+    "_dateOfBirth": "2003-02-01",
+    "_description": "Someone who frequently needs IT help, wants to set up a server for minecraft"
+  },
+  {
+    "usertype": "Client",
+    "_id": "UC002",
+    "_username": "RadGal42",
+    "_firstName": "Margaret",
+    "_lastName": "Jones",
+    "_dateOfBirth": "2004-10-05",
+    "_description": "Wazzzz poppin!!!!"
+  },
+  {
+    "usertype": "Admin",
+    "_id": "UA001",
+    "_username": "SeriousDude01",
+    "_firstName": "John",
+    "_lastName": "Pork",
+    "_dateOfBirth": "1995-06-22",
+    "_description": "The big boss of bosses"
+  },
+  {
+    "usertype": "Employee",
+    "_id": "UE001",
+    "_username": "BigBrainGrad",
+    "_firstName": "Tin",
+    "_lastName": "Ran",
+    "_dateOfBirth": "2006-02-18",
+    "_description": "Genius since birth",
+    "_specialties": [
+      {
+        "type": "Installation Task"
+      },
+      {
+        "type": "Maintenance Task",
+        "_maintainType:": 1
+      },
+      {
+        "type": "Maintenance Task",
+        "_maintainType": 0
+      },
+      {
+        "type": "Setup Task"
+      }
+    ],
+    "_workingHours": [
+      {
+        "StartTime": "2025-04-01T8:00:00",
+        "EndTime": "2025-04-01T17:00:00"
+      },
+      {
+        "StartTime": "2025-04-05T8:30:00",
+        "EndTime": "2025-04-05T17:30:00"
+      }
+    ],
+    "_reviews": [
+      {
+        "Reviewer": "UC001",
+        "Text": "This dude got all my minecraft servers working perfectly!",
+        "StarRating": 5.0
+      }
+    ]
+  }
+]

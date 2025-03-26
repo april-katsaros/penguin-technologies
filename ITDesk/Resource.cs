@@ -1,5 +1,7 @@
 namespace ITDesk;
 
+using System.Text;
+
 /// <summary>
 /// Author: Tin Tran
 /// Represents a resource that will be used for tasks 
@@ -7,19 +9,78 @@ namespace ITDesk;
 public abstract class Resource {
     public string Id {get;}
     public string Name {get;}
-    private List<string> _workTimes;
+    public List<WorkTime> WorkTimes;
+
     /// <summary>
-    /// Constructor for the resource class, data usually given by database manager
+    /// Constructor for the resource class
     /// </summary>
     /// <param name="id">Unique id of the resource</param>
     /// <param name="name">The name of the resource</param>
     /// <param name="workTimes">A list of the available work times</param>
-    public Resource(string id, string name, List<string> workTimes) {}
+    public Resource(string id, string name, List<WorkTime> workTimes) {
+        this.Id = id;
+        this.Name = name;
+        this.WorkTimes = workTimes;
+    }
+
+    /// <summary>
+    /// Constructor for the resource class, without taking in a list of work times
+    /// </summary>
+    /// <param name="id">Unique id of the resource</param>
+    /// <param name="name">The name of the resource</param>
+    public Resource(string id, string name) {
+        this.Id = id;
+        this.Name = name;
+        this.WorkTimes = new List<WorkTime>;
+    }
+    
+    /// <summary>
+    /// Copy constructor for the resource class
+    /// </summary>
+    /// <param name="other">The other resource that this resource will be copying</param>
+    public Resource(Resource other) {
+        this.Id = other.Id;
+        this.Name = other.Name;
+        this.WorkTimes = copyWorkTimes(other.WorkTimes);
+    }
+
+    private List<WorkTime> CopyWorkTimes(IList<WorkTime> workTimes) {
+        IList<WorkTime> copyWorkTimesList = new List<WorkTime>();
+        foreach(WorkTime workTime in workTimes) copyWorkTimesList.Add(new WorkTime(workTime));
+        return copyWorkTimesList;
+    }
     
     /// <summary>
     /// Checks if the resource is available at a certain time
     /// </summary>
-    /// <param name="time">Time checked for availability</param>
+    /// <param name="givenTime">Time checked for availability</param>
     /// <returns>Whether or not the resource is available at the given time</returns>
-    public bool CheckAvailability(string time) {}
+    public bool CheckAvailability(WorkTime givenTime) {
+        // https://learn.microsoft.com/en-us/dotnet/standard/datetime/performing-arithmetic-operations
+        foreach(WorkTime workTime in this._workTimes) {
+            // If the given time conflicts with any work time in the list, then it is not available
+            bool conflicting = givenTime.StartTime.CompareTo(workTime.StartTime) > 0 && givenTime.EndTime.CompareTo(workTime.EndTime) < 0;
+            if(conflicting) return false;
+        }
+        return true;
+    }
+
+    /// <summary>
+    /// Returns the string representation of the resource
+    /// </summary>
+    /// <returns>String representation of the resource</returns>
+    public override string ToString() {
+        return $"Id = {this.Id}\nName = {this.Name}\nTime Slots being used = \n{GetWorkTimesString()}";
+    }
+
+    /// <summary>
+    /// Gets the list of work times and returns the string representations of all the work times
+    /// </summary>
+    /// <returns>String representation of the work times</returns>
+    private string GetWorkTimesString() {
+        StringBuilder builder = new StringBuilder();
+        foreach(WorkTime workTime in this.WorkTimes) builder.Append(workTime.ToString() + "\n");
+        return builder.ToString();
+    }
+
 }

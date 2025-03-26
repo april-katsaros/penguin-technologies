@@ -1,5 +1,7 @@
 namespace ITDesk;
 
+using System.Text.Json;
+
 /// <summary>
 /// Author: Tin Tran
 /// Class that represents a car resource
@@ -11,7 +13,7 @@ public class CarResource : Resource {
             return this._availableGas;
         }
         set {
-            if(value < 0) return new ArgumentException("Cannot set available gas to be less than 0.");
+            if(value < 0) throw new ArgumentException("Cannot set available gas to be less than 0.");
             this._availableGas = value;
         }
     }
@@ -24,6 +26,16 @@ public class CarResource : Resource {
     /// <param name="workTimes">A list of the available work times</param>
     /// <param name="availableGas">Determines the initial amount of available gas</param>
     public CarResource(string id, string name, List<WorkTime> workTimes, double availableGas) : base(id, name, workTimes) {
+        this.AvailableGas = availableGas;
+    }
+
+    /// <summary>
+    /// Constructor for a car resource that does not take in a list of work times
+    /// </summary>
+    /// <param name="id">Unique id of the resource</param>
+    /// <param name="name">The name of the resource</param>
+    /// <param name="availableGas">Determines the initial amount of available gas</param>
+    public CarResource(string id, string name, double availableGas) : base(id, name) {
         this.AvailableGas = availableGas;
     }
 
@@ -87,7 +99,7 @@ public class CarResource : Resource {
     /// </summary>
     /// <returns>String representation for the car resource</returns>
     public override string ToString() {
-        return base().ToString() + $"\nAvailable Gas: {this.AvailableGas}";
+        return base.ToString() + $"\nAvailable Gas: {this.AvailableGas}";
     }
 
 }

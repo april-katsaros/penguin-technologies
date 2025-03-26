@@ -8,6 +8,7 @@ using System.Text;
 /// </summary>
 public class CleaningResource : Resource {
     private List<ProductInfo> _products;
+    
     /// <summary>
     /// Constructor for a Cleaning Resource which takes in a list of products
     /// </summary>
@@ -16,6 +17,16 @@ public class CleaningResource : Resource {
     /// <param name="workTimes">A list of the available work times</param>
     /// <param name="products">The products that this cleaning resource keeps</param>
     public CleaningResource(string id, string name, List<WorkTime> workTime, List<ProductInfo> products) : base(id, name, workTime) {
+        this._products = products;
+    }
+    
+    /// <summary>
+    /// Constructor for a Cleaning Resource that does not take in a list of work times
+    /// </summary>
+    /// <param name="id">Unique id of the resource</param>
+    /// <param name="name">The name of the resource</param>
+    /// <param name="products">The products that this cleaning resource keeps</param>
+    public CleaningResource(string id, string name, List<ProductInfo> products) : base(id, name) {
         this._products = products;
     }
 
@@ -47,8 +58,8 @@ public class CleaningResource : Resource {
     public void LowerRemainingAmount(Product product) {
         foreach(ProductInfo productInfo in this._products) {
             if(productInfo.Product == product) {
-                int remaining = productInfo.remainingAmount; 
-                productInfo.remainingAmount = Math.Max(0, remaining-1);
+                int remaining = productInfo.RemainingAmount; 
+                productInfo.RemainingAmount = Math.Max(0, remaining-1);
                 // Return early
                 return;
             }
@@ -61,7 +72,7 @@ public class CleaningResource : Resource {
     /// </summary>
     /// <returns>String representation of the cleaning resource</returns>
     public override string ToString() {
-        base().ToString() + GetProductsToString();
+        return base.ToString() + GetProductsToString();
     }
 
     /// <summary>

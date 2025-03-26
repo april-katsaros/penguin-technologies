@@ -14,14 +14,12 @@ public class Event
     [JsonProperty]
     private readonly bool _isLocal;
     public bool IsLocal => _isLocal;
+    public Task Task { get; set; }
+    public string? Employee { get; set; }
     [JsonProperty]
-    private readonly Task _task;
-    public Task Task => _task;
-    public User? Employee { get; set; }
-    [JsonProperty]
-    private readonly User _client;
-    public User Client => _client;
-    public List<Resource> Resources { get; set; }
+    private readonly string _client;
+    public string Client => _client;
+    public List<string> Resources { get; set; }
     [JsonProperty]
     private readonly string _description;
     public string Description => _description;
@@ -41,12 +39,12 @@ public class Event
     /// <param name="description">The clients description on the issue at hand</param>
     /// <param name="status">The status as a string of the event</param>
     /// <exception cref="ArgumentException">In case the type of client is not Client, this exception will be thrown</exception>
-    public Event(string id, User client, Task task, string description, string status)
+    public Event(string id, string client, Task task, string description, string status)
     {
         if (client.GetType() != typeof(Client)) throw new ArgumentException("The User must be a client");
         _id = id;
         _client = client;
-        _task = task;
+        Task = task;
         _description = description;
         _location = "3040 Sherbrooke St W, Montreal, Quebec H3Z 1A4";
         Status = SetStatus(status);
@@ -65,13 +63,13 @@ public class Event
     /// <param name="employee">The employee associated with this event</param>
     /// <param name="date">The Worktime for the event to take place</param>
     /// <exception cref="ArgumentException">In case the type of client is not Client or employee is not Employee type, this exception will be thrown</exception>
-    public Event(string id, User client, Task task, string description, string status, Employee employee, WorkTime date)
+    public Event(string id, string client, Task task, string description, string status, string employee, WorkTime date)
     {
         if (client.GetType() != typeof(Client)) throw new ArgumentException("The User must be a client");
         if (employee.GetType() != typeof(Employee)) throw new ArgumentException("The Employee must be a employee");
         _id = id;
         _client = client;
-        _task = task;
+        Task = task;
         _description = description;
         _location = "3040 Sherbrooke St W, Montreal, Quebec H3Z 1A4";
         Status = SetStatus(status);
@@ -93,13 +91,13 @@ public class Event
     /// <param name="employee">The employee associated with this event</param>
     /// <param name="date">The Worktime for the event to take place</param>
     /// <exception cref="ArgumentException">In case the type of client is not Client or employee is not Employee type, this exception will be thrown</exception>
-    public Event(string id, User client, Task task, string description, string location, string status, Employee employee, WorkTime date)
+    public Event(string id, string client, Task task, string description, string location, string status, string employee, WorkTime date)
     {
         if (client.GetType() != typeof(Client)) throw new ArgumentException("The User must be a client");
         if (employee.GetType() != typeof(Employee)) throw new ArgumentException("The Employee must be a employee");
         _id = id;
         _client = client;
-        _task = task;
+        Task = task;
         _description = description;
         _location = location;
         Status = SetStatus(status);
@@ -119,12 +117,12 @@ public class Event
     /// <param name="location">The location the client requests the task be completed</param>
     /// <param name="status">The status as a string of the event</param>
     /// <exception cref="ArgumentException">In case the type of client is not Client, this exception will be thrown</exception>
-    public Event(string id, User client, Task task, string description, string location, string status)
+    public Event(string id, string client, Task task, string description, string location, string status)
     {
         if (client.GetType() != typeof(Client)) throw new ArgumentException("The User must be a client");
         _id = id;
         _client = client;
-        _task = task;
+        Task = task;
         _description = description;
         _location = location;
         Status = SetStatus(status);
@@ -137,15 +135,16 @@ public class Event
     /// <returns>A neatly formated string</returns>
     public override string ToString()
     {
-        string resources = "";
+        string resources = "None";
         if (Resources.Count > 0)
         {
+            resources = "";
             for (int i = 0; i < Resources.Count() - 1; i++)
             {
-                resources += Resources[i].Name + ", ";
+                resources += Resources[i] + ", ";
             }
 
-            resources += Resources[Resources.Count() - 1].Name;
+            resources += Resources[Resources.Count() - 1];
         }
 
         return
@@ -153,7 +152,7 @@ public class Event
             $"Id: {Id}\n" +
             $"Date: {Date.StartTime}-{Date.EndTime}\n" +
             $"Client: {Client}\n" +
-            $"Employee: {Employee.Username}\n" +
+            $"Employee: {Employee}\n" +
             $"Address: {Location}\n" +
             $"Task Type: {Task.Name}\n" +
             $"Payment Type:{Task.PaymentType}\n" +
@@ -168,7 +167,7 @@ public class Event
     /// <returns>A double representing the cost</returns>
     public double TotalCost()
     {
-        double cost = _task.CalculateCost();
+        double cost = Task.CalculateCost();
         if (!IsLocal)
         {
             // Use google maps api to get distance then Tins api to get gas price and calculate the cost in gas

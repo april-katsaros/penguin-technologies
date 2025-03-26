@@ -27,7 +27,7 @@ public class JsonUserConverter : JsonConverter
     /// <returns>A user with the proper late binding type</returns>
     /// <exception cref="ArgumentNullException">In the event that there is no value for usertype in the JSON, this error is thrown</exception>
     /// <exception cref="InvalidDataException">In the event that the provided usertype in the JSON does not exist, this error is thrown</exception>
-    public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
+    public override User ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
     {
         JObject jObject = JObject.Load(reader);
         if (jObject["usertype"] == null) throw new ArgumentNullException($"Found null usertype in json users.json");
@@ -67,7 +67,7 @@ public class JsonUserConverter : JsonConverter
     {
         Employee employee = jObject.ToObject<Employee>(serializer);
         
-        JArray specialties = (JArray)jObject["_specialties"];
+        JArray specialties = (JArray)jObject["specialties"];
 
         foreach (JToken specialty in specialties)
         {
@@ -76,7 +76,7 @@ public class JsonUserConverter : JsonConverter
                 "Installation Task" => new InstallationTask(),
                 "Setup Task" => new SetupTask(),
                 "Repair Task" => new RepairTask(),
-                "Maintenance Task" => new MaintenanceTask((MaintainType)specialty["_maintaintype"].Value<int>()),
+                "Maintenance Task" => new MaintenanceTask((MaintainType)specialty["maintainType"].Value<int>()),
                 _ => throw new NotImplementedException($"User type {specialty["type"].Value<string>()} is not implemented.")
             };
             employee.Specialties.Add(currentTask);

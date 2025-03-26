@@ -44,7 +44,12 @@ public abstract class Resource {
         this.WorkTimes = CopyWorkTimes(other.WorkTimes);
     }
 
-    private List<WorkTime> CopyWorkTimes(IList<WorkTime> workTimes) {
+    /// <summary>
+    /// Creates a deep copy of the work times list
+    /// </summary>
+    /// <param name="workTimes">The list that will be copied</param>
+    /// <returns>List of copied work times</returns>
+    private List<WorkTime> CopyWorkTimes(List<WorkTime> workTimes) {
         List<WorkTime> copyWorkTimesList = new List<WorkTime>();
         foreach(WorkTime workTime in workTimes) copyWorkTimesList.Add(new WorkTime(workTime));
         return copyWorkTimesList;

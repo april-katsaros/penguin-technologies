@@ -8,15 +8,21 @@ using Newtonsoft.Json;
 /// </summary>
 public class Employee : User{
 
-    [JsonProperty]
-    private List<Task> _specialties;
-    [JsonProperty]
-    private List<WorkTime> _workingHours;
-    private double? _starRating;
+    public List<Task> Specialties {get; set;}
+    public List<WorkTime> WorkingHours {get; set;}
     // average of reviews to be set through expression body
-    public double? StarRating {get; private set;}
-    [JsonProperty]
-    private List<Review> _reviews;
+    public double StarRating {
+        get {
+            int reviewCount = 0;
+            double totalStarRating = 0;
+            foreach (Review review in Reviews) {
+                totalStarRating += review.StarRating;
+                reviewCount++;
+            }
+            return totalStarRating/reviewCount;
+        }
+    }
+    public List<Review> Reviews {get; set;}
 
     /// <summary>
     /// Employee constructor which sets their star rating to null and creates an empty list of reviews
@@ -31,10 +37,9 @@ public class Employee : User{
     /// <param name="workingHours">a List of WorkTime that shows whenever an employee is available</param>
     /// <param name="reviews">a list of reviews about the employee made by clients</param>
     public Employee(string id, string username, string firstName, string lastName, string pronouns, DateTime dateOfBirth, string description, List<Task> specialties, List<WorkTime> workingHours, List<Review> reviews) : base(id, username, firstName, lastName, pronouns, dateOfBirth, description) {
-        _specialties = specialties;
-        _workingHours = workingHours;
-        _starRating = null;
-        _reviews = reviews;
+        Specialties = specialties;
+        WorkingHours = workingHours;
+        Reviews = reviews;
     }
     /// <summary>
     /// This method returns a list of pending requests

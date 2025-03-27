@@ -43,4 +43,8 @@ public class WorkTime {
         StartTime = workTime.StartTime;
         EndTime = workTime.EndTime;
     }
+
+    public override string ToString(){
+        return $"{StartTime} - {EndTime}";
+    }
 }

@@ -27,17 +27,20 @@ public class JsonResourceConverter : JsonConverter
     /// <returns>A resource with the proper late binding type</returns>
     /// <exception cref="ArgumentNullException">In the event that there is no value for resourcetype in the JSON, this error is thrown</exception>
     /// <exception cref="InvalidDataException">In the event that the provided resourcetype in the JSON does not exist, this error is thrown</exception>
-    public override Resource ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
+    public override Resource ReadJson(JsonReader reader, Type objectType, object? existingValue, JsonSerializer serializer)
     {
         JObject jObject = JObject.Load(reader);
-        if (jObject["resourcetype"] == null) throw new ArgumentNullException($"Found null resourcetype in json resources.json");
-        if (jObject["resourcetype"].Value<string>().Equals("ToolKitResource")) return ToolKit(jObject, serializer);
-        if (jObject["resourcetype"].Value<string>().Equals("CleaningResource")) return Cleaning(jObject, serializer);
-        if (jObject["resourcetype"].Value<string>().Equals("CarResource")) return Car(jObject, serializer);
+        JToken? resourceToken = jObject["resourcetype"];
+        if (resourceToken is null) throw new ArgumentNullException($"No resourcetype found");
+        string? resourcetype = resourceToken.Value<string>();
+        if (resourcetype is null) throw new ArgumentNullException($"No value resourcetype found");
+        if (resourcetype.Equals("ToolKitResource")) return ToolKit(jObject, serializer);
+        if (resourcetype.Equals("CleaningResource")) return Cleaning(jObject, serializer);
+        if (resourcetype.Equals("CarResource")) return Car(jObject, serializer);
         throw new InvalidDataException($"Found unknown resourcetype {jObject["resourcetype"]} in json resources.json");
     }
     
-    public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer)
+    public override void WriteJson(JsonWriter writer, object? value, JsonSerializer serializer)
     {
         throw new NotImplementedException();
     }
@@ -48,7 +51,12 @@ public class JsonResourceConverter : JsonConverter
     /// <param name="jObject">The current JSON object</param>
     /// <param name="serializer">decodes the data of the current JSON object for a tool kit object</param>
     /// <returns>A Toolkit with Resource early binding</returns>
-    private Resource ToolKit(JObject jObject, JsonSerializer serializer) => jObject.ToObject<ToolKitResource>(serializer);
+    private Resource ToolKit(JObject jObject, JsonSerializer serializer)
+    {
+        Resource? resource = jObject.ToObject<ToolKitResource>(serializer);
+        if (resource is null) throw new NullReferenceException("ToolKit resource is null");
+        return resource;
+    }
 
     /// <summary>
     /// Used to make sure that the late binding of a cleaning kit is correct
@@ -56,14 +64,24 @@ public class JsonResourceConverter : JsonConverter
     /// <param name="jObject">The current JSON object</param>
     /// <param name="serializer">decodes the data of the current JSON object for a cleaning kit object</param>
     /// <returns>A CleaningKit with Resource early binding</returns>
-    private Resource Cleaning(JObject jObject, JsonSerializer serializer) => jObject.ToObject<CleaningResource>(serializer);
-    
+    private Resource Cleaning(JObject jObject, JsonSerializer serializer)
+    {
+        Resource? resource = jObject.ToObject<CleaningResource>(serializer);
+        if (resource is null) throw new NullReferenceException("Cleaning resource is null");
+        return resource;
+    }
+
     /// <summary>
     /// Used to make sure that the late binding of a car is correct
     /// </summary>
     /// <param name="jObject">The current JSON object</param>
     /// <param name="serializer">decodes the data of the current JSON object for a car object</param>
     /// <returns>A Car with Resource early binding</returns>
-    private Resource Car(JObject jObject, JsonSerializer serializer) => jObject.ToObject<CarResource>(serializer);
+    private Resource Car(JObject jObject, JsonSerializer serializer)
+    {
+        Resource? resource = jObject.ToObject<CarResource>(serializer);
+        if (resource is null) throw new NullReferenceException("Car resource is null");
+        return resource;
+    }
     
 }

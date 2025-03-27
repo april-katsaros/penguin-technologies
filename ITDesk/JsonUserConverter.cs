@@ -27,16 +27,19 @@ public class JsonUserConverter : JsonConverter
     /// <returns>A user with the proper late binding type</returns>
     /// <exception cref="ArgumentNullException">In the event that there is no value for usertype in the JSON, this error is thrown</exception>
     /// <exception cref="InvalidDataException">In the event that the provided usertype in the JSON does not exist, this error is thrown</exception>
-    public override User ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
+    public override User ReadJson(JsonReader reader, Type objectType, object? existingValue, JsonSerializer serializer)
     {
         JObject jObject = JObject.Load(reader);
-        if (jObject["usertype"] == null) throw new ArgumentNullException($"Found null usertype in json users.json");
-        if (!jObject["usertype"].Value<string>().Equals("Employee")) return NotEmployee(jObject, serializer);
-        if (jObject["usertype"].Value<string>().Equals("Employee")) return IsEmployee(jObject, serializer);
+        JToken? usertype = jObject["usertype"];
+        if (usertype == null) throw new ArgumentNullException($"Found no usertype in json");
+        string? type = usertype.Value<string>();
+        if (type is null) throw new ArgumentNullException($"Found no type in json");
+        if (!type.Equals("Employee")) return NotEmployee(jObject, serializer);
+        if (type.Equals("Employee")) return IsEmployee(jObject, serializer);
         throw new InvalidDataException($"Found unknown user type {jObject["usertype"]} in json users.json");
     }
 
-    public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer)
+    public override void WriteJson(JsonWriter writer, object? value, JsonSerializer serializer)
     {
         serializer.Serialize(writer, value);
     }
@@ -50,9 +53,22 @@ public class JsonUserConverter : JsonConverter
     /// <exception cref="InvalidDataException">In the event that the usertype is wrong this error is thrown</exception>
     private User NotEmployee(JObject jObject, JsonSerializer serializer)
     {
-        if (jObject["usertype"].Value<string>().Equals("Client")) return jObject.ToObject<Client>(serializer);
-        if (jObject["usertype"].Value<string>().Equals("Admin")) return jObject.ToObject<Admin>(serializer);
-        throw new InvalidDataException($"User type {jObject["usertype"].Value<string>()} is not valid.");
+        string? type = jObject["usertype"]?.Value<string>();
+        if (type is null) throw new ArgumentNullException($"Found no usertype in json");
+        if (type.Equals("Client"))
+        {
+            Client? client = jObject.ToObject<Client>(serializer);
+            if (client is null) throw new ArgumentNullException($"Could not create the client");
+            return client;
+        }
+
+        if (type.Equals("Admin"))
+        {
+            Admin? admin = jObject.ToObject<Admin>(serializer);
+            if (admin is null) throw new ArgumentNullException($"Could not create the admin");
+            return admin;
+        }
+        throw new InvalidDataException($"User type {type} is not valid.");
     }
 
     /// <summary>
@@ -65,22 +81,32 @@ public class JsonUserConverter : JsonConverter
     /// <exception cref="InvalidDataException">In the event that the specialty type is wrong this error is thrown</exception>
     private User IsEmployee(JObject jObject, JsonSerializer serializer)
     {
-        Employee employee = jObject.ToObject<Employee>(serializer);
-        
-        JArray specialties = (JArray)jObject["specialties"];
+        Employee? employee = jObject.ToObject<Employee>(serializer);
+        if (employee is null) throw new ArgumentNullException($"Could not create the employee");
+        JToken? special = jObject["specialties"];
+        if (special is null) throw new ArgumentNullException($"Could not find the specialties");
+        JArray specialties = (JArray)special;
 
         foreach (JToken specialty in specialties)
         {
-            Task currentTask = specialty["type"].Value<string>() switch
+            string? task = specialty["type"]?.Value<string>();
+            Task currentTask = task switch
             {
                 "Installation Task" => new InstallationTask(),
                 "Setup Task" => new SetupTask(),
                 "Repair Task" => new RepairTask(),
-                "Maintenance Task" => new MaintenanceTask((MaintainType)specialty["maintainType"].Value<int>()),
-                _ => throw new InvalidDataException($"User type {specialty["type"].Value<string>()} is not valid.")
+                "Maintenance Task" => MakeMaintenanceTask(specialty),
+                _ => throw new InvalidDataException($"User type {task} is not valid.")
             };
             employee.Specialties.Add(currentTask);
         }
         return employee;
+    }
+
+    private MaintenanceTask MakeMaintenanceTask(JToken jT)
+    {
+        int? type = jT["maintainType"]?.Value<int>();
+        if (type is null) throw new ArgumentNullException($"Could not create the maintain type");
+        return new MaintenanceTask((MaintainType)(type));
     }
 }

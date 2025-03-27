@@ -1,12 +1,15 @@
 namespace ITDesk;
 
 using System.Text;
+using Newtonsoft.Json;
 
 /// <summary>
 /// Author: Tin Tran
 /// Class that represents a toolkit resource, which holds specific tools
 /// </summary>
 public class ToolKitResource : Resource {
+    
+    [JsonProperty]
     private List<Tool> _tools;
 
     /// <summary>

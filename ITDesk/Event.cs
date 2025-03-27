@@ -1,3 +1,5 @@
+using Newtonsoft.Json;
+
 namespace ITDesk;
 
 /// <summary>
@@ -6,18 +8,24 @@ namespace ITDesk;
 /// </summary>
 public class Event
 {
+    [JsonProperty]
     private readonly string _id;
     public string Id => _id;
+    [JsonProperty]
     private readonly bool _isLocal;
     public bool IsLocal => _isLocal;
+    [JsonProperty]
     private readonly Task _task;
     public Task Task => _task;
     public User? Employee { get; set; }
+    [JsonProperty]
     private readonly User _client;
     public User Client => _client;
     public List<Resource> Resources { get; set; }
+    [JsonProperty]
     private readonly string _description;
     public string Description => _description;
+    [JsonProperty]
     private readonly string _location;
     public string Location => _location;
     public WorkTime Date { get; set; }

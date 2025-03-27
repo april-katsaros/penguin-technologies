@@ -1,0 +1,35 @@
+[
+  {
+    "resourcetype": "ToolKitResource",
+    "Id": "TKR01",
+    "Name": "The very first toolkit",
+    "_tools": [0,1,2,3]
+  },
+  {
+    "resourcetype": "CleaningResource",
+    "Id": "CLR01",
+    "Name": "Gotta stay squeaky clean",
+    "_products": [
+      {
+        "Product": 0,
+        "RemainingAmount": 10
+      },
+      {
+        "Product": 3,
+        "RemainingAmount": 80
+      }
+    ]
+  },
+  {
+    "resourcetype": "CarResource",
+    "Id": "CAR01",
+    "Name": "Mazda 9999",
+    "AvailableGas": 72.8,
+    "WorkTimes": [
+      {
+        "StartTime": "2025-04-01T10:00:00",
+        "EndTime": "2025-04-01T13:00:00"
+      }
+    ]
+  }
+]

@@ -1,5 +1,4 @@
 namespace ITDeskTest;
-
 using ITDesk;
 
 /// <summary>

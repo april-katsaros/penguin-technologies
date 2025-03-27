@@ -29,6 +29,6 @@ public class MaintenanceTask : Task
     /// <returns>The total cost of the task</returns>
     public override double CalculateCost()
     {
-        return Hours * Rate * _maintainType.Cost();
+        return (Hours * Rate) + _maintainType.Cost();
     }
 }

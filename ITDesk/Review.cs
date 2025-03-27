@@ -55,7 +55,7 @@ public class Review {
     public int GetBorderLength() {
         int textLength = 0;
         if (Text != null) {
-            textLength = Text.Length;
+            textLength = Text.Trim().Length;
         }
         int nameLength = Reviewer.Name.Length;
         int starRatingLength = BuildStarRatingString().Length;

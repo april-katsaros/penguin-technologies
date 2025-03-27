@@ -65,7 +65,7 @@ public class CarResourceTest {
     [TestMethod]
     public void TestGetGasCost() {
         // Call the method that only performs the API call and returns its results
-        Task<Dictionary<string, Dictionary<string, string>>> DictOfResults = CarResource.CallApi();
+        Dictionary<string, Dictionary<string, string>> DictOfResults = CarResource.CallApi().Result;
         string priceString = DictOfResults["0"]["prices"];
         double expected = Convert.ToDouble(Substring(0, priceString.Length-1));
         Assert.AreEqual(expected, CarResource.GetGasCost(), "The cost of gas should be the same for both the CallApi method and the GetCasCost method.");

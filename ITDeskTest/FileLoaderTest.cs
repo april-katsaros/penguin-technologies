@@ -4,5 +4,5 @@ namespace ITDeskTest;
 [TestClass]
 public class FileLoaderTest
 {
-    public void TestLoadUsers
+    public void TestLoadUsers(){}
 }

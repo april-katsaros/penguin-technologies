@@ -7,13 +7,33 @@ using Newtonsoft.Json;
 /// </summary>
 public class FileLoader : IDataManager
 {
-    readonly string _usersLocation = "./assets/data/users.json";
-    readonly string _eventLocation = "./assets/data/event.json";
-    readonly string _resourcesLocation = "./assets/data/resources.json";
+    const string UsersLocation = "./assets/data/users.json";
+    const string EventLocation = "./assets/data/event.json";
+    const string ResourcesLocation = "./assets/data/resources.json";
 
-    public List<User> LoadUsers() => JsonConvert.DeserializeObject<List<User>>(File.ReadAllText(_usersLocation), new JsonUserConverter());
+    public List<User> LoadUsers()
+    {
+        List<User>? users =JsonConvert.DeserializeObject<List<User>>(File.ReadAllText(UsersLocation), new JsonUserConverter());
+        if (users is null)
+            return new List<User>();
+        return users;
+    }
 
-    public List<Resource> LoadResources() => JsonConvert.DeserializeObject<List<Resource>>(File.ReadAllText(_resourcesLocation), new JsonResourceConverter());
+    public List<Resource> LoadResources()
+    {
+        List<Resource>? resources = JsonConvert.DeserializeObject<List<Resource>>(File.ReadAllText(ResourcesLocation), new JsonResourceConverter());
+        if (resources is null)
+            return new List<Resource>();
+        return resources;
+    }
 
-    public List<Event> LoadEvents() => JsonConvert.DeserializeObject<List<Event>>(File.ReadAllText(_eventLocation), new JsonEventConverter());
+    public List<Event> LoadEvents()
+    {
+        List<Event>? events = JsonConvert.DeserializeObject<List<Event>>(File.ReadAllText(EventLocation), new JsonEventConverter());
+        if (events is null)
+            return new List<Event>();
+        return events;
+    }
+
+    
 }

@@ -1,4 +1,4 @@
-namespace ITDesk;
+namespace ITDeskTest;
 
 /// <summary>
 /// Author: Tin Tran

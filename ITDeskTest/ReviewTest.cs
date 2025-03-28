@@ -98,4 +98,15 @@ public class ReviewTest {
 
     Assert.AreEqual(expected, actual);
   }
+
+  [TestMethod]
+  public void TestBuildBorder() {
+    Client c = new Client("1", "username", "a", "b", "they/them", new DateTime(0), "description");
+    Review r = new Review(c, "c", 1);
+
+    string expected = "-------";
+    string actual = r.BuildBorder();
+
+    Assert.AreEqual(expected, actual);
+  }
 }

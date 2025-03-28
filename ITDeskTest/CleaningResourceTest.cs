@@ -2,10 +2,10 @@ namespace ITDeskTest;
 
 /// <summary>
 /// Author: Tin Tran
-/// Class used to test the functionality of the Tool Kit resource class
+/// Class used to test the functionality of the Cleaning resource class
 /// </summary>
 [TestClass]
-public class ToolKitResourceTest {
+public class CleaningResourceTest {
     /// <summary>
     /// Tests if the CheckAvailability method returns true given a time that is available in the worktimes list 
     /// </summary>

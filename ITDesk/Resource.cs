@@ -75,7 +75,7 @@ public abstract class Resource {
     /// </summary>
     /// <returns>String representation of the resource</returns>
     public override string ToString() {
-        return $"Id = {this.Id}\nName = {this.Name}\nTime Slots being used = \n{GetWorkTimesString()}";
+        return $"Id = {this.Id}\nName = {this.Name}\nTime Slots being used = {GetWorkTimesString()}";
     }
 
     /// <summary>
@@ -84,7 +84,7 @@ public abstract class Resource {
     /// <returns>String representation of the work times</returns>
     private string GetWorkTimesString() {
         StringBuilder builder = new StringBuilder();
-        foreach(WorkTime workTime in this.WorkTimes) builder.Append(workTime.ToString() + "\n");
+        foreach(WorkTime workTime in this.WorkTimes) builder.Append(workTime.ToString());
         return builder.ToString();
     }
 

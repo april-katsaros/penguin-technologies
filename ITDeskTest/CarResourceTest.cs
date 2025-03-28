@@ -12,7 +12,7 @@ public class CarResourceTest {
     /// </summary>
     [TestMethod]
     public void TestCheckAvailability_ValidTime() {
-        CarResource testResource = new CarResource(1, "TestCarResource", 50.0);
+        CarResource testResource = new CarResource("1", "TestCarResource", 50.0);
         DateTime startTime = new DateTime(2024, 1, 1);
         DateTime endTime = new DateTime(2025, 1, 1);
         WorkTime testWorkTime = new WorkTime(startTime, endTime);
@@ -26,7 +26,7 @@ public class CarResourceTest {
     public void TestCheckAvailability_InvalidTime() {
         List<WorkTime> workTimes = new List<WorkTime>();
         workTimes.Add(new WorkTime(new DateTime(2024, 1, 1), new DateTime(2025, 1, 1)));
-        CarResource testResource = new CarResource(1, "TestCarResource", workTimes, 50.0);
+        CarResource testResource = new CarResource("1", "TestCarResource", workTimes, 50.0);
         // Create a work time that is in between the example work time
         WorkTime conflictingWorkTime = new WorkTime(new DateTime(2024, 6, 1), new DateTime(2024, 9, 1));
         Assert.IsFalse(testResource.CheckAvailability(conflictingWorkTime), "The CheckAvailability method should return false"
@@ -40,12 +40,12 @@ public class CarResourceTest {
     public void TestToString() {
         List<WorkTime> workTimes = new List<WorkTime>();
         workTimes.Add(new WorkTime(new DateTime(2024, 1, 1), new DateTime(2025, 1, 1)));
-        CarResource testResource = new CarResource(1, "TestCarResource", workTimes, 50.0);
+        CarResource testResource = new CarResource("1", "TestCarResource", workTimes, 50.0);
         string expected =   "Id = 1\n"
                             + "Name = TestCarResource\n"
-                            + "Time Slots being used = 01/01/2024 00:00:00 - 01/01/2025 00:00:00\n"
+                            + "Time Slots being used = 1/1/2024 12:00:00 AM - 1/1/2025 12:00:00 AM\n"
                             + "Available Gas = 50";
-        Assert.AreEqual(testResource.ToString(), expected, "The ToString method should return the proper string representation in the correct format");
+        Assert.AreEqual(expected, testResource.ToString(), "The ToString method should return the proper string representation in the correct format");
     }
 
     /// <summary>
@@ -55,7 +55,7 @@ public class CarResourceTest {
     [ExpectedException(typeof(ArgumentException),
     "The available gas of a car resource cannot be less than zero.")]
     public void TestSetAvailableGas_LessThanZero() {
-        CarResource testResource = new CarResource(1, "TestCarResource", 50.0);
+        CarResource testResource = new CarResource("1", "TestCarResource", 50.0);
         testResource.AvailableGas = -1;
     }
 
@@ -66,8 +66,8 @@ public class CarResourceTest {
     public void TestGetGasCost() {
         // Call the method that only performs the API call and returns its results
         Dictionary<string, Dictionary<string, string>> DictOfResults = CarResource.CallApi().Result;
-        string priceString = DictOfResults["0"]["prices"];
-        double expected = Convert.ToDouble(Substring(0, priceString.Length-1));
+        string priceString = DictOfResults["0"]["price"];
+        double expected = Convert.ToDouble(priceString.Substring(0, priceString.Length-1));
         Assert.AreEqual(expected, CarResource.GetGasCost(), "The cost of gas should be the same for both the CallApi method and the GetCasCost method.");
     }
 

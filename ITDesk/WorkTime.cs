@@ -8,8 +8,8 @@ public class WorkTime {
     public DateTime StartTime {
         get => _startTime;
         set {
-            if (DateTime.Compare(value, EndTime) !< 0) {
-                throw new ArgumentOutOfRangeException("Start time cannot be after end time!");
+            if (DateTime.Compare(value, EndTime) >= 0) {
+                throw new ArgumentOutOfRangeException("Start time cannot be during or after end time!");
             }
             _startTime = value;
         }
@@ -18,8 +18,8 @@ public class WorkTime {
     public DateTime EndTime {
         get => _endTime;
         set {
-            if (DateTime.Compare(value, StartTime) !> 0) {
-                throw new ArgumentOutOfRangeException("End time cannot be before start time!");
+            if (DateTime.Compare(value, StartTime) <= 0) {
+                throw new ArgumentOutOfRangeException("End time cannot be during or before start time!");
             }
             _endTime = value;
         }
@@ -31,7 +31,7 @@ public class WorkTime {
     /// <param name="startTime">date and time representing when an employee's shift starts</param>
     /// <param name="endTime">date and time representing when an employee's shift ends</param>
     public WorkTime(DateTime startTime, DateTime endTime) {
-        StartTime = startTime;
+        _startTime = startTime;
         EndTime = endTime;
     }
 

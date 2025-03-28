@@ -79,7 +79,7 @@ public class ReviewTest {
 
     Assert.AreEqual(expected, actual);
   }
-  
+
   [TestMethod]
   public void TestBuildStarRatingString_WholeAndHalfStars() {
     Client c = new Client("1", "username", "fname", "lname", "they/them", new DateTime(0), "description");
@@ -91,4 +91,11 @@ public class ReviewTest {
     Assert.AreEqual(expected, actual);
   }
 
+  [TestMethod]
+  public void TestBuildMargin() {
+    string expected = "----";
+    string actual = Review.BuildMargin(4, '-');
+
+    Assert.AreEqual(expected, actual);
+  }
 }

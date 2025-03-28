@@ -21,4 +21,40 @@ public class ReviewTest {
 
     Assert.AreEqual(expected, actual);
   }
+
+  /// <summary>
+  /// 
+  /// </summary>
+  [TestMethod]
+  public void TestGetBorderLength_NameLongest() {
+    Client c = new Client("1", "username", "reallylong", "nameguy", "they/them", new DateTime(0), "description");
+    Review r = new Review(c, "shorttext", 1);
+
+    int expected = 18;
+    int actual = r.GetBorderLength();
+
+    Assert.AreEqual(expected, actual);
+  }
+
+  [TestMethod]
+  public void TestGetBorderLength_TextLongest() {
+    Client c = new Client("1", "username", "a", "b", "they/them", new DateTime(0), "description");
+    Review r = new Review(c, "longtext", 1);
+
+    int expected = 8;
+    int actual = r.GetBorderLength();
+
+    Assert.AreEqual(expected, actual);
+  }
+
+  [TestMethod]
+  public void TestGetBorderLength_StarRatingLongest() {
+    Client c = new Client("1", "username", "a", "b", "they/them", new DateTime(0), "description");
+    Review r = new Review(c, "c", 5);
+
+    int expected = 5;
+    int actual = r.GetBorderLength();
+
+    Assert.AreEqual(expected, actual);
+  }
 }

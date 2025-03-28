@@ -9,9 +9,7 @@ using System.Text.Json;
 public class CarResource : Resource {
     private double _availableGas;
     public double AvailableGas {
-        get {
-            return this._availableGas;
-        }
+        get => this._availableGas;
         set {
             if(value < 0) throw new ArgumentException("Cannot set available gas to be less than 0.");
             this._availableGas = value;

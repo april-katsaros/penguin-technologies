@@ -29,6 +29,19 @@ public class FileLoaderTest
     [TestMethod]
     public void TestLoadEvents()
     {
-        
+        IDataManager loader = new FileLoader();
+        List<Event> events = loader.LoadEvents();
+        string desired = @"------ Completed Event ------
+                         Id: E001
+                         Date: 2025-04-01T10:00:00-2025-04-01T13:00:00
+                         Client: UC001
+                         Employee: UE001
+                         Address: 3905 Edouard Montpetit Blvd, Montreal, QC H3T 1L1
+                         Task Type: Setup Task
+                         Payment Type: Hourly
+                         Resources: CAR01
+                         Description: Need help with my minecraft servers";
+        string result = events[0].ToString();
+        Assert.AreEqual(desired, result);
     }
 }

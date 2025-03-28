@@ -12,8 +12,8 @@ public class ReviewTest {
   /// </summary>
   [TestMethod]
   public void TestToString() {
-    Client c = new Admin("1", "username", "fname", "lname", "they/them", new DateTime(0), "description");
-    Review r = new Review(c, "text", 1);
+    User u = new Admin("1", "username", "fname", "lname", "they/them", new DateTime(0), "description");
+    Review r = new Review(u, "text", 1);
 
     string expected = @"-------------
       fname lname
@@ -27,8 +27,8 @@ public class ReviewTest {
 
   [TestMethod]
   public void TestGetBorderLength_TextLongest() {
-    Client c = new Admin("1", "username", "fname", "lname", "they/them", new DateTime(0), "description");
-    Review r = new Review(c, "thisislongtext", 1);
+    User u = new Admin("1", "username", "fname", "lname", "they/them", new DateTime(0), "description");
+    Review r = new Review(u, "thisislongtext", 1);
 
     int expected = 14;
     int actual = GetBorderLength();
@@ -38,8 +38,8 @@ public class ReviewTest {
 
   [TestMethod]
   public void TestGetBorderLength_NameLongest() {
-    Client c = new Admin("1", "username", "reallylong", "nameguy", "they/them", new DateTime(0), "description");
-    Review r = new Review(c, "shorttext", 1);
+    User u = new Admin("1", "username", "reallylong", "nameguy", "they/them", new DateTime(0), "description");
+    Review r = new Review(u, "shorttext", 1);
 
     int expected = 18;
     int actual = GetBorderLength();
@@ -49,8 +49,8 @@ public class ReviewTest {
 
   [TestMethod]
   public void TestGetBorderLength_StarRatingLongest() {
-    Client c = new Admin("1", "username", "a", "b", "they/them", new DateTime(0), "description");
-    Review r = new Review(c, "a", 5);
+    User u = new Admin("1", "username", "a", "b", "they/them", new DateTime(0), "description");
+    Review r = new Review(u, "a", 5);
 
     int expected = 5;
     int actual = GetBorderLength();

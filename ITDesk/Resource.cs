@@ -7,8 +7,22 @@ using System.Text;
 /// Represents a resource that will be used for tasks 
 /// </summary>
 public abstract class Resource {
-    public string Id {get;}
-    public string Name {get;}
+    private string _id;
+    public string Id {
+        get => _id;
+        set {
+            if(value.Trim().Length == 0) throw new ArgumentException("The Id cannot be empty.");
+            _id = value;
+        }
+    }
+    private string _name;
+    public string Name {
+        get => _name;
+        set {
+            if(value.Trim().Length == 0) throw new ArgumentException("The Name cannot be empty.");
+            _name = value;
+        }
+    }
     public List<WorkTime> WorkTimes;
 
     /// <summary>

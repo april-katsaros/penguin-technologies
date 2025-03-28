@@ -7,6 +7,37 @@ using ITDesk;
 /// </summary>
 [TestClass]
 public class CarResourceTest {
+
+    /// <summary>
+    /// Tests if an empty Id in the constructor returns an argument exception
+    /// </summary>
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException),
+    "The Id of a resource cannot be an empty string")]
+    public void TestConstructor_EmptyId() {
+        CarResource testResource = new CarResource("", "TestCarResource", 50.0);
+    }
+
+    /// <summary>
+    /// Tests if an empty name in the constructor returns an argument exception
+    /// </summary>
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException),
+    "The name of a resource cannot be an empty string")]
+    public void TestConstructor_EmptyName() {
+        CarResource testResource = new CarResource("1", "", 50.0);
+    }
+
+    /// <summary>
+    /// Tests if an available gas amount less than 0 in the constructor returns an argument exception
+    /// </summary>
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException),
+    "The name of a resource cannot be an empty string")]
+    public void TestConstructor_AvailableGasLessThanZero() {
+        CarResource testResource = new CarResource("1", "TestCarResource", -1);
+    }
+
     /// <summary>
     /// Tests if the CheckAvailability method returns true given a time that is not in the worktimes list 
     /// </summary>

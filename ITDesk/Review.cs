@@ -41,6 +41,10 @@ public class Review {
         StarRating = starRating;
     }
 
+    /// <summary>
+    /// Converts StarRating double into a representative string
+    /// </summary>
+    /// <returns>formatted star rating string </returns>
     public string BuildStarRatingString() {
         string starRatingBuilder = "";
         for (int i = 0; i < Math.Floor(StarRating); i++) {
@@ -52,6 +56,10 @@ public class Review {
         return starRatingBuilder;
     }
 
+    /// <summary>
+    /// Compares all Properties and returns the greatest length to be used to create an appropriate sized border
+    /// </summary>
+    /// <returns>int representing the border length</returns>
     public int GetBorderLength() {
         int textLength = 0;
         if (Text != null) {
@@ -65,6 +73,12 @@ public class Review {
         return borderLength;
     }
 
+    /// <summary>
+    /// Creates a margin of length 'length' with character 'character'. Used for adding extra characters for margin to avoid arbitrary extra characters in ToString
+    /// </summary>
+    /// <param name="length">length of the margin</param>
+    /// <param name="character">character to be used for the margin</param>
+    /// <returns>built margin string</returns>
     public static string BuildMargin(int length, char character) {
         string marginBuilder = "";
         for (int i = 0; i < length; i++) {
@@ -73,6 +87,10 @@ public class Review {
         return marginBuilder;
     }
 
+    /// <summary>
+    /// Builds border by concatenating appropriate margin and border length
+    /// </summary>
+    /// <returns>built border string</returns>
     public string BuildBorder() {
         string borderBuilder = BuildMargin(4, '-');
         
@@ -83,6 +101,10 @@ public class Review {
         return borderBuilder;
     }
 
+    /// <summary>
+    /// overriden ToString
+    /// </summary>
+    /// <returns>formatted string for a Review</returns>
     public override string ToString() {
         string emptyMargin = BuildMargin(2, ' ');
         string starRatingString = BuildStarRatingString();

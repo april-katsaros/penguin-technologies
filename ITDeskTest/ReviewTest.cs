@@ -9,7 +9,7 @@ namespace ITDeskTest;
 [TestClass]
 public class ReviewTest {
   /// <summary>
-  /// 
+  /// Tests Review ToString
   /// </summary>
   [TestMethod]
   public void TestToString() {
@@ -23,7 +23,7 @@ public class ReviewTest {
   }
 
   /// <summary>
-  /// 
+  /// Tests GetBorderLength when the Name is the longest property
   /// </summary>
   [TestMethod]
   public void TestGetBorderLength_NameLongest() {
@@ -36,6 +36,9 @@ public class ReviewTest {
     Assert.AreEqual(expected, actual);
   }
 
+  /// <summary>
+  /// Tests GetBorderLength when the Text is the longest property
+  /// </summary>
   [TestMethod]
   public void TestGetBorderLength_TextLongest() {
     Client c = new Client("1", "username", "a", "b", "they/them", new DateTime(0), "description");
@@ -47,6 +50,9 @@ public class ReviewTest {
     Assert.AreEqual(expected, actual);
   }
 
+  /// <summary>
+  /// Tests GetBorderLength when the StarRating is the longest property
+  /// </summary>
   [TestMethod]
   public void TestGetBorderLength_StarRatingLongest() {
     Client c = new Client("1", "username", "a", "b", "they/them", new DateTime(0), "description");
@@ -58,8 +64,11 @@ public class ReviewTest {
     Assert.AreEqual(expected, actual);
   }
 
+  /// <summary>
+  /// Tests BuildStarRatingString when the property is a whole number, expected result should be only whole stars
+  /// </summary>
   [TestMethod]
-  public void TestBuildStarRatingString_WholeStars() {
+  public void TestBuildStarRatingString_WholeNumber() {
     Client c = new Client("1", "username", "fname", "lname", "they/them", new DateTime(0), "description");
     Review r = new Review(c, "text", 3);
 
@@ -69,8 +78,11 @@ public class ReviewTest {
     Assert.AreEqual(expected, actual);
   }
 
+  /// <summary>
+  /// Tests BuildStarRatingString when the property is a decimal, expected result should be only a half star
+  /// </summary>
   [TestMethod]
-  public void TestBuildStarRatingString_HalfStar() {
+  public void TestBuildStarRatingString_Decimal() {
     Client c = new Client("1", "username", "fname", "lname", "they/them", new DateTime(0), "description");
     Review r = new Review(c, "text", 0.5);
 
@@ -80,8 +92,11 @@ public class ReviewTest {
     Assert.AreEqual(expected, actual);
   }
 
+  /// <summary>
+  /// Tests BuildStarRatingString when the property is a whole number and decimal, expected result should the whole stars with a half star
+  /// </summary>
   [TestMethod]
-  public void TestBuildStarRatingString_WholeAndHalfStars() {
+  public void TestBuildStarRatingString_WholeNumberAndDecimal() {
     Client c = new Client("1", "username", "fname", "lname", "they/them", new DateTime(0), "description");
     Review r = new Review(c, "text", 3.5);
 
@@ -91,6 +106,9 @@ public class ReviewTest {
     Assert.AreEqual(expected, actual);
   }
 
+  /// <summary>
+  /// Tests BuildMargin 
+  /// </summary>
   [TestMethod]
   public void TestBuildMargin() {
     string expected = "----";
@@ -99,6 +117,9 @@ public class ReviewTest {
     Assert.AreEqual(expected, actual);
   }
 
+  /// <summary>
+  /// Tests BuildBorder
+  /// </summary>
   [TestMethod]
   public void TestBuildBorder() {
     Client c = new Client("1", "username", "a", "b", "they/them", new DateTime(0), "description");

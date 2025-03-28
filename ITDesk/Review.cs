@@ -43,12 +43,12 @@ public class Review {
 
     public string BuildStarRatingString() {
         string starRatingBuilder = "";
-        for (int i = 0; i < StarRating; i++) {
+        for (int i = 0; i < Math.Floor(StarRating); i++) {
             starRatingBuilder += "★";
-            if (StarRating - i == 0.5) {
+        }
+        if (StarRating - Math.Floor(StarRating) == 0.5) {
                 starRatingBuilder += "⯨";
             }
-        }
         return starRatingBuilder;
     }
 
@@ -65,7 +65,7 @@ public class Review {
         return borderLength;
     }
 
-    public string BuildMargin(int length, char character) {
+    public static string BuildMargin(int length, char character) {
         string marginBuilder = "";
         for (int i = 0; i < length; i++) {
             marginBuilder += character;

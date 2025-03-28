@@ -57,4 +57,38 @@ public class ReviewTest {
 
     Assert.AreEqual(expected, actual);
   }
+
+  [TestMethod]
+  public void TestBuildStarRatingString_WholeStars() {
+    Client c = new Client("1", "username", "fname", "lname", "they/them", new DateTime(0), "description");
+    Review r = new Review(c, "text", 3);
+
+    string expected = "★★★";
+    string actual = r.BuildStarRatingString();
+
+    Assert.AreEqual(expected, actual);
+  }
+
+  [TestMethod]
+  public void TestBuildStarRatingString_HalfStar() {
+    Client c = new Client("1", "username", "fname", "lname", "they/them", new DateTime(0), "description");
+    Review r = new Review(c, "text", 0.5);
+
+    string expected = "⯨";
+    string actual = r.BuildStarRatingString();
+
+    Assert.AreEqual(expected, actual);
+  }
+  
+  [TestMethod]
+  public void TestBuildStarRatingString_WholeAndHalfStars() {
+    Client c = new Client("1", "username", "fname", "lname", "they/them", new DateTime(0), "description");
+    Review r = new Review(c, "text", 3.5);
+
+    string expected = "★★★⯨";
+    string actual = r.BuildStarRatingString();
+
+    Assert.AreEqual(expected, actual);
+  }
+
 }

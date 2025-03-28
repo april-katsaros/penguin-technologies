@@ -34,17 +34,17 @@
     "_lastName": "Ran",
     "_dateOfBirth": "2006-02-18",
     "_description": "Genius since birth",
-    "_specialties": [
+    "specialties": [
       {
         "type": "Installation Task"
       },
       {
         "type": "Maintenance Task",
-        "_maintainType:": 1
+        "maintainType:": 1
       },
       {
         "type": "Maintenance Task",
-        "_maintainType": 0
+        "maintainType": 0
       },
       {
         "type": "Setup Task"

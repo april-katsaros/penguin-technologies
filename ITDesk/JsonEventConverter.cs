@@ -3,14 +3,73 @@ using Newtonsoft.Json.Linq;
 
 namespace ITDesk;
 
+/// <summary>
+/// Author: Khymari Sandy
+/// This class is used to handle creating objects for an event
+/// https://www.newtonsoft.com/json/help/html/CustomJsonConverter.htm 
+/// </summary>
 public class JsonEventConverter : JsonConverter
 {
+    /// <summary>
+    /// Author: Khymari Sandy
+    /// Essentially dictates that this can only convert objects that are of the Event type
+    /// </summary>
+    /// <param name="objectType">The type of object that the converter is trying to deserialize</param>
+    /// <returns>true if the objectType is an Event, false otherwise</returns>
     public override bool CanConvert(Type objectType) => objectType == typeof(Event);
 
-    public override Event ReadJson(JsonReader reader, Type objectType, Event existingValue, bool hasExistingValue, JsonSerializer serializer)
+    /// <summary>
+    /// Author: Khymari Sandy
+    /// This is used to read a json file and create an event from it
+    /// </summary>
+    /// <param name="reader">Used to access serialized data of JSON</param>
+    /// <param name="objectType">The type of the object we are trying to convert it to</param>
+    /// <param name="existingValue"></param>
+    /// <param name="serializer"></param>
+    /// <returns>An Event with all desired data from the JSON</returns>
+    /// <exception cref="InvalidDataException">In the case that an invalid task type is put</exception>
+    public override Event ReadJson(JsonReader reader, Type objectType, object? existingValue, JsonSerializer serializer)
     {
         JObject jObject = JObject.Load(reader);
         
-        
+        Event? @event = jObject.ToObject<Event>(serializer);
+        if (@event is null)
+            throw new JsonReaderException("no task found");
+        JToken? task = jObject["tasks"];
+        if (task is null)
+            throw new JsonReaderException("no task found");
+
+        Task eventTask = task.Value<string>() switch
+        {
+            "Setup Task" => new SetupTask(),
+            "Installation Task" => new InstallationTask(),
+            "Repair Task" => new RepairTask(),
+            "Maintenance Task" => MakeMaintenanceTask(jObject),
+            _ => throw new InvalidDataException($"Unknown task type {jObject["tasks"]}.")
+        };
+        @event.Task = eventTask;
+        return @event;
+    }
+
+    /// <summary>
+    /// Used to make a maintenance task
+    /// </summary>
+    /// <param name="jObject"></param>
+    /// <returns></returns>
+    /// <exception cref="JsonReaderException">When a maintenance type can not be found</exception>
+    private MaintenanceTask MakeMaintenanceTask(JObject jObject)
+    {
+        JToken? token = jObject["tasks"];
+        if (token is null)
+            throw new JsonReaderException("no task found");
+        int? type = token.Value<int>();
+        if (type is null)
+            throw new JsonReaderException("Invalid maintenance type.");
+        return new MaintenanceTask((MaintainType)type);
+    }
+
+    public override void WriteJson(JsonWriter writer, object? value, JsonSerializer serializer)
+    {
+        serializer.Serialize(writer, value);
     }
 }

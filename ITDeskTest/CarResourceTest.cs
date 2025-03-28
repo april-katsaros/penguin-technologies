@@ -1,106 +1,106 @@
-// namespace ITDeskTest;
-// using ITDesk;
+namespace ITDeskTest;
+using ITDesk;
 
-// /// <summary>
-// /// Author: Tin Tran
-// /// Class used to test the functionality of the car resource class
-// /// </summary>
-// [TestClass]
-// public class CarResourceTest {
+/// <summary>
+/// Author: Tin Tran
+/// Class used to test the functionality of the car resource class
+/// </summary>
+[TestClass]
+public class CarResourceTest {
 
-//     /// <summary>
-//     /// Tests if an empty Id in the constructor returns an argument exception
-//     /// </summary>
-//     [TestMethod]
-//     [ExpectedException(typeof(ArgumentException),
-//     "The Id of a resource cannot be an empty string")]
-//     public void TestConstructor_EmptyId() {
-//         CarResource testResource = new CarResource("", "TestCarResource", 50.0);
-//     }
+    /// <summary>
+    /// Tests if an empty Id in the constructor returns an argument exception
+    /// </summary>
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException),
+    "The Id of a resource cannot be an empty string")]
+    public void TestConstructor_EmptyId() {
+        CarResource testResource = new CarResource("", "TestCarResource", 50.0);
+    }
 
-//     /// <summary>
-//     /// Tests if an empty name in the constructor returns an argument exception
-//     /// </summary>
-//     [TestMethod]
-//     [ExpectedException(typeof(ArgumentException),
-//     "The name of a resource cannot be an empty string")]
-//     public void TestConstructor_EmptyName() {
-//         CarResource testResource = new CarResource("1", "", 50.0);
-//     }
+    /// <summary>
+    /// Tests if an empty name in the constructor returns an argument exception
+    /// </summary>
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException),
+    "The name of a resource cannot be an empty string")]
+    public void TestConstructor_EmptyName() {
+        CarResource testResource = new CarResource("1", "", 50.0);
+    }
 
-//     /// <summary>
-//     /// Tests if an available gas amount less than 0 in the constructor returns an argument exception
-//     /// </summary>
-//     [TestMethod]
-//     [ExpectedException(typeof(ArgumentException),
-//     "The name of a resource cannot be an empty string")]
-//     public void TestConstructor_AvailableGasLessThanZero() {
-//         CarResource testResource = new CarResource("1", "TestCarResource", -1);
-//     }
+    /// <summary>
+    /// Tests if an available gas amount less than 0 in the constructor returns an argument exception
+    /// </summary>
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException),
+    "The name of a resource cannot be an empty string")]
+    public void TestConstructor_AvailableGasLessThanZero() {
+        CarResource testResource = new CarResource("1", "TestCarResource", -1);
+    }
 
-//     /// <summary>
-//     /// Tests if the CheckAvailability method returns true given a time that is not in the worktimes list 
-//     /// </summary>
-//     [TestMethod]
-//     public void TestCheckAvailability_ValidTime() {
-//         CarResource testResource = new CarResource("1", "TestCarResource", 50.0);
-//         DateTime startTime = new DateTime(2024, 1, 1);
-//         DateTime endTime = new DateTime(2025, 1, 1);
-//         WorkTime testWorkTime = new WorkTime(startTime, endTime);
-//         Assert.IsTrue(testResource.CheckAvailability(testWorkTime), "A work time should be available if there is no conflicting work time in the work times list.");
-//     }
+    /// <summary>
+    /// Tests if the CheckAvailability method returns true given a time that is not in the worktimes list 
+    /// </summary>
+    [TestMethod]
+    public void TestCheckAvailability_ValidTime() {
+        CarResource testResource = new CarResource("1", "TestCarResource", 50.0);
+        DateTime startTime = new DateTime(2024, 1, 1);
+        DateTime endTime = new DateTime(2025, 1, 1);
+        WorkTime testWorkTime = new WorkTime(startTime, endTime);
+        Assert.IsTrue(testResource.CheckAvailability(testWorkTime), "A work time should be available if there is no conflicting work time in the work times list.");
+    }
     
-//     /// <summary>
-//     /// Tests if the CheckAvailability method returns false given a time that is conflicting in the worktimes list
-//     /// </summary>
-//     [TestMethod]
-//     public void TestCheckAvailability_InvalidTime() {
-//         List<WorkTime> workTimes = new List<WorkTime>();
-//         workTimes.Add(new WorkTime(new DateTime(2024, 1, 1), new DateTime(2025, 1, 1)));
-//         CarResource testResource = new CarResource("1", "TestCarResource", workTimes, 50.0);
-//         // Create a work time that is in between the example work time
-//         WorkTime conflictingWorkTime = new WorkTime(new DateTime(2024, 6, 1), new DateTime(2024, 9, 1));
-//         Assert.IsFalse(testResource.CheckAvailability(conflictingWorkTime), "The CheckAvailability method should return false"
-//         + "if the work time given is conflicting with another work time already in the work times list");
-//     }
+    /// <summary>
+    /// Tests if the CheckAvailability method returns false given a time that is conflicting in the worktimes list
+    /// </summary>
+    [TestMethod]
+    public void TestCheckAvailability_InvalidTime() {
+        List<WorkTime> workTimes = new List<WorkTime>();
+        workTimes.Add(new WorkTime(new DateTime(2024, 1, 1), new DateTime(2025, 1, 1)));
+        CarResource testResource = new CarResource("1", "TestCarResource", workTimes, 50.0);
+        // Create a work time that is in between the example work time
+        WorkTime conflictingWorkTime = new WorkTime(new DateTime(2024, 6, 1), new DateTime(2024, 9, 1));
+        Assert.IsFalse(testResource.CheckAvailability(conflictingWorkTime), "The CheckAvailability method should return false"
+        + "if the work time given is conflicting with another work time already in the work times list");
+    }
 
-//     /// <summary>
-//     /// Tests the to string method for the desirable result
-//     /// </summary>
-//     [TestMethod]
-//     public void TestToString() {
-//         List<WorkTime> workTimes = new List<WorkTime>();
-//         workTimes.Add(new WorkTime(new DateTime(2024, 1, 1), new DateTime(2025, 1, 1)));
-//         CarResource testResource = new CarResource("1", "TestCarResource", workTimes, 50.0);
-//         string expected =   "Id = 1\n"
-//                             + "Name = TestCarResource\n"
-//                             + "Time Slots being used = 1/1/2024 12:00:00 AM - 1/1/2025 12:00:00 AM\n"
-//                             + "Available Gas = 50";
-//         Assert.AreEqual(expected, testResource.ToString(), "The ToString method should return the proper string representation in the correct format");
-//     }
+    /// <summary>
+    /// Tests the to string method for the desirable result
+    /// </summary>
+    [TestMethod]
+    public void TestToString() {
+        List<WorkTime> workTimes = new List<WorkTime>();
+        workTimes.Add(new WorkTime(new DateTime(2024, 1, 1), new DateTime(2025, 1, 1)));
+        CarResource testResource = new CarResource("1", "TestCarResource", workTimes, 50.0);
+        string expected =   "Id = 1\n"
+                            + "Name = TestCarResource\n"
+                            + "Time Slots being used = 1/1/2024 12:00:00 AM - 1/1/2025 12:00:00 AM\n"
+                            + "Available Gas = 50";
+        Assert.AreEqual(expected, testResource.ToString(), "The ToString method should return the proper string representation in the correct format");
+    }
 
-//     /// <summary>
-//     /// Tests to see if setting the available gas property below zero would throw an argument exception
-//     /// </summary>
-//     [TestMethod]
-//     [ExpectedException(typeof(ArgumentException),
-//     "The available gas of a car resource cannot be less than zero.")]
-//     public void TestSetAvailableGas_LessThanZero() {
-//         CarResource testResource = new CarResource("1", "TestCarResource", 50.0);
-//         testResource.AvailableGas = -1;
-//     }
+    /// <summary>
+    /// Tests to see if setting the available gas property below zero would throw an argument exception
+    /// </summary>
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException),
+    "The available gas of a car resource cannot be less than zero.")]
+    public void TestSetAvailableGas_LessThanZero() {
+        CarResource testResource = new CarResource("1", "TestCarResource", 50.0);
+        testResource.AvailableGas = -1;
+    }
 
-//     /// <summary>
-//     /// Tests if the gas cost returned from the GetGasCost is correct
-//     /// Could fail at times due to desync
-//     /// </summary>
-//     [TestMethod]
-//     public void TestGetGasCost() {
-//         // Call the method that only performs the API call and returns its results
-//         Dictionary<string, Dictionary<string, string>> DictOfResults = CarResource.CallApi().Result;
-//         string priceString = DictOfResults["0"]["price"];
-//         double expected = Convert.ToDouble(priceString.Substring(0, priceString.Length-1));
-//         Assert.AreEqual(expected, CarResource.GetGasCost(), "The cost of gas should be the same for both the CallApi method and the GetCasCost method.");
-//     }
+    /// <summary>
+    /// Tests if the gas cost returned from the GetGasCost is correct
+    /// Could fail at times due to desync
+    /// </summary>
+    [TestMethod]
+    public void TestGetGasCost() {
+        // Call the method that only performs the API call and returns its results
+        Dictionary<string, Dictionary<string, string>> DictOfResults = CarResource.CallApi().Result;
+        string priceString = DictOfResults["0"]["price"];
+        double expected = Convert.ToDouble(priceString.Substring(0, priceString.Length-1));
+        Assert.AreEqual(expected, CarResource.GetGasCost(), "The cost of gas should be the same for both the CallApi method and the GetCasCost method.");
+    }
 
-// }
+}

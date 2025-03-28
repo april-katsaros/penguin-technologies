@@ -92,6 +92,7 @@ public class CarResourceTest {
 
     /// <summary>
     /// Tests if the gas cost returned from the GetGasCost is correct
+    /// Could fail at times due to desync
     /// </summary>
     [TestMethod]
     public void TestGetGasCost() {

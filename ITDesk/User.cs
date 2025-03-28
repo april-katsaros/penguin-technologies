@@ -8,7 +8,9 @@ using Newtonsoft.Json;
 /// </summary>
 public abstract class User {
     
-    public readonly string Id;
+    [JsonProperty]
+    private readonly string _id;
+    public string Id => _id;
     private string _username;
     public string Username {
         get => _username;
@@ -88,7 +90,7 @@ public abstract class User {
     /// <param name="dateOfBirth">user's date of birth which will be used to calculate their age</param>
     /// <param name="description">short description of the user</param>
     public User(string id, string username, string firstName, string lastName, string pronouns, DateTime dateOfBirth, string description) {
-        Id = id;
+        _id = id;
         Username = username;
         FirstName = firstName;
         LastName = lastName;

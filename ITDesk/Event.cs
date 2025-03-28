@@ -148,16 +148,16 @@ public class Event
         }
 
         return
-            $"------ Event ------\n" +
-            $"Id: {Id}\n" +
-            $"Date: {Date.StartTime}-{Date.EndTime}\n" +
-            $"Client: {Client}\n" +
-            $"Employee: {Employee}\n" +
-            $"Address: {Location}\n" +
-            $"Task Type: {Task.Name}\n" +
-            $"Payment Type:{Task.PaymentType}\n" +
-            $"Resources: {resources}\n" +
-            $"Description: {Description}";
+            $@"------ {Status} Event ------
+            Id: {Id}
+            Date: {Date.StartTime}-{Date.EndTime}
+            Client: {Client}
+            Employee: {Employee}
+            Address: {Location}
+            Task Type: {Task.Name}
+            Payment Type: {Task.PaymentType}
+            Resources: {resources}
+            Description: {Description}";
     }
 
     /// <summary>

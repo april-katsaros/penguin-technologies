@@ -10,7 +10,7 @@ public abstract class Resource {
     private string _id;
     public string Id {
         get => _id;
-        set {
+        init {
             if(value.Trim().Length == 0) throw new ArgumentException("The Id cannot be empty.");
             _id = value;
         }
@@ -18,7 +18,7 @@ public abstract class Resource {
     private string _name;
     public string Name {
         get => _name;
-        set {
+        init {
             if(value.Trim().Length == 0) throw new ArgumentException("The Name cannot be empty.");
             _name = value;
         }

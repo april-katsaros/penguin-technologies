@@ -75,7 +75,7 @@ public class CarResource : Resource {
     /// {station_index: {station: x, price: x}}
     /// </returns>
     // https://medium.com/bgl-tech/how-to-make-your-first-get-api-call-in-c-net-core-501134ee6e19
-    private static async Task<Dictionary<string, Dictionary<string, string>>>? CallApi() {
+    internal static async Task<Dictionary<string, Dictionary<string, string>>>? CallApi() {
         // Calling a small api that I created
         // https://github.com/sntran4/montrealgasprices
         string url = "https://montrealgasprices.vercel.app";
@@ -99,7 +99,7 @@ public class CarResource : Resource {
     /// </summary>
     /// <returns>String representation for the car resource</returns>
     public override string ToString() {
-        return base.ToString() + $"\nAvailable Gas: {this.AvailableGas}";
+        return base.ToString() + $"\nAvailable Gas = {this.AvailableGas}";
     }
 
 }

@@ -4,7 +4,7 @@ namespace ITDeskTest;
 /// This class holds all necessary tests for the WorkTime class
 /// </summary>
 [TestClass]
-public class WorkTime{
+public class WorkTimeTest {
     /// <summary>
     /// 
     /// </summary>

@@ -42,10 +42,20 @@ public class Employee : User{
         Reviews = reviews;
     }
     /// <summary>
-    /// This method returns a list of pending requests
+    /// This method returns a list of events that are assigned to an employee with the given status
     /// </summary>
-    /// <returns>List<Request></returns>
-    public List<Event> GetPendingRequests() {
-        return null;
+    /// <param name="status">status of the event</param>
+    /// <returns>List<Event></returns>
+    public List<Event> GetEvents(Status status) {
+        EventManager eventManager = new EventManager(new FileLoader());
+        List<Event> events = new List<Event>();
+        // @ needed before variable event since it is a keyword
+        foreach (Event @event in eventManager.ViewEmployeeEvents(Id)) {
+            if (@event.Status == status) {
+                events.Add(@event);
+            }
+        }
+
+        return events;
     }
 }

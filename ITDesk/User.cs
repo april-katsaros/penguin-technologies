@@ -10,6 +10,7 @@ public abstract class User {
     
     [JsonProperty]
     private readonly string _id;
+    public string Id => _id;
     private string _username;
     public string Username {
         get => _username;

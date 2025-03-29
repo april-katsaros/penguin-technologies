@@ -20,15 +20,4 @@ public class SessionManager {
         user.IsActive = false;
     }
     
-    /// <summary>
-    /// This method takes in all necessary parameters to register the user in the database
-    /// </summary>
-    /// <param name="username">user's username</param>
-    /// <param name="firstName">user's first name</param>
-    /// <param name="lastName">user's last name</param>
-    /// <param name="dateOfBirth">user's date of birth</param>
-    /// <param name="description">short description of the user</param>
-    public void RegisterNewUser(string username, string firstName, string lastName, string dateOfBirth, string description) {
-
-    }
 }

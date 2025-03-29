@@ -79,7 +79,6 @@ public abstract class User {
             _description = value;
         }
     }
-    public bool IsActive {get; set;}
     
     /// <summary>
     /// User constructor which takes necessary information to create an instance of the object

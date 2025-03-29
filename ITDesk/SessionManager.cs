@@ -4,31 +4,25 @@ namespace ITDesk;
 /// This class deals with logging users in and out
 /// </summary>
 public class SessionManager {
+    public User? ActiveUser {get; private set;}
+
     /// <summary>
-    /// This method logs in a user by changing their IsActive boolean to true
+    /// Logs in a user by setting them as the active user
     /// </summary>
     /// <param name="user">user to be logged in</param>
     public void LoginUser(User user) {
-        user.IsActive = true;
+        if (ActiveUser == null) {
+            ActiveUser = user;
+        }
     }
 
     /// <summary>
-    /// This method logs out a user by changing their IsActive boolean to false
+    /// Logs out a user by setting the active user to null
     /// </summary>
-    /// <param name="user">user to be logged out</param>
-    public void LogoutUser(User user) {
-        user.IsActive = false;
+    public void LogoutUser() {
+        if (ActiveUser != null) {
+            ActiveUser = null;
+        }
     }
-    
-    /// <summary>
-    /// This method takes in all necessary parameters to register the user in the database
-    /// </summary>
-    /// <param name="username">user's username</param>
-    /// <param name="firstName">user's first name</param>
-    /// <param name="lastName">user's last name</param>
-    /// <param name="dateOfBirth">user's date of birth</param>
-    /// <param name="description">short description of the user</param>
-    public void RegisterNewUser(string username, string firstName, string lastName, string dateOfBirth, string description) {
 
-    }
 }

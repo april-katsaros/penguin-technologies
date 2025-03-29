@@ -18,13 +18,13 @@ public class MapsApi
     /// <summary>
     /// Finds the distance and duration for an employee to go to a given location
     /// </summary>
-    /// <param name="origin">The location we wish to go to</param>
+    /// <param name="destination">The location we wish to go to</param>
     /// <returns>A RouteResult containing the duration and distance in meters</returns>
-    public async Task<RouteResult?> GetRouteResults(string origin)
+    public async Task<RouteResult?> GetRouteResults(string destination)
     {
         try
         {
-            var (destLat, destLon) = await GetLocation(origin);
+            var (destLat, destLon) = await GetLocation(destination);
 
             return await GetRoute(destLat, destLon);
         }

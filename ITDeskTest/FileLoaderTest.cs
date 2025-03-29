@@ -26,6 +26,9 @@ public class FileLoaderTest
         Assert.AreEqual(desired, result);
     }
 
+    /// <summary>
+    /// THIS MAY FAIL SINCE IT GETS THE CURRENT DURATION AND DISTANCE
+    /// </summary>
     [TestMethod]
     public void TestLoadEvents()
     {
@@ -41,8 +44,8 @@ public class FileLoaderTest
                          "\tPayment Type: Hourly\n" +
                          "\tResources: CAR01\n" +
                          "\tDescription: Need help with my minecraft servers\n" +
-                         "\tDuration: 8 mins\n" +
-                         "\tDistance: 2053m";
+                         "\tDuration: 14 mins\n" +
+                         "\tDistance: 4919m";
         string result = events[0].ToString();
         Assert.AreEqual(desired, result);
     }

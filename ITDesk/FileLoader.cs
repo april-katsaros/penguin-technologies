@@ -1,5 +1,6 @@
-namespace ITDesk;
 using Newtonsoft.Json;
+
+namespace ITDesk;
 
 /// <summary>
 /// Author: Khymari Sandy and Tin Tran
@@ -7,9 +8,10 @@ using Newtonsoft.Json;
 /// </summary>
 public class FileLoader : IDataManager
 {
-    const string UsersLocation = "./assets/data/users.json";
-    const string EventLocation = "./assets/data/event.json";
-    const string ResourcesLocation = "./assets/data/resources.json";
+    static readonly string PARENT_FILENAME = Directory.GetParent(Environment.CurrentDirectory).Parent.Parent.Parent.FullName;
+    static readonly string UsersLocation = $"{PARENT_FILENAME}/assets/data/users.json";
+    static readonly string EventLocation = $"{PARENT_FILENAME}/assets/data/event.json";
+    static readonly string ResourcesLocation = $"{PARENT_FILENAME}/assets/data/resources.json";
 
     public List<User> LoadUsers()
     {

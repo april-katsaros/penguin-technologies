@@ -5,6 +5,7 @@
     "_username": "CoolGuy1",
     "_firstName": "Thomas",
     "_lastName": "Andy",
+    "Pronouns": "he/him",
     "_dateOfBirth": "2003-02-01",
     "_description": "Someone who frequently needs IT help, wants to set up a server for minecraft"
   },
@@ -14,6 +15,7 @@
     "_username": "RadGal42",
     "_firstName": "Margaret",
     "_lastName": "Jones",
+    "Pronouns": "she/her",
     "_dateOfBirth": "2004-10-05",
     "_description": "Wazzzz poppin!!!!"
   },
@@ -23,6 +25,7 @@
     "_username": "SeriousDude01",
     "_firstName": "John",
     "_lastName": "Pork",
+    "Pronouns": "they/them",
     "_dateOfBirth": "1995-06-22",
     "_description": "The big boss of bosses"
   },
@@ -32,6 +35,7 @@
     "_username": "BigBrainGrad",
     "_firstName": "Tin",
     "_lastName": "Ran",
+    "Pronouns": "he/him",
     "_dateOfBirth": "2006-02-18",
     "_description": "Genius since birth",
     "specialties": [

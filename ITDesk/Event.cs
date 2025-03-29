@@ -19,18 +19,18 @@ public class Event
     [JsonProperty]
     private readonly string _client;
     public string Client => _client;
-    public List<string> Resources { get; set; }
+    public List<string>? Resources { get; set; }
     [JsonProperty]
     private readonly string _description;
     public string Description => _description;
     [JsonProperty]
-    private readonly string _location;
-    public string Location => _location;
-    public WorkTime Date { get; set; }
+    private readonly string? _location;
+    public string? Location => _location;
+    public WorkTime? Date { get; set; }
     public Status Status { get; set; }
     [JsonProperty]
-    private readonly MapsApi.RouteResult _routeResult;
-    public MapsApi.RouteResult RouteResult => _routeResult;
+    private MapsApi.RouteResult? _routeResult;
+    public MapsApi.RouteResult? RouteResult => _routeResult;
 
     /// <summary>
     /// Creates a new Event for the currently logged-in user with all their specifications
@@ -108,7 +108,7 @@ public class Event
         Employee = employee;
         Date = date;
         _isLocal = true;
-        _routeResult = GetRoute();
+        _routeResult = GetRoute().GetAwaiter().GetResult();
     }
 
     public Event(string id, string client, Task task, string description, string location, string status,
@@ -149,7 +149,7 @@ public class Event
         _location = location;
         Status = SetStatus(status);
         _isLocal = false;
-        _routeResult = GetRoute();
+        _routeResult = GetRoute().GetAwaiter().GetResult();
     }
 
     [JsonConstructor]
@@ -178,8 +178,10 @@ public class Event
     /// <returns>A neatly formated string dependent on locality</returns>
     public override string ToString()
     {
-        string resources = "None";
-        if (Resources.Count > 0)
+        string resources = "";
+        if (Resources == null)
+            resources = "None";
+        else if (Resources.Count > 0)
         {
             resources = "";
             for (int i = 0; i < Resources.Count() - 1; i++)
@@ -202,7 +204,8 @@ public class Event
                       $"\tDescription: {Description}";
         if (_isLocal)
             return print;
-                
+        if (_routeResult == null)
+            _routeResult = GetRoute().GetAwaiter().GetResult();
         return print + $"\n\tDuration: {_routeResult.Duration}\n\tDistance: {_routeResult.Distance}m";
     }
 
@@ -243,19 +246,17 @@ public class Event
     /// Gets the RouteResult based on an events location
     /// </summary>
     /// <returns>A RouteResult</returns>
-    /// <exception cref="Exception">In case a route is not found or </exception>
-    private MapsApi.RouteResult GetRoute()
+    /// <exception cref="Exception">In case a route is not found</exception>
+    private async Task<MapsApi.RouteResult> GetRoute()
     {
+        if(_location == null)
+            throw new NullReferenceException("No location provided");
         MapsApi.RouteResult? result;
-        System.Threading.Tasks.Task.Run(async () =>
-        {
-            MapsApi api = new MapsApi();
-            string origin = _location;
-            result = await api.GetRouteResults(origin);
-            if (result is null || result.Distance == 0)
-                throw new Exception("Missing route results");
-            return result;
-        });
-        throw new Exception("How did we end up here?");
+        MapsApi api = new MapsApi();
+        string origin = _location;
+        result = await api.GetRouteResults(origin);
+        if (result is null || result.Distance == 0)
+            throw new Exception("Missing route results");
+        return result;
     }
 }

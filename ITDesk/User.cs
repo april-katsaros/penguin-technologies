@@ -10,6 +10,7 @@ public abstract class User {
     
     [JsonProperty]
     private readonly string _id;
+    public string Id => _id;
     private string _username;
     public string Username {
         get => _username;
@@ -78,7 +79,6 @@ public abstract class User {
             _description = value;
         }
     }
-    public bool IsActive {get; set;}
     
     /// <summary>
     /// User constructor which takes necessary information to create an instance of the object

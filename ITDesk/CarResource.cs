@@ -26,6 +26,11 @@ public class CarResource : Resource {
     public CarResource(string id, string name, List<WorkTime> workTimes, double availableGas) : base(id, name, workTimes) {
         this.AvailableGas = availableGas;
     }
+    
+    /// <summary>
+    /// Empty constructor that should only be used for jsonConversion
+    /// </summary>
+    public CarResource(){}
 
     /// <summary>
     /// Constructor for a car resource that does not take in a list of work times

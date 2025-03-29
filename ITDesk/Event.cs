@@ -28,6 +28,8 @@ public class Event
     public string Location => _location;
     public WorkTime Date { get; set; }
     public Status Status { get; set; }
+    private readonly MapsApi.RouteResult _routeResult;
+    public MapsApi.RouteResult RouteResult => _routeResult;
 
     /// <summary>
     /// Creates a new Event for the currently logged-in user with all their specifications
@@ -52,7 +54,8 @@ public class Event
     }
 
     /// <summary>
-    /// 
+    /// Creates a new Event for the currently logged-in user with all their specifications
+    /// For an event that takes place at headquarters and already has an employee assigned
     /// </summary>
     /// <param name="id">The id of the event</param>
     /// <param name="client">The client that is currently logged-in</param>
@@ -104,6 +107,7 @@ public class Event
         Employee = employee;
         Date = date;
         _isLocal = true;
+        _routeResult = GetRoute();
     }
 
     /// <summary>
@@ -127,12 +131,13 @@ public class Event
         _location = location;
         Status = SetStatus(status);
         _isLocal = false;
+        _routeResult = GetRoute();
     }
 
     /// <summary>
     /// Generates a easily readable string for the user representing this Event
     /// </summary>
-    /// <returns>A neatly formated string</returns>
+    /// <returns>A neatly formated string dependent on locality</returns>
     public override string ToString()
     {
         string resources = "None";
@@ -146,18 +151,21 @@ public class Event
 
             resources += Resources[Resources.Count() - 1];
         }
-
-        return
-            $@"------ {Status} Event ------
-            Id: {Id}
-            Date: {Date.StartTime}-{Date.EndTime}
-            Client: {Client}
-            Employee: {Employee}
-            Address: {Location}
-            Task Type: {Task.Name}
-            Payment Type: {Task.PaymentType}
-            Resources: {resources}
-            Description: {Description}";
+        
+        string print =$@"------ Event ------
+                      Id: {Id}
+                      Date: {Date.StartTime}-{Date.EndTime}
+                      Client: {Client}
+                      Employee: {Employee}
+                      Address: {Location}
+                      Task Type: {Task.Name}
+                      Payment Type:{Task.PaymentType}
+                      Resources: {resources}
+                      Description: {Description}";
+        if (_isLocal)
+            return print;
+                
+        return print + $"\nDuration: {_routeResult.Duration}\nDistance: {_routeResult.Distance}m";
     }
 
     /// <summary>
@@ -191,5 +199,25 @@ public class Event
         }
 
         throw new ArgumentException($"{status} is not a valid status");
+    }
+
+    /// <summary>
+    /// Gets the RouteResult based on an events location
+    /// </summary>
+    /// <returns>A RouteResult</returns>
+    /// <exception cref="Exception">In case a route is not found or </exception>
+    private MapsApi.RouteResult GetRoute()
+    {
+        MapsApi.RouteResult? result;
+        System.Threading.Tasks.Task.Run(async () =>
+        {
+            MapsApi api = new MapsApi();
+            string origin = _location;
+            result = await api.GetRouteResults(origin);
+            if (result is null || result.Distance == 0)
+                throw new Exception("Missing route results");
+            return result;
+        });
+        throw new Exception("How did we end up here?");
     }
 }

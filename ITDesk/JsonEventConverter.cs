@@ -28,25 +28,47 @@ public class JsonEventConverter : JsonConverter
     /// <param name="serializer"></param>
     /// <returns>An Event with all desired data from the JSON</returns>
     /// <exception cref="InvalidDataException">In the case that an invalid task type is put</exception>
-    public override Event ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
+    public override Event ReadJson(JsonReader reader, Type objectType, object? existingValue, JsonSerializer serializer)
     {
         JObject jObject = JObject.Load(reader);
         
-        Event @event  = jObject.ToObject<Event>(serializer);
+        Event? @event = jObject.ToObject<Event>(serializer);
+        if (@event is null)
+            throw new JsonReaderException("no task found");
+        JToken? task = jObject["tasks"];
+        if (task is null)
+            throw new JsonReaderException("no task found");
 
-        Task eventTask = jObject["tasks"].Value<string>() switch
+        Task eventTask = task.Value<string>() switch
         {
             "Setup Task" => new SetupTask(),
             "Installation Task" => new InstallationTask(),
             "Repair Task" => new RepairTask(),
-            "Maintenance Task" => new MaintenanceTask((MaintainType)jObject["maintenancetype"].Value<int>()),
+            "Maintenance Task" => MakeMaintenanceTask(jObject),
             _ => throw new InvalidDataException($"Unknown task type {jObject["tasks"]}.")
         };
         @event.Task = eventTask;
         return @event;
     }
 
-    public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer)
+    /// <summary>
+    /// Used to make a maintenance task
+    /// </summary>
+    /// <param name="jObject"></param>
+    /// <returns></returns>
+    /// <exception cref="JsonReaderException">When a maintenance type can not be found</exception>
+    private MaintenanceTask MakeMaintenanceTask(JObject jObject)
+    {
+        JToken? token = jObject["tasks"];
+        if (token is null)
+            throw new JsonReaderException("no task found");
+        int? type = token.Value<int>();
+        if (type is null)
+            throw new JsonReaderException("Invalid maintenance type.");
+        return new MaintenanceTask((MaintainType)type);
+    }
+
+    public override void WriteJson(JsonWriter writer, object? value, JsonSerializer serializer)
     {
         serializer.Serialize(writer, value);
     }

@@ -7,8 +7,22 @@ using System.Text;
 /// Represents a resource that will be used for tasks 
 /// </summary>
 public abstract class Resource {
-    public string Id {get;}
-    public string Name {get;}
+    private string _id;
+    public string Id {
+        get => _id;
+        init {
+            if(value.Trim().Length == 0) throw new ArgumentException("The Id cannot be empty.");
+            _id = value;
+        }
+    }
+    private string _name;
+    public string Name {
+        get => _name;
+        init {
+            if(value.Trim().Length == 0) throw new ArgumentException("The Name cannot be empty.");
+            _name = value;
+        }
+    }
     public List<WorkTime> WorkTimes;
 
     /// <summary>
@@ -75,7 +89,7 @@ public abstract class Resource {
     /// </summary>
     /// <returns>String representation of the resource</returns>
     public override string ToString() {
-        return $"Id = {this.Id}\nName = {this.Name}\nTime Slots being used = \n{GetWorkTimesString()}";
+        return $"Id = {this.Id}\nName = {this.Name}\nTime Slots being used = {GetWorkTimesString()}";
     }
 
     /// <summary>
@@ -84,7 +98,7 @@ public abstract class Resource {
     /// <returns>String representation of the work times</returns>
     private string GetWorkTimesString() {
         StringBuilder builder = new StringBuilder();
-        foreach(WorkTime workTime in this.WorkTimes) builder.Append(workTime.ToString() + "\n");
+        foreach(WorkTime workTime in this.WorkTimes) builder.Append(workTime.ToString());
         return builder.ToString();
     }
 

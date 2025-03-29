@@ -162,7 +162,6 @@ public class Event
                       Payment Type:{Task.PaymentType}
                       Resources: {resources}
                       Description: {Description}";
-
         if (_isLocal)
             return print;
                 

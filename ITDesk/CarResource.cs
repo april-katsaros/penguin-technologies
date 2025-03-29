@@ -15,6 +15,14 @@ public class CarResource : Resource {
             this._availableGas = value;
         }
     }
+    private double _gasConsumption;
+    public double GasConsumption {
+        get => this._gasConsumption;
+        set {
+            if(value < 0) throw new ArgumentException("Cannot set the gas consumption to be less than zero.");
+            this._gasConsumption = value;
+        }
+    }
 
     /// <summary>
     /// Constructor for a car resource that takes in the basic resource parameters as well as ones that deal with gas
@@ -23,8 +31,9 @@ public class CarResource : Resource {
     /// <param name="name">The name of the resource</param>
     /// <param name="workTimes">A list of the available work times</param>
     /// <param name="availableGas">Determines the initial amount of available gas</param>
-    public CarResource(string id, string name, List<WorkTime> workTimes, double availableGas) : base(id, name, workTimes) {
+    public CarResource(string id, string name, List<WorkTime> workTimes, double availableGas, double gasConsumption) : base(id, name, workTimes) {
         this.AvailableGas = availableGas;
+        this.GasConsumption = gasConsumption;
     }
 
     /// <summary>
@@ -33,8 +42,10 @@ public class CarResource : Resource {
     /// <param name="id">Unique id of the resource</param>
     /// <param name="name">The name of the resource</param>
     /// <param name="availableGas">Determines the initial amount of available gas</param>
-    public CarResource(string id, string name, double availableGas) : base(id, name) {
+    public CarResource(string id, string name, double availableGas, double gasConsumption) : base(id, name) {
         this.AvailableGas = availableGas;
+        this.GasConsumption = gasConsumption;
+
     }
 
     /// <summary>
@@ -43,6 +54,7 @@ public class CarResource : Resource {
     /// <param name="other">The car resource that this is copying from</param>
     public CarResource(CarResource other) : base(other) {
         this.AvailableGas = other._availableGas;
+        this.GasConsumption = other._gasConsumption;
     }
 
     /// <summary>
@@ -97,7 +109,7 @@ public class CarResource : Resource {
     /// </summary>
     /// <returns>String representation for the car resource</returns>
     public override string ToString() {
-        return base.ToString() + $"\nAvailable Gas = {this.AvailableGas}";
+        return base.ToString() + $"\nAvailable Gas = {this.AvailableGas}\nGas Consumption = {this.GasConsumption}";
     }
 
 }

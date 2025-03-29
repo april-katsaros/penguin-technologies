@@ -59,9 +59,15 @@ public abstract class User {
     [JsonProperty]
     private readonly DateTime _dateOfBirth;
     private int _age;
-    // Use dateOfBirth to calculate age in expression body
     public int Age {
-        get => _age;
+        get {
+            DateTime today = DateTime.Today;
+            _age = today.Year - _dateOfBirth.Year;
+            if (new DateTime(0, DateTime.Today.Month, DateTime.Today.Day) < new DateTime(0, _dateOfBirth.Month, _dateOfBirth.Day)) {
+                _age--;
+            }
+            return _age;
+        }
         set {
             if (value < 1 || value > 125) {
                 throw new ArgumentOutOfRangeException("Age must be between 1 and 125 years old!");

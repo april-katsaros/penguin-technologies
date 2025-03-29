@@ -19,4 +19,14 @@ public class UserTest{
 
         Assert.AreEqual(expected, actual);
     }
+
+    [TestMethod]
+    public void TestCalculateAgeFromDateOfBirth() {
+        Client c = new Client("id", "username", "firstName", "lastName", "pronouns", new DateTime(2005, 4, 12), "description");
+
+        int expected = 19;
+        int actual = c.Age;
+
+        Assert.AreEqual(expected, actual);
+    }
 }

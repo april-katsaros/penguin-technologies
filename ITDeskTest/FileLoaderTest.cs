@@ -21,7 +21,7 @@ public class FileLoaderTest
         IDataManager loader = new FileLoader();
         List<Resource> resources = loader.LoadResources();
         string desired =
-            "Id = TKR01\nName = The very first toolkit\nime Slots being used =  \nPhillipsHeadScrewDriver\nZipTies\nHammer\nPowerDrill";
+            "Id = TKR01\nName = The very first toolkit\nTime Slots being used = \nPhillipsHeadScrewDriver\nZipTies\nHammer\nPowerDrill\n";
         string result = resources[0].ToString();
         Assert.AreEqual(desired, result);
     }

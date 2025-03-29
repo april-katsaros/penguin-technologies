@@ -39,7 +39,13 @@ public class JsonResourceConverter : JsonConverter
         if (resourcetype.Equals("CarResource")) return Car(jObject, serializer);
         throw new InvalidDataException($"Found unknown resourcetype {jObject["resourcetype"]} in json resources.json");
     }
-    
+
+    /// <summary>
+    /// Must be implemented to write serialized data to a json file
+    /// </summary>
+    /// <param name="writer">Generates JSON data</param>
+    /// <param name="value">Object that will be serialized</param>
+    /// <param name="serializer">Controls how the object will be serialized</param>
     public override void WriteJson(JsonWriter writer, object? value, JsonSerializer serializer)
     {
         throw new NotImplementedException();

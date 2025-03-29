@@ -28,6 +28,7 @@ public class Event
     public string Location => _location;
     public WorkTime Date { get; set; }
     public Status Status { get; set; }
+    [JsonProperty]
     private readonly MapsApi.RouteResult _routeResult;
     public MapsApi.RouteResult RouteResult => _routeResult;
 
@@ -110,6 +111,23 @@ public class Event
         _routeResult = GetRoute();
     }
 
+    public Event(string id, string client, Task task, string description, string location, string status,
+        string employee, WorkTime date, MapsApi.RouteResult routeResult)
+    {
+        if (client.GetType() != typeof(Client)) throw new ArgumentException("The User must be a client");
+        if (employee.GetType() != typeof(Employee)) throw new ArgumentException("The Employee must be a employee");
+        _id = id;
+        _client = client;
+        Task = task;
+        _description = description;
+        _location = location;
+        Status = SetStatus(status);
+        Employee = employee;
+        Date = date;
+        _isLocal = true;
+        _routeResult = routeResult;
+    }
+
     /// <summary>
     /// Creates a new Event for the currently logged-in user with all their specification
     /// Meant for an event that will not take place at headquarters
@@ -134,6 +152,26 @@ public class Event
         _routeResult = GetRoute();
     }
 
+    [JsonConstructor]
+    public Event()
+    {
+        
+    }
+
+    public Event(string id, string client, Task task, string description, string location, string status,
+        MapsApi.RouteResult routeResult)
+    {
+        if (client.GetType() != typeof(Client)) throw new ArgumentException("The User must be a client");
+        _id = id;
+        _client = client;
+        Task = task;
+        _description = description;
+        _location = location;
+        Status = SetStatus(status);
+        _isLocal = false;
+        _routeResult = routeResult;
+    }
+
     /// <summary>
     /// Generates a easily readable string for the user representing this Event
     /// </summary>
@@ -152,20 +190,20 @@ public class Event
             resources += Resources[Resources.Count() - 1];
         }
         
-        string print =$@"------ Event ------
-                      Id: {Id}
-                      Date: {Date.StartTime}-{Date.EndTime}
-                      Client: {Client}
-                      Employee: {Employee}
-                      Address: {Location}
-                      Task Type: {Task.Name}
-                      Payment Type:{Task.PaymentType}
-                      Resources: {resources}
-                      Description: {Description}";
+        string print =$"------ {Status} Event ------\n" + 
+                      $"\tId: {Id}\n" +
+                      $"\tDate: {Date.StartTime}-{Date.EndTime}\n" +
+                      $"\tClient: {Client}\n" +
+                      $"\tEmployee: {Employee}\n" +
+                      $"\tAddress: {Location}\n" +
+                      $"\tTask Type: {Task.Name}\n" +
+                      $"\tPayment Type: {Task.PaymentType}\n" +
+                      $"\tResources: {resources}\n" +
+                      $"\tDescription: {Description}";
         if (_isLocal)
             return print;
                 
-        return print + $"\nDuration: {_routeResult.Duration}\nDistance: {_routeResult.Distance}m";
+        return print + $"\n\tDuration: {_routeResult.Duration}\n\tDistance: {_routeResult.Distance}m";
     }
 
     /// <summary>

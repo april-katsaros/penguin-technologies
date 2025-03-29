@@ -1,7 +1,5 @@
 namespace ITDeskTest;
 using ITDesk;
-using Microsoft.VisualBasic;
-using System.Threading;
 
 /// <summary>
 /// Author: Tin Tran

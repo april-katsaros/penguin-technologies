@@ -176,7 +176,9 @@ public class FileLoaderTest
         };
     }
 
-
+    /// <summary>
+    /// Tests the export resources method to ensure that the events are exported correctly to the json file
+    /// </summary>
     [TestMethod]
     public void TestExportResources() {
         IDataManager loader = new FileLoader();
@@ -187,6 +189,10 @@ public class FileLoaderTest
         CollectionAssert.AreEqual(GetExpectedResourceLines(), lines, "Resources were not exported correctly");
     }
 
+    /// <summary>
+    /// Adds test resources to the list of resources for testing purposes
+    /// </summary>
+    /// <param name="resources">The list that will hold the test resources</param>
     private void addTestResources(List<Resource> resources) {
         resources.Add(new ToolKitResource("TKR01", "The very first toolkit", new List<Tool>() { Tool.PhillipsHeadScrewDriver, Tool.ZipTies, Tool.Hammer, Tool.PowerDrill }));
         resources.Add(new CleaningResource("CLR01", "Gotta stay squeaky clean", new List<ProductInfo>(){
@@ -196,6 +202,10 @@ public class FileLoaderTest
         resources.Add(new CarResource("CAR01", "Mazda 9999", new List<WorkTime>(){new WorkTime(new DateTime(2025, 4, 1, 10, 0, 0), new DateTime(2025, 4, 1, 13, 0, 0))}, 72.8, 5));
     }
 
+    /// <summary>
+    /// Returns the expected lines of the json file after exporting the resources
+    /// </summary>
+    /// <returns>Expected lines of the json file</returns>
     private string[] GetExpectedResourceLines() {
         return new string[]
         {

@@ -7,16 +7,9 @@ namespace ITDesk;
 /// This class is used for printing messages to the console
 /// </summary>
 public class ConsoleDisplay {
-    private List<string> _options;
-    public List<string> Options {
-        get {
-            int count = 1;
-            string optionsBuilder = "";
-            foreach (string option in _options) {
-                optionsBuilder = $"\n[{count}] {option}";
-                count++;
-            }
-        }
+    private List<string>? _options;
+    public List<string>? Options {
+        get => _options;
         set {
             foreach (string option in value) {
                 if (option.Trim().Length < 1) {
@@ -25,6 +18,10 @@ public class ConsoleDisplay {
             }
             _options = value;
         }
+    }
+
+    public ConsoleDisplay() {
+        Options = null;
     }
 
     /// <summary>
@@ -46,18 +43,28 @@ public class ConsoleDisplay {
     /// Clears the Options list to prepare it for new options
     /// </summary>
     public void ClearOptions() {
-        Options.Clear();
+        Options?.Clear();
     }
 
     /// <summary>
     /// Displays welcome message to the user
     /// </summary>
     /// <returns></returns>
-    public string DisplayWelcome() {
+    public static string DisplayWelcome() {
         return @"+---------------------------------------+
         |                                        |
         |    Welcome to Penguin Technologies!    |
         |                                        |
         +---------------------------------------+";
+    }
+
+    public string DisplayOptions() {
+        int count = 1;
+            string optionsBuilder = "";
+            foreach (string option in Options) {
+                optionsBuilder = $"\n[{count}] {option}";
+                count++;
+            }
+        return optionsBuilder;
     }
 }

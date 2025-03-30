@@ -36,6 +36,11 @@ public abstract class Resource {
         this.Name = name;
         this.WorkTimes = workTimes;
     }
+    
+    /// <summary>
+    /// Empty constructor that should only be used for jsonConversion
+    /// </summary>
+    public Resource(){}
 
     /// <summary>
     /// Constructor for the resource class, without taking in a list of work times
@@ -98,6 +103,7 @@ public abstract class Resource {
     /// <returns>String representation of the work times</returns>
     private string GetWorkTimesString() {
         StringBuilder builder = new StringBuilder();
+        if (WorkTimes == null) return "";
         foreach(WorkTime workTime in this.WorkTimes) builder.Append(workTime.ToString());
         return builder.ToString();
     }

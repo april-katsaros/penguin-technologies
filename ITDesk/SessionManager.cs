@@ -6,6 +6,10 @@ namespace ITDesk;
 public class SessionManager {
     public User? ActiveUser {get; private set;}
 
+    public SessionManager() {
+        ActiveUser = null;
+    }
+
     /// <summary>
     /// Logs in a user by setting them as the active user
     /// </summary>

@@ -22,6 +22,11 @@ public class ToolKitResource : Resource {
     public ToolKitResource(string id, string name, List<WorkTime> workTimes, List<Tool> tools) : base(id, name, workTimes) {
         this._tools = tools;
     }
+    
+    /// <summary>
+    /// Empty constructor that should only be used for jsonConversion
+    /// </summary>
+    public ToolKitResource(){}
 
     /// <summary>
     /// Constructor for a toolkit Resource which does not take in a list of work times

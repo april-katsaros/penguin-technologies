@@ -32,14 +32,15 @@ public class JsonEventConverter : JsonConverter
     {
         JObject jObject = JObject.Load(reader);
         
-        Event? @event = jObject.ToObject<Event>(serializer);
-        if (@event is null)
-            throw new JsonReaderException("no task found");
-        JToken? task = jObject["tasks"];
+        JToken? task = jObject["@task"];
         if (task is null)
             throw new JsonReaderException("no task found");
 
-        Task eventTask = task.Value<string>() switch
+        Event? @event = new Event();
+        serializer.Populate(jObject.CreateReader(), @event);
+        
+
+        @event.Task = task.Value<string>() switch
         {
             "Setup Task" => new SetupTask(),
             "Installation Task" => new InstallationTask(),
@@ -47,7 +48,8 @@ public class JsonEventConverter : JsonConverter
             "Maintenance Task" => MakeMaintenanceTask(jObject),
             _ => throw new InvalidDataException($"Unknown task type {jObject["tasks"]}.")
         };
-        @event.Task = eventTask;
+        if (jObject["@date"] != null)
+            @event.Date = new WorkTime(jObject["@date"]["StartTime"].Value<DateTime>(), jObject["@date"]["EndTime"].Value<DateTime>());
         return @event;
     }
 

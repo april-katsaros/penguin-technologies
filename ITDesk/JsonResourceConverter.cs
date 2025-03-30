@@ -53,7 +53,8 @@ public class JsonResourceConverter : JsonConverter
     /// <returns>A Toolkit with Resource early binding</returns>
     private Resource ToolKit(JObject jObject, JsonSerializer serializer)
     {
-        Resource? resource = jObject.ToObject<ToolKitResource>(serializer);
+        Resource? resource = new ToolKitResource();
+        serializer.Populate(jObject.CreateReader(), resource);
         if (resource is null) throw new NullReferenceException("ToolKit resource is null");
         return resource;
     }
@@ -66,7 +67,17 @@ public class JsonResourceConverter : JsonConverter
     /// <returns>A CleaningKit with Resource early binding</returns>
     private Resource Cleaning(JObject jObject, JsonSerializer serializer)
     {
-        Resource? resource = jObject.ToObject<CleaningResource>(serializer);
+        CleaningResource? resource = new CleaningResource();
+        serializer.Populate(jObject.CreateReader(), resource);
+        if (jObject["@products"] != null)
+        {
+            List<ProductInfo> products = new List<ProductInfo>();
+            foreach (JToken product in jObject["@products"])
+            {
+                products.Add(new ProductInfo((Product)product["@product"].Value<int>(), product["@remainingAmount"].Value<int>()));
+            }
+            resource.Products = products; 
+        }
         if (resource is null) throw new NullReferenceException("Cleaning resource is null");
         return resource;
     }
@@ -79,7 +90,14 @@ public class JsonResourceConverter : JsonConverter
     /// <returns>A Car with Resource early binding</returns>
     private Resource Car(JObject jObject, JsonSerializer serializer)
     {
-        Resource? resource = jObject.ToObject<CarResource>(serializer);
+        Resource? resource = new CarResource();
+        serializer.Populate(jObject.CreateReader(), resource);
+        List<WorkTime> workTimes = new List<WorkTime>();
+        foreach (JToken worktime in jObject["@workTimes"])
+        {
+            workTimes.Add(new WorkTime(worktime["StartTime"].Value<DateTime>(), worktime["EndTime"].Value<DateTime>()));
+        }
+        resource.WorkTimes = workTimes;
         if (resource is null) throw new NullReferenceException("Car resource is null");
         return resource;
     }

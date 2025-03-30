@@ -35,6 +35,11 @@ public class CarResource : Resource {
         this.AvailableGas = availableGas;
         this.GasConsumption = gasConsumption;
     }
+    
+    /// <summary>
+    /// Empty constructor that should only be used for jsonConversion
+    /// </summary>
+    public CarResource(){}
 
     /// <summary>
     /// Constructor for a car resource that does not take in a list of work times

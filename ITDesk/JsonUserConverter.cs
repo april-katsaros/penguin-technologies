@@ -83,10 +83,11 @@ public class JsonUserConverter : JsonConverter
     {
         Employee? employee = jObject.ToObject<Employee>(serializer);
         if (employee is null) throw new ArgumentNullException($"Could not create the employee");
-        JToken? special = jObject["specialties"];
+        JToken? special = jObject["@specialties"];
         if (special is null) throw new ArgumentNullException($"Could not find the specialties");
         JArray specialties = (JArray)special;
 
+        List<Task> tasks = new List<Task>();
         foreach (JToken specialty in specialties)
         {
             string? task = specialty["type"]?.Value<string>();
@@ -98,14 +99,15 @@ public class JsonUserConverter : JsonConverter
                 "Maintenance Task" => MakeMaintenanceTask(specialty),
                 _ => throw new InvalidDataException($"User type {task} is not valid.")
             };
-            employee.Specialties.Add(currentTask);
+            tasks.Add(currentTask);
         }
+        employee.Specialties = tasks;
         return employee;
     }
 
     private MaintenanceTask MakeMaintenanceTask(JToken jT)
     {
-        int? type = jT["maintainType"]?.Value<int>();
+        int? type = jT["@maintainType"]?.Value<int>();
         if (type is null) throw new ArgumentNullException($"Could not create the maintain type");
         return new MaintenanceTask((MaintainType)(type));
     }

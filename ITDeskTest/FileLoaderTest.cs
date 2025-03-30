@@ -21,26 +21,31 @@ public class FileLoaderTest
         IDataManager loader = new FileLoader();
         List<Resource> resources = loader.LoadResources();
         string desired =
-            "Id = TKR01\nName = The very first toolkit\nime Slots being used =  \nPhillipsHeadScrewDriver\nZipTies\nHammer\nPowerDrill";
+            "Id = TKR01\nName = The very first toolkit\nTime Slots being used = \nPhillipsHeadScrewDriver\nZipTies\nHammer\nPowerDrill\n";
         string result = resources[0].ToString();
         Assert.AreEqual(desired, result);
     }
 
+    /// <summary>
+    /// THIS MAY FAIL SINCE IT GETS THE CURRENT DURATION AND DISTANCE
+    /// </summary>
     [TestMethod]
     public void TestLoadEvents()
     {
         IDataManager loader = new FileLoader();
         List<Event> events = loader.LoadEvents();
-        string desired = @"------ Completed Event ------
-                         Id: E001
-                         Date: 2025-04-01T10:00:00-2025-04-01T13:00:00
-                         Client: UC001
-                         Employee: UE001
-                         Address: 3905 Edouard Montpetit Blvd, Montreal, QC H3T 1L1
-                         Task Type: Setup Task
-                         Payment Type: Hourly
-                         Resources: CAR01
-                         Description: Need help with my minecraft servers";
+        string desired = "------ Completed Event ------\n" +
+                         "\tId: E001\n" +
+                         "\tDate: 01/04/2025 10:00:00-01/04/2025 13:00:00\n" +
+                         "\tClient: UC001\n" +
+                         "\tEmployee: UE001\n" +
+                         "\tAddress: 3905 Edouard Montpetit Blvd, Montreal, QC H3T 1L1\n" +
+                         "\tTask Type: Setup Task\n" +
+                         "\tPayment Type: Hourly\n" +
+                         "\tResources: CAR01\n" +
+                         "\tDescription: Need help with my minecraft servers\n" +
+                         "\tDuration: 14 mins\n" +
+                         "\tDistance: 4919m";
         string result = events[0].ToString();
         Assert.AreEqual(desired, result);
     }

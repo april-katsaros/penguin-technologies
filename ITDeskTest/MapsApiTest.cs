@@ -9,13 +9,13 @@ public class MapsApiTest
     public void TestGetRouteResults()
     {
         MapsApi api = new MapsApi();
-        string origin = "1455 Blvd. De Maisonneuve Ouest, Montreal, Quebec H3G 1M8";
+        string destination = "3905 Edouard Montpetit Blvd, Montreal, QC H3T 1L1";
         MapsApi.RouteResult desired = new MapsApi.RouteResult()
         {
-            Distance = 2053,
-            Duration = "8 mins"
+            Distance = 4919,
+            Duration = "14 mins"
         };
-        MapsApi.RouteResult result = api.GetRouteResults(origin).Result;
+        MapsApi.RouteResult result = api.GetRouteResults(destination).Result;
         Assert.IsTrue(desired.ToString().Equals(result.ToString()));
     }
 }

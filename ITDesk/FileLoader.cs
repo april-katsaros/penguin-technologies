@@ -10,8 +10,10 @@ public class FileLoader : IDataManager
 {
     static readonly string PARENT_FILENAME = Directory.GetParent(Environment.CurrentDirectory).Parent.Parent.Parent.FullName;
     static readonly string UsersLocation = $"{PARENT_FILENAME}/assets/data/users.json";
-    static readonly string EventLocation = $"{PARENT_FILENAME}/assets/data/event.json";
+    static readonly string EventLocation = $"{PARENT_FILENAME}/assets/data/events.json";
     static readonly string ResourcesLocation = $"{PARENT_FILENAME}/assets/data/resources.json";
+    
+    public FileLoader(){}
 
     public List<User> LoadUsers()
     {

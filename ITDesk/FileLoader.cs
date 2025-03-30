@@ -59,7 +59,7 @@ public class FileLoader : IDataManager
     /// <param name="users">The list of users</param>
     public void ExportUsers(List<User> users)
     {
-        string json = JsonConvert.SerializeObject(users, new JsonUserConverter());
+        string json = JsonConvert.SerializeObject(users, Formatting.Indented, new JsonUserConverter());
         File.WriteAllText(UsersLocation, json);
     }
 
@@ -70,7 +70,7 @@ public class FileLoader : IDataManager
     /// <param name="resources">The list of resources</param>
     public void ExportResources(List<Resource> resources)
     {
-        string json = JsonConvert.SerializeObject(resources, new JsonResourceConverter());
+        string json = JsonConvert.SerializeObject(resources, Formatting.Indented, new JsonResourceConverter());
         File.WriteAllText(ResourcesLocation, json);
     }
 
@@ -81,7 +81,7 @@ public class FileLoader : IDataManager
     /// <param name="events">The list of events</param>
     public void ExportEvents(List<Event> events)
     {
-        string json = JsonConvert.SerializeObject(events, new JsonEventConverter());
+        string json = JsonConvert.SerializeObject(events, Formatting.Indented, new JsonEventConverter());
         File.WriteAllText(EventLocation, json);
     }
 

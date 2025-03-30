@@ -22,7 +22,6 @@ public abstract class User {
         }
     }
     
-    [JsonProperty]
     private byte[] _hash;
     private string _firstName;
     public string FirstName {
@@ -56,8 +55,8 @@ public abstract class User {
         }
     }
     
-    [JsonProperty]
     private readonly DateTime _dateOfBirth;
+    public DateTime DateOfBirth => _dateOfBirth;
     private int _age;
     // Use dateOfBirth to calculate age in expression body
     public int Age {

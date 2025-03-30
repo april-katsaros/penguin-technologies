@@ -1,9 +1,18 @@
 using ITDesk;
 namespace ITDeskTest;
 
+/// <summary>
+/// Author: Khymari Sandy (Import), Tin Tran (Export)
+/// Class used to test the functionality of the FileLoader class
+/// </summary>
 [TestClass]
 public class FileLoaderTest
 {
+    static readonly string PARENT_FILENAME = Directory.GetParent(Environment.CurrentDirectory).Parent.Parent.Parent.FullName;
+
+    /// <summary>
+    /// Tests the load users method to ensure that the users are loaded correctly from the json file
+    /// </summary>
     [TestMethod]
     public void TestLoadUsers()
     {
@@ -15,6 +24,9 @@ public class FileLoaderTest
         Assert.AreEqual(desired, result);
     }
 
+    /// <summary>
+    /// Tests the load resources method to ensure that the resources are loaded correctly from the json file
+    /// </summary>
     [TestMethod]
     public void TestLoadResources()
     {
@@ -26,6 +38,9 @@ public class FileLoaderTest
         Assert.AreEqual(desired, result);
     }
 
+    /// <summary>
+    /// Tests the load events method to ensure that the events are loaded correctly from the json file
+    /// </summary>
     [TestMethod]
     public void TestLoadEvents()
     {
@@ -44,4 +59,118 @@ public class FileLoaderTest
         string result = events[0].ToString();
         Assert.AreEqual(desired, result);
     }
+
+    /// <summary>
+    /// Tests the export users method to ensure that the users are exported correctly to the json file
+    /// </summary>
+    [TestMethod]
+    public void TestExportUsers() {
+        IDataManager loader = new FileLoader();
+        List<User> users = new List<User>();
+        addTestUsers(users);
+        loader.ExportUsers(users);
+        var lines = File.ReadAllLines($"{PARENT_FILENAME}\\assets\\data\\users.json");
+        CollectionAssert.AreEqual(getExpectedLines(), lines, lines[3]);
+    }
+
+    /// <summary>
+    /// Adds test users to the list of users for testing purposes
+    /// </summary>
+    /// <param name="users">The list that will be populated with test values</param>
+    private void addTestUsers(List<User> users) {
+        Client client1 = new Client("UC001", "CoolGuy1", "Thomas", "Andy", "he/him", new DateTime(2003, 2, 1), "Someone who frequently needs IT help, wants to set up a server for minecraft");
+        users.Add(client1);
+        users.Add(new Client("UC002", "RadGal42", "Margaret", "Jones", "she/her", new DateTime(2004, 10, 5), "Wazzzz poppin!!!!"));
+        users.Add(new Admin("UA001", "SeriousDude01", "John", "Pork", "they/them", new DateTime(1995, 6, 22), "The big boss of bosses"));
+        users.Add(new Employee("UE001", "BigBrainGrad", "Tin", "Ran", "he/him", new DateTime(2006, 2, 18), "Genius since birth", 
+        new List<ITDesk.Task>(){new InstallationTask(), new MaintenanceTask(MaintainType.DeepClean), new MaintenanceTask(MaintainType.ApplyThermalPaste), new SetupTask()},
+        new List<WorkTime>(){new WorkTime(new DateTime(2025, 4, 1, 8, 0, 0), new DateTime(2025, 4, 1, 17, 0, 0)), new WorkTime(new DateTime(2025, 4, 5, 8, 30, 0), new DateTime(2025, 4, 5, 17, 30, 0))},
+        new List<Review>(){new Review(client1, "This dude got all my minecraft servers working perfectly!", 5)}));
+    }
+
+    /// <summary>
+    /// Returns the expected lines of the json file after exporting the users
+    /// </summary>
+    /// <returns>String array with each expected line as a separate entry</returns>
+    private string[] getExpectedLines() {
+        return new string[] 
+        {
+            "[",
+            "  {",
+            "    \"usertype\": \"Client\",",
+            "    \"_id\": \"UC001\",",
+            "    \"Username\": \"CoolGuy1\",",
+            "    \"FirstName\": \"Thomas\",",
+            "    \"LastName\": \"Andy\",",
+            "    \"Pronouns\": \"he/him\",",
+            "    \"_dateOfBirth\": \"2003-02-01T00:00:00\",",
+            "    \"Description\": \"Someone who frequently needs IT help, wants to set up a server for minecraft\"",
+            "  },",
+            "  {",
+            "    \"usertype\": \"Client\",",
+            "    \"_id\": \"UC002\",",
+            "    \"Username\": \"RadGal42\",",
+            "    \"FirstName\": \"Margaret\",",
+            "    \"LastName\": \"Jones\",",
+            "    \"Pronouns\": \"she/her\",",
+            "    \"_dateOfBirth\": \"2004-10-05T00:00:00\",",
+            "    \"Description\": \"Wazzzz poppin!!!!\"",
+            "  },",
+            "  {",
+            "    \"usertype\": \"Admin\",",
+            "    \"_id\": \"UA001\",",
+            "    \"Username\": \"SeriousDude01\",",
+            "    \"FirstName\": \"John\",",
+            "    \"LastName\": \"Pork\",",
+            "    \"Pronouns\": \"they/them\",",
+            "    \"_dateOfBirth\": \"1995-06-22T00:00:00\",",
+            "    \"Description\": \"The big boss of bosses\"",
+            "  },",
+            "  {",
+            "    \"usertype\": \"Employee\",",
+            "    \"_id\": \"UE001\",",
+            "    \"Username\": \"BigBrainGrad\",",
+            "    \"FirstName\": \"Tin\",",
+            "    \"LastName\": \"Ran\",",
+            "    \"Pronouns\": \"he/him\",",
+            "    \"_dateOfBirth\": \"2006-02-18T00:00:00\",",
+            "    \"Description\": \"Genius since birth\",",
+            "    \"@specialties\": [",
+            "      {",
+            "        \"type\": \"Installation Task\"",
+            "      },",
+            "      {",
+            "        \"type\": \"Maintenance Task\",",
+            "        \"@maintainType\": 1",
+            "      },",
+            "      {",
+            "        \"type\": \"Maintenance Task\",",
+            "        \"@maintainType\": 0",
+            "      },",
+            "      {",
+            "        \"type\": \"Setup Task\"",
+            "      }",
+            "    ],",
+            "    \"_workingHours\": [",
+            "      {",
+            "        \"StartTime\": \"2025-04-01T08:00:00\",",
+            "        \"EndTime\": \"2025-04-01T17:00:00\"",
+            "      },",
+            "      {",
+            "        \"StartTime\": \"2025-04-05T08:30:00\",",
+            "        \"EndTime\": \"2025-04-05T17:30:00\"",
+            "      }",
+            "    ],",
+            "    \"_reviews\": [",
+            "      {",
+            "        \"Reviewer\": \"UC001\",",
+            "        \"Text\": \"This dude got all my minecraft servers working perfectly!\",",
+            "        \"StarRating\": 5.0",
+            "      }",
+            "    ]",
+            "  }",
+            "]"
+        };
+    }
+
 }

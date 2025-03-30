@@ -112,10 +112,9 @@ public class Event
     }
 
     public Event(string id, string client, Task task, string description, string location, string status,
-        string employee, WorkTime date, MapsApi.RouteResult routeResult)
+        string employee, WorkTime date)
     {
-        if (client.GetType() != typeof(Client)) throw new ArgumentException("The User must be a client");
-        if (employee.GetType() != typeof(Employee)) throw new ArgumentException("The Employee must be a employee");
+        //Add way to check if the client string is actually that
         _id = id;
         _client = client;
         Task = task;
@@ -125,7 +124,6 @@ public class Event
         Employee = employee;
         Date = date;
         _isLocal = true;
-        _routeResult = routeResult;
     }
 
     /// <summary>
@@ -158,16 +156,19 @@ public class Event
         
     }
 
-    public Event(string id, string client, Task task, string description, string location, string status,
-        MapsApi.RouteResult routeResult)
+    public Event(string id, string client, Task task, string description, string location, string status, 
+        string employee, WorkTime time, List<string> resources, MapsApi.RouteResult routeResult)
     {
-        if (client.GetType() != typeof(Client)) throw new ArgumentException("The User must be a client");
+        //Add way to check if the client string and employee are actually that
         _id = id;
         _client = client;
         Task = task;
         _description = description;
         _location = location;
         Status = SetStatus(status);
+        Employee = employee;
+        Date = time;
+        Resources = resources;
         _isLocal = false;
         _routeResult = routeResult;
     }
@@ -221,7 +222,7 @@ public class Event
         {
             cost += CostRemote(rm);
         }
-        return cost + (cost * 0.15);
+        return Math.Round(cost + (cost * 0.15), 2);
     }
 
     private double CostRemote(ResourceManager rm)
@@ -243,8 +244,9 @@ public class Event
                 double gasToFill = car.GasConsumption * totalDistance; //Litres the drive will take from the car
                 if (gasToFill > fullTank)
                     throw new Exception("Car does not have enough gas");
-                double? gasCost = CarResource.GetGasCost();
-                cost = gasToFill * gasCost.GetValueOrDefault(1.2);
+                double? gasCost = CarResource.GetGasCost() / 100; //from cents to dollars
+                double driveFee = 5; //Because we love to take from others
+                cost = gasToFill * gasCost.GetValueOrDefault(1.5) + driveFee;
             }
         }
         return cost;

@@ -49,9 +49,15 @@ public class EventTest
         };
         ResourceManager rm = new ResourceManager(new List<Resource>
         {
-            new CarResource("TestCar", "Car A", workTimes, 80, 2.5)
+            new CarResource("TestCar", "Car A", workTimes, 80, 0.086)
         });
-        Event @event = new Event("TestId", "Client", task, "description", "Completed", "Employee", workTimes[0], new List<string>(){"TestCar"});
-        Assert.AreEqual(@event.TotalCost(rm), 600);
+        
+        MapsApi.RouteResult rR = new MapsApi.RouteResult
+        {
+            Distance = 4919,
+            Duration = "14 mins"
+        };
+        Event @event = new Event("TestId", "Client", task, "description", "Location","Completed", "Employee", workTimes[0], new List<string>(){"TestCar"}, rR);
+        Assert.AreEqual(@event.TotalCost(rm), 208.31);
     }
 }

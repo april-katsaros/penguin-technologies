@@ -44,14 +44,12 @@ public class JsonUserConverter : JsonConverter
 
     /// <summary>
     /// Author: Tin Tran
-    /// Must be implemented to write serialized data to a json file
-    /// Adds the usertype property as the first line
+    /// Exports the user data in the proper JSON format
     /// </summary>
     /// <param name="writer">Generates JSON data</param>
     /// <param name="value">Object that will be serialized</param>
     /// <param name="serializer">Controls how the object will be serialized</param>
-    public override void WriteJson(JsonWriter writer, object? value, JsonSerializer serializer)
-    {
+    public override void WriteJson(JsonWriter writer, object? value, JsonSerializer serializer) {
         // https://zetbit.tech/categories/asp-dot-net-core/26/mastering-json-in-c-sharp-with-newtonsoft-json
         User user = (User)value;
         JObject jo = new JObject {

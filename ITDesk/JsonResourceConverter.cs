@@ -4,13 +4,14 @@ using Newtonsoft.Json.Linq;
 namespace ITDesk;
 
 /// <summary>
-/// Author: Khymari Sandy
+/// Author: Khymari Sandy (import) and Tin Tran (export)
 /// This class is used to handle creating objects for the various types of resources we have
 /// https://www.newtonsoft.com/json/help/html/CustomJsonConverter.htm 
 /// </summary>
 public class JsonResourceConverter : JsonConverter
 {
     /// <summary>
+    /// Author: Khymari Sandy
     /// Essentially dictates that this can only convert objects that are of the Resource type
     /// </summary>
     /// <param name="objectType">The type of object that the converter is trying to deserialize</param>
@@ -18,6 +19,7 @@ public class JsonResourceConverter : JsonConverter
     public override bool CanConvert(Type objectType) => objectType == typeof(Resource);
 
     /// <summary>
+    /// Author: Khymari Sandy
     /// This is used to read the data from a json and return a resource object from the data within
     /// </summary>
     /// <param name="reader">Used to access serialized data of JSON</param>
@@ -41,17 +43,113 @@ public class JsonResourceConverter : JsonConverter
     }
 
     /// <summary>
-    /// Must be implemented to write serialized data to a json file
+    /// Author: Tin Tran
+    /// Exports the resource data in the proper JSON format
     /// </summary>
     /// <param name="writer">Generates JSON data</param>
     /// <param name="value">Object that will be serialized</param>
     /// <param name="serializer">Controls how the object will be serialized</param>
-    public override void WriteJson(JsonWriter writer, object? value, JsonSerializer serializer)
-    {
-        throw new NotImplementedException();
+    public override void WriteJson(JsonWriter writer, object? value, JsonSerializer serializer) {
+        // https://zetbit.tech/categories/asp-dot-net-core/26/mastering-json-in-c-sharp-with-newtonsoft-json
+        Resource resource = (Resource)value;
+        string typeName = resource.GetType().Name;
+        JObject jo = new JObject {
+            {"resourcetype", resource.GetType().Name },
+            {"Id", resource.Id },
+            {"Name", resource.Name },
+        };
+        AddExtraFields(typeName, resource, jo);
+        jo.WriteTo(writer);
     }
 
     /// <summary>
+    /// Author: Tin Tran
+    /// Adds the extra fields that are required in each resource class
+    /// </summary>
+    /// <param name="typeName">Uses the type name to check which extra fields needs to be added</param>
+    /// <param name="resource">The resource that the data will be added from</param>
+    /// <param name="jo">The JObject that the extra fields will be added to</param>
+    private void AddExtraFields(string typeName, Resource resource, JObject jo) {
+        switch (typeName) {
+            case "ToolKitResource":
+                AddTools(resource, jo);
+                break;
+            case "CleaningResource":
+                AddProducts(resource, jo);
+                break;
+            case "CarResource":
+                AddWorkTimes(resource, jo);
+                break;
+        };
+    }
+
+    /// <summary>
+    /// Author: Tin Tran
+    /// Adds the tools of a toolkit resource to the JSON object
+    /// </summary>
+    /// <param name="resource">The resource where the fields we be taken from</param>
+    /// <param name="jo">The JObject that the extra tools will be added to</param>
+    private void AddTools(Resource resource, JObject jo) {
+        List<string> toolStrings = new List<string>();
+        foreach(Tool tool in ((ToolKitResource)resource).Tools) toolStrings.Add(tool.ToString());
+        jo.Add("_tools", JToken.FromObject(toolStrings));
+    }
+
+    /// <summary>
+    /// Author: Tin Tran
+    /// Adds the products of a cleaning resource to the JSON object
+    /// </summary>
+    /// <param name="resource">The resource where the fields we be taken from</param>
+    /// <param name="jo">The JObject that the extra products will be added to</param>
+    private void AddProducts(Resource resource, JObject jo) {
+        List<Dictionary<string, int>> products = new List<Dictionary<string, int>>();
+        foreach(ProductInfo product in ((CleaningResource)resource).Products) {
+            Dictionary<string, int> productDict = new Dictionary<string, int>();
+            productDict.Add("@product", GetProductIndex(product));
+            productDict.Add("@remainingAmount", product.RemainingAmount);
+            products.Add(productDict);
+        }
+        jo.Add("@products", JToken.FromObject(products));
+    }
+
+    /// <summary>
+    /// Author: Tin Tran
+    /// Converts the product to an index that is used in the JSON file
+    /// </summary>
+    /// <param name="productInfo">The productInfo object that holds the product</param>
+    /// <returns>The index of the product in the enum class</returns>
+    private int GetProductIndex(ProductInfo productInfo) {
+        Product product = productInfo.Product;
+        return product switch {
+            Product.CompressedAir => 0,
+            Product. ThermalPaste => 1,
+            Product.MicroFiberCloth => 2,
+            Product.IsopropylAlcohol => 3,
+            _ => -1
+        };
+    }
+
+    /// <summary>
+    /// Author: Tin Tran
+    /// Adds the worktimes of the car resource to the JSON object
+    /// </summary>
+    /// <param name="resource">The resource where the fields we be taken from</param>
+    /// <param name="jo">The JObject that the work times will be added to</param>
+    private void AddWorkTimes(Resource resource, JObject jo) {
+        CarResource carResource = (CarResource)resource;
+        jo.Add("AvailableGas", carResource.AvailableGas);
+        List<Dictionary<string, string>> workTimes = new List<Dictionary<string, string>>();
+        foreach(WorkTime workTime in carResource.WorkTimes) {
+            Dictionary<string, string> workTimeDict = new Dictionary<string, string>();
+            workTimeDict.Add("StartTime", workTime.StartTime.ToString());
+            workTimeDict.Add("EndTime", workTime.EndTime.ToString());
+            workTimes.Add(workTimeDict);
+        }
+        jo.Add("@workTimes", JToken.FromObject(workTimes));
+    }
+
+    /// <summary>
+    /// Author: Khymari Sandy
     /// Used to make sure that the late binding of a tool kit is correct
     /// </summary>
     /// <param name="jObject">The current JSON object</param>
@@ -66,6 +164,7 @@ public class JsonResourceConverter : JsonConverter
     }
 
     /// <summary>
+    /// Author: Khymari Sandy
     /// Used to make sure that the late binding of a cleaning kit is correct
     /// </summary>
     /// <param name="jObject">The current JSON object</param>
@@ -89,6 +188,7 @@ public class JsonResourceConverter : JsonConverter
     }
 
     /// <summary>
+    /// Author: Khymari Sandy
     /// Used to make sure that the late binding of a car is correct
     /// </summary>
     /// <param name="jObject">The current JSON object</param>

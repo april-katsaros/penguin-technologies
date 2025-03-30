@@ -106,11 +106,12 @@ public class JsonUserConverter : JsonConverter
     /// <summary>
     /// Author: Tin Tran
     /// Gets the task name based on the task type
+    /// Internal as it will be used in the event converter
     /// </summary>
     /// <param name="taskType">The raw task name</param>
     /// <returns>The cleaned task name</returns>
     /// <exception cref="InvalidDataException">Thrown if the raw task name is not a valid task</exception>
-    private string GetTaskName(string taskType) {
+    internal static string GetTaskName(string taskType) {
         return taskType switch {
             "InstallationTask" => "Installation Task",
             "SetupTask" => "Setup Task",

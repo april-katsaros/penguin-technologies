@@ -106,7 +106,7 @@ public class JsonEventConverter : JsonConverter
     /// <returns>Dictionary holding the start and end times</returns>
     private Dictionary<string, DateTime> GetDate(Event @event) {
         return new Dictionary<string, DateTime> {
-            {"SstartTime", @event.Date.StartTime},
+            {"StartTime", @event.Date.StartTime},
             {"EndTime", @event.Date.EndTime}
         };
     }

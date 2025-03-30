@@ -8,15 +8,15 @@ namespace ITDeskTest;
 [TestClass]
 public class FileLoaderTest
 {
-    static readonly string PARENT_FILENAME = Directory.GetParent(Environment.CurrentDirectory).Parent.Parent.Parent.FullName;
 
     /// <summary>
+    /// Author: Khymari Sandy
     /// Tests the load users method to ensure that the users are loaded correctly from the json file
     /// </summary>
     [TestMethod]
     public void TestLoadUsers()
     {
-        IDataManager loader = new FileLoader();
+        IDataManager loader = new TestFileLoader();
         List<User> users = loader.LoadUsers();
         string desired = 
             "CoolGuy1, Thomas Andy (he/him) - Someone who frequently needs IT help, wants to set up a server for minecraft";
@@ -25,12 +25,13 @@ public class FileLoaderTest
     }
 
     /// <summary>
+    /// Author: Khymari Sandy
     /// Tests the load resources method to ensure that the resources are loaded correctly from the json file
     /// </summary>
     [TestMethod]
     public void TestLoadResources()
     {
-        IDataManager loader = new FileLoader();
+        IDataManager loader = new TestFileLoader();
         List<Resource> resources = loader.LoadResources();
         string desired =
             "Id = TKR01\nName = The very first toolkit\nTime Slots being used = \nPhillipsHeadScrewDriver\nZipTies\nHammer\nPowerDrill\n";
@@ -39,17 +40,18 @@ public class FileLoaderTest
     }
 
     /// <summary>
+    /// Author: Khymari Sandy
     /// Tests the load events method to ensure that the events are loaded correctly from the json file
     /// THIS MAY FAIL SINCE IT GETS THE CURRENT DURATION AND DISTANCE
     /// </summary>
     [TestMethod]
     public void TestLoadEvents()
     {
-        IDataManager loader = new FileLoader();
+        IDataManager loader = new TestFileLoader();
         List<Event> events = loader.LoadEvents();
         string desired = "------ Completed Event ------\n" +
                          "\tId: E001\n" +
-                         "\tDate: 01/04/2025 10:00:00-01/04/2025 13:00:00\n" +
+                         "\tDate: 4/1/2025 10:00:00 AM-4/1/2025 1:00:00 PM\n" +
                          "\tClient: UC001\n" +
                          "\tEmployee: UE001\n" +
                          "\tAddress: 3905 Edouard Montpetit Blvd, Montreal, QC H3T 1L1\n" +
@@ -64,19 +66,21 @@ public class FileLoaderTest
     }
 
     /// <summary>
+    /// Author: Tin Tran
     /// Tests the export users method to ensure that the users are exported correctly to the json file
     /// </summary>
     [TestMethod]
     public void TestExportUsers() {
-        IDataManager loader = new FileLoader();
+        IDataManager loader = new TestFileLoader();
         List<User> users = new List<User>();
         addTestUsers(users);
         loader.ExportUsers(users);
-        var lines = File.ReadAllLines($"{PARENT_FILENAME}\\assets\\data\\users.json");
+        var lines = File.ReadAllLines(TestFileLoader.UsersLocation);
         CollectionAssert.AreEqual(GetExpectedUserLines(), lines, "Users were not exported correctly");
     }
 
     /// <summary>
+    /// Author: Tin Tran
     /// Adds test users to the list of users for testing purposes
     /// </summary>
     /// <param name="users">The list that will be populated with test values</param>
@@ -92,6 +96,7 @@ public class FileLoaderTest
     }
 
     /// <summary>
+    /// Author: Tin Tran
     /// Returns the expected lines of the json file after exporting the users
     /// </summary>
     /// <returns>String array with each expected line as a separate entry</returns>
@@ -177,19 +182,21 @@ public class FileLoaderTest
     }
 
     /// <summary>
-    /// Tests the export resources method to ensure that the events are exported correctly to the json file
+    /// Author: Tin Tran
+    /// Tests the export resources method to ensure that the resources are exported correctly to the json file
     /// </summary>
     [TestMethod]
     public void TestExportResources() {
-        IDataManager loader = new FileLoader();
+        IDataManager loader = new TestFileLoader();
         List<Resource> resources = new List<Resource>();
         addTestResources(resources);
         loader.ExportResources(resources);
-        var lines = File.ReadAllLines($"{PARENT_FILENAME}\\assets\\data\\resources.json");
+        var lines = File.ReadAllLines(TestFileLoader.ResourcesLocation);
         CollectionAssert.AreEqual(GetExpectedResourceLines(), lines, "Resources were not exported correctly");
     }
 
     /// <summary>
+    /// Author: Tin Tran
     /// Adds test resources to the list of resources for testing purposes
     /// </summary>
     /// <param name="resources">The list that will hold the test resources</param>
@@ -203,6 +210,7 @@ public class FileLoaderTest
     }
 
     /// <summary>
+    /// Author: Tin Tran
     /// Returns the expected lines of the json file after exporting the resources
     /// </summary>
     /// <returns>Expected lines of the json file</returns>
@@ -248,6 +256,69 @@ public class FileLoaderTest
             "        \"EndTime\": \"2025-04-01T13:00:00\"",
             "      }",
             "    ]",
+            "  }",
+            "]"
+        };
+    }
+
+    /// <summary>
+    /// Author: Tin Tran
+    /// Tests the export events method to ensure that the events are exported correctly to the json file
+    /// </summary>
+    [TestMethod]
+    public void TestExportEvents() {
+        IDataManager loader = new TestFileLoader();
+        List<Event> events = new List<Event>();
+        AddTestEvents(events);
+        loader.ExportEvents(events);
+        var lines = File.ReadAllLines(TestFileLoader.EventLocation);
+        CollectionAssert.AreEqual(GetExpectedEventLines(), lines, "Events were not exported correctly");
+    }
+
+    /// <summary>
+    /// Author: Tin Tran
+    /// Adds test events to the list of events for testing purposes
+    /// </summary>
+    /// <param name="events">The list that will be populated with test values</param>
+    private void AddTestEvents(List<Event> events) {
+        MapsApi.RouteResult routeResult = new MapsApi.RouteResult{
+            Duration = "14 mins",
+            Distance = 4919
+        };
+        Event testEvent = new Event("E001", "UC001", new SetupTask(), "Need help with my minecraft servers", "3905 Edouard Montpetit Blvd, Montreal, QC H3T 1L1",
+        "Completed", "UE001", new WorkTime(new DateTime(2025, 4, 1, 10, 0, 0), new DateTime(2025, 4, 1, 13, 0, 0)), new List<string>(){"CAR01"}, routeResult);
+        events.Add(testEvent);
+    }
+
+    /// <summary>
+    /// Author: Tin Tran
+    /// Returns the expected lines of the json file after exporting the events
+    /// </summary>
+    /// <returns>Expected lines of the json file</returns>
+    private string[] GetExpectedEventLines() {
+        return new string[]
+        {
+            "[",
+            "  {",
+            "    \"_id\": \"E001\",",
+            "    \"_isLocal\": false,",
+            "    \"@task\": \"Setup Task\",",
+            "    \"Employee\": \"UE001\",",
+            "    \"_client\": \"UC001\",",
+            "    \"_description\": \"Need help with my minecraft servers\",",
+            "    \"Resources\": [",
+            "      \"CAR01\"",
+            "    ],",
+            "    \"_location\": \"3905 Edouard Montpetit Blvd, Montreal, QC H3T 1L1\",",
+            "    \"_routeResult\": {",
+            "      \"Duration\": \"14 mins\",",
+            "      \"Distance\": 4919",
+            "    },",
+            "    \"@date\": {",
+            "      \"StartTime\": \"2025-04-01T10:00:00\",",
+            "      \"EndTime\": \"2025-04-01T13:00:00\"",
+            "    },",
+            "    \"Status\": 2",
             "  }",
             "]"
         };

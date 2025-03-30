@@ -44,7 +44,7 @@ public class Event
     /// <exception cref="ArgumentException">In case the type of client is not Client, this exception will be thrown</exception>
     public Event(string id, string client, Task task, string description, string status)
     {
-        if (client.GetType() != typeof(Client)) throw new ArgumentException("The User must be a client");
+        //Add way to check if the client string and employee are actually that
         _id = id;
         _client = client;
         Task = task;
@@ -67,10 +67,9 @@ public class Event
     /// <param name="employee">The employee associated with this event</param>
     /// <param name="date">The Worktime for the event to take place</param>
     /// <exception cref="ArgumentException">In case the type of client is not Client or employee is not Employee type, this exception will be thrown</exception>
-    public Event(string id, string client, Task task, string description, string status, string employee, WorkTime date)
+    public Event(string id, string client, Task task, string description, string status, string employee, WorkTime date, List<string> resources)
     {
-        if (client.GetType() != typeof(Client)) throw new ArgumentException("The User must be a client");
-        if (employee.GetType() != typeof(Employee)) throw new ArgumentException("The Employee must be a employee");
+        //Add way to check if the client string and employee are actually that
         _id = id;
         _client = client;
         Task = task;
@@ -79,6 +78,7 @@ public class Event
         Status = SetStatus(status);
         Employee = employee;
         Date = date;
+        Resources = resources;
         _isLocal = true;
     }
 
@@ -95,10 +95,9 @@ public class Event
     /// <param name="employee">The employee associated with this event</param>
     /// <param name="date">The Worktime for the event to take place</param>
     /// <exception cref="ArgumentException">In case the type of client is not Client or employee is not Employee type, this exception will be thrown</exception>
-    public Event(string id, string client, Task task, string description, string location, string status, string employee, WorkTime date)
+    public Event(string id, string client, Task task, string description, string location, string status, string employee, WorkTime date, List<string> resources)
     {
-        if (client.GetType() != typeof(Client)) throw new ArgumentException("The User must be a client");
-        if (employee.GetType() != typeof(Employee)) throw new ArgumentException("The Employee must be a employee");
+        //Add way to check if the client string and employee are actually that
         _id = id;
         _client = client;
         Task = task;
@@ -107,15 +106,15 @@ public class Event
         Status = SetStatus(status);
         Employee = employee;
         Date = date;
-        _isLocal = true;
+        Resources = resources;
+        _isLocal = false;
         _routeResult = GetRoute().GetAwaiter().GetResult();
     }
 
     public Event(string id, string client, Task task, string description, string location, string status,
-        string employee, WorkTime date, MapsApi.RouteResult routeResult)
+        string employee, WorkTime date)
     {
-        if (client.GetType() != typeof(Client)) throw new ArgumentException("The User must be a client");
-        if (employee.GetType() != typeof(Employee)) throw new ArgumentException("The Employee must be a employee");
+        //Add way to check if the client string is actually that
         _id = id;
         _client = client;
         Task = task;
@@ -125,7 +124,6 @@ public class Event
         Employee = employee;
         Date = date;
         _isLocal = true;
-        _routeResult = routeResult;
     }
 
     /// <summary>
@@ -141,7 +139,7 @@ public class Event
     /// <exception cref="ArgumentException">In case the type of client is not Client, this exception will be thrown</exception>
     public Event(string id, string client, Task task, string description, string location, string status)
     {
-        if (client.GetType() != typeof(Client)) throw new ArgumentException("The User must be a client");
+        //Add way to check if the client string and employee are actually that
         _id = id;
         _client = client;
         Task = task;
@@ -158,16 +156,19 @@ public class Event
         
     }
 
-    public Event(string id, string client, Task task, string description, string location, string status,
-        MapsApi.RouteResult routeResult)
+    public Event(string id, string client, Task task, string description, string location, string status, 
+        string employee, WorkTime time, List<string> resources, MapsApi.RouteResult routeResult)
     {
-        if (client.GetType() != typeof(Client)) throw new ArgumentException("The User must be a client");
+        //Add way to check if the client string and employee are actually that
         _id = id;
         _client = client;
         Task = task;
         _description = description;
         _location = location;
         Status = SetStatus(status);
+        Employee = employee;
+        Date = time;
+        Resources = resources;
         _isLocal = false;
         _routeResult = routeResult;
     }
@@ -214,15 +215,41 @@ public class Event
     /// This includes taxes as well as gas cost if the event will not be held at headquarters
     /// </summary>
     /// <returns>A double representing the cost</returns>
-    public double TotalCost()
+    public double TotalCost(ResourceManager rm)
     {
         double cost = Task.CalculateCost();
         if (!IsLocal)
         {
-            // Use google maps api to get distance then Tins api to get gas price and calculate the cost in gas
-            // add it to cost
+            cost += CostRemote(rm);
         }
-        return cost + (cost * 0.15);
+        return Math.Round(cost + (cost * 0.15), 2);
+    }
+
+    private double CostRemote(ResourceManager rm)
+    {
+        if (_location is null)
+            throw new NullReferenceException("No location for not local event");
+        if (_routeResult is null)
+            _routeResult = GetRoute().GetAwaiter().GetResult();
+        double cost = 0;
+        //Add way to check resource list and if a car is not present then just break;
+        foreach (var resource in Resources)
+        {
+            var res = rm.GetResource(resource);
+            if (res is not null && res.GetType() == typeof(CarResource))
+            {
+                CarResource car = (CarResource)res;
+                double totalDistance = (_routeResult.Distance * 2) / 1000; //The total distance we have to go in km
+                double fullTank = car.AvailableGas; //The gas before we use it
+                double gasToFill = car.GasConsumption * totalDistance; //Litres the drive will take from the car
+                if (gasToFill > fullTank)
+                    throw new Exception("Car does not have enough gas");
+                double? gasCost = CarResource.GetGasCost() / 100; //from cents to dollars
+                double driveFee = 5; //Because we love to take from others
+                cost = gasToFill * gasCost.GetValueOrDefault(1.5) + driveFee;
+            }
+        }
+        return cost;
     }
 
     /// <summary>

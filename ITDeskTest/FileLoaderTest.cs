@@ -73,7 +73,7 @@ public class FileLoaderTest
         addTestUsers(users);
         loader.ExportUsers(users);
         var lines = File.ReadAllLines($"{PARENT_FILENAME}\\assets\\data\\users.json");
-        CollectionAssert.AreEqual(getExpectedLines(), lines, lines[3]);
+        CollectionAssert.AreEqual(GetExpectedUserLines(), lines, "Users were not exported correctly");
     }
 
     /// <summary>
@@ -95,7 +95,7 @@ public class FileLoaderTest
     /// Returns the expected lines of the json file after exporting the users
     /// </summary>
     /// <returns>String array with each expected line as a separate entry</returns>
-    private string[] getExpectedLines() {
+    private string[] GetExpectedUserLines() {
         return new string[] 
         {
             "[",
@@ -169,6 +169,73 @@ public class FileLoaderTest
             "        \"Reviewer\": \"UC001\",",
             "        \"Text\": \"This dude got all my minecraft servers working perfectly!\",",
             "        \"StarRating\": 5.0",
+            "      }",
+            "    ]",
+            "  }",
+            "]"
+        };
+    }
+
+
+    [TestMethod]
+    public void TestExportResources() {
+        IDataManager loader = new FileLoader();
+        List<Resource> resources = new List<Resource>();
+        addTestResources(resources);
+        loader.ExportResources(resources);
+        var lines = File.ReadAllLines($"{PARENT_FILENAME}\\assets\\data\\resources.json");
+        CollectionAssert.AreEqual(GetExpectedResourceLines(), lines, "Resources were not exported correctly");
+    }
+
+    private void addTestResources(List<Resource> resources) {
+        resources.Add(new ToolKitResource("TKR01", "The very first toolkit", new List<Tool>() { Tool.PhillipsHeadScrewDriver, Tool.ZipTies, Tool.Hammer, Tool.PowerDrill }));
+        resources.Add(new CleaningResource("CLR01", "Gotta stay squeaky clean", new List<ProductInfo>(){
+            new ProductInfo(Product.CompressedAir, 10),
+            new ProductInfo(Product.IsopropylAlcohol, 80)
+        }));
+        resources.Add(new CarResource("CAR01", "Mazda 9999", new List<WorkTime>(){new WorkTime(new DateTime(2025, 4, 1, 10, 0, 0), new DateTime(2025, 4, 1, 13, 0, 0))}, 72.8, 5));
+    }
+
+    private string[] GetExpectedResourceLines() {
+        return new string[]
+        {
+            "[",
+            "  {",
+            "    \"resourcetype\": \"ToolKitResource\",",
+            "    \"Id\": \"TKR01\",",
+            "    \"Name\": \"The very first toolkit\",",
+            "    \"_tools\": [",
+            "      \"PhillipsHeadScrewDriver\",",
+            "      \"ZipTies\",",
+            "      \"Hammer\",",
+            "      \"PowerDrill\"",
+            "    ]",
+            "  },",
+            "  {",
+            "    \"resourcetype\": \"CleaningResource\",",
+            "    \"Id\": \"CLR01\",",
+            "    \"Name\": \"Gotta stay squeaky clean\",",
+            "    \"@products\": [",
+            "      {",
+            "        \"@product\": 0,",
+            "        \"@remainingAmount\": 10",
+            "      },",
+            "      {",
+            "        \"@product\": 3,",
+            "        \"@remainingAmount\": 80",
+            "      }",
+            "    ]",
+            "  },",
+            "  {",
+            "    \"resourcetype\": \"CarResource\",",
+            "    \"Id\": \"CAR01\",",
+            "    \"Name\": \"Mazda 9999\",",
+            "    \"AvailableGas\": 72.8,",
+            "    \"GasConsumption\": 5.0,",
+            "    \"@workTimes\": [",
+            "      {",
+            "        \"StartTime\": \"2025-04-01T10:00:00\",",
+            "        \"EndTime\": \"2025-04-01T13:00:00\"",
             "      }",
             "    ]",
             "  }",

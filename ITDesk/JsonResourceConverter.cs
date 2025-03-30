@@ -16,7 +16,8 @@ public class JsonResourceConverter : JsonConverter
     /// </summary>
     /// <param name="objectType">The type of object that the converter is trying to deserialize</param>
     /// <returns>true if the objectType is a Resource, false otherwise</returns>
-    public override bool CanConvert(Type objectType) => objectType == typeof(Resource);
+    // https://stackoverflow.com/questions/8699053/how-to-check-if-a-class-inherits-another-class-without-instantiating-it
+    public override bool CanConvert(Type objectType) => typeof(Resource).IsAssignableFrom(objectType);
 
     /// <summary>
     /// Author: Khymari Sandy
@@ -54,11 +55,12 @@ public class JsonResourceConverter : JsonConverter
         Resource resource = (Resource)value;
         string typeName = resource.GetType().Name;
         JObject jo = new JObject {
-            {"resourcetype", resource.GetType().Name },
+            {"resourcetype", typeName },
             {"Id", resource.Id },
             {"Name", resource.Name },
         };
         AddExtraFields(typeName, resource, jo);
+        if(resource.WorkTimes.Count != 0) AddWorkTimes(resource, jo);
         jo.WriteTo(writer);
     }
 
@@ -78,7 +80,7 @@ public class JsonResourceConverter : JsonConverter
                 AddProducts(resource, jo);
                 break;
             case "CarResource":
-                AddWorkTimes(resource, jo);
+                AddGasFields(resource, jo);
                 break;
         };
     }
@@ -131,21 +133,31 @@ public class JsonResourceConverter : JsonConverter
 
     /// <summary>
     /// Author: Tin Tran
-    /// Adds the worktimes of the car resource to the JSON object
+    /// Adds the worktimes of a resource to the JSON object
     /// </summary>
     /// <param name="resource">The resource where the fields we be taken from</param>
     /// <param name="jo">The JObject that the work times will be added to</param>
     private void AddWorkTimes(Resource resource, JObject jo) {
-        CarResource carResource = (CarResource)resource;
-        jo.Add("AvailableGas", carResource.AvailableGas);
         List<Dictionary<string, string>> workTimes = new List<Dictionary<string, string>>();
-        foreach(WorkTime workTime in carResource.WorkTimes) {
+        foreach(WorkTime workTime in resource.WorkTimes) {
             Dictionary<string, string> workTimeDict = new Dictionary<string, string>();
-            workTimeDict.Add("StartTime", workTime.StartTime.ToString());
-            workTimeDict.Add("EndTime", workTime.EndTime.ToString());
+            workTimeDict.Add("StartTime", workTime.StartTime.ToString("yyyy-MM-ddTHH:mm:ss"));
+            workTimeDict.Add("EndTime", workTime.EndTime.ToString("yyyy-MM-ddTHH:mm:ss"));
             workTimes.Add(workTimeDict);
         }
         jo.Add("@workTimes", JToken.FromObject(workTimes));
+    }
+
+    /// <summary>
+    /// Author: Tin Tran
+    /// Adds the available gas of the car resource to the JSON object
+    /// </summary>
+    /// <param name="resource">The resource where the fields we be taken from</param>
+    /// <param name="jo">The JObject that the work times will be added to</param>
+    private void AddGasFields(Resource resource, JObject jo) {
+        CarResource carResource = (CarResource)resource;
+        jo.Add("AvailableGas", carResource.AvailableGas);
+        jo.Add("GasConsumption", carResource.GasConsumption);
     }
 
     /// <summary>

@@ -17,4 +17,10 @@ public class Admin : User {
     public Admin(string id, string username, string firstName, string lastName, string pronouns, DateTime dateOfBirth, string description) : base(id, username, firstName, lastName, pronouns, dateOfBirth, description) {
 
     }
+
+    /// <summary>
+    /// Empty constructor that should only be used for jsonConversion
+    /// </summary>
+    public Admin(){}
+
 }

@@ -162,14 +162,16 @@ public class JsonUserConverter : JsonConverter
         if (type is null) throw new ArgumentNullException($"Found no usertype in json");
         if (type.Equals("Client"))
         {
-            Client? client = jObject.ToObject<Client>(serializer);
+            Client? @client = new Client();
+            serializer.Populate(jObject.CreateReader(), @client);
             if (client is null) throw new ArgumentNullException($"Could not create the client");
             return client;
         }
 
         if (type.Equals("Admin"))
         {
-            Admin? admin = jObject.ToObject<Admin>(serializer);
+            Admin? @admin = new Admin();
+            serializer.Populate(jObject.CreateReader(), @admin);
             if (admin is null) throw new ArgumentNullException($"Could not create the admin");
             return admin;
         }
@@ -187,7 +189,8 @@ public class JsonUserConverter : JsonConverter
     /// <exception cref="InvalidDataException">In the event that the specialty type is wrong this error is thrown</exception>
     private User IsEmployee(JObject jObject, JsonSerializer serializer)
     {
-        Employee? employee = jObject.ToObject<Employee>(serializer);
+        Employee? @employee = new Employee();
+        serializer.Populate(jObject.CreateReader(), employee);
         if (employee is null) throw new ArgumentNullException($"Could not create the employee");
         JToken? special = jObject["@specialties"];
         if (special is null) throw new ArgumentNullException($"Could not find the specialties");

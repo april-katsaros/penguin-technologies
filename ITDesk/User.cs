@@ -97,6 +97,11 @@ public abstract class User {
         Description = description;
     }
 
+    /// <summary>
+    /// Empty constructor that should only be used for jsonConversion
+    /// </summary>
+    public User(){}
+
     public override string ToString() {
         return $"{Username}, {Name} ({Pronouns}) - {Description}";
     }

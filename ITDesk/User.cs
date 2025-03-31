@@ -67,12 +67,6 @@ public abstract class User {
             _age = age.Year - 1;
             return _age;
         }
-        set {
-            if (value < 1 || value > 125) {
-                throw new ArgumentOutOfRangeException("Age must be between 1 and 125 years old!");
-            }
-            _age = value;
-        }
     }
     private string _description;
     public string Description {

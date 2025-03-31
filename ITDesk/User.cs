@@ -58,14 +58,14 @@ public abstract class User {
     private readonly DateTime _dateOfBirth;
     public DateTime DateOfBirth => _dateOfBirth;
     private int _age;
-    // Use dateOfBirth to calculate age in expression body
     public int Age {
-        get => _age;
-        set {
-            if (value < 1 || value > 125) {
-                throw new ArgumentOutOfRangeException("Age must be between 1 and 125 years old!");
-            }
-            _age = value;
+        get {
+            // Reference: https://learn.microsoft.com/en-us/answers/questions/1661051/how-to-calculate-years-from-two-different-date-in
+            DateTime currentDate = DateTime.Now;
+            TimeSpan timeSpan = currentDate - _dateOfBirth;
+            DateTime age = DateTime.MinValue + timeSpan;
+            _age = age.Year - 1;
+            return _age;
         }
     }
     private string _description;

@@ -60,11 +60,11 @@ public abstract class User {
     private int _age;
     public int Age {
         get {
-            DateTime today = DateTime.Today;
-            _age = today.Year - _dateOfBirth.Year;
-            if (new DateTime(0, DateTime.Today.Month, DateTime.Today.Day) < new DateTime(0, _dateOfBirth.Month, _dateOfBirth.Day)) {
-                _age--;
-            }
+            // Reference: https://learn.microsoft.com/en-us/answers/questions/1661051/how-to-calculate-years-from-two-different-date-in
+            DateTime currentDate = DateTime.Now;
+            TimeSpan timeSpan = currentDate - _dateOfBirth;
+            DateTime age = DateTime.MinValue + timeSpan;
+            _age = age.Year - 1;
             return _age;
         }
         set {

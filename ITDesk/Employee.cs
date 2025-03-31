@@ -11,8 +11,11 @@ public class Employee : User{
     public List<Task> Specialties {get; set;}
     public List<WorkTime> WorkingHours {get; set;}
     // average of reviews to be set through expression body
-    public double StarRating {
+    public double? StarRating {
         get {
+            if (Reviews == null) {
+                return null;
+            }
             int reviewCount = 0;
             double totalStarRating = 0;
             foreach (Review review in Reviews) {

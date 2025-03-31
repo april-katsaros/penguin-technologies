@@ -8,6 +8,9 @@ namespace ITDeskTest;
 [TestClass]
 public class EmployeeTest{
 
+    /// <summary>
+    /// Tests that StarRating returns null when there are no reviews
+    /// </summary>
     [TestMethod]
     public void TestGetStarRating_NoReviews() {
         Employee e = new Employee("id", "username", "fname", "lname", "pronouns", new DateTime(0), "description", null, null, null);
@@ -18,6 +21,9 @@ public class EmployeeTest{
         Assert.AreEqual(expected, actual);
     }
 
+    /// <summary>
+    /// Tests that StarRating returns rating of single review when there is only one
+    /// </summary>
     [TestMethod]
     public void TestGetStarRating_OneReview() {
         Review r1 = new Review(new Client("id", "username", "fname", "lname", "pronouns", new DateTime(0), "description"), null, 5);
@@ -30,6 +36,9 @@ public class EmployeeTest{
         Assert.AreEqual(expected, actual);
     }
 
+    /// <summary>
+    /// Tests that StarRating returns the correct average of its StarRatings
+    /// </summary>
     [TestMethod]
     public void TestGetStarRating_MultipleReviews() {
         Review r1 = new Review(new Client("id", "username", "fname", "lname", "pronouns", new DateTime(0), "description"), null, 5);

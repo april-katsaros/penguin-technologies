@@ -32,4 +32,18 @@ public class UserTest{
 
         Assert.AreEqual(expected, actual);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentOutOfRangeException),
+    "Username must be between 3 and 15 characters!")]
+    public void TestGetUsername_UsernameTooShort() {
+        Client c = new Client("id", "a", "fname", "lname", "pronouns", new DateTime(0), "description");
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentOutOfRangeException),
+    "Username must be between 3 and 15 characters!")]
+    public void TestGetUsername_UsernameTooLong() {
+        Client c = new Client("id", "aaaaaaaaaaaaaaaa", "fname", "lname", "pronouns", new DateTime(0), "description");
+    }
 }

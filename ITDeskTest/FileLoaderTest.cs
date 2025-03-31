@@ -346,7 +346,7 @@ public class FileLoaderTest
     /// <returns>The password that was added to the list</returns>
     private Password AddTestPassword(List<Password> passwords) {
         Authenticator a = new Authenticator();
-        var (hash, salt) = a.hashPassword("password123");
+        (byte[] hash, byte[] salt) = a.HashPassword("password123");
         Password p = new Password("UC001", hash, salt);
         passwords.Add(p);
         return p;

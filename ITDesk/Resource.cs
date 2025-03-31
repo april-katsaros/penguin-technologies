@@ -94,7 +94,10 @@ public abstract class Resource {
     /// </summary>
     /// <returns>String representation of the resource</returns>
     public override string ToString() {
-        return $"Id = {this.Id}\nName = {this.Name}\nTime Slots being used = {GetWorkTimesString()}";
+        string necessaryInfo = $"Id = {this.Id}\nName = {this.Name}";
+        string timeSlotsString = $"\nTime Slots being used = {GetWorkTimesString()}";
+        if(this.WorkTimes.Count == 0) return necessaryInfo;
+        return necessaryInfo + timeSlotsString;
     }
 
     /// <summary>

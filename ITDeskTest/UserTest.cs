@@ -20,6 +20,9 @@ public class UserTest{
         Assert.AreEqual(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the Age expression body
+    /// </summary>
     [TestMethod]
     public void TestCalculateAgeFromDateOfBirth() {
         Client c = new Client("id", "username", "firstName", "lastName", "pronouns", new DateTime(2005, 4, 12), "description");

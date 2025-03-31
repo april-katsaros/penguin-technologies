@@ -15,9 +15,24 @@ public class Password {
     private byte[] _salt;
     public byte[] Salt => _salt;
 
+    /// <summary>
+    /// Constructor for the password class
+    /// </summary>
+    /// <param name="userId">The id of the user associated to the password</param>
+    /// <param name="hash">The generated hash</param>
+    /// <param name="salt">The generated salt</param>
     public Password(string userId, byte[] hash, byte[] salt) {
         this._userId = userId;
         this._hash = hash;
         this._salt = salt;
     }
+
+    /// <summary>
+    /// Returns the string representation of the password object
+    /// </summary>
+    /// <returns>String representation of password</returns>
+    public override string ToString() {
+        return $"UserId: {this.UserId}, Hash: {Convert.ToBase64String(this.Hash)}, Salt: {Convert.ToBase64String(this.Salt)}";
+    }
+
 }

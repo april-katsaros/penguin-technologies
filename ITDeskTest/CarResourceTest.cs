@@ -49,6 +49,14 @@ public class CarResourceTest {
     }
 
     /// <summary>
+    /// Tests the constructor of the resource
+    /// </summary>
+    [TestMethod]
+    public void TestConstructor() {
+        CarResource testResource = new CarResource("1", "TestCarResource", 50.5, 5);
+    }
+
+    /// <summary>
     /// Tests if the CheckAvailability method returns true given a time that is not in the worktimes list 
     /// </summary>
     [TestMethod]

@@ -37,7 +37,8 @@ public class CarResourceTest {
         CarResource copyResource = new CarResource(testResource);
         Assert.AreEqual(testResource.Id, copyResource.Id, "The Id of the copied resource should be the same as the original resource.");
         Assert.AreEqual(testResource.Name, copyResource.Name, "The name of the copied resource should be the same as the original resource.");
-        CollectionAssert.AreEqual(testResource.WorkTimes, copyResource.WorkTimes, "The work times of the copied resource should be the same as the original resource.");
+        // Work times will not be the same as they are deep copied
+        Assert.AreEqual(testResource.WorkTimes.Count, copyResource.WorkTimes.Count, "The amount of work times of the copied resource should be the same as the original resource.");
         Assert.AreEqual(testResource.AvailableGas, copyResource.AvailableGas, "The available gas of the copied resource should be the same as the original resource.");
         Assert.AreEqual(testResource.GasConsumption, copyResource.GasConsumption, "The gas consumption of the copied resource should be the same as the original resource.");
     }
@@ -60,6 +61,14 @@ public class CarResourceTest {
     "The gas consumption of a resource cannot be less than zero")]
     public void TestConstructor_GasConsumptionLessThanZero() {
         CarResource testResource = new CarResource("1", "TestCarResource", 1, -5);
+    }
+
+    /// <summary>
+    /// Tests the constructor of the resource
+    /// </summary>
+    [TestMethod]
+    public void TestConstructor() {
+        CarResource testResource = new CarResource("1", "TestCarResource", 50.5, 5);
     }
 
     /// <summary>

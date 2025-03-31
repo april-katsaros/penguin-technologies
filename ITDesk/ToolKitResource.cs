@@ -52,7 +52,7 @@ public class ToolKitResource : Resource {
     /// </summary>
     /// <returns>String representation of the toolkit resource</returns>
     public override string ToString() {
-        return base.ToString() + "\n" + ToolsToString();
+        return base.ToString() + ToolsToString();
     }
 
     /// <summary>
@@ -61,7 +61,7 @@ public class ToolKitResource : Resource {
     /// <returns>String representation of all the tools in the tools list</returns>
     private string ToolsToString() {
         StringBuilder builder = new();
-        foreach(Tool tool in this._tools) builder.Append($"{tool}\n");
+        foreach(Tool tool in this._tools) builder.Append($"\n{tool}");
         return builder.ToString();
     }
 

@@ -1,7 +1,6 @@
 namespace ITDesk;
 
 using System.Text;
-using Newtonsoft.Json;
 
 /// <summary>
 /// Author: Tin Tran
@@ -88,7 +87,10 @@ public class CleaningResource : Resource {
     /// <returns>String representation of the products list</returns>
     private string GetProductsToString() {
         StringBuilder builder = new();
-        foreach(ProductInfo productInfo in this._products) builder.Append("\n"+productInfo.ToString());
+        for(int i = 0; i < this._products.Count; i++) {
+            ProductInfo productInfo = this._products[i];
+            builder.Append($"\n{i+1}) "+productInfo.ToString());
+        } 
         return builder.ToString();
     }
 

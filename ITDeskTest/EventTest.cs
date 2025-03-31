@@ -17,7 +17,6 @@ public class EventTest
     public void TestCalculateTotalCost_Local()
     {
         SetupTask task = new SetupTask();
-        task.Hours = 3.5;
         List<WorkTime> workTimes = new List<WorkTime>
         {
             new (DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00"))
@@ -31,7 +30,7 @@ public class EventTest
             })
         });
         Event @event = new Event("Test Id", "Client", task, "Test description", "Completed", "Employee", workTimes[0], new List<string>(){"R1"});
-        Assert.AreEqual(@event.TotalCost(rm), 201.25);
+        Assert.AreEqual(@event.TotalCost(rm), 172.5);
     }
 
     /// <summary>
@@ -42,7 +41,6 @@ public class EventTest
     public void TestCalculateTotalCost_Remote()
     {
         SetupTask task = new SetupTask();
-        task.Hours = 3.5;
         List<WorkTime> workTimes = new List<WorkTime>
         {
             new (DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00"))
@@ -58,6 +56,6 @@ public class EventTest
             Duration = "14 mins"
         };
         Event @event = new Event("TestId", "Client", task, "description", "Location","Completed", "Employee", workTimes[0], new List<string>(){"TestCar"}, rR);
-        Assert.AreEqual(@event.TotalCost(rm), 208.31);
+        Assert.AreEqual(@event.TotalCost(rm), 179.56);
     }
 }

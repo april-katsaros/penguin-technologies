@@ -1,5 +1,6 @@
 using System.Globalization;
-
+using System.Runtime.CompilerServices;
+[assembly: InternalsVisibleTo("ITDesk.Tests")]
 namespace ITDesk;
 
 /// <summary>
@@ -34,7 +35,7 @@ public class EventManager {
     /// </summary>
     public void AddEvent(User client, Event newevent)
     {
-        if (client.GetType() == typeof(Client)) throw new Exception("You must be a client to add an event");
+        if (client.GetType() != typeof(Client)) throw new Exception("You must be a client to add an event");
         if (HasOutstandingEvents(client)) throw new Exception("You cannot add an event when the client has outstanding events");
         if (!client.Id.Equals(newevent.Client)) throw new Exception("You are not the same client as the event");
         _events.Add(newevent);
@@ -111,13 +112,14 @@ public class EventManager {
     /// </summary>
     public void ChangeEventAsignee(User employee, string event_id)
     {
-        if (employee.GetType() != typeof(Employee)) throw new Exception("User must be an employee to edit the assignee of an event");
+        if (employee.GetType() == typeof(Client)) throw new Exception("User must be an employee to edit the assignee of an event");
         foreach (Event @event in _events)
         {
-            if (@event.Id == event_id)
+            if (@event.Id.Equals(event_id))
             {
                 if(@event.Employee != null) throw new Exception("An employee is already assigned to this event");
                 @event.Employee = employee.Id;
+                return;
             }
         }
         throw new Exception("Can not find event with id: " + event_id);
@@ -128,9 +130,9 @@ public class EventManager {
     /// <param name="employee">The currently logged in employee</param>
     /// <param name="event_id">The id of the event you wish to change the employee of</param>
     /// </summary>
-    public void RemoveCurrentEmployee(User employee, string event_id)
+    public void RemoveCurrentEmployeeFromEvent(User employee, string event_id)
     {
-        if (employee.GetType() != typeof(Employee)) throw new Exception("User must be an employee to delete the assignee of an event");
+        if (employee.GetType() == typeof(Client)) throw new Exception("User must be an employee to delete the assignee of an event");
         foreach (Event @event in _events)
         {
             if ((@event.Employee == employee.Id) && (@event.Id == event_id))
@@ -139,7 +141,7 @@ public class EventManager {
                 return;
             }
         }
-        throw new Exception("Event with id " + event_id + " was not found");
+        throw new Exception("Event with id " + event_id + " was not found or you are not the designated employee.");
     }
 
     /// <summary>
@@ -149,7 +151,7 @@ public class EventManager {
     /// </summary>
     public List<Event> ViewResourceEvents(User employee, Resource resource)
     {
-        if (employee.GetType() != typeof(Employee)) throw new Exception("To view all events using a specific resource you must be an employee.");
+        if (employee.GetType() == typeof(Client)) throw new Exception("To view all events using a specific resource you must be an employee.");
         List<Event> events = new List<Event>();
         foreach (Event @event in _events)
         {
@@ -167,22 +169,38 @@ public class EventManager {
 
     /// <summary>
     /// Will display all events that are on a specific date
-    /// <param name="employee">The currently logged in user</param>
+    /// <param name="employeeAdmin">The currently logged in user</param>
     /// <param name="date"> The date dd/MM/yyyy</param>
     /// <returns>
     /// A list of events filtered to match the date
     /// </returns>
     /// </summary>
-    public List<Event> ViewEventsOnADay(User employee, string date)
+    public List<Event> ViewEventsOnADay(User employeeAdmin, WorkTime date)
     {
-        if (employee.GetType() != typeof(Employee)) throw new Exception("To view all events at a specific time you must be an employee.");
+        if (employeeAdmin.GetType() == typeof(Client)) throw new Exception("To view all events at a specific time you must be an employee or admin.");
         List<Event> events = new List<Event>();
         foreach (Event @event in _events)
         {
-            if (@event.Date.StartTime.ToString("dd/MM/yyyy") == date)
+            if (@event.Date is null) continue;
+            if (@event.Date.StartTime >= date.StartTime && @event.Date.EndTime <= date.EndTime)
                 events.Add(@event);
         }
         return events;
+    }
+
+    /// <summary>
+    /// Retrieves
+    /// </summary>
+    /// <param name="employeeAdmin"></param>
+    /// <param name="event_id"></param>
+    /// <returns></returns>
+    /// <exception cref="Exception"></exception>
+    public Event GetSpecificEvent(User employeeAdmin, string event_id)
+    {
+        if (employeeAdmin.GetType() == typeof(Client)) throw new Exception("To view a specific event you must be an admin or employee.");
+        Event? e = _events.Find(e => e.Id == event_id);
+        if (e != null) return e;
+        throw new Exception("No event with id " + event_id + " was found");
     }
 
     /// <summary>
@@ -194,7 +212,7 @@ public class EventManager {
     {
         foreach (Event @event in _events)
         {
-            if (@event.Client == client.Id && !IsEventToDoOrCompleted(@event)) return true;
+            if (@event.Client == client.Id && IsEventToDoOrInProgress(@event)) return true;
         }
         return false;
     }
@@ -204,16 +222,16 @@ public class EventManager {
     /// </summary>
     /// <param name="event">The event we wish to check</param>
     /// <returns>True if the status is to do or completed false otherwise</returns>
-    private bool IsEventToDoOrCompleted(Event @event)
+    private bool IsEventToDoOrInProgress(Event @event)
     {
-        if (@event.Status == Status.Completed || @event.Status == Status.ToDo) return true;
+        if (@event.Status == Status.InProgress || @event.Status == Status.ToDo) return true;
         return false;
     }
 
     /// <summary>
     /// Will set all events to be overdue if more than 24hrs have passed since the due end time
     /// </summary>
-    private void UpdateEventStatuses()
+    internal void UpdateEventStatuses()
     {
         foreach (Event @event in _events)
         {
@@ -233,8 +251,48 @@ public class EventManager {
     {
         foreach (WorkTime wt in employee.WorkingHours)
         {
-            if (date.StartTime >= wt.StartTime && date.EndTime <= wt.EndTime) return true;
+            if (date.StartTime >= wt.StartTime && date.EndTime <= wt.EndTime && !HasEventsAtSameTime(employee, date)) return true;
+        } 
+        return false;
+    }
+
+    /// <summary>
+    /// Checks if an employee has events they are already assigned to that conflict with a worktime
+    /// </summary>
+    /// <param name="employee">The employee in question</param>
+    /// <param name="date">The date to compare with</param>
+    /// <returns>True if there exists events at the same time, false otherwise</returns>
+    private bool HasEventsAtSameTime(Employee employee, WorkTime date)
+    {
+        foreach (Event @event in _events)
+        {
+            if (@event.Employee == employee.Id)
+            {
+                bool isOverlapping = @event.Date.StartTime < date.EndTime && date.StartTime < @event.Date.EndTime;
+                if (isOverlapping && IsEventToDoOrInProgress(@event))
+                    return true;
+            }
         }
         return false;
+    }
+
+    /// <summary>
+    /// Will mark an event as completed as long as the requirements are met
+    /// </summary>
+    /// <param name="employeeAdmin">The currently loggedin user</param>
+    /// <param name="event_id">The id of the event you wish to edit</param>
+    /// <exception cref="Exception">In case you are not the same employee or the requirements are not met, this exception is thrown</exception>
+    public void MarkEventAsCompleted(User employeeAdmin, string event_id)
+    {
+        if (employeeAdmin.GetType() == typeof(Client)) throw new Exception("User must be an employee to Mark an event");
+        Event? e = _events.Find(e => e.Id == event_id);
+        if (e is null) throw new Exception("No event with id " + event_id + " was found");
+        if ((e.Employee == employeeAdmin.Id && e.Status == Status.InProgress && e.Date.EndTime < DateTime.Now) || employeeAdmin.GetType() == typeof(Admin))
+        {
+            e.Status = Status.Completed;
+            return;
+        }
+
+        throw new Exception("You must be the same employee as the event, an admin to change its status, or the event must be in progress.");
     }
 }

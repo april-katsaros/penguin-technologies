@@ -136,16 +136,15 @@ public class CarResourceTest {
     }
 
     /// <summary>
-    /// Tests if the gas cost returned from the GetGasCost is correct
+    /// Tests if the gas cost returned from the GetGasCost is correct using a mock gas price caller
     /// </summary>
     [TestMethod]
     public void TestGetGasCost() {
-        // Call the method that only performs the API call and returns its results
-        var callApiReturnTask = CarResource.CallApi();
-        double? actual = CarResource.GetGasCost();
-        Dictionary<string, Dictionary<string, string>> dictOfResults = callApiReturnTask.Result;
-        string priceString = dictOfResults["0"]["price"];
-        double expected = Convert.ToDouble(priceString.Substring(0, priceString.Length-1));
+        // Calls the get gas cost with a mock gas caller class
+        CarResource testResource = new CarResource("1", "TestCarResource", 50.0, 5);
+        testResource.GasPriceCaller = new MockGasPriceCaller();
+        double? expected = 145.5;
+        double? actual = testResource.GetGasCost();
         Assert.AreEqual(expected, actual, "The cost of gas should be the same for both the CallApi method and the GetCasCost method.");
     }
 

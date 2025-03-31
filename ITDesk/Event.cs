@@ -53,6 +53,25 @@ public class Event
         Status = SetStatus(status);
         _isLocal = true;
     }
+    
+    /// <summary>
+    /// Creates a new Event with the basic needed info for a local event
+    /// </summary>
+    /// <param name="id">The id of the event</param>
+    /// <param name="client">The client that is currently logged-in</param>
+    /// <param name="task">The task that shall be associated with this event</param>
+    /// <param name="description">The clients description on the issue at hand</param>
+    public Event(string id, string client, Task task, string description)
+    {
+        //Add way to check if the client string and employee are actually that
+        _id = id;
+        _client = client;
+        Task = task;
+        _description = description;
+        _location = "3040 Sherbrooke St W, Montreal, Quebec H3Z 1A4";
+        Status = Status.ToDo;
+        _isLocal = true;
+    }
 
     /// <summary>
     /// Creates a new Event for the currently logged-in user with all their specifications
@@ -139,7 +158,7 @@ public class Event
         Employee = employee;
         Date = date;
         SetTaskLength();
-        _isLocal = true;
+        _isLocal = false;
     }
 
     /// <summary>

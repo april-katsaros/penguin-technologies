@@ -48,6 +48,16 @@ public class UserTest{
     }
 
     [TestMethod]
+    public void TestSetUsername_ExtraSpaces() {
+        Client c = new Client("id", "tanoooki     ", "fname", "lname", "pronouns", new DateTime(0), "description");
+
+        string expected = "tanoooki";
+        string actual = c.Username;
+
+        Assert.AreEqual(expected, actual);
+    }
+
+    [TestMethod]
     [ExpectedException(typeof(ArgumentOutOfRangeException),
     "First name cannot be empty")]
     public void TestSetFirstName_NoFirstName() {

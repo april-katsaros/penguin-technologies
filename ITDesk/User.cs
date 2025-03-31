@@ -18,7 +18,7 @@ public abstract class User {
             if (value.Trim().Length < 3 || value.Trim().Length > 15) {
                 throw new ArgumentOutOfRangeException("Username must be between 3 and 15 characters!");
             }
-            _username = value;
+            _username = value.Trim();
         }
     }
     
@@ -30,7 +30,7 @@ public abstract class User {
             if (value.Trim().Length < 1) {
                 throw new ArgumentOutOfRangeException("First name cannot be empty");
             }
-            _firstName = value;
+            _firstName = value.Trim();
         }
     }
     private string _lastName;
@@ -40,7 +40,7 @@ public abstract class User {
             if (value.Trim().Length < 1) {
                 throw new ArgumentOutOfRangeException("Last name cannot be empty");
             }
-            _lastName = value;
+            _lastName = value.Trim();
         }
     }
     public string Name => _firstName + " " + _lastName;
@@ -51,7 +51,7 @@ public abstract class User {
             if (value.Trim().Length < 1) {
                 throw new ArgumentOutOfRangeException("Pronouns cannot be empty");
             }
-            _pronouns = value;
+            _pronouns = value.Trim();
         }
     }
     
@@ -75,7 +75,7 @@ public abstract class User {
             if (value.Length > 150) {
                 throw new ArgumentOutOfRangeException("Description cannot exceed 150 characters!");
             }
-            _description = value;
+            _description = value.Trim();
         }
     }
     

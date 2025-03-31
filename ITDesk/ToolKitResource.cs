@@ -11,6 +11,7 @@ public class ToolKitResource : Resource {
     
     [JsonProperty]
     private List<Tool> _tools;
+    public List<Tool> Tools => _tools;
 
     /// <summary>
     /// Constructor for a toolkit Resource which takes in a list of tools

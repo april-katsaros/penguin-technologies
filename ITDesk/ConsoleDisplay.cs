@@ -11,11 +11,6 @@ public class ConsoleDisplay {
     public List<string>? Options {
         get => _options;
         set {
-            foreach (string option in value) {
-                if (option.Trim().Length < 1) {
-                    throw new ArgumentOutOfRangeException("Options list cannot contain an empty value.");
-                }
-            }
             _options = value;
         }
     }
@@ -50,7 +45,7 @@ public class ConsoleDisplay {
     /// Displays welcome message to the user
     /// </summary>
     /// <returns></returns>
-    public static string DisplayWelcome() {
+    public string DisplayWelcome() {
         return @"+---------------------------------------+
         |                                        |
         |    Welcome to Penguin Technologies!    |

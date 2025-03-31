@@ -7,7 +7,7 @@ namespace ITDeskTest;
 /// This class holds all necessary tests for the Console Display class
 /// </summary>
 [TestClass]
-public class ConsoleDisplay{
+public class ConsoleDisplayTest{
     /// <summary>
     /// 
     /// </summary>
@@ -29,19 +29,20 @@ public class ConsoleDisplay{
         cd.ClearOptions();
 
         string expected =  "";
-        string actual = cd.Options;
+        string actual = cd.DisplayOptions();
 
         Assert.AreEqual(expected, actual);
     }
 
     [TestMethod]
-    public void DisplayWelcome() {
+    public void TestDisplayWelcome() {
+        ConsoleDisplay cd = new ConsoleDisplay();
         string expected = @"+---------------------------------------+
         |                                        |
         |    Welcome to Penguin Technologies!    |
         |                                        |
         +---------------------------------------+";
-        string actual = DisplayWelcome();
+        string actual = cd.DisplayWelcome();
 
         Assert.AreEqual(expected, actual);
     }

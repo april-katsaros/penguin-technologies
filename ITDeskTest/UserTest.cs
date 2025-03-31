@@ -36,42 +36,42 @@ public class UserTest{
     [TestMethod]
     [ExpectedException(typeof(ArgumentOutOfRangeException),
     "Username must be between 3 and 15 characters!")]
-    public void TestGetUsername_UsernameTooShort() {
+    public void TestSetUsername_UsernameTooShort() {
         Client c = new Client("id", "a", "fname", "lname", "pronouns", new DateTime(0), "description");
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentOutOfRangeException),
     "Username must be between 3 and 15 characters!")]
-    public void TestGetUsername_UsernameTooLong() {
+    public void TestSetUsername_UsernameTooLong() {
         Client c = new Client("id", "aaaaaaaaaaaaaaaa", "fname", "lname", "pronouns", new DateTime(0), "description");
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentOutOfRangeException),
     "First name cannot be empty")]
-    public void TestGetFirstName_NoFirstName() {
+    public void TestSetFirstName_NoFirstName() {
         Client c = new Client("id", "username", "", "lname", "pronouns", new DateTime(0), "description");
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentOutOfRangeException),
     "First name cannot be empty")]
-    public void TestGetFirstName_SpaceFirstName() {
+    public void TestSetFirstName_SpaceFirstName() {
         Client c = new Client("id", "username", "          ", "lname", "pronouns", new DateTime(0), "description");
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentOutOfRangeException),
     "Last name cannot be empty")]
-    public void TestGetLastName_NoLastName() {
+    public void TestSetLastName_NoLastName() {
         Client c = new Client("id", "username", "fname", "", "pronouns", new DateTime(0), "description");
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentOutOfRangeException),
     "Last name cannot be empty")]
-    public void TestGetLastName_SpaceLastName() {
+    public void TestSetLastName_SpaceLastName() {
         Client c = new Client("id", "username", "          ", "lname", "pronouns", new DateTime(0), "description");
     }
 
@@ -83,5 +83,26 @@ public class UserTest{
         string actual = c.Name;
 
         Assert.AreEqual(expected, actual);    
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentOutOfRangeException),
+    "Pronouns cannot be empty")]
+    public void TestSetPronouns_NoPronouns() {
+        Client c = new Client("id", "username", "fname", "lname", "", new DateTime(0), "description"); 
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentOutOfRangeException),
+    "Pronouns cannot be empty")]
+    public void TestSetPronouns_SpacePronouns() {
+        Client c = new Client("id", "username", "fname", "lname", "          ", new DateTime(0), "description"); 
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentOutOfRangeException),
+    "Description cannot exceed 150 characters!")]
+    public void TestSetDescription_DescriptionTooLong() {
+        Client c = new Client("id", "username", "fname", "lname", "pronouns", new DateTime(0), "this is a description that is WAY too long and has no place with penguin technologies so this test better throw an argument out of range exception when i run it"); 
     }
 }

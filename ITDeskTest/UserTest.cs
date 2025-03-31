@@ -46,4 +46,42 @@ public class UserTest{
     public void TestGetUsername_UsernameTooLong() {
         Client c = new Client("id", "aaaaaaaaaaaaaaaa", "fname", "lname", "pronouns", new DateTime(0), "description");
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentOutOfRangeException),
+    "First name cannot be empty")]
+    public void TestGetFirstName_NoFirstName() {
+        Client c = new Client("id", "username", "", "lname", "pronouns", new DateTime(0), "description");
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentOutOfRangeException),
+    "First name cannot be empty")]
+    public void TestGetFirstName_SpaceFirstName() {
+        Client c = new Client("id", "username", "          ", "lname", "pronouns", new DateTime(0), "description");
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentOutOfRangeException),
+    "Last name cannot be empty")]
+    public void TestGetLastName_NoLastName() {
+        Client c = new Client("id", "username", "fname", "", "pronouns", new DateTime(0), "description");
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentOutOfRangeException),
+    "Last name cannot be empty")]
+    public void TestGetLastName_SpaceLastName() {
+        Client c = new Client("id", "username", "          ", "lname", "pronouns", new DateTime(0), "description");
+    }
+
+    [TestMethod]
+    public void TestGetName() {
+        Client c = new Client("id", "username", "April", "Katsaros", "pronouns", new DateTime(0), "description");
+
+        string expected = "April Katsaros";
+        string actual = c.Name;
+
+        Assert.AreEqual(expected, actual);    
+    }
 }

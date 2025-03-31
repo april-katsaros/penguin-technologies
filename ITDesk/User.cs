@@ -68,14 +68,14 @@ public abstract class User {
             return _age;
         }
     }
-    private string _description;
-    public string Description {
+    private string? _description;
+    public string? Description {
         get => _description;
         set {
-            if (value.Length > 150) {
+            if (value?.Length > 150) {
                 throw new ArgumentOutOfRangeException("Description cannot exceed 150 characters!");
             }
-            _description = value.Trim();
+            _description = value?.Trim();
         }
     }
     
@@ -87,7 +87,7 @@ public abstract class User {
     /// <param name="lastName">user's last name</param>
     /// <param name="dateOfBirth">user's date of birth which will be used to calculate their age</param>
     /// <param name="description">short description of the user</param>
-    public User(string id, string username, string firstName, string lastName, string pronouns, DateTime dateOfBirth, string description) {
+    public User(string id, string username, string firstName, string lastName, string pronouns, DateTime dateOfBirth, string? description) {
         _id = id;
         Username = username;
         FirstName = firstName;
@@ -103,6 +103,10 @@ public abstract class User {
     public User(){}
 
     public override string ToString() {
-        return $"{Username}, {Name} ({Pronouns}) - {Description}";
+        string userString = $"{Username}, {Name} ({Pronouns})";
+        if (Description?.Length > 0) {
+            userString += $" - {Description}";
+        }
+        return userString;
     }
 }

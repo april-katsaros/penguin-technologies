@@ -20,6 +20,26 @@ public class UserTest{
         Assert.AreEqual(expected, actual);
     }
 
+    [TestMethod]
+    public void TestToString_DescriptionEmpty() {
+        Client c = new Client("id", "username", "firstName", "lastName", "pronouns", new DateTime(0), "");
+        
+        string expected = "username, firstName lastName (pronouns)";
+        string actual = c.ToString();
+
+        Assert.AreEqual(expected, actual);
+    }
+
+    [TestMethod]
+    public void TestToString_DescriptionNull() {
+        Client c = new Client("id", "username", "firstName", "lastName", "pronouns", new DateTime(0), null);
+        
+        string expected = "username, firstName lastName (pronouns)";
+        string actual = c.ToString();
+
+        Assert.AreEqual(expected, actual);
+    }
+
     /// <summary>
     /// Tests the Age expression body
     /// </summary>

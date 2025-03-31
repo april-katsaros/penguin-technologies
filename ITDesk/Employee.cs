@@ -55,8 +55,7 @@ public class Employee : User{
     /// </summary>
     /// <param name="status">status of the event</param>
     /// <returns>List<Event></returns>
-    public List<Event> GetEvents(Status status) {
-        EventManager eventManager = new EventManager(new FileLoader());
+    public List<Event> GetEvents(EventManager eventManager, Status status) {
         List<Event> events = new List<Event>();
         // @ needed before variable event since it is a keyword
         foreach (Event @event in eventManager.ViewEmployeeEvents(Id)) {

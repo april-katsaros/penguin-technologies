@@ -56,25 +56,13 @@ public class EmployeeTest{
     /// Tests that an empty list is returned when an employee has no pending requests
     /// </summary>
     [TestMethod]
-    public void TestGetPendingRequests_EmptyList() {
+    public void TestGetEvents_ToDo() {
+        
+        Employee e = new Employee("id", "username", "fname", "lname", "pronouns", new DateTime(0), "description", null, null, null);
+        Event e1 = new Event("id", "client", new SetupTask(), "description", "ToDo", "Employee 1", new DateTime(0), );
+        Event e2 = new Event("id", "client", new SetupTask(), "description", "InProgress");
+        List<Event> events = [e1, e2];
 
     }
-
-    /// <summary>
-    /// Tests that the list of requests is properly returned when there are requests in the list
-    /// </summary>
-    [TestMethod]
-    public void TestGetPendingRequests_FullList() {
-
-    }
-
-    /// <summary>
-    /// Tests that expression-bodied property StarRating is properly calculated by using the average of the star ratings in the list of reviews
-    /// </summary>
-    [TestMethod]
-    public void TestCalculateStarRating() {
-
-    }
-
     
 }

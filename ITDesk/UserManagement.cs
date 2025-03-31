@@ -91,4 +91,16 @@ public class UserManagement {
         Users.Remove(user);
     }
 
+    /// <summary>
+    /// Creates a new password object with updated values because a password object itself has read-only fields
+    /// </summary>
+    /// <param name="user">The user changing the password</param>
+    /// <param name="password">The password object associated with the user</param>
+    /// <param name="newPassword">The new password created by the user</param>
+    /// <param name="authenticator">The authenticator used to hash the new password</param>
+    public void UpdatePassword(User user, Password password, string newPassword, Authenticator authenticator) {
+        (byte[] hash, byte[] salt) newPasswordHash = authenticator.HashPassword(newPassword);
+        password = new Password(user.Id, newPasswordHash.hash, newPasswordHash.salt);
+    }
+
 }

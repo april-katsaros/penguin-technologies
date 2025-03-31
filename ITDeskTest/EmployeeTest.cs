@@ -1,3 +1,5 @@
+using ITDesk;
+
 namespace ITDeskTest;
 /// <summary>
 /// Author: April Katsaros
@@ -5,6 +7,42 @@ namespace ITDeskTest;
 /// </summary>
 [TestClass]
 public class EmployeeTest{
+
+    [TestMethod]
+    public void TestGetStarRating_NoReviews() {
+        Employee e = new Employee("id", "username", "fname", "lname", "pronouns", new DateTime(0), "description", null, null, null);
+    
+        double? expected = null;
+        double? actual = e.StarRating;
+
+        Assert.AreEqual(expected, actual);
+    }
+
+    [TestMethod]
+    public void TestGetStarRating_OneReview() {
+        Review r1 = new Review(new Client("id", "username", "fname", "lname", "pronouns", new DateTime(0), "description"), null, 5);
+        List<Review> reviews = [r1];
+        Employee e = new Employee("id", "username", "fname", "lname", "pronouns", new DateTime(0), "description", null, null, reviews);
+    
+        double expected = 5;
+        double? actual = e.StarRating;
+
+        Assert.AreEqual(expected, actual);
+    }
+
+    [TestMethod]
+    public void TestGetStarRating_MultipleReviews() {
+        Review r1 = new Review(new Client("id", "username", "fname", "lname", "pronouns", new DateTime(0), "description"), null, 5);
+        Review r2 = new Review(new Client("id", "username", "fname", "lname", "pronouns", new DateTime(0), "description"), null, 4);
+        List<Review> reviews = [r1, r2];
+        Employee e = new Employee("id", "username", "fname", "lname", "pronouns", new DateTime(0), "description", null, null, reviews);
+    
+        double expected = 4.5;
+        double? actual = e.StarRating;
+
+        Assert.AreEqual(expected, actual);
+    }
+
     /// <summary>
     /// Tests that an empty list is returned when an employee has no pending requests
     /// </summary>

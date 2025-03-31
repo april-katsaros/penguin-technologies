@@ -10,7 +10,7 @@ public enum MaintainType {
 
 /// <summary>
 /// Author: Khymari Sandy
-/// Methods needed for maintain type enum
+/// Methods that can be called upon an individual enum type
 /// </summary>
 public static class MaintainTypeExtensions
 {

@@ -2,9 +2,16 @@ using ITDesk;
 
 namespace ITDeskTest;
 
+/// <summary>
+/// Author: Khymari Sandy
+/// This class is to test the functionality of the 
+/// </summary>
 [TestClass]
 public class MapsApiTest
 {
+    /// <summary>
+    /// Test to make sure the api works as intended
+    /// </summary>
     [TestMethod]
     public void TestGetRouteResults()
     {

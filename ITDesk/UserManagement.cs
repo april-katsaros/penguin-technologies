@@ -85,15 +85,6 @@ public class UserManagement {
     }
 
     /// <summary>
-    /// Updates user's password
-    /// </summary>
-    /// <param name="user">user object</param>
-    /// <param name="password">user's new password</param>
-    public void UpdatePassword(User user, string password) {
-        
-    }
-
-    /// <summary>
     /// This method allows a user to delete their account which requires them to correctly supply their password to ensure it's them
     /// </summary>
     public void DeleteUser(User user) {

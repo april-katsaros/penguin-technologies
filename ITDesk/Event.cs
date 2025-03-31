@@ -19,17 +19,18 @@ public class Event
     [JsonProperty]
     private readonly string _client;
     public string Client => _client;
-    public List<string> Resources { get; set; }
+    public List<string>? Resources { get; set; }
     [JsonProperty]
     private readonly string _description;
     public string Description => _description;
     [JsonProperty]
-    private readonly string _location;
-    public string Location => _location;
-    public WorkTime Date { get; set; }
+    private readonly string? _location;
+    public string? Location => _location;
+    public WorkTime? Date { get; set; }
     public Status Status { get; set; }
-    private readonly MapsApi.RouteResult _routeResult;
-    public MapsApi.RouteResult RouteResult => _routeResult;
+    [JsonProperty]
+    private MapsApi.RouteResult? _routeResult;
+    public MapsApi.RouteResult? RouteResult => _routeResult;
 
     /// <summary>
     /// Creates a new Event for the currently logged-in user with all their specifications
@@ -43,13 +44,32 @@ public class Event
     /// <exception cref="ArgumentException">In case the type of client is not Client, this exception will be thrown</exception>
     public Event(string id, string client, Task task, string description, string status)
     {
-        if (client.GetType() != typeof(Client)) throw new ArgumentException("The User must be a client");
+        //Add way to check if the client string and employee are actually that
         _id = id;
         _client = client;
         Task = task;
         _description = description;
         _location = "3040 Sherbrooke St W, Montreal, Quebec H3Z 1A4";
         Status = SetStatus(status);
+        _isLocal = true;
+    }
+    
+    /// <summary>
+    /// Creates a new Event with the basic needed info for a local event
+    /// </summary>
+    /// <param name="id">The id of the event</param>
+    /// <param name="client">The client that is currently logged-in</param>
+    /// <param name="task">The task that shall be associated with this event</param>
+    /// <param name="description">The clients description on the issue at hand</param>
+    public Event(string id, string client, Task task, string description)
+    {
+        //Add way to check if the client string and employee are actually that
+        _id = id;
+        _client = client;
+        Task = task;
+        _description = description;
+        _location = "3040 Sherbrooke St W, Montreal, Quebec H3Z 1A4";
+        Status = Status.ToDo;
         _isLocal = true;
     }
 
@@ -61,15 +81,14 @@ public class Event
     /// <param name="client">The client that is currently logged-in</param>
     /// <param name="task">The task that shall be associated with this event</param>
     /// <param name="description">The description of the issue at hand</param>
-    /// <param name="location">The location the client requests the task be completed</param>
     /// <param name="status">The status as a string of the event</param>
     /// <param name="employee">The employee associated with this event</param>
     /// <param name="date">The Worktime for the event to take place</param>
+    /// <param name="resources">The list of resources</param>
     /// <exception cref="ArgumentException">In case the type of client is not Client or employee is not Employee type, this exception will be thrown</exception>
-    public Event(string id, string client, Task task, string description, string status, string employee, WorkTime date)
+    public Event(string id, string client, Task task, string description, string status, string employee, WorkTime date, List<string> resources)
     {
-        if (client.GetType() != typeof(Client)) throw new ArgumentException("The User must be a client");
-        if (employee.GetType() != typeof(Employee)) throw new ArgumentException("The Employee must be a employee");
+        //Add way to check if the client string and employee are actually that
         _id = id;
         _client = client;
         Task = task;
@@ -78,6 +97,8 @@ public class Event
         Status = SetStatus(status);
         Employee = employee;
         Date = date;
+        SetTaskLength();
+        Resources = resources;
         _isLocal = true;
     }
 
@@ -93,11 +114,11 @@ public class Event
     /// <param name="status">The status as a string of the event</param>
     /// <param name="employee">The employee associated with this event</param>
     /// <param name="date">The Worktime for the event to take place</param>
+    /// <param name="resources">The list of needed resources</param>
     /// <exception cref="ArgumentException">In case the type of client is not Client or employee is not Employee type, this exception will be thrown</exception>
-    public Event(string id, string client, Task task, string description, string location, string status, string employee, WorkTime date)
+    public Event(string id, string client, Task task, string description, string location, string status, string employee, WorkTime date, List<string> resources)
     {
-        if (client.GetType() != typeof(Client)) throw new ArgumentException("The User must be a client");
-        if (employee.GetType() != typeof(Employee)) throw new ArgumentException("The Employee must be a employee");
+        //Add way to check if the client string and employee are actually that
         _id = id;
         _client = client;
         Task = task;
@@ -106,8 +127,38 @@ public class Event
         Status = SetStatus(status);
         Employee = employee;
         Date = date;
-        _isLocal = true;
-        _routeResult = GetRoute();
+        SetTaskLength();
+        Resources = resources;
+        _isLocal = false;
+        _routeResult = GetRoute().GetAwaiter().GetResult();
+    }
+
+    /// <summary>
+    /// Creates a new Event for the currently logged-in user with all their specification
+    /// Meant for an event that will not take place at headquarters and that has an assigned employee
+    /// With no resources needed
+    /// </summary>
+    /// <param name="id">The id of the event</param>
+    /// <param name="client">The client that is currently logged-in</param>
+    /// <param name="task">The task that shall be associated with this event</param>
+    /// <param name="description">The description of the issue at hand</param>
+    /// <param name="location">The location the client requests the task be completed</param>
+    /// <param name="status">The status as a string of the event</param>
+    /// <param name="employee">The employee associated with this event</param>
+    /// <param name="date">The Worktime for the event to take place</param>
+    public Event(string id, string client, Task task, string description, string location, string status, string employee, WorkTime date)
+    {
+        //Add way to check if the client string is actually that
+        _id = id;
+        _client = client;
+        Task = task;
+        _description = description;
+        _location = location;
+        Status = SetStatus(status);
+        Employee = employee;
+        Date = date;
+        SetTaskLength();
+        _isLocal = false;
     }
 
     /// <summary>
@@ -123,7 +174,7 @@ public class Event
     /// <exception cref="ArgumentException">In case the type of client is not Client, this exception will be thrown</exception>
     public Event(string id, string client, Task task, string description, string location, string status)
     {
-        if (client.GetType() != typeof(Client)) throw new ArgumentException("The User must be a client");
+        //Add way to check if the client string and employee are actually that
         _id = id;
         _client = client;
         Task = task;
@@ -131,7 +182,45 @@ public class Event
         _location = location;
         Status = SetStatus(status);
         _isLocal = false;
-        _routeResult = GetRoute();
+        _routeResult = GetRoute().GetAwaiter().GetResult();
+    }
+
+    [JsonConstructor]
+    public Event()
+    {
+        
+    }
+
+    /// <summary>
+    /// Creates a new Event for the currently logged-in user with all their specification
+    /// Meant for an event that has all specifications and is not local
+    /// </summary>
+    /// <param name="id">The id of the event</param>
+    /// <param name="client">The client that is currently logged-in</param>
+    /// <param name="task">The task that shall be associated with this event</param>
+    /// <param name="description">The description of the issue at hand</param>
+    /// <param name="location">The location the client requests the task be completed</param>
+    /// <param name="status">The status as a string of the event</param>
+    /// <param name="employee">The assigned employee</param>
+    /// <param name="time">The worktime of the event</param>
+    /// <param name="resources">The neeeded resources</param>
+    /// <param name="routeResult">The route of the event</param>
+    public Event(string id, string client, Task task, string description, string location, string status, 
+        string employee, WorkTime time, List<string> resources, MapsApi.RouteResult routeResult)
+    {
+        //Add way to check if the client string and employee are actually that
+        _id = id;
+        _client = client;
+        Task = task;
+        _description = description;
+        _location = location;
+        Status = SetStatus(status);
+        Employee = employee;
+        Date = time;
+        SetTaskLength();
+        Resources = resources;
+        _isLocal = false;
+        _routeResult = routeResult;
     }
 
     /// <summary>
@@ -140,8 +229,10 @@ public class Event
     /// <returns>A neatly formated string dependent on locality</returns>
     public override string ToString()
     {
-        string resources = "None";
-        if (Resources.Count > 0)
+        string resources = "";
+        if (Resources == null)
+            resources = "None";
+        else if (Resources.Count > 0)
         {
             resources = "";
             for (int i = 0; i < Resources.Count() - 1; i++)
@@ -152,20 +243,21 @@ public class Event
             resources += Resources[Resources.Count() - 1];
         }
         
-        string print =$@"------ Event ------
-                      Id: {Id}
-                      Date: {Date.StartTime}-{Date.EndTime}
-                      Client: {Client}
-                      Employee: {Employee}
-                      Address: {Location}
-                      Task Type: {Task.Name}
-                      Payment Type:{Task.PaymentType}
-                      Resources: {resources}
-                      Description: {Description}";
+        string print =$"------ {Status} Event ------\n" + 
+                      $"\tId: {Id}\n" +
+                      $"\tDate: {Date.StartTime}-{Date.EndTime}\n" +
+                      $"\tClient: {Client}\n" +
+                      $"\tEmployee: {Employee}\n" +
+                      $"\tAddress: {Location}\n" +
+                      $"\tTask Type: {Task.Name}\n" +
+                      $"\tPayment Type: {Task.PaymentType}\n" +
+                      $"\tResources: {resources}\n" +
+                      $"\tDescription: {Description}";
         if (_isLocal)
             return print;
-                
-        return print + $"\nDuration: {_routeResult.Duration}\nDistance: {_routeResult.Distance}m";
+        if (_routeResult == null)
+            _routeResult = GetRoute().GetAwaiter().GetResult();
+        return print + $"\n\tDuration: {_routeResult.Duration}\n\tDistance: {_routeResult.Distance}m";
     }
 
     /// <summary>
@@ -173,15 +265,42 @@ public class Event
     /// This includes taxes as well as gas cost if the event will not be held at headquarters
     /// </summary>
     /// <returns>A double representing the cost</returns>
-    public double TotalCost()
+    public double TotalCost(ResourceManager rm)
     {
+        SetTaskLength();
         double cost = Task.CalculateCost();
         if (!IsLocal)
         {
-            // Use google maps api to get distance then Tins api to get gas price and calculate the cost in gas
-            // add it to cost
+            cost += CostRemote(rm);
         }
-        return cost + (cost * 0.15);
+        return Math.Round(cost + (cost * 0.15), 2);
+    }
+
+    private double CostRemote(ResourceManager rm)
+    {
+        if (_location is null)
+            throw new NullReferenceException("No location for not local event");
+        if (_routeResult is null)
+            _routeResult = GetRoute().GetAwaiter().GetResult();
+        double cost = 0;
+        //Add way to check resource list and if a car is not present then just break;
+        foreach (var resource in Resources)
+        {
+            var res = rm.GetResource(resource);
+            if (res is not null && res.GetType() == typeof(CarResource))
+            {
+                CarResource car = (CarResource)res;
+                double totalDistance = (_routeResult.Distance * 2) / 1000; //The total distance we have to go in km
+                double fullTank = car.AvailableGas; //The gas before we use it
+                double gasToFill = car.GasConsumption * totalDistance; //Litres the drive will take from the car
+                if (gasToFill > fullTank)
+                    throw new Exception("Car does not have enough gas");
+                double? gasCost = CarResource.GetGasCost() / 100; //from cents to dollars
+                double driveFee = 5; //Because we love to take from others
+                cost = gasToFill * gasCost.GetValueOrDefault(1.5) + driveFee;
+            }
+        }
+        return cost;
     }
 
     /// <summary>
@@ -205,19 +324,36 @@ public class Event
     /// Gets the RouteResult based on an events location
     /// </summary>
     /// <returns>A RouteResult</returns>
-    /// <exception cref="Exception">In case a route is not found or </exception>
-    private MapsApi.RouteResult GetRoute()
+    /// <exception cref="Exception">In case a route is not found</exception>
+    private async Task<MapsApi.RouteResult> GetRoute()
     {
+        if(_location == null)
+            throw new NullReferenceException("No location provided");
         MapsApi.RouteResult? result;
-        System.Threading.Tasks.Task.Run(async () =>
+        MapsApi api = new MapsApi();
+        string origin = _location;
+        result = await api.GetRouteResults(origin);
+        if (result is null || result.Distance == 0)
+            throw new Exception("Missing route results");
+        return result;
+    }
+
+    /// <summary>
+    /// Sets the length of the task in accordance with the length of the date
+    /// </summary>
+    private void SetTaskLength()
+    {
+        if (Task.GetType() == typeof(SetupTask))
         {
-            MapsApi api = new MapsApi();
-            string origin = _location;
-            result = await api.GetRouteResults(origin);
-            if (result is null || result.Distance == 0)
-                throw new Exception("Missing route results");
-            return result;
-        });
-        throw new Exception("How did we end up here?");
+            SetupTask t = (SetupTask)Task;
+            t.Hours = Date.EndTime.Subtract(Date.StartTime).TotalHours;
+            return;
+        }
+
+        if (Task.GetType() == typeof(MaintenanceTask))
+        {
+            MaintenanceTask t = (MaintenanceTask)Task;
+            t.Hours = Date.EndTime.Subtract(Date.StartTime).TotalHours;
+        }
     }
 }

@@ -1,15 +1,14 @@
 namespace ITDesk;
 
 using System.Text;
-using Newtonsoft.Json;
 
 /// <summary>
 /// Author: Tin Tran
 /// Class that represents a resource that is used for cleaning, which holds specific cleaning products
 /// </summary>
 public class CleaningResource : Resource {
-    [JsonProperty]
     private List<ProductInfo> _products;
+    public List<ProductInfo> Products { get => _products; set => _products = value; }
     
     /// <summary>
     /// Constructor for a Cleaning Resource which takes in a list of products
@@ -21,6 +20,11 @@ public class CleaningResource : Resource {
     public CleaningResource(string id, string name, List<WorkTime> workTime, List<ProductInfo> products) : base(id, name, workTime) {
         this._products = products;
     }
+    
+    /// <summary>
+    /// Empty constructor that should only be used for jsonConversion
+    /// </summary>
+    public CleaningResource(){}
     
     /// <summary>
     /// Constructor for a Cleaning Resource that does not take in a list of work times
@@ -83,7 +87,10 @@ public class CleaningResource : Resource {
     /// <returns>String representation of the products list</returns>
     private string GetProductsToString() {
         StringBuilder builder = new();
-        foreach(ProductInfo productInfo in this._products) builder.Append("\n"+productInfo.ToString());
+        for(int i = 0; i < this._products.Count; i++) {
+            ProductInfo productInfo = this._products[i];
+            builder.Append($"\n{i+1}) "+productInfo.ToString());
+        } 
         return builder.ToString();
     }
 

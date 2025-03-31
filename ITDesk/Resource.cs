@@ -36,6 +36,11 @@ public abstract class Resource {
         this.Name = name;
         this.WorkTimes = workTimes;
     }
+    
+    /// <summary>
+    /// Empty constructor that should only be used for jsonConversion
+    /// </summary>
+    public Resource(){}
 
     /// <summary>
     /// Constructor for the resource class, without taking in a list of work times
@@ -78,7 +83,7 @@ public abstract class Resource {
         // https://learn.microsoft.com/en-us/dotnet/standard/datetime/performing-arithmetic-operations
         foreach(WorkTime workTime in this.WorkTimes) {
             // If the given time conflicts with any work time in the list, then it is not available
-            bool conflicting = givenTime.StartTime.CompareTo(workTime.StartTime) > 0 && givenTime.EndTime.CompareTo(workTime.EndTime) < 0;
+            bool conflicting = workTime.StartTime < givenTime.EndTime && givenTime.StartTime < workTime.EndTime;
             if(conflicting) return false;
         }
         return true;
@@ -89,7 +94,10 @@ public abstract class Resource {
     /// </summary>
     /// <returns>String representation of the resource</returns>
     public override string ToString() {
-        return $"Id = {this.Id}\nName = {this.Name}\nTime Slots being used = {GetWorkTimesString()}";
+        string necessaryInfo = $"Id = {this.Id}\nName = {this.Name}";
+        string timeSlotsString = $"\nTime Slots being used = {GetWorkTimesString()}";
+        if(this.WorkTimes.Count == 0) return necessaryInfo;
+        return necessaryInfo + timeSlotsString;
     }
 
     /// <summary>
@@ -98,6 +106,7 @@ public abstract class Resource {
     /// <returns>String representation of the work times</returns>
     private string GetWorkTimesString() {
         StringBuilder builder = new StringBuilder();
+        if (WorkTimes == null) return "";
         foreach(WorkTime workTime in this.WorkTimes) builder.Append(workTime.ToString());
         return builder.ToString();
     }

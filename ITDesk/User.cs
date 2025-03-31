@@ -22,7 +22,6 @@ public abstract class User {
         }
     }
     
-    [JsonProperty]
     private byte[] _hash;
     private string _firstName;
     public string FirstName {
@@ -56,8 +55,8 @@ public abstract class User {
         }
     }
     
-    [JsonProperty]
     private readonly DateTime _dateOfBirth;
+    public DateTime DateOfBirth => _dateOfBirth;
     private int _age;
     public int Age {
         get {
@@ -103,6 +102,11 @@ public abstract class User {
         _dateOfBirth = dateOfBirth;
         Description = description;
     }
+
+    /// <summary>
+    /// Empty constructor that should only be used for jsonConversion
+    /// </summary>
+    public User(){}
 
     public override string ToString() {
         return $"{Username}, {Name} ({Pronouns}) - {Description}";

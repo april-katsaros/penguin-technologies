@@ -11,6 +11,7 @@ public class ToolKitResource : Resource {
     
     [JsonProperty]
     private List<Tool> _tools;
+    public List<Tool> Tools => _tools;
 
     /// <summary>
     /// Constructor for a toolkit Resource which takes in a list of tools
@@ -22,6 +23,11 @@ public class ToolKitResource : Resource {
     public ToolKitResource(string id, string name, List<WorkTime> workTimes, List<Tool> tools) : base(id, name, workTimes) {
         this._tools = tools;
     }
+    
+    /// <summary>
+    /// Empty constructor that should only be used for jsonConversion
+    /// </summary>
+    public ToolKitResource(){}
 
     /// <summary>
     /// Constructor for a toolkit Resource which does not take in a list of work times
@@ -46,7 +52,7 @@ public class ToolKitResource : Resource {
     /// </summary>
     /// <returns>String representation of the toolkit resource</returns>
     public override string ToString() {
-        return base.ToString() + "\n" + ToolsToString();
+        return base.ToString() + ToolsToString();
     }
 
     /// <summary>
@@ -55,7 +61,7 @@ public class ToolKitResource : Resource {
     /// <returns>String representation of all the tools in the tools list</returns>
     private string ToolsToString() {
         StringBuilder builder = new();
-        foreach(Tool tool in this._tools) builder.Append($"{tool}\n");
+        foreach(Tool tool in this._tools) builder.Append($"\n{tool}");
         return builder.ToString();
     }
 

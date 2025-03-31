@@ -3,20 +3,25 @@
     "resourcetype": "ToolKitResource",
     "Id": "TKR01",
     "Name": "The very first toolkit",
-    "_tools": [0,1,2,3]
+    "_tools": [
+      "PhillipsHeadScrewDriver",
+      "ZipTies",
+      "Hammer",
+      "PowerDrill"
+    ]
   },
   {
     "resourcetype": "CleaningResource",
     "Id": "CLR01",
     "Name": "Gotta stay squeaky clean",
-    "_products": [
+    "@products": [
       {
-        "Product": 0,
-        "RemainingAmount": 10
+        "@product": 0,
+        "@remainingAmount": 10
       },
       {
-        "Product": 3,
-        "RemainingAmount": 80
+        "@product": 3,
+        "@remainingAmount": 80
       }
     ]
   },
@@ -25,7 +30,8 @@
     "Id": "CAR01",
     "Name": "Mazda 9999",
     "AvailableGas": 72.8,
-    "WorkTimes": [
+    "GasConsumption": 5.0,
+    "@workTimes": [
       {
         "StartTime": "2025-04-01T10:00:00",
         "EndTime": "2025-04-01T13:00:00"

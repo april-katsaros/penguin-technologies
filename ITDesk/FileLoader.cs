@@ -12,6 +12,7 @@ public class FileLoader : IDataManager
     static readonly string UsersLocation = $"{PARENT_FILENAME}/assets/data/users.json";
     static readonly string EventLocation = $"{PARENT_FILENAME}/assets/data/events.json";
     static readonly string ResourcesLocation = $"{PARENT_FILENAME}/assets/data/resources.json";
+    static readonly string PasswordsLocation = $"{PARENT_FILENAME}/assets/data/passwords.json";
     
     public FileLoader(){}
 
@@ -53,6 +54,19 @@ public class FileLoader : IDataManager
             return new List<Event>();
         return events;
     }
+    
+    /// <summary>
+    /// Author: Tin Tran
+    /// Loads the passwords from a json file and deserializes them into a list of passwords
+    /// </summary>
+    /// <returns>The list of deserialized passwords</returns>
+    public List<Password> LoadPasswords()
+    {
+        List<Password>? passwords =JsonConvert.DeserializeObject<List<Password>>(File.ReadAllText(PasswordsLocation), new JsonUserConverter());
+        if (passwords is null)
+            return new List<Password>();
+        return passwords;
+    }
 
     /// <summary>
     /// Author: Tin Tran
@@ -85,6 +99,18 @@ public class FileLoader : IDataManager
     {
         string json = JsonConvert.SerializeObject(events, Formatting.Indented, new JsonEventConverter());
         File.WriteAllText(EventLocation, json);
+    }
+
+    
+    /// <summary>
+    /// Author: Tin Tran
+    /// Takes in a list of passwords and serializes them into a json file
+    /// </summary>
+    /// <param name="passwords">The list of passwords</param>
+    public void ExportPasswords(List<Password> passwords)
+    {
+        string json = JsonConvert.SerializeObject(passwords, Formatting.Indented, new JsonEventConverter());
+        File.WriteAllText(PasswordsLocation, json);
     }
 
 }

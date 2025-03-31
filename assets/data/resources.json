@@ -4,11 +4,11 @@
     "Id": "TKR01",
     "Name": "The very first toolkit",
     "_tools": [
-		"PhillipsHeadScrewDriver",
-		"ZipTies",
-		"Hammer",
-		"PowerDrill",
-	]
+      "PhillipsHeadScrewDriver",
+      "ZipTies",
+      "Hammer",
+      "PowerDrill"
+    ]
   },
   {
     "resourcetype": "CleaningResource",
@@ -30,6 +30,7 @@
     "Id": "CAR01",
     "Name": "Mazda 9999",
     "AvailableGas": 72.8,
+    "GasConsumption": 5.0,
     "@workTimes": [
       {
         "StartTime": "2025-04-01T10:00:00",

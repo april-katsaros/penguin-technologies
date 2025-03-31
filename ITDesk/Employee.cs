@@ -41,6 +41,12 @@ public class Employee : User{
         WorkingHours = workingHours;
         Reviews = reviews;
     }
+
+    /// <summary>
+    /// Empty constructor that should only be used for jsonConversion
+    /// </summary>
+    public Employee(){}
+
     /// <summary>
     /// This method returns a list of events that are assigned to an employee with the given status
     /// </summary>

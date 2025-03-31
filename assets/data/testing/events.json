@@ -1,0 +1,23 @@
+[
+  {
+    "_id": "E001",
+    "_isLocal": false,
+    "@task": "Setup Task",
+    "Employee": "UE001",
+    "_client": "UC001",
+    "_description": "Need help with my minecraft servers",
+    "Resources": [
+      "CAR01"
+    ],
+    "_location": "3905 Edouard Montpetit Blvd, Montreal, QC H3T 1L1",
+    "_routeResult": {
+      "Duration": "14 mins",
+      "Distance": 4919
+    },
+    "@date": {
+      "StartTime": "2025-04-01T10:00:00",
+      "EndTime": "2025-04-01T13:00:00"
+    },
+    "Status": 2
+  }
+]

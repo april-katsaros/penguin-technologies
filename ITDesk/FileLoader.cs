@@ -8,13 +8,18 @@ namespace ITDesk;
 /// </summary>
 public class FileLoader : IDataManager
 {
-    static readonly string PARENT_FILENAME = Directory.GetParent(Environment.CurrentDirectory).Parent.Parent.Parent.FullName;
+    public static readonly string PARENT_FILENAME = Directory.GetParent(Environment.CurrentDirectory).Parent.Parent.Parent.FullName;
     static readonly string UsersLocation = $"{PARENT_FILENAME}/assets/data/users.json";
     static readonly string EventLocation = $"{PARENT_FILENAME}/assets/data/events.json";
     static readonly string ResourcesLocation = $"{PARENT_FILENAME}/assets/data/resources.json";
     
     public FileLoader(){}
 
+    /// <summary>
+    /// Author: Khymari Sandy
+    /// Loads the users from a json file and deserializes them into a list of users
+    /// </summary>
+    /// <returns>The list of deserialized users</returns>
     public List<User> LoadUsers()
     {
         List<User>? users =JsonConvert.DeserializeObject<List<User>>(File.ReadAllText(UsersLocation), new JsonUserConverter());
@@ -23,6 +28,11 @@ public class FileLoader : IDataManager
         return users;
     }
 
+    /// <summary>
+    /// Author: Khymari Sandy
+    /// Loads the resources from a json file and deserializes them into a list of resources
+    /// </summary>
+    /// <returns>The list of deserialized resources</returns>
     public List<Resource> LoadResources()
     {
         List<Resource>? resources = JsonConvert.DeserializeObject<List<Resource>>(File.ReadAllText(ResourcesLocation), new JsonResourceConverter());
@@ -31,6 +41,11 @@ public class FileLoader : IDataManager
         return resources;
     }
 
+    /// <summary>
+    /// Author: Khymari Sandy
+    /// Loads the events from a json file and deserializes them into a list of events
+    /// </summary>
+    /// <returns>The list of deserialized events</returns>
     public List<Event> LoadEvents()
     {
         List<Event>? events = JsonConvert.DeserializeObject<List<Event>>(File.ReadAllText(EventLocation), new JsonEventConverter());
@@ -39,5 +54,37 @@ public class FileLoader : IDataManager
         return events;
     }
 
-    
+    /// <summary>
+    /// Author: Tin Tran
+    /// Takes in a list of users and serializes them into a json file
+    /// </summary>
+    /// <param name="users">The list of users</param>
+    public void ExportUsers(List<User> users)
+    {
+        string json = JsonConvert.SerializeObject(users, Formatting.Indented, new JsonUserConverter());
+        File.WriteAllText(UsersLocation, json);
+    }
+
+    /// <summary>
+    /// Author: Tin Tran
+    /// Takes in a list of resources and serializes them into a json file
+    /// </summary>
+    /// <param name="resources">The list of resources</param>
+    public void ExportResources(List<Resource> resources)
+    {
+        string json = JsonConvert.SerializeObject(resources, Formatting.Indented, new JsonResourceConverter());
+        File.WriteAllText(ResourcesLocation, json);
+    }
+
+    /// <summary>
+    /// Author: Tin Tran
+    /// Takes in a list of events and serializes them into a json file
+    /// </summary>
+    /// <param name="events">The list of events</param>
+    public void ExportEvents(List<Event> events)
+    {
+        string json = JsonConvert.SerializeObject(events, Formatting.Indented, new JsonEventConverter());
+        File.WriteAllText(EventLocation, json);
+    }
+
 }

@@ -324,4 +324,66 @@ public class FileLoaderTest
         };
     }
 
+    /// <summary>
+    /// Author: Tin Tran
+    /// Tests the export passwords method to ensure that the passwords are exported correctly to the json file
+    /// </summary>
+    [TestMethod]
+    public void TestExportPasswords() {
+        IDataManager loader = new TestFileLoader();
+        List<Password> passwords = new List<Password>();
+        Password p = AddTestPassword(passwords);
+        loader.ExportPasswords(passwords);
+        var lines = File.ReadAllLines(TestFileLoader.PasswordsLocation);
+        CollectionAssert.AreEqual(GetExpectedPasswordsLines(Convert.ToBase64String(p.Hash), Convert.ToBase64String(p.Salt)), lines, "Passwords were not exported correctly");
+    }
+
+    /// <summary>
+    /// Author: Tin Tran
+    /// Adds a test password to the list of passwords for testing purposes
+    /// </summary>
+    /// <param name="passwords">The list that will hold the test password</param>
+    /// <returns>The password that was added to the list</returns>
+    private Password AddTestPassword(List<Password> passwords) {
+        Authenticator a = new Authenticator();
+        (byte[] hash, byte[] salt) = a.HashPassword("password123");
+        Password p = new Password("UC001", hash, salt);
+        passwords.Add(p);
+        return p;
+    }
+
+    /// <summary>
+    /// Author: Tin Tran
+    /// Returns the expected lines of the json file after exporting the passwords
+    /// </summary>
+    /// <param name="hash">The hash that will be generated in string format</param>
+    /// <param name="salt">The salt that will be generated in string format</param>
+    /// <returns>Expected lines of the json file</returns>
+    private string[] GetExpectedPasswordsLines(string hash, string salt) {
+        return new string[]
+        {
+            "[",
+            "  {",
+            "    \"UserId\": \"UC001\",",
+            $"    \"Hash\": \"{hash}\",",
+            $"    \"Salt\": \"{salt}\"",
+            "  }",
+            "]"
+        };
+    }
+
+    /// <summary>
+    /// Author: Tin Tran
+    /// Tests the load passwords method to ensure that the passwords are loaded correctly from the json file
+    /// </summary>
+    [TestMethod]
+    public void TestLoadPasswords() {
+        IDataManager loader = new TestFileLoader();
+        List<Password> passwords = loader.LoadPasswords();
+        string desired = 
+            $"UserId: UC001, Hash: {Convert.ToBase64String(passwords[0].Hash)}, Salt: {Convert.ToBase64String(passwords[0].Salt)}";
+        string result = passwords[0].ToString();
+        Assert.AreEqual(desired, result, "The passwords were not loaded correctly");
+    }
+
 }

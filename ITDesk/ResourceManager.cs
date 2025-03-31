@@ -11,6 +11,7 @@ public class ResourceManager {
     
     [JsonProperty]
     private List<Resource> _resources;
+    public List<Resource> Resources => _resources;
     
     /// <summary>
     /// Takes in a list of resources that to initialize the _resources field
@@ -76,8 +77,8 @@ public class ResourceManager {
     /// Returns a copy of the list of resources for ui purposes
     /// </summary>
     /// <returns>Copy of resources list</returns>
-    public IList<Resource> GetCopyOfResources() {
-        IList<Resource> copyResourcesList = new List<Resource>();
+    public List<Resource> GetCopyOfResources() {
+        List<Resource> copyResourcesList = new List<Resource>();
         foreach(Resource resource in this._resources) {
             copyResourcesList.Add(ParseResource(resource));
         }
@@ -105,7 +106,10 @@ public class ResourceManager {
     /// <returns>String representations of the resources</returns>
     public override string ToString() {
         StringBuilder builder = new();
-        foreach(Resource resource in this._resources) builder.Append($"{resource}\n");
+        for(int i = 0; i < this._resources.Count; i++) {
+            builder.Append($"{this._resources[i]}");
+            if(i != this._resources.Count - 1) builder.Append("\n\n");
+        }
         return builder.ToString();
     }
 

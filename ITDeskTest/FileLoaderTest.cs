@@ -42,7 +42,6 @@ public class FileLoaderTest
     /// <summary>
     /// Author: Khymari Sandy
     /// Tests the load events method to ensure that the events are loaded correctly from the json file
-    /// THIS MAY FAIL SINCE IT GETS THE CURRENT DURATION AND DISTANCE
     /// </summary>
     [TestMethod]
     public void TestLoadEvents()
@@ -98,6 +97,7 @@ public class FileLoaderTest
     /// <summary>
     /// Author: Tin Tran
     /// Returns the expected lines of the json file after exporting the users
+    /// String list generated from ChatGPT
     /// </summary>
     /// <returns>String array with each expected line as a separate entry</returns>
     private string[] GetExpectedUserLines() {
@@ -212,6 +212,7 @@ public class FileLoaderTest
     /// <summary>
     /// Author: Tin Tran
     /// Returns the expected lines of the json file after exporting the resources
+    /// String list generated from ChatGPT
     /// </summary>
     /// <returns>Expected lines of the json file</returns>
     private string[] GetExpectedResourceLines() {
@@ -293,6 +294,7 @@ public class FileLoaderTest
     /// <summary>
     /// Author: Tin Tran
     /// Returns the expected lines of the json file after exporting the events
+    /// String list generated from ChatGPT
     /// </summary>
     /// <returns>Expected lines of the json file</returns>
     private string[] GetExpectedEventLines() {

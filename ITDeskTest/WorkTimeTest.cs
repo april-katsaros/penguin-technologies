@@ -19,4 +19,18 @@ public class WorkTimeTest {
 
         Assert.AreEqual(expected, actual);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentOutOfRangeException),
+    "Start time cannot be during or after end time!")]
+    public void TestSetStartTime_AfterEndTime() {
+        WorkTime w = new WorkTime(new DateTime(2025, 04, 12), new DateTime(2025, 03, 12));
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentOutOfRangeException),
+    "End time cannot be during or after end time!")]
+    public void TestSetEndTime_BeforeStartTime() {
+        WorkTime w = new WorkTime(new DateTime(2025, 04, 12), new DateTime(2025, 03, 12));
+    }
 }

@@ -5,17 +5,53 @@ namespace ITDesk;
 /// </summary>
 public class UserManagement {
     public readonly List<User> Users;
+    public readonly List<Password> Passwords;
+
+    /// <summary>
+    /// Constructor for UserManagement class
+    /// </summary>
+    /// <param name="users">The users that will be managed</param>
+    /// <param name="passwords">The passwords that will be managed</param>
+    public UserManagement(List<User> users, List<Password> passwords) {
+        Users = users;
+        Passwords = passwords;
+    }
 
     /// <summary>
     /// Returns user with the given id or null if no user is found
     /// </summary>
     /// <param name="id">user's id</param>
-    public User? GetUser(string id) {
+    public User? GetUserById(string id) {
         User? user = Users.Find(user => user.Id == id);
         if (user == null) {
             Console.WriteLine($"User with id {id} does not exist");
         }
         return user;
+    }
+
+    /// <summary>
+    /// Returns user with the given username or null if no user is found
+    /// </summary>
+    /// <param name="id">username</param>
+    public User? GetUserByUsername(string username) {
+        User? user = Users.Find(user => user.Username == username);
+        if (user == null) {
+            Console.WriteLine($"User with the username {username} does not exist");
+        }
+        return user;
+    }
+
+    /// <summary>
+    /// Gets the password for the user with the given id or null if no password is found
+    /// </summary>
+    /// <param name="id">User id</param>
+    /// <returns>Password</returns>
+    public Password? GetPassword(string id) {
+        Password? password = Passwords.Find(password => password.UserId == id);
+        if (password == null) {
+            Console.WriteLine($"Password with the id {id} does not exist");
+        }
+        return password;
     }
 
     /// <summary>
@@ -36,6 +72,14 @@ public class UserManagement {
     /// <param name="user">user object</param>
     public void AddNewUser(User user) {
         Users.Add(user);
+    }
+
+    /// <summary>
+    /// Adds input password to Passwords List
+    /// </summary>
+    /// <param name="password">password object</param>
+    public void AddNewPassword(Password password) {
+        Passwords.Add(password);
     }
 
     /// <summary>
@@ -89,6 +133,35 @@ public class UserManagement {
     /// </summary>
     public void DeleteUser(User user) {
         Users.Remove(user);
+        Passwords.Remove(Passwords.Find(password => password.UserId == user.Id));
+    }
+
+    /// <summary>
+    /// Finds the next user id
+    /// </summary>
+    /// <param name="userType">The user type that needs to be checked</param>
+    /// <returns>The next available user id</returns>
+    public string FindNextUserId(string userType) {
+        int sameTypeCount = 0;
+        foreach(User u in Users) {
+            if(u.GetType().Name == userType) sameTypeCount++;
+        }
+        // Formats the string to UX00Z format, where X is the user type and Z is the number of users+1 
+        return string.Format("U{0}{1:D3}" , userType[0], sameTypeCount+1);
+    }
+
+    /// <summary>
+    /// Updates a pre-existing password
+    /// </summary>
+    /// <param name="user">The user that the password belongs to</param>
+    /// <param name="newPassword">The updated password</param>
+    /// <exception cref="ArgumentException">Thrown if the user or the password is not stored in the Users or Passwords list</exception>
+    public void UpdatePassword(User user, Password newPassword) {
+        Password oldPassword = Passwords.Find(password => password.UserId == user.Id);
+        if(Users.Find(userCheck => userCheck == user) == null || oldPassword == null) {
+            throw new ArgumentException("User or Password does not exist.");
+        }
+        oldPassword = newPassword;
     }
 
 }

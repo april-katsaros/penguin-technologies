@@ -110,7 +110,7 @@ public class EventManager {
     /// <param name="employee"> The currently logged in employee</param>
     /// <param name="event_id"> The id of the event you wish to change the employee of</param>
     /// </summary>
-    public void ChangeEventAsignee(User employee, string event_id)
+    public void ChangeEventAssignee(User employee, string event_id)
     {
         if (employee.GetType() == typeof(Client)) throw new Exception("User must be an employee to edit the assignee of an event");
         foreach (Event @event in _events)
@@ -147,9 +147,9 @@ public class EventManager {
     /// <summary>
     /// Will display all events requiring a specific type of resource, only works for employees
     /// <param name="employee">The currently logged in user</param>
-    /// <param name="resource"> The type of resource you want to view</param>
+    /// <param name="resourceId"> The id of the resource you want to view</param>
     /// </summary>
-    public List<Event> ViewResourceEvents(User employee, Resource resource)
+    public List<Event> ViewResourceEvents(User employee, string resourceId)
     {
         if (employee.GetType() == typeof(Client)) throw new Exception("To view all events using a specific resource you must be an employee.");
         List<Event> events = new List<Event>();
@@ -157,7 +157,7 @@ public class EventManager {
         {
             foreach (string @eventResource in @event.Resources)
             {
-                if (@eventResource == resource.Id)
+                if (@eventResource == resourceId)
                 {
                     events.Add(@event);
                     break;
@@ -295,4 +295,12 @@ public class EventManager {
 
         throw new Exception("You must be the same employee as the event, an admin to change its status, or the event must be in progress.");
     }
+
+    /// <summary>
+    /// Finds the next event id
+    /// </summary>
+    /// <returns>The next available event id</returns>
+    // Formats the string to E00X format, where X is the number of events+1 
+    public string FindNextEventId() => string.Format("E{0:D3}" , Events.Count);
+
 }

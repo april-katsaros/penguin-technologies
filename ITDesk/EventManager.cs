@@ -113,7 +113,7 @@ public class EventManager {
     /// <param name="employee"> The currently logged in employee</param>
     /// <param name="event_id"> The id of the event you wish to change the employee of</param>
     /// </summary>
-    public void ChangeEventAssignee(User employee, string event_id)
+    public void ChangeEventAsignee(User employee, string event_id)
     {
         if (employee.GetType() == typeof(Client)) throw new Exception("User must be an employee to edit the assignee of an event");
         foreach (Event @event in _events)
@@ -304,6 +304,6 @@ public class EventManager {
     /// </summary>
     /// <returns>The next available event id</returns>
     // Formats the string to E00X format, where X is the number of events+1 
-    public string FindNextEventId() => string.Format("E{0:D3}" , Events.Count);
+    public string FindNextEventId() => string.Format("E{0:D3}" , Events.Count+1);
 
 }

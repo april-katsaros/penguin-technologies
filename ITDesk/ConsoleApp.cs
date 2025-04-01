@@ -34,7 +34,7 @@ public class ConsoleApp {
     /// <summary>
     /// Runs the app
     /// </summary>
-    public static void RunApp() {
+    public void RunApp() {
         bool hasExited = false;
         while(true) {
             hasExited = ShowLoginScreen();
@@ -846,7 +846,7 @@ public class ConsoleApp {
     private static void AssignToEvent() {
         try {
             string eventId = GetEventId();
-            eventManager.ChangeEventAssignee(sessionManager.ActiveUser, eventId);
+            eventManager.ChangeEventAsignee(sessionManager.ActiveUser, eventId);
         }
         catch (Exception e) {
             PrintAndSleep(e.ToString(), 2000);

@@ -53,7 +53,7 @@ public class EmployeeTest{
     }
 
     /// <summary>
-    /// Tests that an empty list is returned when an employee has no pending requests
+    /// Tests that events with certain status are properly retrieved
     /// </summary>
     [TestMethod]
     public void TestGetEvents() {

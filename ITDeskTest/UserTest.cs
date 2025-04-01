@@ -8,7 +8,7 @@ namespace ITDeskTest;
 [TestClass]
 public class UserTest{
     /// <summary>
-    /// Test for the expression bodied property DateOfBirth which uses the current date to calculate the user's age
+    /// Tests proper string is returned when a description is available
     /// </summary>
     [TestMethod]
     public void TestToString() {
@@ -20,6 +20,9 @@ public class UserTest{
         Assert.AreEqual(expected, actual);
     }
 
+    /// <summary>
+    /// Tests proper string is returned when a description is empty
+    /// </summary>
     [TestMethod]
     public void TestToString_DescriptionEmpty() {
         Client c = new Client("id", "username", "firstName", "lastName", "pronouns", new DateTime(0), "");
@@ -30,6 +33,9 @@ public class UserTest{
         Assert.AreEqual(expected, actual);
     }
 
+    /// <summary>
+    /// Tests proper string is returned when a description is null
+    /// </summary>
     [TestMethod]
     public void TestToString_DescriptionNull() {
         Client c = new Client("id", "username", "firstName", "lastName", "pronouns", new DateTime(0), null);
@@ -53,6 +59,9 @@ public class UserTest{
         Assert.AreEqual(expected, actual);
     }
 
+    /// <summary>
+    /// Tests exception is thrown when username is too short
+    /// </summary>
     [TestMethod]
     [ExpectedException(typeof(ArgumentOutOfRangeException),
     "Username must be between 3 and 15 characters!")]
@@ -60,6 +69,9 @@ public class UserTest{
         Client c = new Client("id", "a", "fname", "lname", "pronouns", new DateTime(0), "description");
     }
 
+    /// <summary>
+    /// Tests exception is thrown when username is too long
+    /// </summary>
     [TestMethod]
     [ExpectedException(typeof(ArgumentOutOfRangeException),
     "Username must be between 3 and 15 characters!")]
@@ -67,6 +79,9 @@ public class UserTest{
         Client c = new Client("id", "aaaaaaaaaaaaaaaa", "fname", "lname", "pronouns", new DateTime(0), "description");
     }
 
+    /// <summary>
+    /// Tests username is set without extra spaces when the value has extra spaces
+    /// </summary>
     [TestMethod]
     public void TestSetUsername_ExtraSpaces() {
         Client c = new Client("id", "tanoooki     ", "fname", "lname", "pronouns", new DateTime(0), "description");
@@ -77,6 +92,9 @@ public class UserTest{
         Assert.AreEqual(expected, actual);
     }
 
+    /// <summary>
+    /// Tests exception is thrown when first name is empty
+    /// </summary>
     [TestMethod]
     [ExpectedException(typeof(ArgumentOutOfRangeException),
     "First name cannot be empty")]
@@ -84,6 +102,9 @@ public class UserTest{
         Client c = new Client("id", "username", "", "lname", "pronouns", new DateTime(0), "description");
     }
 
+    /// <summary>
+    /// Tests exception is thrown when first name is only spaces
+    /// </summary>
     [TestMethod]
     [ExpectedException(typeof(ArgumentOutOfRangeException),
     "First name cannot be empty")]
@@ -91,6 +112,9 @@ public class UserTest{
         Client c = new Client("id", "username", "          ", "lname", "pronouns", new DateTime(0), "description");
     }
 
+    /// <summary>
+    /// Tests exception is thrown when last name is empty
+    /// </summary>
     [TestMethod]
     [ExpectedException(typeof(ArgumentOutOfRangeException),
     "Last name cannot be empty")]
@@ -98,6 +122,9 @@ public class UserTest{
         Client c = new Client("id", "username", "fname", "", "pronouns", new DateTime(0), "description");
     }
 
+    /// <summary>
+    /// Tests exception is thrown when last name is only spaces
+    /// </summary>
     [TestMethod]
     [ExpectedException(typeof(ArgumentOutOfRangeException),
     "Last name cannot be empty")]
@@ -105,6 +132,9 @@ public class UserTest{
         Client c = new Client("id", "username", "          ", "lname", "pronouns", new DateTime(0), "description");
     }
 
+    /// <summary>
+    /// Tests that name is properly set using first name and last name
+    /// </summary>
     [TestMethod]
     public void TestGetName() {
         Client c = new Client("id", "username", "April", "Katsaros", "pronouns", new DateTime(0), "description");
@@ -115,6 +145,9 @@ public class UserTest{
         Assert.AreEqual(expected, actual);    
     }
 
+    /// <summary>
+    /// Tests exception is thrown when pronouns are empty
+    /// </summary>
     [TestMethod]
     [ExpectedException(typeof(ArgumentOutOfRangeException),
     "Pronouns cannot be empty")]
@@ -122,6 +155,9 @@ public class UserTest{
         Client c = new Client("id", "username", "fname", "lname", "", new DateTime(0), "description"); 
     }
 
+    /// <summary>
+    /// Tests exception is thrown when pronouns are only spaces
+    /// </summary>
     [TestMethod]
     [ExpectedException(typeof(ArgumentOutOfRangeException),
     "Pronouns cannot be empty")]
@@ -129,6 +165,9 @@ public class UserTest{
         Client c = new Client("id", "username", "fname", "lname", "          ", new DateTime(0), "description"); 
     }
 
+    /// <summary>
+    /// Tests exception is thrown when description is too long
+    /// </summary>
     [TestMethod]
     [ExpectedException(typeof(ArgumentOutOfRangeException),
     "Description cannot exceed 150 characters!")]

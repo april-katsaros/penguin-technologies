@@ -98,6 +98,7 @@ public class FileLoaderTest
     /// <summary>
     /// Author: Tin Tran
     /// Returns the expected lines of the json file after exporting the users
+    /// String list generated from ChatGPT
     /// </summary>
     /// <returns>String array with each expected line as a separate entry</returns>
     private string[] GetExpectedUserLines() {
@@ -212,6 +213,7 @@ public class FileLoaderTest
     /// <summary>
     /// Author: Tin Tran
     /// Returns the expected lines of the json file after exporting the resources
+    /// String list generated from ChatGPT
     /// </summary>
     /// <returns>Expected lines of the json file</returns>
     private string[] GetExpectedResourceLines() {
@@ -293,6 +295,7 @@ public class FileLoaderTest
     /// <summary>
     /// Author: Tin Tran
     /// Returns the expected lines of the json file after exporting the events
+    /// String list generated from ChatGPT
     /// </summary>
     /// <returns>Expected lines of the json file</returns>
     private string[] GetExpectedEventLines() {

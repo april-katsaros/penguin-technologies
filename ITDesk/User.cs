@@ -18,7 +18,7 @@ public abstract class User {
             if (value.Trim().Length < 3 || value.Trim().Length > 15) {
                 throw new ArgumentOutOfRangeException("Username must be between 3 and 15 characters!");
             }
-            _username = value;
+            _username = value.Trim();
         }
     }
     
@@ -30,7 +30,7 @@ public abstract class User {
             if (value.Trim().Length < 1) {
                 throw new ArgumentOutOfRangeException("First name cannot be empty");
             }
-            _firstName = value;
+            _firstName = value.Trim();
         }
     }
     private string _lastName;
@@ -40,7 +40,7 @@ public abstract class User {
             if (value.Trim().Length < 1) {
                 throw new ArgumentOutOfRangeException("Last name cannot be empty");
             }
-            _lastName = value;
+            _lastName = value.Trim();
         }
     }
     public string Name => _firstName + " " + _lastName;
@@ -51,31 +51,31 @@ public abstract class User {
             if (value.Trim().Length < 1) {
                 throw new ArgumentOutOfRangeException("Pronouns cannot be empty");
             }
-            _pronouns = value;
+            _pronouns = value.Trim();
         }
     }
     
     private readonly DateTime _dateOfBirth;
     public DateTime DateOfBirth => _dateOfBirth;
     private int _age;
-    // Use dateOfBirth to calculate age in expression body
     public int Age {
-        get => _age;
-        set {
-            if (value < 1 || value > 125) {
-                throw new ArgumentOutOfRangeException("Age must be between 1 and 125 years old!");
-            }
-            _age = value;
+        get {
+            // Reference: https://learn.microsoft.com/en-us/answers/questions/1661051/how-to-calculate-years-from-two-different-date-in
+            DateTime currentDate = DateTime.Now;
+            TimeSpan timeSpan = currentDate - _dateOfBirth;
+            DateTime age = DateTime.MinValue + timeSpan;
+            _age = age.Year - 1;
+            return _age;
         }
     }
-    private string _description;
-    public string Description {
+    private string? _description;
+    public string? Description {
         get => _description;
         set {
-            if (value.Length > 150) {
+            if (value?.Length > 150) {
                 throw new ArgumentOutOfRangeException("Description cannot exceed 150 characters!");
             }
-            _description = value;
+            _description = value?.Trim();
         }
     }
     
@@ -87,7 +87,7 @@ public abstract class User {
     /// <param name="lastName">user's last name</param>
     /// <param name="dateOfBirth">user's date of birth which will be used to calculate their age</param>
     /// <param name="description">short description of the user</param>
-    public User(string id, string username, string firstName, string lastName, string pronouns, DateTime dateOfBirth, string description) {
+    public User(string id, string username, string firstName, string lastName, string pronouns, DateTime dateOfBirth, string? description) {
         _id = id;
         Username = username;
         FirstName = firstName;
@@ -103,6 +103,10 @@ public abstract class User {
     public User(){}
 
     public override string ToString() {
-        return $"{Username}, {Name} ({Pronouns}) - {Description}";
+        string userString = $"{Username}, {Name} ({Pronouns})";
+        if (Description?.Length > 0) {
+            userString += $" - {Description}";
+        }
+        return userString;
     }
 }

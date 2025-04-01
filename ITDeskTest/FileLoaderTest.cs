@@ -42,7 +42,6 @@ public class FileLoaderTest
     /// <summary>
     /// Author: Khymari Sandy
     /// Tests the load events method to ensure that the events are loaded correctly from the json file
-    /// THIS MAY FAIL SINCE IT GETS THE CURRENT DURATION AND DISTANCE
     /// </summary>
     [TestMethod]
     public void TestLoadEvents()

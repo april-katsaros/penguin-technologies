@@ -32,12 +32,15 @@ public class EventManager {
     /// Checks if the user has any outstanding events in the list, if there exists one the client will not be allowed to add it, otherwise we will add the event to the list
     /// <param name="client"> The currently loggedin user</param>
     /// <param name="newevent"> The new event to be added to the list</param>
+    /// <exception cref="Exception">In case an event can not be added for any of many reasons, this exception is thrown</exception>
     /// </summary>
     public void AddEvent(User client, Event newevent)
     {
         if (client.GetType() != typeof(Client)) throw new Exception("You must be a client to add an event");
         if (HasOutstandingEvents(client)) throw new Exception("You cannot add an event when the client has outstanding events");
         if (!client.Id.Equals(newevent.Client)) throw new Exception("You are not the same client as the event");
+        if (_events.Find(@events => @events.Id == newevent.Id) is not null)
+            throw new Exception("You cannot add an event when the event has already been added");
         _events.Add(newevent);
     }
 

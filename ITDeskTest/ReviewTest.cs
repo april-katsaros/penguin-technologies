@@ -130,4 +130,25 @@ public class ReviewTest {
 
     Assert.AreEqual(expected, actual);
   }
+
+  [TestMethod]
+  [ExpectedException(typeof(ArgumentOutOfRangeException),
+  "Text cannot exceed 300 characters!")]
+  public void TestSetText_TextTooLong() {
+    Review r = new Review(null, "oh my goodness this is some really long text and i know i dont have to actually write real text for this but it just feels right so im gonna keep typing until this text is too long i really just wanna crochet right now if im being honest okay i just pasted that into word and it still wasnt long enough so im back to write more", 1);
+  }
+
+  [TestMethod]
+  [ExpectedException(typeof(ArgumentOutOfRangeException),
+  "Star rating must be between 0.5 and 5 stars!")]
+  public void TestStarRating_StarRatingTooLow() {
+    Review r = new Review(null, "text", 0);
+  }
+
+  [TestMethod]
+  [ExpectedException(typeof(ArgumentOutOfRangeException),
+  "Star rating must be between 0.5 and 5 stars!")]
+  public void TestStarRating_StarRatingTooHigh() {
+    Review r = new Review(null, "text", 6);
+  }
 }

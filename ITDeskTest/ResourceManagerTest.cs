@@ -165,12 +165,12 @@ public class ResourceManagerTests {
                             + "Gas Consumption = 5\n"
                             + "\nId = 2\n"
                             + "Name = TestCleaningResource\n"
-                            + "Product Type: CompressedAir, Amount Remaining: 5\n"
-                            + "Product Type: IsopropylAlcohol, Amount Remaining: 10\n"
+                            + "1) Product Type: CompressedAir, Amount Remaining: 5\n"
+                            + "2) Product Type: IsopropylAlcohol, Amount Remaining: 10\n"
                             + "\nId = 3\n"
                             + "Name = TestToolkitResource\n"
                             + "Hammer\n"
-                            + "PhillipsHeadScrewDriver\n";
+                            + "PhillipsHeadScrewDriver";
         Assert.AreEqual(expected, rm.ToString(), "The string representation of the resource manager should be the same as the expected string.");
     }
 

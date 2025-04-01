@@ -73,7 +73,7 @@ public class EventManagerTest
         
         em.MarkEventAsActive(emp, "E2", res, wt);
         string result = $"{em.Events[0].Employee} {em.Events[0].Resources[0]} {em.Events[0].Date}";
-        string desired = "Employee1 Toolkit1 01/04/2025 09:00:00 - 01/04/2025 13:00:00";
+        string desired = "Employee1 Toolkit1 01-Apr.-2025 9:00:00 - 01-Apr.-2025 13:00:00";
         Assert.AreEqual(desired, result);
     }
 
@@ -934,6 +934,41 @@ public class EventManagerTest
         catch (Exception e)
         {
             Assert.AreEqual("You must be the same employee as the event, an admin to change its status, or the event must be in progress.", e.Message);
+        }
+    }
+
+    [TestMethod]
+    public void TestAddEvent_Preexisting()
+    {
+        List<Event> events = new List<Event>
+        {
+            new ("E2", "Client1", new SetupTask(), "description2", "Completed"),
+            new ("E3", "ClientC", new SetupTask(), "description3", "InProgress", "Employee2", new WorkTime(
+                DateTime.Parse("2025-03-01T10:00:00"), DateTime.Parse("2025-03-01T13:00:00")), new List<string>()
+            {
+                "Toolkit3",
+                "Toolkit2",
+                "CleaningKit1",
+            }),
+            new ("E4", "ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
+                DateTime.Parse("2027-04-01T10:00:00"), DateTime.Parse("2027-04-01T13:00:00")), new List<string>()
+            {
+                "Toolkit1",
+                "Toolkit2",
+                "CleaningKit2",
+            })
+        };
+        User admin = new Client("Client1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager");
+        EventManager em = new EventManager(events);
+        Event ev = new Event("E2", "Client1", new InstallationTask(), "description3", "ToDo");
+        try
+        {
+            em.AddEvent(admin, ev);
+            Assert.Fail();
+        }
+        catch (Exception e)
+        {
+            Assert.AreEqual("You cannot add an event when the event has already been added", e.Message);
         }
     }
 }

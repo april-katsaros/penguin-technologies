@@ -37,23 +37,24 @@ public class ConsoleApp {
     public void RunApp() {
         bool hasExited = false;
         while(true) {
+            if(hasExited || sessionManager.ActiveUser != null) break;
             hasExited = ShowLoginScreen();
+        }
+        hasExited = false;
+        while(!hasExited && sessionManager.ActiveUser != null) {
+            hasExited = ShowHomeScreen();
             if(hasExited) break;
-            while(sessionManager.ActiveUser != null) {
-                hasExited = ShowHomeScreen();
-                if(hasExited) break;
-            }
         }
     }
 
     /// <summary>
     /// Displays and handles the functionality of the home screen
     /// </summary>
-    /// <returns>True if the user has decided to exit the program, false if not</returns>
+    /// <returns>True if the user has logged in successfully, false if not</returns>
     private static bool ShowHomeScreen() {
         const int NUM_OPTIONS = 3;
         consoleDisplay.ClearScreen();
-        SetMainMenuOptions();
+        SetHomeScreenOptions();
         Console.WriteLine(consoleDisplay.DisplayOptions());
         Console.WriteLine("\nPlease select an option: ");
         SetValidOptions(NUM_OPTIONS);
@@ -121,9 +122,9 @@ public class ConsoleApp {
     private static void ExitApp() {
         consoleDisplay.ClearScreen();
         fileLoader.ExportEvents(eventManager.Events);
-        fileLoader.ExportUsers(userManagement.Users);
-        fileLoader.ExportResources(resourceManager.Resources);
         fileLoader.ExportPasswords(userManagement.Passwords);
+        fileLoader.ExportResources(resourceManager.Resources);
+        fileLoader.ExportUsers(userManagement.Users);
         PrintAndSleep("Exiting the program...", 3000);
         // https://learn.microsoft.com/en-us/dotnet/api/system.environment.exit?view=net-9.0
         Environment.Exit(0);
@@ -223,12 +224,17 @@ public class ConsoleApp {
     /// Registers a new user
     /// </summary>
     private static void RegisterUser() {
-        string userType = GetUserType();
-        Dictionary<string, object> fields = GetUserInfo(userType);
-        User createdUser = CreateUser(fields, userType);
-        sessionManager.LoginUser(createdUser);
-        userManagement.AddNewUser(createdUser);
-        AddPassword(fields);
+        try {
+            string userType = GetUserType();
+            Dictionary<string, object> fields = GetUserInfo(userType);
+            User createdUser = CreateUser(fields, userType);
+            sessionManager.LoginUser(createdUser);
+            userManagement.AddNewUser(createdUser);
+            AddPassword(fields);
+        }
+        catch(FormatException) {
+            PrintAndSleep("Invalid format for date of birth", 2000);
+        }
     }
 
     /// <summary>
@@ -389,15 +395,15 @@ public class ConsoleApp {
     /// </summary>
     /// <param name="specialties">Takes in specialties to add to the list</param>
     private static void GetMaintenanceType(List<Task> specialties) {
-        const int NUM_MAINTAIN_TYPE_OPTIONS = 3;
         Console.WriteLine("Choose the maintain type: ");
         List<string> maintainTypeOptions = new() {
             "Applying Thermal Paste",
             "Deep Cleaning",
             "Both"
         };
-        SetValidOptions(NUM_MAINTAIN_TYPE_OPTIONS);
+        SetValidOptions(maintainTypeOptions.Count);
         consoleDisplay.Options = maintainTypeOptions;
+        Console.WriteLine(consoleDisplay.DisplayOptions());
         int input = GetValidInput();
         switch(input) {
             case 1: 
@@ -428,17 +434,17 @@ public class ConsoleApp {
     /// </summary>
     /// <returns>The user type</returns>
     private static string GetUserType() {
-        SetValidOptions(3);
         List<string> userTypeOptions = new List<string>() {
             "Admin",
             "Employee",
             "Client"
         };
+        SetValidOptions(userTypeOptions.Count);
         consoleDisplay.Options = userTypeOptions;
         Console.WriteLine("Please select a user type: ");
         Console.WriteLine(consoleDisplay.DisplayOptions());
         int input = GetValidInput();
-        return userTypeOptions[input];
+        return userTypeOptions[input-1];
     }
 
     /// <summary>
@@ -648,7 +654,7 @@ public class ConsoleApp {
         consoleDisplay.ClearScreen();
         Console.WriteLine("Enter the id of the employee you want to see the events of:");
         string employeeId = Console.ReadLine();
-        List<Event> employeeEvents = eventManager.ViewEmployeeEvents(employeeId);
+        List<Event> employeeEvents = eventManager.ViewEmployeeEvents(employeeId.ToUpper());
         foreach(Event @event in employeeEvents) {
             Console.WriteLine("\n\n" + @event.ToString());
         }
@@ -725,7 +731,8 @@ public class ConsoleApp {
             "Maintenance",
             "Installation"
         };
-        consoleDisplay.DisplayOptions();
+        Console.WriteLine("What task do you need for this event?: ");
+        Console.WriteLine(consoleDisplay.DisplayOptions());
         return GetValidInput() switch {
             1 => new SetupTask(),
             2 => new RepairTask(),
@@ -747,8 +754,8 @@ public class ConsoleApp {
             "Applying Thermal Paste",
             "Performing Deep Clean"
         };
-        consoleDisplay.DisplayOptions();
         Console.WriteLine("\nInput the type of maintenance required");
+        Console.WriteLine(consoleDisplay.DisplayOptions());
         return GetValidInput() switch {
             1 => MaintainType.ApplyThermalPaste,
             2 => MaintainType.DeepClean,

@@ -57,7 +57,7 @@ public class ConsoleDisplay {
         int count = 1;
             string optionsBuilder = "";
             foreach (string option in Options) {
-                optionsBuilder = $"\n[{count}] {option}";
+                optionsBuilder += $"\n[{count}] {option}";
                 count++;
             }
         return optionsBuilder;

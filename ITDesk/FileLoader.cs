@@ -8,7 +8,7 @@ namespace ITDesk;
 /// </summary>
 public class FileLoader : IDataManager
 {
-    public static readonly string PARENT_FILENAME = Directory.GetParent(Environment.CurrentDirectory).Parent.Parent.Parent.FullName;
+    static readonly string PARENT_FILENAME = Directory.GetParent(Environment.CurrentDirectory).FullName;
     static string UsersLocation = $"{PARENT_FILENAME}/assets/data/users.json";
     static string EventLocation = $"{PARENT_FILENAME}/assets/data/events.json";
     static string ResourcesLocation = $"{PARENT_FILENAME}/assets/data/resources.json";

@@ -79,11 +79,11 @@ public class JsonUserConverter : JsonConverter
         ParseSpecialties(e, specialties);
         jo.Add("@specialties", JToken.FromObject(specialties));
 
-        jo.Add("_workingHours", JToken.FromObject(e.WorkingHours));
+        jo.Add("@workingHours", JToken.FromObject(e.WorkingHours));
         
         List<Dictionary<string, object>> reviews = new List<Dictionary<string, object>>();
         ParseReviews(e, reviews);
-        jo.Add("_reviews", JToken.FromObject(reviews));
+        jo.Add("@reviews", JToken.FromObject(reviews));
     }
 
     /// <summary>
@@ -142,7 +142,7 @@ public class JsonUserConverter : JsonConverter
     private void ParseReviews(Employee e, List<Dictionary<string, object>> reviews) {
         foreach (Review review in e.Reviews) {
             Dictionary<string, object> reviewDetails = new Dictionary<string, object>();
-            reviewDetails.Add("Reviewer", review.Reviewer.Id);
+            reviewDetails.Add("Reviewer", review.ReviewerName);
             reviewDetails.Add("Text", review.Text);
             reviewDetails.Add("StarRating", review.StarRating);
             reviews.Add(reviewDetails);
@@ -212,6 +212,22 @@ public class JsonUserConverter : JsonConverter
             tasks.Add(currentTask);
         }
         employee.Specialties = tasks;
+        List<WorkTime> workTimes = new List<WorkTime>();
+        JToken? wts = jObject["@workingHours"];
+        foreach (JToken workTime in wts)
+        {
+            workTimes.Add(new (workTime["StartTime"].Value<DateTime>(), workTime["EndTime"].Value<DateTime>()));
+        }
+        employee.WorkingHours = workTimes;
+        
+        List<Review> reviews = new List<Review>();
+        JToken? reviewsToken = jObject["@reviews"];
+        foreach (JToken review in reviewsToken)
+        {
+            reviews.Add(new Review(review["Reviewer"].Value<string>(), review["Text"].Value<string>(), review["StarRating"].Value<int>()));
+        }
+        employee.Reviews = reviews;
+        employee.WorkingHours = workTimes;
         return employee;
     }
 

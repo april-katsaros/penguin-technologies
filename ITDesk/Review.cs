@@ -7,7 +7,7 @@ namespace ITDesk;
 /// This class represents a review made by a client
 /// </summary>
 public class Review {
-    public Client Reviewer {get; set;}
+    public string ReviewerName {get; set;}
     private string? _text;
     public string? Text {
         get => _text;
@@ -32,11 +32,11 @@ public class Review {
     /// <summary>
     /// Review constructor which takes all necessary information to make an instance of a Review
     /// </summary>
-    /// <param name="reviewer">Client writing the review</param>
+    /// <param name="reviewerName">Name of the Client writing the review</param>
     /// <param name="text">text content of the review</param>
     /// <param name="starRating">double representing their star rating of the employee</param>
-    public Review(Client reviewer, string? text, double starRating) {
-        Reviewer = reviewer;
+    public Review(string reviewerName, string? text, double starRating) {
+        ReviewerName = reviewerName;
         Text = text;
         StarRating = starRating;
     }
@@ -65,7 +65,7 @@ public class Review {
         if (Text != null) {
             textLength = Text.Trim().Length;
         }
-        int nameLength = Reviewer.Name.Length;
+        int nameLength = ReviewerName.Length;
         int starRatingLength = BuildStarRatingString().Length;
 
         int borderLength = Math.Max(textLength, Math.Max(nameLength, starRatingLength));
@@ -109,7 +109,7 @@ public class Review {
         string emptyMargin = BuildMargin(2, ' ');
         string starRatingString = BuildStarRatingString();
         string reviewBorder = BuildBorder();
-        string reviewInformation = $"{emptyMargin}{Reviewer.Name}\n{emptyMargin}{starRatingString}\n{emptyMargin}{Text}";
+        string reviewInformation = $"{emptyMargin}{ReviewerName}\n{emptyMargin}{starRatingString}\n{emptyMargin}{Text}";
         return $"\n{reviewBorder}\n{reviewInformation}\n{reviewBorder}";
     }
 }

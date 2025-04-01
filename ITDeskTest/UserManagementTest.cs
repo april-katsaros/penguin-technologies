@@ -119,7 +119,7 @@ public class UserManagementTest {
     }
 
     /// <summary>
-    /// Tests that a user can be properly deleted
+    /// Tests that a property is properly updated when all arguments are supplied properly
     /// </summary>
     [TestMethod]
     public void TestUpdateProperty() {
@@ -135,7 +135,7 @@ public class UserManagementTest {
     }
 
     /// <summary>
-    /// Tests that a user can be properly deleted
+    /// Tests that an exception is thrown when the property is invalid
     /// </summary>
     [TestMethod]
     [ExpectedException(typeof(ArgumentException),
@@ -149,7 +149,7 @@ public class UserManagementTest {
     }
 
     /// <summary>
-    /// Tests that false is returned when trying to update a property of a user that isnt registered
+    /// Tests that an exception is thrown when the value is invalid
     /// </summary>
     [TestMethod]
     [ExpectedException(typeof(ArgumentOutOfRangeException),
@@ -163,7 +163,7 @@ public class UserManagementTest {
     }
 
     /// <summary>
-    /// Tests that true is returned when trying to update a property of a user that is registered
+    /// Tests that true is returned when trying to update a property and all arguments are supplied properly
     /// </summary>
     [TestMethod]
     public void TestValidateUpdate() {
@@ -194,7 +194,7 @@ public class UserManagementTest {
     }
 
     /// <summary>
-    /// Tests that false is returned when trying to update a property of a user that isnt registered
+    /// Tests that false is returned when trying to update a property that doesnt exist
     /// </summary>
     [TestMethod]
     public void TestValidateUpdate_InvalidProperty() {
@@ -210,7 +210,7 @@ public class UserManagementTest {
     }
 
     /// <summary>
-    /// Tests that false is returned when trying to update a property of a user that isnt registered
+    /// Tests that false is returned when an invalid value is supplied
     /// </summary>
     [TestMethod]
     public void TestValidateUpdate_InvalidValue() {

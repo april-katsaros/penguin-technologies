@@ -31,7 +31,12 @@ public class ConsoleDisplay {
     /// Clears the console
     /// </summary>
     public void ClearScreen() {
-        Console.Clear();
+        try {
+            Console.Clear();
+        }
+        catch (IOException e) {
+            Console.WriteLine(e.Message);
+        }
     }
 
     /// <summary>
@@ -46,11 +51,11 @@ public class ConsoleDisplay {
     /// </summary>
     /// <returns></returns>
     public string DisplayWelcome() {
-        return @"+---------------------------------------+
-        |                                        |
-        |    Welcome to Penguin Technologies!    |
-        |                                        |
-        +---------------------------------------+";
+        return "+----------------------------------------+\n" +
+            "|                                        |\n" +
+            "|    Welcome to Penguin Technologies!    |\n" +
+            "|                                        |\n" +
+            "+----------------------------------------+";
     }
 
     public string DisplayOptions() {

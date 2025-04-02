@@ -1,6 +1,6 @@
 namespace ITDesk;
 /// <summary>
-/// Author: April Katsaros
+/// Author: April Katsaros and Tin Tran
 /// This represents actions a user may want to do to update account information 
 /// </summary>
 public class UserManagement {
@@ -17,15 +17,11 @@ public class UserManagement {
         Passwords = passwords;
     }
 
-    public UserManagement() {
-        Users = [];
-    }
-
     /// <summary>
     /// Returns user with the given id or null if no user is found
     /// </summary>
     /// <param name="id">user's id</param>
-    public User? GetUser(string id) {
+    public User? GetUserById(string id) {
         User? user = Users.Find(@user => @user.Id == id);
         if (user == null) {
             throw new ArgumentException($"User with id {id} does not exist");
@@ -136,6 +132,11 @@ public class UserManagement {
     /// </summary>
     public void DeleteUser(User user) {
         Users.Remove(user);
+        DeletePassword(user);
+    }
+        
+
+    public void DeletePassword(User user) {
         Passwords.Remove(Passwords.Find(password => password.UserId == user.Id));
     }
 

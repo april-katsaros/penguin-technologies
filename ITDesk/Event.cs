@@ -41,10 +41,8 @@ public class Event
     /// <param name="task">The task that shall be associated with this event</param>
     /// <param name="description">The clients description on the issue at hand</param>
     /// <param name="status">The status as a string of the event</param>
-    /// <exception cref="ArgumentException">In case the type of client is not Client, this exception will be thrown</exception>
     public Event(string id, string client, Task task, string description, string status)
     {
-        //Add way to check if the client string and employee are actually that
         _id = id;
         _client = client;
         Task = task;
@@ -63,7 +61,6 @@ public class Event
     /// <param name="description">The clients description on the issue at hand</param>
     public Event(string id, string client, Task task, string description)
     {
-        //Add way to check if the client string and employee are actually that
         _id = id;
         _client = client;
         Task = task;
@@ -85,10 +82,8 @@ public class Event
     /// <param name="employee">The employee associated with this event</param>
     /// <param name="date">The Worktime for the event to take place</param>
     /// <param name="resources">The list of resources</param>
-    /// <exception cref="ArgumentException">In case the type of client is not Client or employee is not Employee type, this exception will be thrown</exception>
     public Event(string id, string client, Task task, string description, string status, string employee, WorkTime date, List<string> resources)
     {
-        //Add way to check if the client string and employee are actually that
         _id = id;
         _client = client;
         Task = task;
@@ -115,10 +110,8 @@ public class Event
     /// <param name="employee">The employee associated with this event</param>
     /// <param name="date">The Worktime for the event to take place</param>
     /// <param name="resources">The list of needed resources</param>
-    /// <exception cref="ArgumentException">In case the type of client is not Client or employee is not Employee type, this exception will be thrown</exception>
     public Event(string id, string client, Task task, string description, string location, string status, string employee, WorkTime date, List<string> resources)
     {
-        //Add way to check if the client string and employee are actually that
         _id = id;
         _client = client;
         Task = task;
@@ -148,7 +141,6 @@ public class Event
     /// <param name="date">The Worktime for the event to take place</param>
     public Event(string id, string client, Task task, string description, string location, string status, string employee, WorkTime date)
     {
-        //Add way to check if the client string is actually that
         _id = id;
         _client = client;
         Task = task;
@@ -171,10 +163,8 @@ public class Event
     /// <param name="description">The description of the issue at hand</param>
     /// <param name="location">The location the client requests the task be completed</param>
     /// <param name="status">The status as a string of the event</param>
-    /// <exception cref="ArgumentException">In case the type of client is not Client, this exception will be thrown</exception>
     public Event(string id, string client, Task task, string description, string location, string status)
     {
-        //Add way to check if the client string and employee are actually that
         _id = id;
         _client = client;
         Task = task;
@@ -185,6 +175,9 @@ public class Event
         _routeResult = GetRoute().GetAwaiter().GetResult();
     }
 
+    /// <summary>
+    /// This is only used to allow the jsonconverter to work and avoid a stack overflow
+    /// </summary>
     [JsonConstructor]
     public Event()
     {
@@ -208,7 +201,6 @@ public class Event
     public Event(string id, string client, Task task, string description, string location, string status, 
         string employee, WorkTime time, List<string> resources, MapsApi.RouteResult routeResult)
     {
-        //Add way to check if the client string and employee are actually that
         _id = id;
         _client = client;
         Task = task;
@@ -263,6 +255,7 @@ public class Event
     /// <summary>
     /// This is the method that will get the total cost of the event
     /// This includes taxes as well as gas cost if the event will not be held at headquarters
+    /// When adding database we can change this to use the resourcelist instead of resourcemanager
     /// </summary>
     /// <returns>A double representing the cost</returns>
     public double TotalCost(ResourceManager rm)
@@ -276,13 +269,21 @@ public class Event
         return Math.Round(cost + (cost * 0.15), 2);
     }
 
+    /// <summary>
+    /// The logic behind calculating the additional cost of an event that takes place away from headquarters
+    /// When adding database we can change this to use the resourcelist instead of resourcemanager
+    /// </summary>
+    /// <param name="rm">The resourceManager</param>
+    /// <returns>The fee for the drive</returns>
+    /// <exception cref="NullReferenceException">If a location is not provided then we should not be able to calculate for a remote event</exception>
+    /// <exception cref="Exception">If the amount of gas we need for the trip exceeds the gas in the car</exception>
     private double CostRemote(ResourceManager rm)
     {
         if (_location is null)
             throw new NullReferenceException("No location for not local event");
         if (_routeResult is null)
             _routeResult = GetRoute().GetAwaiter().GetResult();
-        double cost = 0;
+        double driveFee = 5; //Because we love to take from others
         //Add way to check resource list and if a car is not present then just break;
         foreach (var resource in Resources)
         {
@@ -295,12 +296,11 @@ public class Event
                 double gasToFill = car.GasConsumption * totalDistance; //Litres the drive will take from the car
                 if (gasToFill > fullTank)
                     throw new Exception("Car does not have enough gas");
-                double? gasCost = car.GetGasCost() / 100; //from cents to dollars
-                double driveFee = 5; //Because we love to take from others
-                cost = gasToFill * gasCost.GetValueOrDefault(1.5) + driveFee;
+                double? gasCost = CarResource.GetGasCost() / 100; //from cents to dollars
+                driveFee += gasToFill * gasCost.GetValueOrDefault(1.5);
             }
         }
-        return cost;
+        return driveFee;
     }
 
     /// <summary>

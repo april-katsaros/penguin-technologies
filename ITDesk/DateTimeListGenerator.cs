@@ -48,9 +48,14 @@ public class DateTimeListGenerator
                 int daysInMonth = DateTime.DaysInMonth(year, month);
                 for (int day = currentTime.Day; day <= daysInMonth; day++)
                 {
-                    times.Add(new DateTime(year, month, day, hour, minute, 0));
+                    DateTime date = new DateTime(year, month, day, hour, minute, 0);
+                    if (date.DayOfWeek == DayOfWeek.Saturday || date.DayOfWeek == DayOfWeek.Sunday)
+                        continue;
+                    times.Add(date);
                 }
+                currentTime = currentTime.AddDays(-currentTime.Day + 1);
             }
+            currentTime = currentTime.AddMonths(-currentTime.Month + 1);
         }
         return times;
     }

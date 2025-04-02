@@ -101,6 +101,11 @@ public class MapsApi
         public string Duration { get; init; }
         public int Distance { get; init; }
 
+        /// <summary>
+        /// Checks if two route results are the same
+        /// </summary>
+        /// <param name="other">The other routeresult to compare to</param>
+        /// <returns></returns>
         public bool Equals(RouteResult? other)
         {
             if (other is null) return false;
@@ -109,6 +114,10 @@ public class MapsApi
             return false;
         }
 
+        /// <summary>
+        /// A readable string for a route result
+        /// </summary>
+        /// <returns>A readable string</returns>
         public override string ToString()
         {
             return $"Distance: {Distance}, Duration: {Duration}";

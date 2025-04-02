@@ -12,7 +12,7 @@ public class UserManagementTest {
     /// </summary>
     [TestMethod]
     public void TestAddNewUser() {
-        UserManagement u = new UserManagement();
+        UserManagement u = new UserManagement(new List<User>(), new List<Password>());
         Client c = new Client("id", "username", "firstName", "lastName", "pronouns", new DateTime(0), "description");
 
         u.AddNewUser(c);
@@ -27,7 +27,7 @@ public class UserManagementTest {
     /// </summary>
     [TestMethod]
     public void TestGetUserById_ValidId() {
-        UserManagement u = new UserManagement();
+        UserManagement u = new UserManagement(new List<User>(), new List<Password>());
         Client c1 = new Client("111", "username", "firstName", "lastName", "pronouns", new DateTime(0), "description");
         Client c2 = new Client("222", "username", "firstName", "lastName", "pronouns", new DateTime(0), "description");
         Client c3 = new Client("333", "username", "firstName", "lastName", "pronouns", new DateTime(0), "description");
@@ -37,7 +37,7 @@ public class UserManagementTest {
         u.AddNewUser(c3);
 
         User expected = c2;
-        User? actual = u.GetUser("222");
+        User? actual = u.GetUserById("222");
         Assert.AreEqual(expected, actual);
     }
 
@@ -48,7 +48,7 @@ public class UserManagementTest {
     [ExpectedException(typeof(ArgumentException),
     "User with id 444 does not exist")]
     public void TestGetUserById_InvalidId() {
-        UserManagement u = new UserManagement();
+        UserManagement u = new UserManagement(new List<User>(), new List<Password>());
         Client c1 = new Client("111", "username", "firstName", "lastName", "pronouns", new DateTime(0), "description");
         Client c2 = new Client("222", "username", "firstName", "lastName", "pronouns", new DateTime(0), "description");
         Client c3 = new Client("333", "username", "firstName", "lastName", "pronouns", new DateTime(0), "description");
@@ -58,7 +58,7 @@ public class UserManagementTest {
         u.AddNewUser(c3);
 
         User expected = c2;
-        User? actual = u.GetUser("444");
+        User? actual = u.GetUserById("444");
         Assert.AreEqual(expected, actual);
     }
 
@@ -67,7 +67,7 @@ public class UserManagementTest {
     /// </summary>
     [TestMethod]
     public void TestFindUniqueUsername_Available() {
-        UserManagement u = new UserManagement();
+        UserManagement u = new UserManagement(new List<User>(), new List<Password>());
         Client c1 = new Client("111", "user1", "firstName", "lastName", "pronouns", new DateTime(0), "description");
         Client c2 = new Client("222", "user2", "firstName", "lastName", "pronouns", new DateTime(0), "description");
         Client c3 = new Client("333", "user3", "firstName", "lastName", "pronouns", new DateTime(0), "description");
@@ -86,7 +86,7 @@ public class UserManagementTest {
     /// </summary>
     [TestMethod]
     public void TestFindUniqueUsername_Unavailable() {
-        UserManagement u = new UserManagement();
+        UserManagement u = new UserManagement(new List<User>(), new List<Password>());
         Client c1 = new Client("111", "user1", "firstName", "lastName", "pronouns", new DateTime(0), "description");
         Client c2 = new Client("222", "user2", "firstName", "lastName", "pronouns", new DateTime(0), "description");
         Client c3 = new Client("333", "user3", "firstName", "lastName", "pronouns", new DateTime(0), "description");
@@ -105,7 +105,7 @@ public class UserManagementTest {
     /// </summary>
     [TestMethod]
     public void TestDeleteUser() {
-        UserManagement u = new UserManagement();
+        UserManagement u = new UserManagement(new List<User>(), new List<Password>());
         Client c1 = new Client("c1", "username", "firstName", "lastName", "pronouns", new DateTime(0), "description");
         Client c2 = new Client("c2", "username", "firstName", "lastName", "pronouns", new DateTime(0), "description");
         
@@ -123,7 +123,7 @@ public class UserManagementTest {
     /// </summary>
     [TestMethod]
     public void TestUpdateProperty() {
-        UserManagement u = new UserManagement();
+        UserManagement u = new UserManagement(new List<User>(), new List<Password>());
         Client c1 = new Client("c1", "username", "firstName", "lastName", "pronouns", new DateTime(0), "description");
         
         u.AddNewUser(c1);
@@ -141,7 +141,7 @@ public class UserManagementTest {
     [ExpectedException(typeof(ArgumentException),
     "Property spicytuna not found")]
     public void TestUpdateProperty_InvalidProperty() {
-        UserManagement u = new UserManagement();
+        UserManagement u = new UserManagement(new List<User>(), new List<Password>());
         Client c1 = new Client("c1", "username", "firstName", "lastName", "pronouns", new DateTime(0), "description");
         
         u.AddNewUser(c1);
@@ -155,7 +155,7 @@ public class UserManagementTest {
     [ExpectedException(typeof(ArgumentOutOfRangeException),
     "First name cannot be empty")]
     public void TestUpdateProperty_InvalidValue() {
-        UserManagement u = new UserManagement();
+        UserManagement u = new UserManagement(new List<User>(), new List<Password>());
         Client c1 = new Client("c1", "username", "firstName", "lastName", "pronouns", new DateTime(0), "description");
 
         u.AddNewUser(c1);
@@ -167,7 +167,7 @@ public class UserManagementTest {
     /// </summary>
     [TestMethod]
     public void TestValidateUpdate() {
-        UserManagement u = new UserManagement();
+        UserManagement u = new UserManagement(new List<User>(), new List<Password>());
         Client c1 = new Client("c1", "username", "firstName", "lastName", "pronouns", new DateTime(0), "description");
 
         u.AddNewUser(c1);
@@ -182,7 +182,7 @@ public class UserManagementTest {
     /// </summary>
     [TestMethod]
     public void TestValidateUpdate_UserUnregistered() {
-        UserManagement u = new UserManagement();
+        UserManagement u = new UserManagement(new List<User>(), new List<Password>());
         Client c1 = new Client("c1", "username", "firstName", "lastName", "pronouns", new DateTime(0), "description");
         Client c2 = new Client("c2", "username", "firstName", "lastName", "pronouns", new DateTime(0), "description");
 
@@ -198,7 +198,7 @@ public class UserManagementTest {
     /// </summary>
     [TestMethod]
     public void TestValidateUpdate_InvalidProperty() {
-        UserManagement u = new UserManagement();
+       UserManagement u = new UserManagement(new List<User>(), new List<Password>());
         Client c1 = new Client("c1", "username", "firstName", "lastName", "pronouns", new DateTime(0), "description");
         Client c2 = new Client("c2", "username", "firstName", "lastName", "pronouns", new DateTime(0), "description");
 
@@ -214,7 +214,7 @@ public class UserManagementTest {
     /// </summary>
     [TestMethod]
     public void TestValidateUpdate_InvalidValue() {
-        UserManagement u = new UserManagement();
+        UserManagement u = new UserManagement(new List<User>(), new List<Password>());
         Client c1 = new Client("c1", "username", "firstName", "lastName", "pronouns", new DateTime(0), "description");
         Client c2 = new Client("c2", "username", "firstName", "lastName", "pronouns", new DateTime(0), "description");
 

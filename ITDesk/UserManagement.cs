@@ -132,6 +132,11 @@ public class UserManagement {
     /// </summary>
     public void DeleteUser(User user) {
         Users.Remove(user);
+        DeletePassword(user);
+    }
+        
+
+    public void DeletePassword(User user) {
         Passwords.Remove(Passwords.Find(password => password.UserId == user.Id));
     }
 

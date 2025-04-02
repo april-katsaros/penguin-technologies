@@ -23,6 +23,21 @@ public class UserManagementTest {
     }
 
     /// <summary>
+    /// Tests that users are properly added to the Users List
+    /// </summary>
+    [TestMethod]
+    public void TestAddNewPassword() {
+        UserManagement u = new UserManagement(new List<User>(), new List<Password>());
+        Password p = new Password("id", null, null);
+        
+        u.AddNewPassword(p);
+
+        Password expected = p;
+        Password actual = u.Passwords.ElementAt(0);
+        Assert.AreEqual(expected, actual);
+    }
+
+    /// <summary>
     /// Tests that users are properly retrieved when given the id of an existing user
     /// </summary>
     [TestMethod]
@@ -115,6 +130,23 @@ public class UserManagementTest {
 
         User? expected = null;
         User? actual = u.Users.Find(user => user.Id == "c2");
+        Assert.AreEqual(expected, actual);
+    }
+    
+    /// <summary>
+    /// Tests that a user's password can be properly deleted
+    /// </summary>
+    [TestMethod]
+    public void TestDeletePassword() {
+        UserManagement u = new UserManagement(new List<User>(), new List<Password>());
+        Client c1 = new Client("c1", "username", "firstName", "lastName", "pronouns", new DateTime(0), "description");
+        Password p = new Password("c1", null, null);
+
+        u.AddNewUser(c1);
+        u.DeletePassword(c1);
+
+        Password? expected = null;
+        Password? actual = u.Passwords.Find(password => password.UserId == "c1");
         Assert.AreEqual(expected, actual);
     }
 

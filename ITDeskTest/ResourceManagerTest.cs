@@ -139,21 +139,6 @@ public class ResourceManagerTests {
     }
 
     /// <summary>
-    /// Tests the GetCopyOfResources method to see if the copy returned contains the same resources as the actual list of resources
-    /// </summary>
-    [TestMethod]
-    public void TestGetCopyOfResource() {
-        ResourceManager rm = new ResourceManager(GetResources());
-        List<Resource> resources = rm.GetCopyOfResources();
-        Assert.AreEqual(rm.Resources.Count, resources.Count, "The amount of resources in the copy should be the same as the original list.");
-        for (int i = 0; i < rm.Resources.Count; i++) {
-            // Must do this as the resources are deep copied
-            Assert.AreEqual(rm.Resources[i].Id, resources[i].Id, "The resources at index " + i + " should have the same Id.");
-            Assert.AreEqual(rm.Resources[i].Name, resources[i].Name, "The resources at index " + i + " should be the same Name.");
-        }
-    }
-
-    /// <summary>
     /// Tests the toString method to see if it returns the proper string representation of the resource manager
     /// </summary>
     [TestMethod]

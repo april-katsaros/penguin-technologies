@@ -6,7 +6,7 @@
     "FirstName": "Thomas",
     "LastName": "Andy",
     "Pronouns": "he/him",
-    "_dateOfBirth": "2003-02-01T00:00:00",
+    "_dateOfBirth": "0001-01-01T00:00:00",
     "Description": "Someone who frequently needs IT help, wants to set up a server for minecraft"
   },
   {
@@ -16,7 +16,7 @@
     "FirstName": "Margaret",
     "LastName": "Jones",
     "Pronouns": "she/her",
-    "_dateOfBirth": "2004-10-05T00:00:00",
+    "_dateOfBirth": "0001-01-01T00:00:00",
     "Description": "Wazzzz poppin!!!!"
   },
   {
@@ -26,7 +26,7 @@
     "FirstName": "John",
     "LastName": "Pork",
     "Pronouns": "they/them",
-    "_dateOfBirth": "1995-06-22T00:00:00",
+    "_dateOfBirth": "0001-01-01T00:00:00",
     "Description": "The big boss of bosses"
   },
   {
@@ -36,7 +36,7 @@
     "FirstName": "Tin",
     "LastName": "Ran",
     "Pronouns": "he/him",
-    "_dateOfBirth": "2006-02-18T00:00:00",
+    "_dateOfBirth": "0001-01-01T00:00:00",
     "Description": "Genius since birth",
     "@specialties": [
       {
@@ -54,7 +54,7 @@
         "type": "Setup Task"
       }
     ],
-    "_workingHours": [
+    "@workingHours": [
       {
         "StartTime": "2025-04-01T08:00:00",
         "EndTime": "2025-04-01T17:00:00"
@@ -64,12 +64,22 @@
         "EndTime": "2025-04-05T17:30:00"
       }
     ],
-    "_reviews": [
+    "@reviews": [
       {
-        "Reviewer": "UC001",
+        "Reviewer": "CoolGuy1",
         "Text": "This dude got all my minecraft servers working perfectly!",
         "StarRating": 5.0
       }
     ]
+  },
+  {
+    "usertype": "Client",
+    "_id": "UC003",
+    "Username": "tony",
+    "FirstName": "a",
+    "LastName": "a",
+    "Pronouns": "a",
+    "_dateOfBirth": "2006-04-06T00:00:00",
+    "Description": "a"
   }
 ]

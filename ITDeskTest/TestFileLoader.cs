@@ -6,10 +6,11 @@ namespace ITDeskTest;
 /// A file loader that only loads the json files from the test directory.
 /// </summary>
 public class TestFileLoader : FileLoader {
-    internal static readonly string UsersLocation = $"{FileLoader.PARENT_FILENAME}/assets/data/testing/users.json";
-    internal static readonly string EventLocation = $"{FileLoader.PARENT_FILENAME}/assets/data/testing/events.json";
-    internal static readonly string ResourcesLocation = $"{FileLoader.PARENT_FILENAME}/assets/data/testing/resources.json";
-    internal static readonly string PasswordsLocation = $"{FileLoader.PARENT_FILENAME}/assets/data/testing/passwords.json";
+    static readonly new string PARENT_FILENAME = Directory.GetParent(Environment.CurrentDirectory).Parent.Parent.Parent.FullName;
+    internal static readonly string UsersLocation = $"{PARENT_FILENAME}/assets/data/testing/users.json";
+    internal static readonly string EventLocation = $"{PARENT_FILENAME}/assets/data/testing/events.json";
+    internal static readonly string ResourcesLocation = $"{PARENT_FILENAME}/assets/data/testing/resources.json";
+    internal static readonly string PasswordsLocation = $"{PARENT_FILENAME}/assets/data/testing/passwords.json";
         
     /// <summary>
     /// Author: Khymari Sandy

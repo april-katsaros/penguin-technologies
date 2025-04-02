@@ -149,9 +149,9 @@ public class EventManager {
     /// <summary>
     /// Will display all events requiring a specific type of resource, only works for employees
     /// <param name="employeeAdmin">The currently logged in user</param>
-    /// <param name="resource"> The type of resource you want to view</param>
+    /// <param name="resourceId"> The type id of the resource you want to view</param>
     /// </summary>
-    public List<Event> ViewResourceEvents(User employeeAdmin, Resource resource)
+    public List<Event> ViewResourceEvents(User employeeAdmin, string resourceId)
     {
         if (employeeAdmin.GetType() == typeof(Client)) throw new Exception("To view all events using a specific resource you must be an employee or admin.");
         List<Event> events = new List<Event>();
@@ -160,7 +160,7 @@ public class EventManager {
             if(@event.Resources is null) continue;
             foreach (string @eventResource in @event.Resources)
             {
-                if (@eventResource == resource.Id)
+                if (@eventResource == resourceId)
                 {
                     events.Add(@event);
                     break;
@@ -300,4 +300,12 @@ public class EventManager {
 
         throw new Exception("You must be the same employee as the event, an admin to change its status, or the event must be in progress.");
     }
+
+    /// <summary>
+    /// Finds the next event id
+    /// </summary>
+    /// <returns>The next available event id</returns>
+    // Formats the string to E00X format, where X is the number of events+1 
+    public string FindNextEventId() => string.Format("E{0:D3}" , Events.Count+1);
+
 }

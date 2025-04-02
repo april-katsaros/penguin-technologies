@@ -48,8 +48,9 @@ public class JsonEventConverter : JsonConverter
             "Maintenance Task" => MakeMaintenanceTask(jObject),
             _ => throw new InvalidDataException($"Unknown task type {jObject["tasks"]}.")
         };
-        if (jObject["@date"] != null)
+        if (jObject["@date"] != null) {
             @event.Date = new WorkTime(jObject["@date"]["StartTime"].Value<DateTime>(), jObject["@date"]["EndTime"].Value<DateTime>());
+        }
         return @event;
     }
 
@@ -81,6 +82,7 @@ public class JsonEventConverter : JsonConverter
     public override void WriteJson(JsonWriter writer, object? value, JsonSerializer serializer) {
         // https://zetbit.tech/categories/asp-dot-net-core/26/mastering-json-in-c-sharp-with-newtonsoft-json
         Event @event = (Event)value;
+        JArray resources = @event.Resources == null ? JArray.FromObject(new List<Resource>()) : JArray.FromObject(@event.Resources);
         JObject jo = new JObject {
             {"_id", @event.Id},
             {"_isLocal", @event.IsLocal},
@@ -88,12 +90,14 @@ public class JsonEventConverter : JsonConverter
             {"Employee", @event.Employee},
             {"_client", @event.Client},
             {"_description", @event.Description},
-            {"Resources", JArray.FromObject(@event.Resources)},
+            {"Resources", resources},
             {"_location", @event.Location},
         };
         if(!@event.IsLocal) jo.Add("_routeResult", JObject.FromObject(@event.RouteResult));
         /// Adding these fields after so that the json file stays in the right formatting        
-        jo.Add("@date", JObject.FromObject(GetDate(@event)));
+        if(GetDate(@event) != null) {
+            jo.Add("@date", JObject.FromObject(GetDate(@event)));
+        }
         jo.Add("Status", GetStatusIndex(@event));
         jo.WriteTo(writer);
     }
@@ -105,6 +109,9 @@ public class JsonEventConverter : JsonConverter
     /// <param name="event">The event that will be checked</param>
     /// <returns>Dictionary holding the start and end times</returns>
     private Dictionary<string, DateTime> GetDate(Event @event) {
+        if(@event.Date == null) {
+            return null;
+        };
         return new Dictionary<string, DateTime> {
             {"StartTime", @event.Date.StartTime},
             {"EndTime", @event.Date.EndTime}

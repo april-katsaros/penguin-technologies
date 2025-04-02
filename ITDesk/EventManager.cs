@@ -69,6 +69,7 @@ public class EventManager {
                 @event.Employee = employee.Id;
                 @event.Resources = resourceStrings;
                 @event.Date = date;
+                @event.Status = Status.InProgress;
             }
         }
     }
@@ -255,7 +256,9 @@ public class EventManager {
     {
         foreach (WorkTime wt in employee.WorkingHours)
         {
-            if (date.StartTime >= wt.StartTime && date.EndTime <= wt.EndTime && !HasEventsAtSameTime(employee, date)) return true;
+            bool eventAtSameTime = !HasEventsAtSameTime(employee, date);
+            bool fitsInBracket = date.StartTime >= wt.StartTime && date.EndTime <= wt.EndTime;
+            if (fitsInBracket && eventAtSameTime) return true;
         } 
         return false;
     }
@@ -272,7 +275,6 @@ public class EventManager {
         {
             if (@event.Employee == employee.Id)
             {
-                
                 bool isOverlapping = @event.Date.StartTime < date.EndTime && date.StartTime < @event.Date.EndTime;
                 if (isOverlapping && IsEventToDoOrInProgress(@event))
                     return true;

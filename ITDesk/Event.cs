@@ -296,7 +296,7 @@ public class Event
                 double gasToFill = car.GasConsumption * totalDistance; //Litres the drive will take from the car
                 if (gasToFill > fullTank)
                     throw new Exception("Car does not have enough gas");
-                double? gasCost = CarResource.GetGasCost() / 100; //from cents to dollars
+                double? gasCost = car.GetGasCost() / 100; //from cents to dollars
                 driveFee += gasToFill * gasCost.GetValueOrDefault(1.5);
             }
         }

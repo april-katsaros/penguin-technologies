@@ -1,0 +1,59 @@
+namespace ITDesk;
+/// <summary>
+/// Author: April Katsaros
+/// This class represents the time of a single shift that an employee is working for
+/// </summary>
+public class WorkTime {
+    private DateTime _startTime;
+    public DateTime StartTime {
+        get => _startTime;
+        set {
+            if(EndTime != null) {
+                if (DateTime.Compare(value, EndTime) >= 0) {
+                    throw new ArgumentOutOfRangeException("Start time cannot be during or after end time!");
+                }
+            }
+            _startTime = value;
+        }
+    }
+    private DateTime _endTime;
+    public DateTime EndTime {
+        get => _endTime;
+        set {
+            if(StartTime != null) {
+                if (DateTime.Compare(value, StartTime) <= 0) {
+                    throw new ArgumentOutOfRangeException("End time cannot be during or before start time!");
+                }
+            }
+            _endTime = value;
+        }
+    }
+
+    /// <summary>
+    /// WorkTime constructor which takes all necessary information to create an instance of the object
+    /// </summary>
+    /// <param name="startTime">date and time representing when an employee's shift starts</param>
+    /// <param name="endTime">date and time representing when an employee's shift ends</param>
+    public WorkTime(DateTime startTime, DateTime endTime) {
+        _startTime = startTime;
+        EndTime = endTime;
+    }
+
+    /// <summary>
+    /// Copy constructor for WorkTime
+    /// </summary>
+    /// <param name="workTime">previous WorkTime object to be copied</param>
+    public WorkTime(WorkTime workTime) {
+        StartTime = workTime.StartTime;
+        EndTime = workTime.EndTime;
+    }
+
+    /// <summary>
+    /// Empty constructor needed for json parsing
+    /// </summary>
+    public WorkTime(){}
+
+    public override string ToString(){
+        return $"{StartTime} - {EndTime}";
+    }
+}

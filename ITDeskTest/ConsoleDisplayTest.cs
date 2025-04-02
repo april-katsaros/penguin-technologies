@@ -9,7 +9,7 @@ namespace ITDeskTest;
 [TestClass]
 public class ConsoleDisplayTest{
     /// <summary>
-    /// 
+    /// Tests the display options method
     /// </summary>
     [TestMethod]
     public void TestDisplayOptions() {
@@ -22,6 +22,9 @@ public class ConsoleDisplayTest{
         Assert.AreEqual(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the clear options method
+    /// </summary>
     [TestMethod]
     public void TestClearOptions() {
         ConsoleDisplay cd = new ConsoleDisplay();
@@ -34,6 +37,9 @@ public class ConsoleDisplayTest{
         Assert.AreEqual(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the display welcome method
+    /// </summary>
     [TestMethod]
     public void TestDisplayWelcome() {
         ConsoleDisplay cd = new ConsoleDisplay();

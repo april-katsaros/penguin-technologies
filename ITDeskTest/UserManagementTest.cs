@@ -257,4 +257,101 @@ public class UserManagementTest {
         Assert.AreEqual(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the find next user id method with clients
+    /// </summary>
+    [TestMethod]
+    public void TestFindNextUserId_Clients() {
+        List<User> users = new List<User>() {
+            new Client("UC001", "username", "fname", "lname", "test/user", new DateTime(2006,04,05), "desc"),
+            new Client("UC002", "username", "fname", "lname", "test/user", new DateTime(2006,04,05), "desc"),
+            new Client("UC003", "username", "fname", "lname", "test/user", new DateTime(2006,04,05), "desc"),
+        };
+        UserManagement um = new UserManagement(users, new List<Password>());
+        string expected = "UC004";
+        Assert.AreEqual(expected, um.FindNextUserId("Client"), "The next user id is not correct.");
+    }
+
+    /// <summary>
+    /// Tests the find next user id method with admins
+    /// </summary>
+    [TestMethod]
+    public void TestFindNextUserId_Admins() {
+        List<User> users = new List<User>() {
+            new Admin("UA001", "username", "fname", "lname", "test/user", new DateTime(2006,04,05), "desc"),
+            new Admin("UA002", "username", "fname", "lname", "test/user", new DateTime(2006,04,05), "desc"),
+            new Admin("UA003", "username", "fname", "lname", "test/user", new DateTime(2006,04,05), "desc"),
+        };
+        UserManagement um = new UserManagement(users, new List<Password>());
+        string expected = "UA004";
+        Assert.AreEqual(expected, um.FindNextUserId("Admin"), "The next user id is not correct.");
+    }
+
+    /// <summary>
+    /// Tests the find next user id method with employees
+    /// </summary>
+    [TestMethod]
+    public void TestFindNextUserId_Employees() {
+        List<User> users = new List<User>() {
+            new Employee("UE001", "username", "fname", "lname", "test/user", new DateTime(2006,04,05), "desc", new List<ITDesk.Task>(), new List<WorkTime>(), new List<Review>()),
+            new Employee("UE002", "username", "fname", "lname", "test/user", new DateTime(2006,04,05), "desc", new List<ITDesk.Task>(), new List<WorkTime>(), new List<Review>()),
+            new Employee("UE003", "username", "fname", "lname", "test/user", new DateTime(2006,04,05), "desc", new List<ITDesk.Task>(), new List<WorkTime>(), new List<Review>()),
+        };
+        UserManagement um = new UserManagement(users, new List<Password>());
+        string expected = "UE004";
+        Assert.AreEqual(expected, um.FindNextUserId("Employee"), "The next user id is not correct.");
+    }
+
+    /// <summary>
+    /// Tests the update password method to see if it works as intended or not
+    /// </summary>
+    [TestMethod]
+    public void TestUpdatePassword() {
+        List<User> users = new List<User>() {
+            new Admin("UA001", "username", "fname", "lname", "test/user", new DateTime(2006,04,05), "desc"),
+        };
+        UserManagement um = new UserManagement(users, new List<Password>());
+        Authenticator a = new Authenticator();
+        (byte[] hash, byte[] salt) oldHash = a.HashPassword("passwordString");
+        Password oldPassword = new Password(um.Users[0].Id, oldHash.hash, oldHash.salt);
+        um.AddNewPassword(oldPassword);
+        (byte[] hash, byte[] salt) newHash = a.HashPassword("newPasswordString");
+        Password newPassword = new Password(um.Users[0].Id, newHash.hash, newHash.salt);
+        um.UpdatePassword(um.Users[0].Id, newPassword);
+        Assert.AreEqual(um.Passwords[0], newPassword, "The old password object should be updated to the new one");
+        Assert.IsTrue(a.VerifyPassword("newPasswordString", um.Passwords[0].Hash, um.Passwords[0].Salt), "The users password should now be set to the new password");
+    }
+
+    /// <summary>
+    /// Tests the update password method to see if it throws an argument exception if the user is not in the users list
+    /// </summary>
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException),
+    "A user that is not in the list should not be able to update their password")]
+    public void TestUpdatePassword_UserNotInList() {
+        Admin admin = new Admin("UA001", "username", "fname", "lname", "test/user", new DateTime(2006,04,05), "desc");
+        UserManagement um = new UserManagement(new List<User>(), new List<Password>());
+        Authenticator a = new Authenticator();
+        (byte[] hash, byte[] salt) hash = a.HashPassword("newPasswordString");
+        Password password = new Password(admin.Id, hash.hash, hash.salt);
+        um.UpdatePassword(admin.Id, password);
+    }
+
+    /// <summary>
+    /// Tests the update password method to see if it throws an argument exception if the user does not yet have a password
+    /// </summary>
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException),
+    "A user that does not have a password in the list should not be able to update their password")]
+    public void TestUpdatePassword_UserDoesNotHavePassword() {
+        List<User> users = new List<User>() {
+            new Admin("UA001", "username", "fname", "lname", "test/user", new DateTime(2006,04,05), "desc"),
+        };
+        UserManagement um = new UserManagement(users, new List<Password>());
+        Authenticator a = new Authenticator();
+        (byte[] hash, byte[] salt) hash = a.HashPassword("newPasswordString");
+        Password password = new Password(um.Users[0].Id, hash.hash, hash.salt);
+        um.UpdatePassword(um.Users[0].Id, password);
+    }
+
 }

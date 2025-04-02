@@ -54,7 +54,6 @@ public class EventManager {
     {
         if (employee.GetType() != typeof(Employee))
             throw new Exception("You must be an employee to mark an event as active");
-
         if (!FitsInSchedule((Employee)employee, date)) throw new Exception("The given time does not fit in the schedule of the current employee");
         List<string> resourceStrings = new List<string>();
         foreach (Resource @resource in resources)
@@ -273,6 +272,7 @@ public class EventManager {
         {
             if (@event.Employee == employee.Id)
             {
+                
                 bool isOverlapping = @event.Date.StartTime < date.EndTime && date.StartTime < @event.Date.EndTime;
                 if (isOverlapping && IsEventToDoOrInProgress(@event))
                     return true;

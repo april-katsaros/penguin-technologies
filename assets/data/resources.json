@@ -1,16 +1,5 @@
 [
   {
-    "resourcetype": "ToolKitResource",
-    "Id": "TKR01",
-    "Name": "The very first toolkit",
-    "_tools": [
-      "PhillipsHeadScrewDriver",
-      "ZipTies",
-      "Hammer",
-      "PowerDrill"
-    ]
-  },
-  {
     "resourcetype": "CleaningResource",
     "Id": "CLR01",
     "Name": "Gotta stay squeaky clean",

@@ -19,5 +19,72 @@
       "EndTime": "2025-04-01T13:00:00"
     },
     "Status": 2
+  },
+  {
+    "_id": "E002",
+    "_isLocal": true,
+    "@task": "Setup Task",
+    "Employee": "UE002",
+    "_client": "UC003",
+    "_description": "descriptioin",
+    "Resources": [],
+    "_location": "3040 Sherbrooke St W, Montreal, Quebec H3Z 1A4",
+    "@date": {
+      "StartTime": "2025-04-01T22:21:49.7921317-04:00",
+      "EndTime": "2025-05-01T22:21:49.7982109-04:00"
+    },
+    "Status": 0
+  },
+  {
+    "_id": "E003",
+    "_isLocal": true,
+    "@task": "Setup Task",
+    "Employee": null,
+    "_client": "UC004",
+    "_description": "Description",
+    "Resources": [],
+    "_location": "3040 Sherbrooke St W, Montreal, Quebec H3Z 1A4",
+    "@date": {
+      "StartTime": "2025-04-01T23:27:42.307434-04:00",
+      "EndTime": "2025-05-01T23:27:42.307528-04:00"
+    },
+    "Status": 0
+  },
+  {
+    "_id": "E004",
+    "_isLocal": true,
+    "@task": "Setup Task",
+    "Employee": null,
+    "_client": "UC005",
+    "_description": "description",
+    "Resources": [],
+    "_location": "3040 Sherbrooke St W, Montreal, Quebec H3Z 1A4",
+    "Status": 0
+  },
+  {
+    "_id": "E005",
+    "_isLocal": true,
+    "@task": "Setup Task",
+    "Employee": null,
+    "_client": "UC006",
+    "_description": "desc",
+    "Resources": [],
+    "_location": "3040 Sherbrooke St W, Montreal, Quebec H3Z 1A4",
+    "Status": 0
+  },
+  {
+    "_id": "E006",
+    "_isLocal": true,
+    "@task": "Setup Task",
+    "Employee": null,
+    "_client": "UC007",
+    "_description": "a",
+    "Resources": [],
+    "_location": "3040 Sherbrooke St W, Montreal, Quebec H3Z 1A4",
+    "@date": {
+      "StartTime": "2025-04-01T09:00:00-04:00",
+      "EndTime": "2025-04-01T17:00:00-04:00"
+    },
+    "Status": 0
   }
 ]

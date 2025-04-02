@@ -50,6 +50,7 @@ public class Event
         _location = "3040 Sherbrooke St W, Montreal, Quebec H3Z 1A4";
         Status = SetStatus(status);
         _isLocal = true;
+        Date = new WorkTime(DateTime.Today.AddHours(9), DateTime.Today.AddHours(17)); 
     }
     
     /// <summary>
@@ -68,6 +69,7 @@ public class Event
         _location = "3040 Sherbrooke St W, Montreal, Quebec H3Z 1A4";
         Status = Status.ToDo;
         _isLocal = true;
+        Date = new WorkTime(DateTime.Today.AddHours(9), DateTime.Today.AddHours(17)); 
     }
 
     /// <summary>
@@ -173,6 +175,7 @@ public class Event
         Status = SetStatus(status);
         _isLocal = false;
         _routeResult = GetRoute().GetAwaiter().GetResult();
+        Date = new WorkTime(DateTime.Today.AddHours(9), DateTime.Today.AddHours(17)); 
     }
 
     /// <summary>
@@ -234,10 +237,10 @@ public class Event
 
             resources += Resources[Resources.Count() - 1];
         }
-        
+        string dateString = Date == null ? "" : $"{Date.StartTime}-{Date.EndTime}";
         string print =$"------ {Status} Event ------\n" + 
                       $"\tId: {Id}\n" +
-                      $"\tDate: {Date.StartTime}-{Date.EndTime}\n" +
+                      $"\tDate: {dateString}\n" +
                       $"\tClient: {Client}\n" +
                       $"\tEmployee: {Employee}\n" +
                       $"\tAddress: {Location}\n" +

@@ -228,6 +228,7 @@ public class ConsoleApp {
             string userType = GetUserType();
             Dictionary<string, object> fields = GetUserInfo(userType);
             User createdUser = CreateUser(fields, userType);
+            if(createdUser == null) return;
             sessionManager.LoginUser(createdUser);
             userManagement.AddNewUser(createdUser);
             AddPassword(fields);
@@ -254,25 +255,31 @@ public class ConsoleApp {
     /// <param name="userType">The type of user class</param>
     /// <returns>The newly created user</returns>
     private static User CreateUser(Dictionary<string, object> fields, string userType) {
-        User createdUser;
-        string userName = fields["username"].ToString();
-        string firstName = fields["first name"].ToString();
-        string lastName = fields["last name"].ToString();
-        string pronouns = fields["pronouns"].ToString();
-        string description = fields["description"].ToString();
-        DateTime dob = DateTime.Parse((string)fields["date of birth (yyyy/mm/dd)"]);
-        string id = userManagement.FindNextUserId(userType);
-        fields.Add("id", id);
-        if(userType == "Employee") createdUser = new Employee(
-            id, userName, firstName, lastName, pronouns, dob, description, (List<Task>)fields["specialties"], (List<WorkTime>)fields["workingHours"], new List<Review>()
-        );
-        else if(userType == "Admin") createdUser = new Admin(
-            id, userName, firstName, lastName, pronouns, dob, description
-        );
-        else createdUser = new Client(
-            id, userName, firstName, lastName, pronouns, dob, description
-        );
-        return createdUser;
+        try {
+            User createdUser;
+            string userName = fields["username"].ToString();
+            string firstName = fields["first name"].ToString();
+            string lastName = fields["last name"].ToString();
+            string pronouns = fields["pronouns"].ToString();
+            string description = fields["description"].ToString();
+            DateTime dob = DateTime.Parse((string)fields["date of birth (yyyy/mm/dd)"]);
+            string id = userManagement.FindNextUserId(userType);
+            fields.Add("id", id);
+            if(userType == "Employee") createdUser = new Employee(
+                id, userName, firstName, lastName, pronouns, dob, description, (List<Task>)fields["specialties"], (List<WorkTime>)fields["workTimes"], new List<Review>()
+            );
+            else if(userType == "Admin") createdUser = new Admin(
+                id, userName, firstName, lastName, pronouns, dob, description
+            );
+            else createdUser = new Client(
+                id, userName, firstName, lastName, pronouns, dob, description
+            );
+            return createdUser;
+        }
+        catch(ArgumentException e) {
+            Console.WriteLine(e);
+        }
+        return null;
     }
 
     /// <summary>
@@ -321,7 +328,7 @@ public class ConsoleApp {
     private static void GetEmployeeFields(Dictionary<string, object> fieldsAndAnswers) {
         fieldsAndAnswers.Add("specialties", GetSpecialties());
         // Employees will start with a contract that lasts 5 years, where they work from 9-5 
-        fieldsAndAnswers.Add("workTimes", DateTimeListGenerator.GenerateWorkTimes(9, 0, 5, 0, DateTime.Now.Year+5));
+        fieldsAndAnswers.Add("workTimes", DateTimeListGenerator.GenerateWorkTimes(9, 0, 17, 0, DateTime.Now.Year+5));
     }
 
     /// <summary>
@@ -355,9 +362,12 @@ public class ConsoleApp {
         Console.WriteLine("Pick your specialty: ");
         int input = GetValidInput();
         string task = consoleDisplay.Options[input-1];
-        if(task == "Exit") return true;;
+        if(task == "Exit") return true;
         if(task != "Maintenance") specialties.Add(ParseSpecialty(task));
-        else GetMaintenanceType(specialties);
+        else {
+            GetMaintenanceType(specialties);
+            consoleDisplay.Options = options;
+        } 
         consoleDisplay.Options.Remove(task);
         return false;
     }
@@ -508,7 +518,16 @@ public class ConsoleApp {
     /// </summary>
     private static void ViewUserDetails() {
         consoleDisplay.ClearScreen();
-        PrintAndSleep(sessionManager.ActiveUser.ToString(), 3500);
+        User activeUser = sessionManager.ActiveUser;
+        if(activeUser.GetType().Name == "Employee") {
+            Employee emp = (Employee)activeUser;
+            string workTimes = "";
+            foreach(WorkTime wt in emp.WorkingHours) workTimes += $"\n{wt.ToString()}\n";
+            PrintAndSleep(emp.ToString() + workTimes, 3500);
+        }
+        else {
+            PrintAndSleep(sessionManager.ActiveUser.ToString(), 3500);
+        }
     }
 
     /// <summary>
@@ -521,7 +540,7 @@ public class ConsoleApp {
         if(newPasswordString.ToLower() == "q") return;
         (byte[] hash, byte[] salt) passwordHash = authenticator.HashPassword(newPasswordString);
         Password newPassword = new Password(sessionManager.ActiveUser.Id, passwordHash.hash, passwordHash.salt);
-        userManagement.UpdatePassword(sessionManager.ActiveUser, newPassword);
+        userManagement.UpdatePassword(sessionManager.ActiveUser.Id, newPassword);
     }
 
     /// <summary>
@@ -529,7 +548,7 @@ public class ConsoleApp {
     /// </summary>
     private static void UpdateDescription() {
         consoleDisplay.ClearScreen();
-        Console.WriteLine("Input new description (q to go back): ");
+        Console.WriteLine("Input new description [<=150] (q to go back): ");
         string newDescription = Console.ReadLine();
         if(newDescription.ToLower() == "q") return;
         sessionManager.ActiveUser.Description = newDescription;
@@ -772,6 +791,7 @@ public class ConsoleApp {
             List<Resource> resources = GetResourcesForEvent();
             WorkTime workTime = GetWorkTime();
             eventManager.MarkEventAsActive(sessionManager.ActiveUser, eventId, resources, workTime);
+            consoleDisplay.Sleep(100000000);
         }
         catch(FormatException e) {
             PrintAndSleep("Incorrect format for date", 2000);
@@ -820,8 +840,10 @@ public class ConsoleApp {
     /// <exception cref="ArgumentException">Thrown when the user inputs an invalid choice</exception>
     private static bool GetResourcesProcedure(List<Resource> resources) {
         SetValidOptions(resourceManager.Resources.Count);
+        consoleDisplay.Options = GetResourceOptions();
         if(options.Count == 0) return true;
         Console.WriteLine("Choose which resource you need for the event (q to quit): ");
+        Console.WriteLine(consoleDisplay.DisplayOptions());
         string choice = Console.ReadLine();
         if(choice.ToLower() == "q") return true;
         int choiceInt = int.Parse(choice);
@@ -833,15 +855,25 @@ public class ConsoleApp {
     }
 
     /// <summary>
+    /// Gets a string list of the resources available in the resource manager
+    /// </summary>
+    /// <returns>List of string representations of the resources</returns>
+    private static List<string> GetResourceOptions() {
+        List<string> resources = new();
+        foreach(Resource resource in resourceManager.Resources) resources.Add(resource.ToString());
+        return resources; 
+    }
+
+    /// <summary>
     /// Gets the work time needed for an event
     /// </summary>
     /// <returns>WorkTime</returns>
     private static WorkTime GetWorkTime() {
         consoleDisplay.ClearScreen();
-        Console.WriteLine("Input the start date (yyyy/mm/dd): ");
+        Console.WriteLine("Input the start time (yyyy/mm/ddThh:mm:ss): ");
         DateTime startDate = DateTime.Parse(Console.ReadLine());
 
-        Console.WriteLine("Input the end date (yyyy/mm/dd): ");
+        Console.WriteLine("Input the end time [Same date as start date] (yyyy/mm/ddThh:mm:ss): ");
         DateTime endDate = DateTime.Parse(Console.ReadLine());
         
         return new WorkTime(startDate, endDate);

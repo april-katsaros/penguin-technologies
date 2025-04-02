@@ -37,11 +37,11 @@ public class ConsoleDisplayTest{
     [TestMethod]
     public void TestDisplayWelcome() {
         ConsoleDisplay cd = new ConsoleDisplay();
-        string expected = @"+---------------------------------------+
-        |                                        |
-        |    Welcome to Penguin Technologies!    |
-        |                                        |
-        +---------------------------------------+";
+        string expected = "+----------------------------------------+\n" +
+            "|                                        |\n" +
+            "|    Welcome to Penguin Technologies!    |\n" +
+            "|                                        |\n" +
+            "+----------------------------------------+";
         string actual = cd.DisplayWelcome();
 
         Assert.AreEqual(expected, actual);

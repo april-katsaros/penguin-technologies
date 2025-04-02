@@ -1,0 +1,42 @@
+namespace ITDesk;
+
+/// <summary>
+/// Author: Tin Tran
+/// Manages and handles a list of resources
+/// </summary>
+public class ResourceManager {
+    private IList<Resource> _resources;
+    
+    /// <summary>
+    /// Takes in a list of resources that to initialize the _resources field
+    /// </summary>
+    /// <param name="resources">List of resources</param>
+    public ResourceManager(IList<Resource> resources) {}
+    
+    /// <summary>
+    /// Returns a resource from the list of resources if available and does validation
+    /// </summary>
+    /// <param name="id">Id of a specific resource</param>
+    /// <returns>
+    /// Returns a resource given an id if the resource is available, if not, return null
+    /// </returns>
+    public Resource? GetResource(string id) {}
+
+    /// <summary>
+    /// Inserts a resource to the resource list
+    /// Only works for admins and employees
+    /// </summary>
+    /// <param name="User">The user inserting the resource</param>
+    /// <param name="resource">Resource that will be inserted</param>
+    /// <exception cref="ArgumentException">
+    /// Thrown when the user is not an admin or employee
+    /// </exception>
+    public void InsertResource(User user, Resource resource) {}
+
+    /// <summary>
+    /// Returns a copy of the list of resources for ui purposes
+    /// </summary>
+    /// <returns>Copy of resources list</returns>
+    public IList<Resource> GetCopyOfResources() {}
+
+}

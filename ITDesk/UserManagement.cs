@@ -6,14 +6,18 @@ namespace ITDesk;
 public class UserManagement {
     public readonly List<User> Users;
 
+    public UserManagement() {
+        Users = [];
+    }
+
     /// <summary>
     /// Returns user with the given id or null if no user is found
     /// </summary>
     /// <param name="id">user's id</param>
     public User? GetUser(string id) {
-        User? user = Users.Find(user => user.Id == id);
+        User? user = Users.Find(@user => @user.Id == id);
         if (user == null) {
-            Console.WriteLine($"User with id {id} does not exist");
+            throw new ArgumentException($"User with id {id} does not exist");
         }
         return user;
     }
@@ -51,7 +55,7 @@ public class UserManagement {
                 UpdateProperty(user, property, value);
                 return true;
             }
-            catch (ArgumentOutOfRangeException e) {
+            catch (Exception e) {
                 Console.WriteLine(e.Message);
             }
         }
@@ -79,8 +83,7 @@ public class UserManagement {
                 user.Description = value;
                 break;
             default:
-                Console.Write("Property not found");
-                break;
+                throw new ArgumentException($"Property {property} not found");
         }
     }
 

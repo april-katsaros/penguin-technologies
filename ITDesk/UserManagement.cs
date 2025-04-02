@@ -136,6 +136,10 @@ public class UserManagement {
     }
         
 
+    /// <summary>
+    /// Removes the password from a given user
+    /// </summary>
+    /// <param name="user">The user whose password will be removed from the passwords list</param>
     public void DeletePassword(User user) {
         Passwords.Remove(Passwords.Find(password => password.UserId == user.Id));
     }
@@ -157,15 +161,15 @@ public class UserManagement {
     /// <summary>
     /// Updates a pre-existing password
     /// </summary>
-    /// <param name="user">The user that the password belongs to</param>
+    /// <param name="userId">The userId that the password belongs to</param>
     /// <param name="newPassword">The updated password</param>
     /// <exception cref="ArgumentException">Thrown if the user or the password is not stored in the Users or Passwords list</exception>
-    public void UpdatePassword(User user, Password newPassword) {
-        Password oldPassword = Passwords.Find(password => password.UserId == user.Id);
-        if(Users.Find(userCheck => userCheck == user) == null || oldPassword == null) {
+    public void UpdatePassword(string userId, Password newPassword) {
+        Password oldPassword = Passwords.Find(password => password.UserId == userId);
+        if(Users.Find(userCheck => userCheck.Id == userId) == null || oldPassword == null) {
             throw new ArgumentException("User or Password does not exist.");
         }
-        oldPassword = newPassword;
+        Passwords[Passwords.IndexOf(oldPassword)] = newPassword;
     }
 
 }

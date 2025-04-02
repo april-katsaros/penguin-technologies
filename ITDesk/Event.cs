@@ -234,10 +234,10 @@ public class Event
 
             resources += Resources[Resources.Count() - 1];
         }
-        
+        string dateString = Date == null ? "" : $"{Date.StartTime}-{Date.EndTime}";
         string print =$"------ {Status} Event ------\n" + 
                       $"\tId: {Id}\n" +
-                      $"\tDate: {Date.StartTime}-{Date.EndTime}\n" +
+                      $"\tDate: {dateString}\n" +
                       $"\tClient: {Client}\n" +
                       $"\tEmployee: {Employee}\n" +
                       $"\tAddress: {Location}\n" +

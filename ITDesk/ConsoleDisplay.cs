@@ -33,6 +33,7 @@ public class ConsoleDisplay {
     public void ClearScreen() {
         try {
             Console.Clear();
+            Console.WriteLine("\x1b[3J");
         }
         catch (IOException e) {
             Console.WriteLine(e.Message);

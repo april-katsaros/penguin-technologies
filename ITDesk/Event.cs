@@ -285,6 +285,7 @@ public class Event
             _routeResult = GetRoute().GetAwaiter().GetResult();
         double driveFee = 5; //Because we love to take from others
         //Add way to check resource list and if a car is not present then just break;
+        if (Resources is null) return driveFee;
         foreach (var resource in Resources)
         {
             var res = rm.GetResource(resource);
@@ -296,7 +297,7 @@ public class Event
                 double gasToFill = car.GasConsumption * totalDistance; //Litres the drive will take from the car
                 if (gasToFill > fullTank)
                     throw new Exception("Car does not have enough gas");
-                double? gasCost = CarResource.GetGasCost() / 100; //from cents to dollars
+                double? gasCost = car.GetGasCost() / 100; //from cents to dollars
                 driveFee += gasToFill * gasCost.GetValueOrDefault(1.5);
             }
         }

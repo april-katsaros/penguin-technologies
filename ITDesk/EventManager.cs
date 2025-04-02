@@ -255,8 +255,6 @@ public class EventManager {
     {
         foreach (WorkTime wt in employee.WorkingHours)
         {
-            Console.WriteLine(date.StartTime >= wt.StartTime && date.EndTime <= wt.EndTime && !HasEventsAtSameTime(employee, date));
-            Console.WriteLine($"heast: {HasEventsAtSameTime(employee, date)}");
             if (date.StartTime >= wt.StartTime && date.EndTime <= wt.EndTime && !HasEventsAtSameTime(employee, date)) return true;
         } 
         return false;
@@ -274,8 +272,6 @@ public class EventManager {
         {
             if (@event.Employee == employee.Id)
             {
-                Console.WriteLine(@event.Date);
-                Console.WriteLine(date);
                 
                 bool isOverlapping = @event.Date.StartTime < date.EndTime && date.StartTime < @event.Date.EndTime;
                 if (isOverlapping && IsEventToDoOrInProgress(@event))

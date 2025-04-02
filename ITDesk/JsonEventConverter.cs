@@ -48,8 +48,9 @@ public class JsonEventConverter : JsonConverter
             "Maintenance Task" => MakeMaintenanceTask(jObject),
             _ => throw new InvalidDataException($"Unknown task type {jObject["tasks"]}.")
         };
-        if (jObject["@date"] != null)
+        if (jObject["@date"] != null) {
             @event.Date = new WorkTime(jObject["@date"]["StartTime"].Value<DateTime>(), jObject["@date"]["EndTime"].Value<DateTime>());
+        }
         return @event;
     }
 

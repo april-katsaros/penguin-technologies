@@ -73,7 +73,7 @@ public class EventManagerTest
         
         em.MarkEventAsActive(emp, "E2", res, wt);
         string result = $"{em.Events[0].Employee} {em.Events[0].Resources[0]} {em.Events[0].Date}";
-        string desired = "Employee1 Toolkit1 01-Apr.-2025 9:00:00 - 01-Apr.-2025 13:00:00";
+        string desired = "Employee1 Toolkit1 4/1/2025 9:00:00 AM - 4/1/2025 1:00:00 PM";
         Assert.AreEqual(desired, result);
     }
 

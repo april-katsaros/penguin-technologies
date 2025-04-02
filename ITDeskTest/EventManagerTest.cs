@@ -1,4 +1,7 @@
 using ITDesk;
+using ITDesk.EventClasses;
+using ITDesk.ResourceClasses;
+using ITDesk.UserClasses;
 
 namespace ITDeskTest;
 
@@ -55,7 +58,7 @@ public class EventManagerTest
                 "CleaningKit2",
             })
         };
-        User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.Task>()
+        User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.EventClasses.Task>()
         {
             new InstallationTask()
         }, new List<WorkTime>()
@@ -73,7 +76,7 @@ public class EventManagerTest
         
         em.MarkEventAsActive(emp, "E2", res, wt);
         string result = $"{em.Events[0].Employee} {em.Events[0].Resources[0]} {em.Events[0].Date}";
-        string desired = "Employee1 Toolkit1 4/1/2025 9:00:00 AM - 4/1/2025 1:00:00 PM";
+        string desired = "Employee1 Toolkit1 2025-04-01 09:00:00 - 2025-04-01 13:00:00";
         Assert.AreEqual(desired, result);
     }
 
@@ -116,7 +119,7 @@ public class EventManagerTest
                 "CleaningKit2",
             })
         };
-        User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.Task>()
+        User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.EventClasses.Task>()
         {
             new InstallationTask()
         }, new List<WorkTime>()
@@ -154,7 +157,7 @@ public class EventManagerTest
         {
             new ("E2", "Client1", new SetupTask(), "description2", "ToDo")
         };
-        User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.Task>()
+        User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.EventClasses.Task>()
         {
             new InstallationTask()
         }, new List<WorkTime>()
@@ -228,7 +231,7 @@ public class EventManagerTest
             })
         };
         Event newEvent = new Event("E1", "Client1", new InstallationTask(), "description");
-        User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.Task>()
+        User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.EventClasses.Task>()
         {
             new InstallationTask()
         }, new List<WorkTime>()
@@ -286,7 +289,7 @@ public class EventManagerTest
             })
         };
         Event newEvent = new Event("E1", "Client1", new InstallationTask(), "description");
-        User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.Task>()
+        User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.EventClasses.Task>()
         {
             new InstallationTask()
         }, new List<WorkTime>()
@@ -343,7 +346,7 @@ public class EventManagerTest
             })
         };
         Event newEvent = new Event("E1", "Client1", new InstallationTask(), "description");
-        User emp = new Employee("Employee2", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.Task>()
+        User emp = new Employee("Employee2", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.EventClasses.Task>()
         {
             new InstallationTask()
         }, new List<WorkTime>()
@@ -477,7 +480,7 @@ public class EventManagerTest
                 "CleaningKit2"
             }),
         };
-        User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.Task>()
+        User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.EventClasses.Task>()
         {
             new InstallationTask()
         }, new List<WorkTime>()
@@ -753,7 +756,7 @@ public class EventManagerTest
             }),
         };
         Event newEvent = new Event("E1", "Client1", new InstallationTask(), "description");
-        User employee = new Employee("Employee1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.Task>()
+        User employee = new Employee("Employee1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.EventClasses.Task>()
         {
             new InstallationTask()
         }, new List<WorkTime>()
@@ -884,7 +887,7 @@ public class EventManagerTest
             })
         };
         EventManager em = new EventManager(events);
-        User emp = new Employee("Employee2", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.Task>()
+        User emp = new Employee("Employee2", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.EventClasses.Task>()
         {
             new InstallationTask()
         }, new List<WorkTime>()
@@ -919,7 +922,7 @@ public class EventManagerTest
             })
         };
         EventManager em = new EventManager(events);
-        User emp = new Employee("Employee3", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.Task>()
+        User emp = new Employee("Employee3", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.EventClasses.Task>()
         {
             new InstallationTask()
         }, new List<WorkTime>()

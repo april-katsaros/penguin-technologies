@@ -1,4 +1,4 @@
-using ITDesk;
+using ITDesk.EventClasses;
 
 namespace ITDeskTest;
 
@@ -29,7 +29,7 @@ public class MaintenanceTaskTest
     public void TestName()
     {
         string desired = "Maintenance Task";
-        ITDesk.Task t = new MaintenanceTask(MaintainType.DeepClean);
+        ITDesk.EventClasses.Task t = new MaintenanceTask(MaintainType.DeepClean);
         Assert.AreEqual(desired, t.Name);
     }
 
@@ -41,7 +41,7 @@ public class MaintenanceTaskTest
     public void TestPaymentType()
     {
         PaymentType desired = PaymentType.Hourly;
-        ITDesk.Task t = new MaintenanceTask(MaintainType.DeepClean);
+        ITDesk.EventClasses.Task t = new MaintenanceTask(MaintainType.DeepClean);
         Assert.AreEqual(desired, t.PaymentType);
     }
 

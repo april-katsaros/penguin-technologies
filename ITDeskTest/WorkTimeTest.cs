@@ -14,7 +14,7 @@ public class WorkTimeTest {
     public void TestToString() {
         WorkTime w = new WorkTime(new DateTime(2025, 1, 1), new DateTime(2025, 1, 2));
 
-        string expected = "1/1/2025 12:00:00 AM - 1/2/2025 12:00:00 AM";
+        string expected = "2025-01-01 00:00:00 - 2025-01-02 00:00:00";
         string actual = w.ToString();
 
         Assert.AreEqual(expected, actual);

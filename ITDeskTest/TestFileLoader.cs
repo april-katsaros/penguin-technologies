@@ -1,4 +1,8 @@
 using ITDesk;
+using ITDesk.DataLoadingClasses;
+using ITDesk.EventClasses;
+using ITDesk.ResourceClasses;
+using ITDesk.UserClasses;
 using Newtonsoft.Json;
 namespace ITDeskTest;
 

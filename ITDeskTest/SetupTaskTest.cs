@@ -1,4 +1,5 @@
 using ITDesk;
+using ITDesk.EventClasses;
 
 namespace ITDeskTest;
 
@@ -17,7 +18,7 @@ public class SetupTaskTest
     public void TestName()
     {
         string desired = "Setup Task";
-        ITDesk.Task t = new SetupTask();
+        ITDesk.EventClasses.Task t = new SetupTask();
         Assert.AreEqual(desired, t.Name);
     }
 
@@ -29,7 +30,7 @@ public class SetupTaskTest
     public void TestPaymentMethod()
     {
         PaymentType desired = PaymentType.Hourly;
-        ITDesk.Task t = new SetupTask();
+        ITDesk.EventClasses.Task t = new SetupTask();
         Assert.AreEqual(desired, t.PaymentType);
     }
 

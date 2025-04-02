@@ -1,4 +1,6 @@
 using ITDesk;
+using ITDesk.ResourceClasses;
+
 namespace ITDeskTest;
 
 /// <summary>
@@ -124,7 +126,7 @@ public class CleaningResourceTest {
         CleaningResource testResource = new CleaningResource("1", "TestCleaningResource", workTimes, GetTestProducts());
         string expected =   "Id = 1\n"
                             + "Name = TestCleaningResource\n"
-                            + "Time Slots being used = 1/1/2024 12:00:00 AM - 1/1/2025 12:00:00 AM\n"
+                            + "Time Slots being used = 2024-01-01 00:00:00 - 2025-01-01 00:00:00\n"
                             + "1) Product Type: CompressedAir, Amount Remaining: 5\n"
                             + "2) Product Type: ThermalPaste, Amount Remaining: 10\n"
                             + "3) Product Type: MicroFiberCloth, Amount Remaining: 15\n"

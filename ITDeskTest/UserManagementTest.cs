@@ -1,4 +1,5 @@
 using ITDesk;
+using ITDesk.UserClasses;
 
 namespace ITDeskTest;
 /// <summary>
@@ -293,9 +294,9 @@ public class UserManagementTest {
     [TestMethod]
     public void TestFindNextUserId_Employees() {
         List<User> users = new List<User>() {
-            new Employee("UE001", "username", "fname", "lname", "test/user", new DateTime(2006,04,05), "desc", new List<ITDesk.Task>(), new List<WorkTime>(), new List<Review>()),
-            new Employee("UE002", "username", "fname", "lname", "test/user", new DateTime(2006,04,05), "desc", new List<ITDesk.Task>(), new List<WorkTime>(), new List<Review>()),
-            new Employee("UE003", "username", "fname", "lname", "test/user", new DateTime(2006,04,05), "desc", new List<ITDesk.Task>(), new List<WorkTime>(), new List<Review>()),
+            new Employee("UE001", "username", "fname", "lname", "test/user", new DateTime(2006,04,05), "desc", new List<ITDesk.EventClasses.Task>(), new List<WorkTime>(), new List<Review>()),
+            new Employee("UE002", "username", "fname", "lname", "test/user", new DateTime(2006,04,05), "desc", new List<ITDesk.EventClasses.Task>(), new List<WorkTime>(), new List<Review>()),
+            new Employee("UE003", "username", "fname", "lname", "test/user", new DateTime(2006,04,05), "desc", new List<ITDesk.EventClasses.Task>(), new List<WorkTime>(), new List<Review>()),
         };
         UserManagement um = new UserManagement(users, new List<Password>());
         string expected = "UE004";

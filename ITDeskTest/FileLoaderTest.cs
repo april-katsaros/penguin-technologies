@@ -34,7 +34,7 @@ public class FileLoaderTest
         IDataManager loader = new TestFileLoader();
         List<Resource> resources = loader.LoadResources();
         string desired =
-            "Id = TKR01\nName = The very first toolkit\nTime Slots being used = \nPhillipsHeadScrewDriver\nZipTies\nHammer\nPowerDrill\n";
+            "Id = TKR01\nName = The very first toolkit\nPhillipsHeadScrewDriver\nZipTies\nHammer\nPowerDrill";
         string result = resources[0].ToString();
         Assert.AreEqual(desired, result);
     }
@@ -91,7 +91,7 @@ public class FileLoaderTest
         users.Add(new Employee("UE001", "BigBrainGrad", "Tin", "Ran", "he/him", new DateTime(2006, 2, 18), "Genius since birth", 
         new List<ITDesk.Task>(){new InstallationTask(), new MaintenanceTask(MaintainType.DeepClean), new MaintenanceTask(MaintainType.ApplyThermalPaste), new SetupTask()},
         new List<WorkTime>(){new WorkTime(new DateTime(2025, 4, 1, 8, 0, 0), new DateTime(2025, 4, 1, 17, 0, 0)), new WorkTime(new DateTime(2025, 4, 5, 8, 30, 0), new DateTime(2025, 4, 5, 17, 30, 0))},
-        new List<Review>(){new Review(client1, "This dude got all my minecraft servers working perfectly!", 5)}));
+        new List<Review>(){new Review("client", "This dude got all my minecraft servers working perfectly!", 5)}));
     }
 
     /// <summary>
@@ -159,7 +159,7 @@ public class FileLoaderTest
             "        \"type\": \"Setup Task\"",
             "      }",
             "    ],",
-            "    \"_workingHours\": [",
+            "    \"@workingHours\": [",
             "      {",
             "        \"StartTime\": \"2025-04-01T08:00:00\",",
             "        \"EndTime\": \"2025-04-01T17:00:00\"",
@@ -169,9 +169,9 @@ public class FileLoaderTest
             "        \"EndTime\": \"2025-04-05T17:30:00\"",
             "      }",
             "    ],",
-            "    \"_reviews\": [",
+            "    \"@reviews\": [",
             "      {",
-            "        \"Reviewer\": \"UC001\",",
+            "        \"Reviewer\": \"client\",",
             "        \"Text\": \"This dude got all my minecraft servers working perfectly!\",",
             "        \"StarRating\": 5.0",
             "      }",

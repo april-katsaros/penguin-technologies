@@ -8,8 +8,10 @@ public class WorkTime {
     public DateTime StartTime {
         get => _startTime;
         set {
-            if (DateTime.Compare(value, EndTime) >= 0) {
-                throw new ArgumentOutOfRangeException("Start time cannot be during or after end time!");
+            if(EndTime != null) {
+                if (DateTime.Compare(value, EndTime) >= 0) {
+                    throw new ArgumentOutOfRangeException("Start time cannot be during or after end time!");
+                }
             }
             _startTime = value;
         }
@@ -18,8 +20,10 @@ public class WorkTime {
     public DateTime EndTime {
         get => _endTime;
         set {
-            if (DateTime.Compare(value, StartTime) <= 0) {
-                throw new ArgumentOutOfRangeException("End time cannot be during or before start time!");
+            if(StartTime != null) {
+                if (DateTime.Compare(value, StartTime) <= 0) {
+                    throw new ArgumentOutOfRangeException("End time cannot be during or before start time!");
+                }
             }
             _endTime = value;
         }
@@ -43,6 +47,11 @@ public class WorkTime {
         StartTime = workTime.StartTime;
         EndTime = workTime.EndTime;
     }
+
+    /// <summary>
+    /// Empty constructor needed for json parsing
+    /// </summary>
+    public WorkTime(){}
 
     public override string ToString(){
         return $"{StartTime} - {EndTime}";

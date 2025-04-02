@@ -72,18 +72,6 @@ public class ResourceManager {
     private void ValidateUserIsNotClient(User user) {
         if(user is Client) throw new ArgumentException("User must be an Administrator or an Employee to insert a resource");
     }
-    
-    /// <summary>
-    /// Returns a copy of the list of resources for ui purposes
-    /// </summary>
-    /// <returns>Copy of resources list</returns>
-    public List<Resource> GetCopyOfResources() {
-        List<Resource> copyResourcesList = new List<Resource>();
-        foreach(Resource resource in this._resources) {
-            copyResourcesList.Add(ParseResource(resource));
-        }
-        return copyResourcesList;
-    }
 
     /// <summary>
     /// Parses the resource type for deep copying

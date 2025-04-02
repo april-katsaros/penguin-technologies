@@ -487,7 +487,7 @@ public class EventManagerTest
         Resource r = new CleaningResource("CleaningKit2", "Clean", new List<ProductInfo>());
         EventManager em = new EventManager(events);
         string result = "";
-        List<Event> newEvents = em.ViewResourceEvents(emp, r);
+        List<Event> newEvents = em.ViewResourceEvents(emp, r.Id);
         string expected = "E4\nE6\n";
         foreach (Event e in newEvents)
         {
@@ -971,4 +971,31 @@ public class EventManagerTest
             Assert.AreEqual("You cannot add an event when the event has already been added", e.Message);
         }
     }
+
+    /// <summary>
+    /// Tests the findNextEventId method
+    /// </summary>
+    [TestMethod]
+    public void TestFindNextEventId() {
+        List<Event> events = new() {
+            new ("E001", "ClientC", new SetupTask(), "description3", "InProgress", "Employee2", new WorkTime(
+                DateTime.Parse("2025-03-01T10:00:00"), DateTime.Parse("2025-03-01T13:00:00")), new List<string>()
+            {
+                "Toolkit3",
+                "Toolkit2",
+                "CleaningKit1",
+            }),
+            new ("E002", "ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
+                DateTime.Parse("2027-04-01T10:00:00"), DateTime.Parse("2027-04-01T13:00:00")), new List<string>()
+            {
+                "Toolkit1",
+                "Toolkit2",
+                "CleaningKit2",
+            })
+        };
+        EventManager em = new EventManager(events);
+        string expected = "E003";
+        Assert.AreEqual(expected, em.FindNextEventId());
+    }
+
 }

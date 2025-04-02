@@ -60,7 +60,7 @@ public class JsonResourceConverter : JsonConverter
             {"Name", resource.Name },
         };
         AddExtraFields(typeName, resource, jo);
-        if(resource.WorkTimes.Count != 0) AddWorkTimes(resource, jo);
+        if(resource.WorkTimes != null  && resource.WorkTimes.Count != 0) AddWorkTimes(resource, jo);
         jo.WriteTo(writer);
     }
 

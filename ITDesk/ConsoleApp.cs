@@ -796,7 +796,6 @@ public class ConsoleApp {
             List<Resource> resources = GetResourcesForEvent();
             WorkTime workTime = GetWorkTime();
             eventManager.MarkEventAsActive(sessionManager.ActiveUser, eventId, resources, workTime);
-            consoleDisplay.Sleep(100000000);
         }
         catch(FormatException e) {
             PrintAndSleep("Incorrect format for date", 2000);

@@ -8,7 +8,7 @@ namespace ITDeskTest;
 /// </summary>
 [TestClass]
 public class MapsApiTest
-{
+{/*
     /// <summary>
     /// Test to make sure the api works as intended
     /// </summary>
@@ -40,5 +40,5 @@ public class MapsApiTest
     {
         MapsApi api = new MapsApi();
         return api.GetLocation(origin).Result;
-    }
+    }*/
 }

@@ -534,7 +534,7 @@ public class EventManagerTest
         EventManager em = new EventManager(events);
         string result = "";
         WorkTime wt = new WorkTime(DateTime.Parse("2025-06-01T10:00:00"), DateTime.Parse("2025-06-01T13:00:00"));
-        List<Event> newEvents = em.ViewEventsOnADay(admin, wt);
+        List<Event> newEvents = em.ViewEventsInDateRange(admin, wt);
         string expected = "E1\n";
         foreach (Event e in newEvents)
         {

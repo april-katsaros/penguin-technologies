@@ -157,20 +157,7 @@ public class EventManager {
     public List<Event> ViewResourceEvents(User employeeAdmin, string resourceId)
     {
         if (employeeAdmin.GetType() == typeof(Client)) throw new Exception("To view all events using a specific resource you must be an employee or admin.");
-        List<Event> events = new List<Event>();
-        foreach (Event @event in _events)
-        {
-            if(@event.Resources is null) continue;
-            foreach (string @eventResource in @event.Resources)
-            {
-                if (@eventResource == resourceId)
-                {
-                    events.Add(@event);
-                    break;
-                }
-            }
-        }
-        return events;
+        return _events.Where(e => e.Resources.Contains(resourceId)).ToList();
     }
 
     /// <summary>
@@ -181,17 +168,10 @@ public class EventManager {
     /// A list of events filtered to match the date
     /// </returns>
     /// </summary>
-    public List<Event> ViewEventsOnADay(User employeeAdmin, WorkTime date)
+    public List<Event> ViewEventsInDateRange(User employeeAdmin, WorkTime date)
     {
         if (employeeAdmin.GetType() == typeof(Client)) throw new Exception("To view all events at a specific time you must be an employee or admin.");
-        List<Event> events = new List<Event>();
-        foreach (Event @event in _events)
-        {
-            if (@event.Date is null) continue;
-            if (@event.Date.StartTime >= date.StartTime && @event.Date.EndTime <= date.EndTime)
-                events.Add(@event);
-        }
-        return events;
+        return _events.Where(e => e.Date.StartTime >= date.StartTime && e.Date.EndTime <= date.EndTime).ToList();
     }
 
     /// <summary>

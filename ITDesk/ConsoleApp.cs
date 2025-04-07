@@ -937,7 +937,7 @@ public class ConsoleApp {
         try {
             consoleDisplay.ClearScreen();
             WorkTime workTime = GetWorkTime();
-            List<Event> events = eventManager.ViewEventsOnADay(sessionManager.ActiveUser, workTime);
+            List<Event> events = eventManager.ViewEventsInDateRange(sessionManager.ActiveUser, workTime);
             consoleDisplay.ClearScreen();
             foreach(Event e in events) {
                 Console.WriteLine(e);

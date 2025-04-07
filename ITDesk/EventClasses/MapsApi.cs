@@ -72,7 +72,7 @@ public class MapsApi
     internal async Task<RouteResult> GetRoute(double destinationLatitude, double destinationLongitude)
     {
         string url =
-            $"http://10.1872.23.237:5050/route/{destinationLatitude},{destinationLongitude}";
+            $"http://10.172.23.237:5050/route/{destinationLatitude},{destinationLongitude}";
         HttpResponseMessage response = await client.GetAsync(url);
 
         response.EnsureSuccessStatusCode();

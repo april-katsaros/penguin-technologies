@@ -1,3 +1,5 @@
+using ITDesk.ResourceClasses;
+
 namespace ITDeskTest;
 using ITDesk;
 
@@ -107,7 +109,7 @@ public class CarResourceTest {
         CarResource testResource = new CarResource("1", "TestCarResource", workTimes, 50.0, 5);
         string expected =   "Id = 1\n"
                             + "Name = TestCarResource\n"
-                            + "Time Slots being used = 1/1/2024 12:00:00 AM - 1/1/2025 12:00:00 AM\n"
+                            + "Time Slots being used = 2024-01-01 00:00:00 - 2025-01-01 00:00:00\n"
                             + "Available Gas = 50\n"
                             + "Gas Consumption = 5";
         Assert.AreEqual(expected, testResource.ToString(), "The ToString method should return the proper string representation in the correct format");

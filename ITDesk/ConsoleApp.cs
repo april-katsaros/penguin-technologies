@@ -1,6 +1,11 @@
 ﻿
 using System.Collections;
 using System.Runtime.InteropServices;
+using ITDesk.DataLoadingClasses;
+using ITDesk.EventClasses;
+using ITDesk.ResourceClasses;
+using ITDesk.UserClasses;
+using Task = ITDesk.EventClasses.Task;
 
 namespace ITDesk;
 /// <summary>

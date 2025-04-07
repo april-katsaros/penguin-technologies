@@ -1,4 +1,9 @@
 using ITDesk;
+using ITDesk.DataLoadingClasses;
+using ITDesk.EventClasses;
+using ITDesk.ResourceClasses;
+using ITDesk.UserClasses;
+
 namespace ITDeskTest;
 
 /// <summary>
@@ -50,7 +55,7 @@ public class FileLoaderTest
         List<Event> events = loader.LoadEvents();
         string desired = "------ Completed Event ------\n" +
                          "\tId: E001\n" +
-                         "\tDate: 4/1/2025 10:00:00 AM-4/1/2025 1:00:00 PM\n" +
+                         "\tDate: 2025-04-01 10:00:00 - 2025-04-01 13:00:00\n" +
                          "\tClient: UC001\n" +
                          "\tEmployee: UE001\n" +
                          "\tAddress: 3905 Edouard Montpetit Blvd, Montreal, QC H3T 1L1\n" +
@@ -89,7 +94,7 @@ public class FileLoaderTest
         users.Add(new Client("UC002", "RadGal42", "Margaret", "Jones", "she/her", new DateTime(2004, 10, 5), "Wazzzz poppin!!!!"));
         users.Add(new Admin("UA001", "SeriousDude01", "John", "Pork", "they/them", new DateTime(1995, 6, 22), "The big boss of bosses"));
         users.Add(new Employee("UE001", "BigBrainGrad", "Tin", "Ran", "he/him", new DateTime(2006, 2, 18), "Genius since birth", 
-        new List<ITDesk.Task>(){new InstallationTask(), new MaintenanceTask(MaintainType.DeepClean), new MaintenanceTask(MaintainType.ApplyThermalPaste), new SetupTask()},
+        new List<ITDesk.EventClasses.Task>(){new InstallationTask(), new MaintenanceTask(MaintainType.DeepClean), new MaintenanceTask(MaintainType.ApplyThermalPaste), new SetupTask()},
         new List<WorkTime>(){new WorkTime(new DateTime(2025, 4, 1, 8, 0, 0), new DateTime(2025, 4, 1, 17, 0, 0)), new WorkTime(new DateTime(2025, 4, 5, 8, 30, 0), new DateTime(2025, 4, 5, 17, 30, 0))},
         new List<Review>(){new Review("client", "This dude got all my minecraft servers working perfectly!", 5)}));
     }

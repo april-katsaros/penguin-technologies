@@ -1,0 +1,112 @@
+using Newtonsoft.Json;
+
+namespace ITDesk.UserClasses;
+
+/// <summary>
+/// Author: April Katsaros
+/// This abstract class holds information for a user, which can either be an admin, client or employee 
+/// </summary>
+public abstract class User {
+    
+    [JsonProperty]
+    private readonly string _id;
+    public string Id => _id;
+    private string _username;
+    public string Username {
+        get => _username;
+        set {
+            if (value.Trim().Length < 3 || value.Trim().Length > 15) {
+                throw new ArgumentOutOfRangeException("Username must be between 3 and 15 characters!");
+            }
+            _username = value.Trim();
+        }
+    }
+    
+    private byte[] _hash;
+    private string _firstName;
+    public string FirstName {
+        get => _firstName;
+        set {
+            if (value.Trim().Length < 1) {
+                throw new ArgumentOutOfRangeException("First name cannot be empty");
+            }
+            _firstName = value.Trim();
+        }
+    }
+    private string _lastName;
+    public string LastName {
+        get => _lastName;
+        set {
+            if (value.Trim().Length < 1) {
+                throw new ArgumentOutOfRangeException("Last name cannot be empty");
+            }
+            _lastName = value.Trim();
+        }
+    }
+    public string Name => _firstName + " " + _lastName;
+    private string _pronouns;
+    public string Pronouns {
+        get => _pronouns;
+        set {
+            if (value.Trim().Length < 1) {
+                throw new ArgumentOutOfRangeException("Pronouns cannot be empty");
+            }
+            _pronouns = value.Trim();
+        }
+    }
+    
+    private readonly DateTime _dateOfBirth;
+    public DateTime DateOfBirth => _dateOfBirth;
+    private int _age;
+    public int Age {
+        get {
+            // Reference: https://learn.microsoft.com/en-us/answers/questions/1661051/how-to-calculate-years-from-two-different-date-in
+            DateTime currentDate = DateTime.Now;
+            TimeSpan timeSpan = currentDate - _dateOfBirth;
+            DateTime age = DateTime.MinValue + timeSpan;
+            _age = age.Year - 1;
+            return _age;
+        }
+    }
+    private string? _description;
+    public string? Description {
+        get => _description;
+        set {
+            if (value?.Length > 150) {
+                throw new ArgumentOutOfRangeException("Description cannot exceed 150 characters!");
+            }
+            _description = value?.Trim();
+        }
+    }
+    
+    /// <summary>
+    /// User constructor which takes necessary information to create an instance of the object
+    /// </summary>
+    /// <param name="username">user's username</param>
+    /// <param name="firstName">user's first name</param>
+    /// <param name="lastName">user's last name</param>
+    /// <param name="dateOfBirth">user's date of birth which will be used to calculate their age</param>
+    /// <param name="description">short description of the user</param>
+    public User(string id, string username, string firstName, string lastName, string pronouns, DateTime dateOfBirth, string? description) {
+        _id = id;
+        Username = username;
+        FirstName = firstName;
+        LastName = lastName;
+        Pronouns = pronouns;
+        _dateOfBirth = dateOfBirth;
+        Description = description;
+    }
+
+    /// <summary>
+    /// Empty constructor that should only be used for jsonConversion
+    /// </summary>
+    public User(){}
+
+    public override string ToString() {
+        string userString = $"{Username}, {Name} ({Pronouns})";
+        if (Description?.Length > 0) {
+            userString += $" - {Description}";
+        }
+        return userString;
+    }
+}

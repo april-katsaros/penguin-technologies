@@ -1,0 +1,57 @@
+using System.Text.Json;
+
+namespace ITDesk.ResourceClasses;
+
+/// <summary>
+/// Author: Tin Tran
+/// Class the calls the MontrealGasPricesApi
+/// </summary>
+public class GasPriceCaller() {
+
+    /// <summary>
+    /// Gets the gas cost using an api
+    /// </summary>
+    /// <returns>The cheapest gas cost in montreal</returns>
+    public virtual double? GetGasCost(){
+        // https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1.result?view=net-8.0
+        // .Result blocks the thread until the callApi process is finished
+        Dictionary<string, Dictionary<string, string>>? gas_station_and_prices_dict = CallApi().Result;
+        if(gas_station_and_prices_dict == null) {
+            Console.WriteLine("Could not get the current gas cost.");
+            return null;
+        }
+        // Api is already sorted
+        Dictionary<string, string> cheapest_station_and_cost = gas_station_and_prices_dict["0"];
+        string cost_string = cheapest_station_and_cost["price"];
+        // Remove the cent symbol
+        string cost_string_clean = cost_string.Substring(0, cost_string.Length-1);
+        return Convert.ToDouble(cost_string_clean);
+    }
+
+    /// <summary>
+    /// Calls the api that returns gas stations as well as the cost of the gas there
+    /// </summary>
+    /// <returns>
+    /// Dictionary of gas stations in montreal 
+    /// {station_index: {station: x, price: x}}
+    /// </returns>
+    // https://medium.com/bgl-tech/how-to-make-your-first-get-api-call-in-c-net-core-501134ee6e19
+    internal async Task<Dictionary<string, Dictionary<string, string>>>? CallApi() {
+        // Calling a small api that I created
+        // https://github.com/sntran4/montrealgasprices
+        string url = "https://montrealgasprices.vercel.app";
+        HttpClient client = new HttpClient();
+        HttpResponseMessage response = await client.GetAsync(url);
+        if(response.IsSuccessStatusCode) {
+            try {
+                string jsonString = await response.Content.ReadAsStringAsync();
+                return JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, string>>>(jsonString);
+            }
+            catch(JsonException) {
+                Console.WriteLine("Failed to parse gas cost json.");
+            }
+        }
+        else Console.WriteLine("Failed to get a request from the api");
+        return null;
+    }
+}

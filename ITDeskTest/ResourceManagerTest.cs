@@ -1,4 +1,7 @@
 using ITDesk;
+using ITDesk.ResourceClasses;
+using ITDesk.UserClasses;
+
 namespace ITDeskTest;
 
 /// <summary>
@@ -71,7 +74,7 @@ public class ResourceManagerTests {
     [TestMethod]
     public void TestInsertResource_Employee() {
         User employee = new Employee("testId", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test employee",
-        new List<ITDesk.Task>(), new List<WorkTime>(), new List<Review>());
+        new List<ITDesk.EventClasses.Task>(), new List<WorkTime>(), new List<Review>());
         ResourceManager rm = new ResourceManager(GetResources());
         rm.InsertResource(employee, new CarResource("4", "TestCarResource", 50.0, 5));
     }
@@ -106,7 +109,7 @@ public class ResourceManagerTests {
     [TestMethod]
     public void TestDeleteResource_Employee() {
         User employee = new Employee("testId", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test employee",
-        new List<ITDesk.Task>(), new List<WorkTime>(), new List<Review>());
+        new List<ITDesk.EventClasses.Task>(), new List<WorkTime>(), new List<Review>());
         ResourceManager rm = new ResourceManager(GetResources());
         int expected = rm.Resources.Count-1;
         rm.DeleteResource(employee, "2");
@@ -119,7 +122,7 @@ public class ResourceManagerTests {
     [TestMethod]
     public void TestDeleteResource_NotInList() {
         User employee = new Employee("testId", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test employee",
-        new List<ITDesk.Task>(), new List<WorkTime>(), new List<Review>());
+        new List<ITDesk.EventClasses.Task>(), new List<WorkTime>(), new List<Review>());
         ResourceManager rm = new ResourceManager(GetResources());
         int expected = rm.Resources.Count;
         rm.DeleteResource(employee, "FakeId");

@@ -1,4 +1,5 @@
 using ITDesk;
+using ITDesk.EventClasses;
 
 namespace ITDeskTest;
 
@@ -17,7 +18,7 @@ public class RepairTaskTest
     public void TestName()
     {
         string desired = "Repair Task";
-        ITDesk.Task t = new RepairTask();
+        ITDesk.EventClasses.Task t = new RepairTask();
         Assert.AreEqual(desired, t.Name);
     }
 
@@ -29,7 +30,7 @@ public class RepairTaskTest
     public void TestPaymentType()
     {
         PaymentType p = PaymentType.Fixed;
-        ITDesk.Task t = new RepairTask();
+        ITDesk.EventClasses.Task t = new RepairTask();
         Assert.AreEqual(p, t.PaymentType);
     }
 
@@ -41,7 +42,7 @@ public class RepairTaskTest
     public void TestCalculateCost()
     {
         double cost = 89.99;
-        ITDesk.Task t = new RepairTask();
+        ITDesk.EventClasses.Task t = new RepairTask();
         Assert.AreEqual(cost, t.CalculateCost());
     }
 }

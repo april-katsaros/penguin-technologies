@@ -54,6 +54,6 @@ public class WorkTime {
     public WorkTime(){}
 
     public override string ToString(){
-        return $"{StartTime} - {EndTime}";
+        return $"{StartTime.ToString("yyyy/MM/dd HH:mm:ss")} - {EndTime.ToString("yyyy/MM/dd HH:mm:ss")}";
     }
 }

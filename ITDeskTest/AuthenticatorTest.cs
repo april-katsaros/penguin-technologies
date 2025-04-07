@@ -1,3 +1,5 @@
+using ITDesk.UserClasses;
+
 namespace ITDeskTest;
 using ITDesk;
 

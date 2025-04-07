@@ -1,4 +1,6 @@
 using ITDesk;
+using ITDesk.ResourceClasses;
+
 namespace ITDeskTest;
 
 /// <summary>
@@ -99,7 +101,7 @@ public class ToolKitResourceTest {
         ToolKitResource testResource = new ToolKitResource("1", "TestToolkitResource", workTimes, GetTestTools());
         string expected =   "Id = 1\n"
                             + "Name = TestToolkitResource\n"
-                            + "Time Slots being used = 1/1/2024 12:00:00 AM - 1/1/2025 12:00:00 AM\n"
+                            + "Time Slots being used = 2024-01-01 00:00:00 - 2025-01-01 00:00:00\n"
                             + "PhillipsHeadScrewDriver\n"
                             + "ZipTies\n"
                             + "Hammer\n"

@@ -1,4 +1,5 @@
 using ITDesk;
+using ITDesk.EventClasses;
 
 namespace ITDeskTest;
 
@@ -17,7 +18,7 @@ public class InstallationTaskTest
     public void TestName()
     {
         string desired = "Installation Task";
-        ITDesk.Task t = new InstallationTask();
+        ITDesk.EventClasses.Task t = new InstallationTask();
         Assert.AreEqual(desired, t.Name);
     }
 
@@ -29,7 +30,7 @@ public class InstallationTaskTest
     public void TestPaymentType()
     {
         PaymentType p = PaymentType.Fixed;
-        ITDesk.Task t = new InstallationTask();
+        ITDesk.EventClasses.Task t = new InstallationTask();
         Assert.AreEqual(p, t.PaymentType);
     }
 
@@ -41,7 +42,7 @@ public class InstallationTaskTest
     public void TestCalculateCost()
     {
         double cost = 39.99;
-        ITDesk.Task t = new InstallationTask();
+        ITDesk.EventClasses.Task t = new InstallationTask();
         Assert.AreEqual(cost, t.CalculateCost());
     }
 }

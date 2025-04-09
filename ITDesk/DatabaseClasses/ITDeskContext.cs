@@ -4,11 +4,16 @@ using ITDesk.ResourceClasses;
 using Microsoft.EntityFrameworkCore;
 
 namespace ITDesk.DatabaseClasses;
-
+/// <summary>
+/// Author: April Katsaros
+/// </summary>
 
 public class ITDeskContext : DbContext {
-    public DbSet<User> Users {get; set;}
-    public DbSet<Resource> Resources {get; set;}
+    public DbSet<Admin> Admins {get; set;}
+    public DbSet<Client> Clients {get; set;}
+    public DbSet<Employee> Employees {get; set;}
+    public DbSet<ToolKitResource> ToolKitResources {get; set;}
+    public DbSet<CleaningResource> CleaningResources {get; set;}
     public DbSet<WorkTime> WorkTime {get; set;}
     public DbSet<Event> Events {get; set;}
     public DbSet<Review> Reviews {get; set;}
@@ -35,25 +40,10 @@ public class ITDeskContext : DbContext {
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder) 
         => optionsBuilder.UseNpgsql($"Host={dbHost};Port={dbPort};Database={dbDatabase};Username={dbUsername};Password={dbPassword}");
 
-    // protected override void OnModelCreating(ModelBuilder modelBuilder) {
-    //     modelBuilder.Entity<EventClasses.Task>()
-    //         .HasDiscriminator(b => b.GetType());
-
-    //     modelBuilder.Entity<EventClasses.Task>()
-    //         .Property(e => e.GetType())
-    //         .HasMaxLength(200)
-    //         .HasColumnName("tasktype");
-            
-    //     modelBuilder.Entity<MaintenanceTask>();
-    //     modelBuilder.Entity<RepairTask>();
-    //     modelBuilder.Entity<SetupTask>();
-
-    //     modelBuilder
-    //     .Entity<EventClasses.Task>()
-    //     .Property(e => e.PaymentType)
-    //     .HasConversion(
-    //         v => v.ToString(),
-    //         v => (PaymentType)Enum.Parse(typeof(PaymentType), v));
-    // }
+    protected override void OnModelCreating(ModelBuilder modelBuilder) {
+        modelBuilder.Entity<MaintenanceTask>()
+            .Property(c => c.MaintainType)
+            .HasConversion<string>();
+    }
 
 }

@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
 
 namespace ITDesk.UserClasses;
@@ -6,6 +7,7 @@ namespace ITDesk.UserClasses;
 /// Author: April Katsaros
 /// This abstract class holds information for a user, which can either be an admin, client or employee 
 /// </summary>
+[PrimaryKey(nameof(_id))]
 public abstract class User {
     
     [JsonProperty]

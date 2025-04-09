@@ -92,10 +92,10 @@ public class JsonEventConverter : JsonConverter
             {"Employee", @event.Employee},
             {"_client", @event.Client},
             {"_description", @event.Description},
-            {"Resources", resources},
-            {"_location", @event.Location},
+            {"Resources", resources}/*-,
+            {"_location", @event.Location},*/
         };
-        if(!@event.IsLocal) jo.Add("_routeResult", JObject.FromObject(@event.RouteResult));
+        //if(!@event.IsLocal) jo.Add("_routeResult", JObject.FromObject(@event.RouteResult));
         /// Adding these fields after so that the json file stays in the right formatting        
         if(GetDate(@event) != null) {
             jo.Add("@date", JObject.FromObject(GetDate(@event)));

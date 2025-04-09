@@ -291,7 +291,7 @@ public class FileLoaderTest
             Duration = "14 mins",
             Distance = 4919
         };
-        Event testEvent = new Event("E001", "UC001", new SetupTask(), "Need help with my minecraft servers", "3905 Edouard Montpetit Blvd, Montreal, QC H3T 1L1",
+        Event testEvent = new RemoteEvent("E001", "UC001", new SetupTask(), "Need help with my minecraft servers", "3905 Edouard Montpetit Blvd, Montreal, QC H3T 1L1",
         "Completed", "UE001", new WorkTime(new DateTime(2025, 4, 1, 10, 0, 0), new DateTime(2025, 4, 1, 13, 0, 0)), new List<string>(){"CAR01"}, routeResult);
         events.Add(testEvent);
     }

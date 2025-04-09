@@ -1,3 +1,5 @@
+using ITDesk.ResourceClasses;
+
 namespace ITDeskTest;
 using ITDesk;
 

@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using ITDesk;
+using ITDesk.UserClasses;
 
 namespace ITDeskTest;
 /// <summary>

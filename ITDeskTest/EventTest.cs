@@ -1,4 +1,6 @@
 using ITDesk;
+using ITDesk.EventClasses;
+using ITDesk.ResourceClasses;
 
 namespace ITDeskTest;
 

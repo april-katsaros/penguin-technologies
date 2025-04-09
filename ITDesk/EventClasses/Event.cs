@@ -51,7 +51,6 @@ public class Event
         _location = "3040 Sherbrooke St W, Montreal, Quebec H3Z 1A4";
         Status = SetStatus(status);
         _isLocal = true;
-        Date = new WorkTime(DateTime.Today.AddHours(9), DateTime.Today.AddHours(17)); 
     }
     
     /// <summary>
@@ -70,7 +69,6 @@ public class Event
         _location = "3040 Sherbrooke St W, Montreal, Quebec H3Z 1A4";
         Status = Status.ToDo;
         _isLocal = true;
-        Date = new WorkTime(DateTime.Today.AddHours(9), DateTime.Today.AddHours(17)); 
     }
 
     /// <summary>
@@ -176,7 +174,6 @@ public class Event
         Status = SetStatus(status);
         _isLocal = false;
         _routeResult = GetRoute().GetAwaiter().GetResult();
-        Date = new WorkTime(DateTime.Today.AddHours(9), DateTime.Today.AddHours(17)); 
     }
 
     /// <summary>

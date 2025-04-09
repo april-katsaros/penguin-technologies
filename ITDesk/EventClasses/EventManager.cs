@@ -73,6 +73,7 @@ public class EventManager {
                 @event.Employee = employee.Id;
                 @event.Resources = resourceStrings;
                 @event.Date = date;
+                @event.Status = Status.InProgress;
             }
         }
     }
@@ -157,20 +158,7 @@ public class EventManager {
     public List<Event> ViewResourceEvents(User employeeAdmin, string resourceId)
     {
         if (employeeAdmin.GetType() == typeof(Client)) throw new Exception("To view all events using a specific resource you must be an employee or admin.");
-        List<Event> events = new List<Event>();
-        foreach (Event @event in _events)
-        {
-            if(@event.Resources is null) continue;
-            foreach (string @eventResource in @event.Resources)
-            {
-                if (@eventResource == resourceId)
-                {
-                    events.Add(@event);
-                    break;
-                }
-            }
-        }
-        return events;
+        return _events.Where(e => e.Resources.Contains(resourceId)).ToList();
     }
 
     /// <summary>
@@ -181,17 +169,10 @@ public class EventManager {
     /// A list of events filtered to match the date
     /// </returns>
     /// </summary>
-    public List<Event> ViewEventsOnADay(User employeeAdmin, WorkTime date)
+    public List<Event> ViewEventsInDateRange(User employeeAdmin, WorkTime date)
     {
         if (employeeAdmin.GetType() == typeof(Client)) throw new Exception("To view all events at a specific time you must be an employee or admin.");
-        List<Event> events = new List<Event>();
-        foreach (Event @event in _events)
-        {
-            if (@event.Date is null) continue;
-            if (@event.Date.StartTime >= date.StartTime && @event.Date.EndTime <= date.EndTime)
-                events.Add(@event);
-        }
-        return events;
+        return _events.Where(e => e.Date.StartTime >= date.StartTime && e.Date.EndTime <= date.EndTime).ToList();
     }
 
     /// <summary>
@@ -259,7 +240,9 @@ public class EventManager {
     {
         foreach (WorkTime wt in employee.WorkingHours)
         {
-            if (date.StartTime >= wt.StartTime && date.EndTime <= wt.EndTime && !HasEventsAtSameTime(employee, date)) return true;
+            bool eventAtSameTime = !HasEventsAtSameTime(employee, date);
+            bool fitsInBracket = date.StartTime >= wt.StartTime && date.EndTime <= wt.EndTime;
+            if (fitsInBracket && eventAtSameTime) return true;
         } 
         return false;
     }
@@ -276,7 +259,6 @@ public class EventManager {
         {
             if (@event.Employee == employee.Id)
             {
-                
                 bool isOverlapping = @event.Date.StartTime < date.EndTime && date.StartTime < @event.Date.EndTime;
                 if (isOverlapping && IsEventToDoOrInProgress(@event))
                     return true;

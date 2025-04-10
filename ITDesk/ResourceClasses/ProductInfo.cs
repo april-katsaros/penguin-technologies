@@ -5,6 +5,7 @@ namespace ITDesk.ResourceClasses;
 /// Class that represents a product and its remaining amount
 /// </summary>
 public class ProductInfo {
+    public string Id {get; set;}
     public Product Product {get; init;}
     private int _remainingAmount;
     public int RemainingAmount {

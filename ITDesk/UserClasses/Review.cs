@@ -5,6 +5,7 @@ namespace ITDesk.UserClasses;
 /// This class represents a review made by a client
 /// </summary>
 public class Review {
+    public string Id {get; set;}
     public string ReviewerName {get; set;}
     private string? _text;
     public string? Text {

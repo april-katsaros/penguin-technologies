@@ -88,9 +88,9 @@ public class JsonEventConverter : JsonConverter
         JObject jo = new JObject {
             {"_id", @event.Id},
             {"_isLocal", @event.IsLocal},
-            {"@task", JsonUserConverter.GetTaskName(@event.Task.GetType().Name)},
+            {"@task", JsonUserConverter.GetTaskName(@event.Task.GetType().Name)},/*
             {"Employee", @event.Employee},
-            {"_client", @event.Client},
+            {"_client", @event.Client},*/
             {"_description", @event.Description},
             {"Resources", resources}/*-,
             {"_location", @event.Location},*/

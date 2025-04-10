@@ -21,6 +21,7 @@ public class ITDeskContext : DbContext {
     public DbSet<MaintenanceTask> MaintenanceTasks {get; set;}
     public DbSet<RepairTask> RepairTasks {get; set;}
     public DbSet<SetupTask> SetupTasks {get; set;}
+    public DbSet<RemoteEvent> RemoteEvents {get; set;}
     public string DbPath {get;}
     private const string dbHost = "dc303.dawsoncollege.qc.ca";
     private const string dbDatabase = "[your_database_here]";

@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using ITDesk.ResourceClasses;
+using ITDesk.UserClasses;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
 
@@ -9,24 +10,30 @@ namespace ITDesk.EventClasses;
 /// Author: Khymari Sandy
 /// This is the class that is in charge of handling all the information related to a specific event
 /// </summary>
-[PrimaryKey(nameof(_id))]
 public class Event
 {
-    [JsonProperty]
-    private readonly string _id;
-    public string Id => _id;
+    public string Id { get; set; }
     public virtual bool IsLocal => true;
-    public Task Task { get; set; }
-    public string? Employee { get; set; }
-    [JsonProperty]
-    private readonly string _client;
-    public string Client => _client;
-    public List<string>? Resources { get; set; }
-    [JsonProperty]
-    private readonly string _description;
-    public string Description => _description;
+    public string TaskId { get; set; }
+    [Required]
+    public Task Task { get; set; } = null!;
+    public Employee? Employee { get; set; }
+    public string ClientId { get; set; }
+    public Client Client { get; set; } = null!;
+    public List<string> ResourceIds { get {
+        List<string> resourceIds = new();
+        foreach (Resource r in Resources)
+        {
+            resourceIds.Add(r.Id);
+        }
+        return resourceIds;
+    }}
+    public List<Resource> Resources { get; set; } = new();
+    public string Description { get; set; } = null!;
     
+    public string? WorkTimeId { get; set; }
     public WorkTime? Date { get; set; }
+    [Required]
     public Status Status { get; set; }
 
     
@@ -39,19 +46,19 @@ public class Event
     /// <param name="description">The clients description on the issue at hand</param>
     public Event(string id, string client, Task task, string description, string status)
     {
-        _id = id;
-        _client = client;
+        Id = id;
+        ClientId = client;
         Task = task;
-        _description = description;
-        Status = Status.ToDo;
+        Description = description;
+        Status = SetStatus(status);
     }
 
-    public Event(string id, string client, Task task, string description, string status, string employee, WorkTime date, List<string>? resources)
+    public Event(string id, string client, Task task, string description, string status, Employee employee, WorkTime date, List<Resource>? resources)
     {
-        _id = id;
-        _client = client;
+        Id = id;
+        ClientId = client;
         Task = task;
-        _description = description;
+        Description = description;
         Status = SetStatus(status);
         Employee = employee;
         Date = date;

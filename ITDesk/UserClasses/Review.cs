@@ -6,7 +6,9 @@ namespace ITDesk.UserClasses;
 /// </summary>
 public class Review {
     public string Id {get; set;}
-    public string ReviewerName {get; set;}
+    public string ClientId {get; set;}
+    public Client Client { get; set; } = null!;
+    public string ReviewerName => Client.Username;
     private string? _text;
     public string? Text {
         get => _text;
@@ -28,17 +30,23 @@ public class Review {
         }
     }
     
+    public string EmployeeId {get; set;}
+    public Employee Employee {get; set;} = null!;
+    
     /// <summary>
     /// Review constructor which takes all necessary information to make an instance of a Review
     /// </summary>
     /// <param name="reviewerName">Name of the Client writing the review</param>
     /// <param name="text">text content of the review</param>
     /// <param name="starRating">double representing their star rating of the employee</param>
-    public Review(string reviewerName, string? text, double starRating) {
-        ReviewerName = reviewerName;
+    public Review(Client reviewer, string? text, double starRating)
+    {
+        Client = reviewer;
         Text = text;
         StarRating = starRating;
     }
+    
+    public Review(){}
 
     /// <summary>
     /// Converts StarRating double into a representative string

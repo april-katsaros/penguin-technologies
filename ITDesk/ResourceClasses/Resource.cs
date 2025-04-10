@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Text;
 using Microsoft.EntityFrameworkCore;
 
@@ -16,6 +17,7 @@ public abstract class Resource {
             _id = value;
         }
     }
+    [NotMapped]
     private string _name;
     public string Name {
         get => _name;
@@ -24,7 +26,8 @@ public abstract class Resource {
             _name = value;
         }
     }
-    public List<WorkTime> WorkTimes;
+
+    public List<WorkTime> WorkTimes { get; set; } = new List<WorkTime>();
 
     /// <summary>
     /// Constructor for the resource class

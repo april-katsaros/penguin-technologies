@@ -1,3 +1,6 @@
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
 namespace ITDesk.ResourceClasses;
 
 /// <summary>
@@ -6,8 +9,11 @@ namespace ITDesk.ResourceClasses;
 /// </summary>
 public class ProductInfo {
     public string Id {get; set;}
+    [Required]
     public Product Product {get; init;}
+    [NotMapped]
     private int _remainingAmount;
+    [Required]
     public int RemainingAmount {
         get {
             return _remainingAmount;

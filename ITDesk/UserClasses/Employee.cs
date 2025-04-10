@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using ITDesk.EventClasses;
 using Task = ITDesk.EventClasses.Task;
 
@@ -7,9 +8,10 @@ namespace ITDesk.UserClasses;
 /// Author: April Katsaros
 /// Represents an employee
 /// </summary>
-public class Employee : User{
-
-    public List<Task> Specialties {get; set;}
+public class Employee : User
+{
+    [Required]
+    public List<Task> Specialties { get; set; } = null!;
     public List<WorkTime> WorkingHours {get; set;}
     // average of reviews to be set through expression body
     public double? StarRating {
@@ -26,8 +28,9 @@ public class Employee : User{
             return totalStarRating/reviewCount;
         }
     }
-    public List<Review> Reviews {get; set;}
+    public List<Review> Reviews {get;} = new();
 
+    public List<Event> Events {get;} = new();
     /// <summary>
     /// Employee constructor which sets their star rating to null and creates an empty list of reviews
     /// </summary>

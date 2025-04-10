@@ -98,8 +98,11 @@ public class MapsApi
     /// </summary>
     public class RouteResult
     {
+        public string Id { get; set; }
         public string Duration { get; init; }
         public int Distance { get; init; }
+
+        public RemoteEvent RemoteEvent { get; init; } = null!;
 
         /// <summary>
         /// Checks if two route results are the same

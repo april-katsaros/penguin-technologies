@@ -224,12 +224,12 @@ public class JsonUserConverter : JsonConverter
         employee.WorkingHours = workTimes;
         
         List<Review> reviews = new List<Review>();
-        JToken? reviewsToken = jObject["@reviews"];
+        JToken? reviewsToken = jObject["@reviews"];/*
         foreach (JToken review in reviewsToken)
         {
             reviews.Add(new Review(review["Reviewer"].Value<string>(), review["Text"].Value<string>(), review["StarRating"].Value<int>()));
         }
-        employee.Reviews = reviews;
+        employee.Reviews = reviews;*/
         employee.WorkingHours = workTimes;
         return employee;
     }

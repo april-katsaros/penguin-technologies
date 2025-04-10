@@ -7,12 +7,9 @@ namespace ITDesk.UserClasses;
 /// Author: April Katsaros
 /// This abstract class holds information for a user, which can either be an admin, client or employee 
 /// </summary>
-[PrimaryKey(nameof(_id))]
 public abstract class User {
     
-    [JsonProperty]
-    private readonly string _id;
-    public string Id => _id;
+    public string Id { get; set; }
     private string _username;
     public string Username {
         get => _username;
@@ -90,7 +87,7 @@ public abstract class User {
     /// <param name="dateOfBirth">user's date of birth which will be used to calculate their age</param>
     /// <param name="description">short description of the user</param>
     public User(string id, string username, string firstName, string lastName, string pronouns, DateTime dateOfBirth, string? description) {
-        _id = id;
+        Id = id;
         Username = username;
         FirstName = firstName;
         LastName = lastName;

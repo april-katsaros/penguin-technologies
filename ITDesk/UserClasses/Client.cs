@@ -4,6 +4,7 @@ namespace ITDesk.UserClasses;
 /// This class represents a client and extends User
 /// </summary>
 public class Client : User {
+    public List<Review> Reviews { get; } = new();
 
     /// <summary>
     /// Client constructor which takes in all necessary information to make an instance of the object

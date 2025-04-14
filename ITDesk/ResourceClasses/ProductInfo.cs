@@ -23,6 +23,9 @@ public class ProductInfo {
             _remainingAmount = value;
         }
     }
+    
+    public string CleaningResourceId {get; set;}
+    public CleaningResource CleaningResource {get; set;}
 
     /// <summary>
     /// Constructor for the productinfo that sets the product type it is and the amount remaining it has

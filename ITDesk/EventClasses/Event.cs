@@ -1,4 +1,6 @@
+using System.ComponentModel.DataAnnotations;
 using ITDesk.ResourceClasses;
+using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
 
 namespace ITDesk.EventClasses;
@@ -7,6 +9,7 @@ namespace ITDesk.EventClasses;
 /// Author: Khymari Sandy
 /// This is the class that is in charge of handling all the information related to a specific event
 /// </summary>
+[PrimaryKey(nameof(_id))]
 public class Event
 {
     [JsonProperty]

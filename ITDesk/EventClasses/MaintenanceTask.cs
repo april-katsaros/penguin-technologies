@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations.Schema;
+
 namespace ITDesk.EventClasses;
 
 /// <summary>
@@ -9,6 +11,7 @@ public class MaintenanceTask : Task
     public override string Name => "Maintenance Task";
     public override double Rate => 20.0;
     private readonly MaintainType _maintainType;
+    [NotMapped]
     public MaintainType MaintainType => _maintainType;
     public double Hours { get; set; }
 

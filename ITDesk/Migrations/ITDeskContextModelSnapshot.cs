@@ -131,6 +131,7 @@ namespace ITDesk.Migrations
                         .HasColumnType("text");
 
                     b.Property<string>("CleaningResourceId")
+                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<int>("Product")
@@ -443,9 +444,13 @@ namespace ITDesk.Migrations
 
             modelBuilder.Entity("ITDesk.ResourceClasses.ProductInfo", b =>
                 {
-                    b.HasOne("ITDesk.ResourceClasses.CleaningResource", null)
+                    b.HasOne("ITDesk.ResourceClasses.CleaningResource", "CleaningResource")
                         .WithMany("Products")
-                        .HasForeignKey("CleaningResourceId");
+                        .HasForeignKey("CleaningResourceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CleaningResource");
                 });
 
             modelBuilder.Entity("ITDesk.ResourceClasses.Resource", b =>

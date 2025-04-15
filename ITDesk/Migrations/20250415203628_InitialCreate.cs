@@ -209,7 +209,7 @@ namespace ITDesk.Migrations
                     Id = table.Column<string>(type: "text", nullable: false),
                     Product = table.Column<int>(type: "integer", nullable: false),
                     RemainingAmount = table.Column<int>(type: "integer", nullable: false),
-                    CleaningResourceId = table.Column<string>(type: "text", nullable: true)
+                    CleaningResourceId = table.Column<string>(type: "text", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -218,7 +218,8 @@ namespace ITDesk.Migrations
                         name: "FK_ProductInfo_Resource_CleaningResourceId",
                         column: x => x.CleaningResourceId,
                         principalTable: "Resource",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(

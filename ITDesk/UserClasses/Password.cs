@@ -8,7 +8,7 @@ public class Password {
     
     public string Id {get; set;}
     private string _userId;
-    public string UserId => _userId
+    public string UserId => _userId;
     private byte[] _hash;
     public byte[] Hash => _hash;
     private byte[] _salt;

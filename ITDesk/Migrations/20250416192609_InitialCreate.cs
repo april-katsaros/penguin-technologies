@@ -13,7 +13,7 @@ namespace ITDesk.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "Admins",
+                name: "AdminUsers",
                 columns: table => new
                 {
                     _id = table.Column<string>(type: "text", nullable: false),
@@ -25,7 +25,7 @@ namespace ITDesk.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Admins", x => x._id);
+                    table.PrimaryKey("PK_AdminUsers", x => x._id);
                 });
 
             migrationBuilder.CreateTable(
@@ -41,7 +41,7 @@ namespace ITDesk.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Clients",
+                name: "ClientUsers",
                 columns: table => new
                 {
                     _id = table.Column<string>(type: "text", nullable: false),
@@ -53,11 +53,11 @@ namespace ITDesk.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Clients", x => x._id);
+                    table.PrimaryKey("PK_ClientUsers", x => x._id);
                 });
 
             migrationBuilder.CreateTable(
-                name: "Employees",
+                name: "EmployeeUsers",
                 columns: table => new
                 {
                     _id = table.Column<string>(type: "text", nullable: false),
@@ -69,7 +69,18 @@ namespace ITDesk.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Employees", x => x._id);
+                    table.PrimaryKey("PK_EmployeeUsers", x => x._id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Passwords",
+                columns: table => new
+                {
+                    Id = table.Column<string>(type: "text", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Passwords", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -117,9 +128,9 @@ namespace ITDesk.Migrations
                 {
                     table.PrimaryKey("PK_Reviews", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Reviews_Employees_Employee_id",
+                        name: "FK_Reviews_EmployeeUsers_Employee_id",
                         column: x => x.Employee_id,
-                        principalTable: "Employees",
+                        principalTable: "EmployeeUsers",
                         principalColumn: "_id");
                 });
 
@@ -138,9 +149,9 @@ namespace ITDesk.Migrations
                 {
                     table.PrimaryKey("PK_Task", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Task_Employees_Employee_id",
+                        name: "FK_Task_EmployeeUsers_Employee_id",
                         column: x => x.Employee_id,
-                        principalTable: "Employees",
+                        principalTable: "EmployeeUsers",
                         principalColumn: "_id");
                 });
 
@@ -157,9 +168,9 @@ namespace ITDesk.Migrations
                 {
                     table.PrimaryKey("PK_WorkTime", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_WorkTime_Employees_Employee_id",
+                        name: "FK_WorkTime_EmployeeUsers_Employee_id",
                         column: x => x.Employee_id,
-                        principalTable: "Employees",
+                        principalTable: "EmployeeUsers",
                         principalColumn: "_id");
                 });
 
@@ -224,13 +235,16 @@ namespace ITDesk.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "Admins");
+                name: "AdminUsers");
 
             migrationBuilder.DropTable(
-                name: "Clients");
+                name: "ClientUsers");
 
             migrationBuilder.DropTable(
                 name: "Events");
+
+            migrationBuilder.DropTable(
+                name: "Passwords");
 
             migrationBuilder.DropTable(
                 name: "ProductInfo");
@@ -251,7 +265,7 @@ namespace ITDesk.Migrations
                 name: "CleaningResources");
 
             migrationBuilder.DropTable(
-                name: "Employees");
+                name: "EmployeeUsers");
         }
     }
 }

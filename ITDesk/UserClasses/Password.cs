@@ -24,6 +24,8 @@ public class Password {
         this._salt = salt;
     }
 
+    public Password() {}
+
     /// <summary>
     /// Returns the string representation of the password object
     /// </summary>

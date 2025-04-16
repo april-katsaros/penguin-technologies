@@ -13,6 +13,7 @@ public class ITDeskContext : DbContext {
     public DbSet<Admin> Admins {get; set;}
     public DbSet<Client> Clients {get; set;}
     public DbSet<Employee> Employees {get; set;}
+    public DbSet<Password> Passwords { get; set; }
     public DbSet<ToolKitResource> ToolKitResources {get; set;}
     public DbSet<CleaningResource> CleaningResources {get; set;}
     public DbSet<CarResource> CarResources {get; set;}

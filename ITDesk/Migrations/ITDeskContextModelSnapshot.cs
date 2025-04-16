@@ -151,7 +151,7 @@ namespace ITDesk.Migrations
 
                     b.HasKey("_id");
 
-                    b.ToTable("Admins");
+                    b.ToTable("AdminUsers");
                 });
 
             modelBuilder.Entity("ITDesk.UserClasses.Client", b =>
@@ -180,7 +180,7 @@ namespace ITDesk.Migrations
 
                     b.HasKey("_id");
 
-                    b.ToTable("Clients");
+                    b.ToTable("ClientUsers");
                 });
 
             modelBuilder.Entity("ITDesk.UserClasses.Employee", b =>
@@ -209,7 +209,17 @@ namespace ITDesk.Migrations
 
                     b.HasKey("_id");
 
-                    b.ToTable("Employees");
+                    b.ToTable("EmployeeUsers");
+                });
+
+            modelBuilder.Entity("ITDesk.UserClasses.Password", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Passwords");
                 });
 
             modelBuilder.Entity("ITDesk.UserClasses.Review", b =>

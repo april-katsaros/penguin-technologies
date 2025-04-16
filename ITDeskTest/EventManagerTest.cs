@@ -230,7 +230,7 @@ public class EventManagerTest
                 "CleaningKit2",
             })
         };
-        Event newEvent = new Event("E1", "Client1", new InstallationTask(), "description");
+        Event newEvent = new Event("E1", "Client1", new InstallationTask(), "description", "InProgress");
         User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.EventClasses.Task>()
         {
             new InstallationTask()
@@ -288,7 +288,7 @@ public class EventManagerTest
                 "CleaningKit2",
             })
         };
-        Event newEvent = new Event("E1", "Client1", new InstallationTask(), "description");
+        Event newEvent = new Event("E1", "Client1", new InstallationTask(), "description", "InProgress");
         User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.EventClasses.Task>()
         {
             new InstallationTask()
@@ -345,7 +345,7 @@ public class EventManagerTest
                 "CleaningKit2",
             })
         };
-        Event newEvent = new Event("E1", "Client1", new InstallationTask(), "description");
+        Event newEvent = new Event("E1", "Client1", new InstallationTask(), "description", "InProgress");
         User emp = new Employee("Employee2", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.EventClasses.Task>()
         {
             new InstallationTask()
@@ -588,7 +588,7 @@ public class EventManagerTest
                 "CleaningKit2",
             }),
         };
-        Event newEvent = new Event("E1", "Client1", new InstallationTask(), "description");
+        Event newEvent = new Event("E1", "Client1", new InstallationTask(), "description", "ToDo");
         User client = new Client("Client1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Radno");
         EventManager em = new EventManager(events);
         em.AddEvent(client, newEvent);
@@ -638,7 +638,7 @@ public class EventManagerTest
                 "CleaningKit2",
             })
         };
-        Event newEvent = new Event("E1", "Client1", new InstallationTask(), "description");
+        Event newEvent = new Event("E1", "Client1", new InstallationTask(), "description", "ToDo");
         User client = new Client("Client1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Radno");
         EventManager em = new EventManager(events);
         try
@@ -696,7 +696,7 @@ public class EventManagerTest
                 "CleaningKit2",
             })
         };
-        Event newEvent = new Event("E1", "Client2", new InstallationTask(), "description");
+        Event newEvent = new Event("E1", "Client2", new InstallationTask(), "description", "ToDo");
         User client = new Client("Client1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Radno");
         EventManager em = new EventManager(events);
         try
@@ -755,7 +755,7 @@ public class EventManagerTest
                 "CleaningKit2",
             }),
         };
-        Event newEvent = new Event("E1", "Client1", new InstallationTask(), "description");
+        Event newEvent = new Event("E1", "Client1", new InstallationTask(), "description", "ToDo");
         User employee = new Employee("Employee1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.EventClasses.Task>()
         {
             new InstallationTask()

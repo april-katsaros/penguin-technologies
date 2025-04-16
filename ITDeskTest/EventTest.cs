@@ -57,7 +57,7 @@ public class EventTest
             Distance = 4919,
             Duration = "14 mins"
         };
-        Event @event = new Event("TestId", "Client", task, "description", "Location","Completed", "Employee", workTimes[0], new List<string>(){"TestCar"}, rR);
-        Assert.AreEqual(@event.TotalCost(rm), 179.6);
+        Event @event = new RemoteEvent("TestId", "Client", task, "description", "Location","Completed", "Employee", workTimes[0], new List<string>(){"TestCar"}, rR);
+        Assert.AreEqual(@event.TotalCost(rm), 179.57);
     }
 }

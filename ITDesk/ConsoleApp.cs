@@ -730,7 +730,7 @@ public class ConsoleApp {
     /// <param name="description">The description of the event</param>
     /// <param name="location">The location of the event</param>
     private static void AddNonLocalEvent(Task task, string description, string location) {
-        eventManager.AddEvent(sessionManager.ActiveUser, new Event(eventManager.FindNextEventId(), 
+        eventManager.AddEvent(sessionManager.ActiveUser, new RemoteEvent(eventManager.FindNextEventId(), 
         sessionManager.ActiveUser.Id, task, description, location, "ToDo"));
     }
 

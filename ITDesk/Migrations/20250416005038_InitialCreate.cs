@@ -60,6 +60,20 @@ namespace ITDesk.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "Resource",
+                columns: table => new
+                {
+                    Id = table.Column<string>(type: "text", nullable: false),
+                    Name = table.Column<string>(type: "text", nullable: false),
+                    Discriminator = table.Column<string>(type: "character varying(21)", maxLength: 21, nullable: false),
+                    Tools = table.Column<int[]>(type: "integer[]", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Resource", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "RouteResult",
                 columns: table => new
                 {
@@ -113,6 +127,51 @@ namespace ITDesk.Migrations
                         principalTable: "Employees",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "ProductInfo",
+                columns: table => new
+                {
+                    Id = table.Column<string>(type: "text", nullable: false),
+                    Product = table.Column<int>(type: "integer", nullable: false),
+                    RemainingAmount = table.Column<int>(type: "integer", nullable: false),
+                    CleaningResourceId = table.Column<string>(type: "text", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_ProductInfo", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_ProductInfo_Resource_CleaningResourceId",
+                        column: x => x.CleaningResourceId,
+                        principalTable: "Resource",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "WorkTime",
+                columns: table => new
+                {
+                    Id = table.Column<string>(type: "text", nullable: false),
+                    StartTime = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    EndTime = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    EmployeeId = table.Column<string>(type: "text", nullable: true),
+                    ResourceId = table.Column<string>(type: "text", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_WorkTime", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_WorkTime_Employees_EmployeeId",
+                        column: x => x.EmployeeId,
+                        principalTable: "Employees",
+                        principalColumn: "Id");
+                    table.ForeignKey(
+                        name: "FK_WorkTime_Resource_ResourceId",
+                        column: x => x.ResourceId,
+                        principalTable: "Resource",
+                        principalColumn: "Id");
                 });
 
             migrationBuilder.CreateTable(
@@ -180,77 +239,46 @@ namespace ITDesk.Migrations
                         principalTable: "Task",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "Resource",
-                columns: table => new
-                {
-                    Id = table.Column<string>(type: "text", nullable: false),
-                    Name = table.Column<string>(type: "text", nullable: false),
-                    Discriminator = table.Column<string>(type: "character varying(21)", maxLength: 21, nullable: false),
-                    EventId = table.Column<string>(type: "text", nullable: true),
-                    Tools = table.Column<int[]>(type: "integer[]", nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Resource", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Resource_Events_EventId",
-                        column: x => x.EventId,
-                        principalTable: "Events",
+                        name: "FK_Events_WorkTime_WorkTimeId",
+                        column: x => x.WorkTimeId,
+                        principalTable: "WorkTime",
                         principalColumn: "Id");
                 });
 
             migrationBuilder.CreateTable(
-                name: "ProductInfo",
+                name: "EventResource",
                 columns: table => new
                 {
-                    Id = table.Column<string>(type: "text", nullable: false),
-                    Product = table.Column<int>(type: "integer", nullable: false),
-                    RemainingAmount = table.Column<int>(type: "integer", nullable: false),
-                    CleaningResourceId = table.Column<string>(type: "text", nullable: false)
+                    EventsId = table.Column<string>(type: "text", nullable: false),
+                    ResourcesId = table.Column<string>(type: "text", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_ProductInfo", x => x.Id);
+                    table.PrimaryKey("PK_EventResource", x => new { x.EventsId, x.ResourcesId });
                     table.ForeignKey(
-                        name: "FK_ProductInfo_Resource_CleaningResourceId",
-                        column: x => x.CleaningResourceId,
+                        name: "FK_EventResource_Events_EventsId",
+                        column: x => x.EventsId,
+                        principalTable: "Events",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_EventResource_Resource_ResourcesId",
+                        column: x => x.ResourcesId,
                         principalTable: "Resource",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "WorkTime",
-                columns: table => new
-                {
-                    Id = table.Column<string>(type: "text", nullable: false),
-                    StartTime = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
-                    EndTime = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
-                    EmployeeId = table.Column<string>(type: "text", nullable: true),
-                    ResourceId = table.Column<string>(type: "text", nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_WorkTime", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_WorkTime_Employees_EmployeeId",
-                        column: x => x.EmployeeId,
-                        principalTable: "Employees",
-                        principalColumn: "Id");
-                    table.ForeignKey(
-                        name: "FK_WorkTime_Resource_ResourceId",
-                        column: x => x.ResourceId,
-                        principalTable: "Resource",
-                        principalColumn: "Id");
                 });
 
             migrationBuilder.CreateIndex(
                 name: "IX_EmployeeTask_SpecialtiesId",
                 table: "EmployeeTask",
                 column: "SpecialtiesId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_EventResource_ResourcesId",
+                table: "EventResource",
+                column: "ResourcesId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Events_ClientId",
@@ -285,11 +313,6 @@ namespace ITDesk.Migrations
                 column: "CleaningResourceId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Resource_EventId",
-                table: "Resource",
-                column: "EventId");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_Reviews_ClientId",
                 table: "Reviews",
                 column: "ClientId");
@@ -308,47 +331,19 @@ namespace ITDesk.Migrations
                 name: "IX_WorkTime_ResourceId",
                 table: "WorkTime",
                 column: "ResourceId");
-
-            migrationBuilder.AddForeignKey(
-                name: "FK_Events_WorkTime_WorkTimeId",
-                table: "Events",
-                column: "WorkTimeId",
-                principalTable: "WorkTime",
-                principalColumn: "Id");
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropForeignKey(
-                name: "FK_Events_Employees_EmployeeId",
-                table: "Events");
-
-            migrationBuilder.DropForeignKey(
-                name: "FK_WorkTime_Employees_EmployeeId",
-                table: "WorkTime");
-
-            migrationBuilder.DropForeignKey(
-                name: "FK_Events_Task_TaskId",
-                table: "Events");
-
-            migrationBuilder.DropForeignKey(
-                name: "FK_Events_Clients_ClientId",
-                table: "Events");
-
-            migrationBuilder.DropForeignKey(
-                name: "FK_Events_RouteResult_RouteResultId",
-                table: "Events");
-
-            migrationBuilder.DropForeignKey(
-                name: "FK_Events_WorkTime_WorkTimeId",
-                table: "Events");
-
             migrationBuilder.DropTable(
                 name: "Admins");
 
             migrationBuilder.DropTable(
                 name: "EmployeeTask");
+
+            migrationBuilder.DropTable(
+                name: "EventResource");
 
             migrationBuilder.DropTable(
                 name: "ProductInfo");
@@ -357,10 +352,7 @@ namespace ITDesk.Migrations
                 name: "Reviews");
 
             migrationBuilder.DropTable(
-                name: "Employees");
-
-            migrationBuilder.DropTable(
-                name: "Task");
+                name: "Events");
 
             migrationBuilder.DropTable(
                 name: "Clients");
@@ -369,13 +361,16 @@ namespace ITDesk.Migrations
                 name: "RouteResult");
 
             migrationBuilder.DropTable(
+                name: "Task");
+
+            migrationBuilder.DropTable(
                 name: "WorkTime");
 
             migrationBuilder.DropTable(
-                name: "Resource");
+                name: "Employees");
 
             migrationBuilder.DropTable(
-                name: "Events");
+                name: "Resource");
         }
     }
 }

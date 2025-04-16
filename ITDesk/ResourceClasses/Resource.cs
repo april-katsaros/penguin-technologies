@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text;
+using ITDesk.EventClasses;
 using Microsoft.EntityFrameworkCore;
 
 namespace ITDesk.ResourceClasses;
@@ -26,6 +27,8 @@ public abstract class Resource {
             _name = value;
         }
     }
+
+    public List<Event> Events { get; set; } = new();
 
     public List<WorkTime> WorkTimes { get; set; } = new List<WorkTime>();
 

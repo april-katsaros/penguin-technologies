@@ -13,7 +13,6 @@ public class MaintenanceTask : Task
     private readonly MaintainType _maintainType;
     [NotMapped]
     public MaintainType MaintainType => _maintainType;
-    public double Hours { get; set; }
 
     /// <summary>
     /// initializes the maintenance task, by setting up the payment type and the type of maintenance

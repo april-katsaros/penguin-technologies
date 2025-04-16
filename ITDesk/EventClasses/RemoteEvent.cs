@@ -15,7 +15,7 @@ public class RemoteEvent : Event
     [Required]
     public string Location { get; set; } = null!;
     
-    public RemoteEvent(string id, string client, Task task, string description, string location, string status, Employee employee, WorkTime date, List<Resource> resources) : base(id, client, task, description, status, employee, date, resources)
+    public RemoteEvent(string id, string client, Task task, string description, string location, string status, string employee, WorkTime date, List<string> resources) : base(id, client, task, description, status, employee, date, resources)
     {
         Location = location;
         RouteResult = GetRoute().GetAwaiter().GetResult();
@@ -28,7 +28,7 @@ public class RemoteEvent : Event
         RouteResult = GetRoute().GetAwaiter().GetResult();
     }
     
-    public RemoteEvent(string id, string client, Task task, string description, string location, string status, Employee employee, WorkTime date, List<Resource> resources, MapsApi.RouteResult routeResult) : base(id, client, task, description, status, employee, date, resources)
+    public RemoteEvent(string id, string client, Task task, string description, string location, string status, string employee, WorkTime date, List<string> resources, MapsApi.RouteResult routeResult) : base(id, client, task, description, status, employee, date, resources)
     {
         Location = location;
         RouteResult = routeResult;
@@ -79,10 +79,10 @@ public class RemoteEvent : Event
     {
         double driveFee = 5; //Because we love to take from others
         //Add way to check resource list and if a car is not present then just break;
-        if (Resources is null) return driveFee;
-        foreach (var resource in Resources)
+        if (ResourceIds.Count() == 0) return driveFee;
+        foreach (var resource in ResourceIds)
         {
-            var res = rm.GetResource(resource.Id);
+            var res = rm.GetResource(resource);
             if (res is not null && res.GetType() == typeof(CarResource))
             {
                 CarResource car = (CarResource)res;

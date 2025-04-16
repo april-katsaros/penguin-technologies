@@ -15,6 +15,7 @@ public abstract class Task
     public string Id {get; set;}
     public abstract string Name { get; }
     public abstract double Rate { get; }
+    public double Hours { get; set; }
 
     [Required]
     public PaymentType PaymentType { get; set; }

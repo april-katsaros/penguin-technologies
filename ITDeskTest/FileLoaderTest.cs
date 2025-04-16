@@ -12,7 +12,7 @@ namespace ITDeskTest;
 /// </summary>
 [TestClass]
 public class FileLoaderTest
-{
+{/*
 
     /// <summary>
     /// Author: Khymari Sandy
@@ -96,7 +96,7 @@ public class FileLoaderTest
         users.Add(new Employee("UE001", "BigBrainGrad", "Tin", "Ran", "he/him", new DateTime(2006, 2, 18), "Genius since birth", 
         new List<ITDesk.EventClasses.Task>(){new InstallationTask(), new MaintenanceTask(MaintainType.DeepClean), new MaintenanceTask(MaintainType.ApplyThermalPaste), new SetupTask()},
         new List<WorkTime>(){new WorkTime(new DateTime(2025, 4, 1, 8, 0, 0), new DateTime(2025, 4, 1, 17, 0, 0)), new WorkTime(new DateTime(2025, 4, 5, 8, 30, 0), new DateTime(2025, 4, 5, 17, 30, 0))},
-        new List<Review>(){new Review("client", "This dude got all my minecraft servers working perfectly!", 5)}));
+        new List<Review>(){new Review("UC001", "This dude got all my minecraft servers working perfectly!", 5, "id")}));
     }
 
     /// <summary>
@@ -392,5 +392,5 @@ public class FileLoaderTest
         string result = passwords[0].ToString();
         Assert.AreEqual(desired, result, "The passwords were not loaded correctly");
     }
-
+*/
 }

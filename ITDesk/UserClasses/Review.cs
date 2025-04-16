@@ -36,14 +36,16 @@ public class Review {
     /// <summary>
     /// Review constructor which takes all necessary information to make an instance of a Review
     /// </summary>
-    /// <param name="reviewerName">Name of the Client writing the review</param>
+    /// <param name="reviewerId">Name of the Client writing the review</param>
     /// <param name="text">text content of the review</param>
     /// <param name="starRating">double representing their star rating of the employee</param>
-    public Review(Client reviewer, string? text, double starRating)
+    /// <param name="employeeId">The id of the employee</param>
+    public Review(string reviewerId, string? text, double starRating, string employeeId)
     {
-        Client = reviewer;
+        ClientId = reviewerId;
         Text = text;
         StarRating = starRating;
+        EmployeeId = employeeId;
     }
     
     public Review(){}
@@ -72,7 +74,7 @@ public class Review {
         if (Text != null) {
             textLength = Text.Trim().Length;
         }
-        int nameLength = ReviewerName.Length;
+        int nameLength = ClientId.Length;
         int starRatingLength = BuildStarRatingString().Length;
 
         int borderLength = Math.Max(textLength, Math.Max(nameLength, starRatingLength));
@@ -116,7 +118,7 @@ public class Review {
         string emptyMargin = BuildMargin(2, ' ');
         string starRatingString = BuildStarRatingString();
         string reviewBorder = BuildBorder();
-        string reviewInformation = $"{emptyMargin}{ReviewerName}\n{emptyMargin}{starRatingString}\n{emptyMargin}{Text}";
+        string reviewInformation = $"{emptyMargin}{ClientId}\n{emptyMargin}{starRatingString}\n{emptyMargin}{Text}";
         return $"\n{reviewBorder}\n{reviewInformation}\n{reviewBorder}";
     }
 }

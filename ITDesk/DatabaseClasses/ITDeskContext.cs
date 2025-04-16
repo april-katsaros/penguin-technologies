@@ -9,9 +9,10 @@ namespace ITDesk.DatabaseClasses;
 /// </summary>
 
 public class ITDeskContext : DbContext {
-    public DbSet<Admin> Admins {get; set;}
-    public DbSet<Client> Clients {get; set;}
-    public DbSet<Employee> Employees {get; set;}
+    public DbSet<Admin> AdminUsers {get; set;}
+    public DbSet<Client> ClientUsers {get; set;}
+    public DbSet<Employee> EmployeeUsers {get; set;}
+    public DbSet<Password> Passwords {get; set;}
     public DbSet<ToolKitResource> ToolKitResources {get; set;}
     public DbSet<CleaningResource> CleaningResources {get; set;}
     public DbSet<WorkTime> WorkTime {get; set;}

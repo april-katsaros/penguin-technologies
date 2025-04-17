@@ -75,7 +75,7 @@ public class EventManagerTest
         WorkTime wt = new WorkTime(DateTime.Parse("2025-04-01T09:00:00"), DateTime.Parse("2025-04-01T13:00:00"));
         
         em.MarkEventAsActive(emp, "E2", res, wt);
-        string result = $"{em.Events[0].Employee} {em.Events[0].Resources[0]} {em.Events[0].Date}";
+        string result = $"{em.Events[0].EmployeeId} {em.Events[0].ResourceIds[0]} {em.Events[0].Date}";
         string desired = "Employee1 Toolkit1 2025-04-01 09:00:00 - 2025-04-01 13:00:00";
         Assert.AreEqual(desired, result);
     }
@@ -240,7 +240,7 @@ public class EventManagerTest
         }, new List<Review>());
         EventManager em = new EventManager(events);
         em.ChangeEventAsignee(emp, "E2");
-        Assert.AreEqual(em.Events[0].Employee, emp.Id);
+        Assert.AreEqual(emp.Id, em.Events[0].EmployeeId);
     }
 
     /// <summary>

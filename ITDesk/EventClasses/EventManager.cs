@@ -41,7 +41,7 @@ public class EventManager {
     {
         if (client.GetType() != typeof(Client)) throw new Exception("You must be a client to add an event");
         if (HasOutstandingEvents(client)) throw new Exception("You cannot add an event when the client has outstanding events");
-        if (!client.Id.Equals(newevent.Client)) throw new Exception("You are not the same client as the event");
+        if (!client.Id.Equals(newevent.ClientId)) throw new Exception("You are not the same client as the event");
         if (_events.Find(@events => @events.Id == newevent.Id) is not null)
             throw new Exception("You cannot add an event when the event has already been added");
         _events.Add(newevent);
@@ -59,17 +59,19 @@ public class EventManager {
         if (employee.GetType() != typeof(Employee))
             throw new Exception("You must be an employee to mark an event as active");
         if (!FitsInSchedule((Employee)employee, date)) throw new Exception("The given time does not fit in the schedule of the current employee");
+        List<string> resourceIds = new();
         foreach (Resource @resource in resources)
         {
             if (!@resource.CheckAvailability(date))
                 throw new Exception(@resource.Name + " does not fit in the schedule");
+            resourceIds.Add(@resource.Id);
         }
         foreach (Event @event in _events)
         {
             if (@event.Id == eventid)
             {
-                @event.Employee = (Employee)employee;
-                @event.Resources = resources;
+                @event.EmployeeId = employee.Id;
+                @event.ResourceIds = resourceIds;
                 @event.Date = date;
                 @event.Status = Status.InProgress;
             }
@@ -104,7 +106,7 @@ public class EventManager {
         List<Event> events = new List<Event>();
         foreach (Event @event in _events)
         {
-            if (@event.Employee != null && @event.Employee.Id == employeeId) events.Add(@event);
+            if (@event.EmployeeId != null && @event.EmployeeId == employeeId) events.Add(@event);
         }
         return events;
     }
@@ -122,7 +124,7 @@ public class EventManager {
             if (@event.Id.Equals(eventId))
             {
                 if(@event.Employee != null) throw new Exception("An employee is already assigned to this event");
-                @event.Employee = (Employee)employee;
+                @event.EmployeeId = employee.Id;
                 return;
             }
         }
@@ -198,7 +200,7 @@ public class EventManager {
     {
         foreach (Event @event in _events)
         {
-            if (@event.Client == client && IsEventToDoOrInProgress(@event)) return true;
+            if (@event.ClientId == client.Id && IsEventToDoOrInProgress(@event)) return true;
         }
         return false;
     }

@@ -6,8 +6,9 @@ namespace ITDesk.UserClasses;
 /// </summary>
 public class Password {
     
+    public string Id {get; set;}
     private string _userId;
-    public string UserId => _userId;    
+    public string UserId => _userId;
     private byte[] _hash;
     public byte[] Hash => _hash;
     private byte[] _salt;
@@ -24,6 +25,8 @@ public class Password {
         this._hash = hash;
         this._salt = salt;
     }
+
+    public Password() {}
 
     /// <summary>
     /// Returns the string representation of the password object

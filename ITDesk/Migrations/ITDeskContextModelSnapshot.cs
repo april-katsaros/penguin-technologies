@@ -38,6 +38,21 @@ namespace ITDesk.Migrations
                     b.ToTable("EmployeeTask");
                 });
 
+            modelBuilder.Entity("EmployeeWorkTime", b =>
+                {
+                    b.Property<string>("EmployeesId")
+                        .HasColumnType("text");
+
+                    b.Property<string>("WorkingHoursId")
+                        .HasColumnType("text");
+
+                    b.HasKey("EmployeesId", "WorkingHoursId");
+
+                    b.HasIndex("WorkingHoursId");
+
+                    b.ToTable("EmployeeWorkTime");
+                });
+
             modelBuilder.Entity("EventResource", b =>
                 {
                     b.Property<string>("EventsId")
@@ -118,7 +133,14 @@ namespace ITDesk.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("RemoteEventId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("RemoteEventId")
+                        .IsUnique();
 
                     b.ToTable("RouteResult");
                 });
@@ -281,25 +303,30 @@ namespace ITDesk.Migrations
                     b.Property<string>("Id")
                         .HasColumnType("text");
 
-                    b.Property<string>("EmployeeId")
-                        .HasColumnType("text");
-
                     b.Property<DateTime>("EndTime")
                         .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("ResourceId")
-                        .HasColumnType("text");
 
                     b.Property<DateTime>("StartTime")
                         .HasColumnType("timestamp with time zone");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("EmployeeId");
-
-                    b.HasIndex("ResourceId");
-
                     b.ToTable("WorkTime");
+                });
+
+            modelBuilder.Entity("ResourceWorkTime", b =>
+                {
+                    b.Property<string>("ResourcesId")
+                        .HasColumnType("text");
+
+                    b.Property<string>("WorkTimesId")
+                        .HasColumnType("text");
+
+                    b.HasKey("ResourcesId", "WorkTimesId");
+
+                    b.HasIndex("WorkTimesId");
+
+                    b.ToTable("ResourceWorkTime");
                 });
 
             modelBuilder.Entity("ITDesk.EventClasses.RemoteEvent", b =>
@@ -309,13 +336,6 @@ namespace ITDesk.Migrations
                     b.Property<string>("Location")
                         .IsRequired()
                         .HasColumnType("text");
-
-                    b.Property<string>("RouteResultId")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.HasIndex("RouteResultId")
-                        .IsUnique();
 
                     b.HasDiscriminator().HasValue("RemoteEvent");
                 });
@@ -419,6 +439,21 @@ namespace ITDesk.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("EmployeeWorkTime", b =>
+                {
+                    b.HasOne("ITDesk.UserClasses.Employee", null)
+                        .WithMany()
+                        .HasForeignKey("EmployeesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ITDesk.WorkTime", null)
+                        .WithMany()
+                        .HasForeignKey("WorkingHoursId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("EventResource", b =>
                 {
                     b.HasOne("ITDesk.EventClasses.Event", null)
@@ -465,6 +500,17 @@ namespace ITDesk.Migrations
                     b.Navigation("Task");
                 });
 
+            modelBuilder.Entity("ITDesk.EventClasses.MapsApi+RouteResult", b =>
+                {
+                    b.HasOne("ITDesk.EventClasses.RemoteEvent", "RemoteEvent")
+                        .WithOne("RouteResult")
+                        .HasForeignKey("ITDesk.EventClasses.MapsApi+RouteResult", "RemoteEventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("RemoteEvent");
+                });
+
             modelBuilder.Entity("ITDesk.ResourceClasses.ProductInfo", b =>
                 {
                     b.HasOne("ITDesk.ResourceClasses.CleaningResource", "CleaningResource")
@@ -506,31 +552,18 @@ namespace ITDesk.Migrations
                     b.Navigation("Employee");
                 });
 
-            modelBuilder.Entity("ITDesk.WorkTime", b =>
+            modelBuilder.Entity("ResourceWorkTime", b =>
                 {
-                    b.HasOne("ITDesk.UserClasses.Employee", null)
-                        .WithMany("WorkingHours")
-                        .HasForeignKey("EmployeeId");
-
                     b.HasOne("ITDesk.ResourceClasses.Resource", null)
-                        .WithMany("WorkTimes")
-                        .HasForeignKey("ResourceId");
-                });
-
-            modelBuilder.Entity("ITDesk.EventClasses.RemoteEvent", b =>
-                {
-                    b.HasOne("ITDesk.EventClasses.MapsApi+RouteResult", "RouteResult")
-                        .WithOne("RemoteEvent")
-                        .HasForeignKey("ITDesk.EventClasses.RemoteEvent", "RouteResultId")
+                        .WithMany()
+                        .HasForeignKey("ResourcesId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("RouteResult");
-                });
-
-            modelBuilder.Entity("ITDesk.EventClasses.MapsApi+RouteResult", b =>
-                {
-                    b.Navigation("RemoteEvent")
+                    b.HasOne("ITDesk.WorkTime", null)
+                        .WithMany()
+                        .HasForeignKey("WorkTimesId")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
@@ -540,14 +573,15 @@ namespace ITDesk.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("ITDesk.ResourceClasses.Resource", b =>
-                {
-                    b.Navigation("WorkTimes");
-                });
-
             modelBuilder.Entity("ITDesk.UserClasses.User", b =>
                 {
                     b.Navigation("Password")
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("ITDesk.EventClasses.RemoteEvent", b =>
+                {
+                    b.Navigation("RouteResult")
                         .IsRequired();
                 });
 
@@ -566,8 +600,6 @@ namespace ITDesk.Migrations
                     b.Navigation("Events");
 
                     b.Navigation("Reviews");
-
-                    b.Navigation("WorkingHours");
                 });
 #pragma warning restore 612, 618
         }

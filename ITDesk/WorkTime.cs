@@ -1,3 +1,6 @@
+using ITDesk.ResourceClasses;
+using ITDesk.UserClasses;
+
 namespace ITDesk;
 /// <summary>
 /// Author: April Katsaros
@@ -30,6 +33,8 @@ public class WorkTime {
         }
     }
 
+    public List<Employee> Employees { get; } = new();
+    public List<Resource> Resources { get; } = new();
     /// <summary>
     /// WorkTime constructor which takes all necessary information to create an instance of the object
     /// </summary>

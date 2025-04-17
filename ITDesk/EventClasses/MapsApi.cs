@@ -101,7 +101,8 @@ public class MapsApi
         public string Id { get; set; }
         public string Duration { get; init; }
         public int Distance { get; init; }
-
+        
+        public string RemoteEventId { get; set; }
         public RemoteEvent RemoteEvent { get; init; } = null!;
 
         /// <summary>

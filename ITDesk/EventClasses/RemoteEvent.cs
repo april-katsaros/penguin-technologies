@@ -8,7 +8,6 @@ namespace ITDesk.EventClasses;
 public class RemoteEvent : Event
 {
     public override bool IsLocal => false;
-    public string RouteResultId { get; set; }
 
     [Required]
     public MapsApi.RouteResult RouteResult { get; set; } = null!;

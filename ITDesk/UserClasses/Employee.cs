@@ -12,7 +12,8 @@ public class Employee : User
 {
     [Required]
     public List<Task> Specialties { get; set; } = null!;
-    public List<WorkTime> WorkingHours {get; set;}
+
+    public List<WorkTime> WorkingHours { get; set; } = new();
     // average of reviews to be set through expression body
     public double? StarRating {
         get {

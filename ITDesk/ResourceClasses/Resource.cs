@@ -30,7 +30,7 @@ public abstract class Resource {
 
     public List<Event> Events { get; set; } = new();
 
-    public List<WorkTime> WorkTimes { get; set; } = new List<WorkTime>();
+    public List<WorkTime> WorkTimes { get; set; } = new();
 
     /// <summary>
     /// Constructor for the resource class

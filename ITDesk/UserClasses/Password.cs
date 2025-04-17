@@ -12,10 +12,11 @@ public class Password {
     public string UserId { get; set; }
     [Required] 
     public User User { get; set; } = null!;
-    private byte[] _hash;
-    public byte[] Hash => _hash;
-    private byte[] _salt;
-    public byte[] Salt => _salt;
+
+    [Required]
+    public byte[] Hash { get; set; } = null!;
+    [Required]
+    public byte[] Salt { get; set; } = null!;
 
     /// <summary>
     /// Constructor for the password class
@@ -25,8 +26,8 @@ public class Password {
     /// <param name="salt">The generated salt</param>
     public Password(string userId, byte[] hash, byte[] salt) {
         this.UserId = userId;
-        this._hash = hash;
-        this._salt = salt;
+        this.Hash = hash;
+        this.Salt = salt;
     }
 
     public Password() {}

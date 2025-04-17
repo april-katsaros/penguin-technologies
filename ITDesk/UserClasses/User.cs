@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
 
@@ -56,6 +57,8 @@ public abstract class User {
     
     private readonly DateTime _dateOfBirth;
     public DateTime DateOfBirth => _dateOfBirth;
+    [Required]
+    public Password Password { get; set; } = null!;
     private int _age;
     public int Age {
         get {

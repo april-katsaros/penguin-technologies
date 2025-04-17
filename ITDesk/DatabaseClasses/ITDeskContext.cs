@@ -25,24 +25,18 @@ public class ITDeskContext : DbContext {
     public DbSet<RepairTask> RepairTasks {get; set;}
     public DbSet<SetupTask> SetupTasks {get; set;}
     public DbSet<RemoteEvent> RemoteEvents {get; set;}
-    public string DbPath {get;}
-    private const string dbHost = "dc303.dawsoncollege.qc.ca";
-    private const string dbDatabase = "[your_database_here]";
-    private const int dbPort = 5432;
-
-    private string dbUsername;
-    private string dbPassword;
-
-
+    private readonly string DbHost = Environment.GetEnvironmentVariable("DB_HOST");
+    private readonly string DbDatabase = Environment.GetEnvironmentVariable("DB_DATABASE");
+    private readonly string DbPort = Environment.GetEnvironmentVariable("DB_PORT");
+    private readonly string DbUsername = Environment.GetEnvironmentVariable("DB_USER");
+    private readonly string DbPassword = Environment.GetEnvironmentVariable("DB_PASSWORD");
+    
+    
     public ITDeskContext() {
-
-        dbUsername = Environment.GetEnvironmentVariable("POSTGRES_USER_NAME");
-        dbPassword = Environment.GetEnvironmentVariable("POSTGRES_USER_PASSWORD");
-
     }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder) 
-        => optionsBuilder.UseNpgsql($"Host={dbHost};Port={dbPort};Database={dbDatabase};Username={dbUsername};Password={dbPassword}");
+        => optionsBuilder.UseNpgsql($"Host={DbHost};Port={DbPort};Database={DbDatabase};Username={DbUsername};Password={DbPassword}");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder) {
         modelBuilder.Entity<MaintenanceTask>()

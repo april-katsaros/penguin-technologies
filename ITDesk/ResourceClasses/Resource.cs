@@ -39,7 +39,7 @@ public abstract class Resource {
     /// <param name="name">The name of the resource</param>
     /// <param name="workTimes">A list of the available work times</param>
     public Resource(string id, string name, List<WorkTime> workTimes) {
-        this.Id = id;
+        this.Id = $"Resource_{Guid.NewGuid()}";
         this.Name = name;
         this.WorkTimes = workTimes;
     }
@@ -55,7 +55,7 @@ public abstract class Resource {
     /// <param name="id">Unique id of the resource</param>
     /// <param name="name">The name of the resource</param>
     public Resource(string id, string name) {
-        this.Id = id;
+        this.Id = $"Resource_{Guid.NewGuid()}";
         this.Name = name;
         this.WorkTimes = new List<WorkTime>();
     }

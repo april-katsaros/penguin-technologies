@@ -33,6 +33,7 @@ public class ProductInfo {
     /// <param name="product">The type of product we are tracking</param>
     /// <param name="remainingAmount">The amount to start with</param>
     public ProductInfo(Product product, int remainingAmount) {
+        Id = $"ProductInfo_{Guid.NewGuid()}";
         this.Product = product;
         this.RemainingAmount = remainingAmount;
     }

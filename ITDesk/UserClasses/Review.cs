@@ -42,6 +42,7 @@ public class Review {
     /// <param name="employeeId">The id of the employee</param>
     public Review(string reviewerId, string? text, double starRating, string employeeId)
     {
+        Id = $"Review_{Guid.NewGuid()}";
         ClientId = reviewerId;
         Text = text;
         StarRating = starRating;
@@ -74,7 +75,7 @@ public class Review {
         if (Text != null) {
             textLength = Text.Trim().Length;
         }
-        int nameLength = ClientId.Length;
+        int nameLength = Client.Username.Length == 0 ? ClientId.Length : Client.Username.Length;
         int starRatingLength = BuildStarRatingString().Length;
 
         int borderLength = Math.Max(textLength, Math.Max(nameLength, starRatingLength));
@@ -118,7 +119,8 @@ public class Review {
         string emptyMargin = BuildMargin(2, ' ');
         string starRatingString = BuildStarRatingString();
         string reviewBorder = BuildBorder();
-        string reviewInformation = $"{emptyMargin}{ClientId}\n{emptyMargin}{starRatingString}\n{emptyMargin}{Text}";
+        string client = Client == null ? ClientId : Client.Username;
+        string reviewInformation = $"{emptyMargin}{client}\n{emptyMargin}{starRatingString}\n{emptyMargin}{Text}";
         return $"\n{reviewBorder}\n{reviewInformation}\n{reviewBorder}";
     }
 }

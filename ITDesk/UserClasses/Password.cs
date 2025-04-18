@@ -25,6 +25,7 @@ public class Password {
     /// <param name="hash">The generated hash</param>
     /// <param name="salt">The generated salt</param>
     public Password(string userId, byte[] hash, byte[] salt) {
+        Id = $"Password_{Guid.NewGuid()}";
         this.UserId = userId;
         this.Hash = hash;
         this.Salt = salt;

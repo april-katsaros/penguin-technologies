@@ -14,26 +14,26 @@ public class RemoteEvent : Event
     [Required]
     public string Location { get; set; } = null!;
     
-    public RemoteEvent(string id, string client, Task task, string description, string location, string status, string employee, WorkTime date, List<string> resources) : base(id, client, task, description, status, employee, date, resources)
+    public RemoteEvent(string client, Task task, string description, string location, string status, string employee, WorkTime date, List<string> resources) : base(client, task, description, status, employee, date, resources)
     {
         Location = location;
         RouteResult = GetRoute().GetAwaiter().GetResult();
     }
 
-    public RemoteEvent(string id, string client, Task task, string description, string location, string status) : base(id, client,
+    public RemoteEvent(string client, Task task, string description, string location, string status) : base(client,
         task, description, status)
     {
         Location = location;
         RouteResult = GetRoute().GetAwaiter().GetResult();
     }
     
-    public RemoteEvent(string id, string client, Task task, string description, string location, string status, string employee, WorkTime date, List<string> resources, MapsApi.RouteResult routeResult) : base(id, client, task, description, status, employee, date, resources)
+    public RemoteEvent(string client, Task task, string description, string location, string status, string employee, WorkTime date, List<string> resources, MapsApi.RouteResult routeResult) : base(client, task, description, status, employee, date, resources)
     {
         Location = location;
         RouteResult = routeResult;
     }
 
-    public RemoteEvent(string id, string client, Task task, string description, string location, string status, MapsApi.RouteResult routeResult) : base(id, client,
+    public RemoteEvent(string client, Task task, string description, string location, string status, MapsApi.RouteResult routeResult) : base(client,
         task, description, status)
     {
         Location = location;

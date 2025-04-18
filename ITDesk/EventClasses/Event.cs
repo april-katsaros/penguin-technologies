@@ -38,18 +38,18 @@ public class Event
     /// <param name="clientId">The client that is currently logged-in</param>
     /// <param name="task">The task that shall be associated with this event</param>
     /// <param name="description">The clients description on the issue at hand</param>
-    public Event(string id, string clientId, Task task, string description, string status)
+    public Event(string clientId, Task task, string description, string status)
     {
-        Id = id;
+        Id = $"Event_{Guid.NewGuid()}";
         ClientId = clientId;
         Task = task;
         Description = description;
         Status = SetStatus(status);
     }
 
-    public Event(string id, string clientId, Task task, string description, string status, string employeeId, WorkTime date, List<string>? resources)
+    public Event(string clientId, Task task, string description, string status, string employeeId, WorkTime date, List<string>? resources)
     {
-        Id = id;
+        Id = $"Event_{Guid.NewGuid()}";
         ClientId = clientId;
         Task = task;
         Description = description;

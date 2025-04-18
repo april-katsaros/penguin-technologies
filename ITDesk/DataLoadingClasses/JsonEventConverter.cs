@@ -110,11 +110,11 @@ public class JsonEventConverter : JsonConverter
     /// </summary>
     /// <param name="event">The event that will be checked</param>
     /// <returns>Dictionary holding the start and end times</returns>
-    private Dictionary<string, DateTime> GetDate(Event @event) {
+    private Dictionary<string, DateTimeOffset> GetDate(Event @event) {
         if(@event.Date == null) {
             return null;
         };
-        return new Dictionary<string, DateTime> {
+        return new Dictionary<string, DateTimeOffset> {
             {"StartTime", @event.Date.StartTime},
             {"EndTime", @event.Date.EndTime}
         };

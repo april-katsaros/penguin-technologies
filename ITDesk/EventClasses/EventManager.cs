@@ -224,8 +224,8 @@ public class EventManager {
         foreach (Event @event in _events)
         {
             if (@event.Date is null) continue;
-            DateTime checkDate = @event.Date.EndTime.AddDays(1);
-            if (checkDate <= DateTime.Now)
+            DateTimeOffset checkDate = @event.Date.EndTime.AddDays(1);
+            if (checkDate <= DateTimeOffset.UtcNow)
                 @event.Status = Status.Overdue;
         }
     }
@@ -278,7 +278,7 @@ public class EventManager {
         if (employeeAdmin.GetType() == typeof(Client)) throw new Exception("User must be an employee to Mark an event");
         Event? e = _events.Find(e => e.Id == eventId);
         if (e is null) throw new Exception("No event with id " + eventId + " was found");
-        if ((e.Employee == employeeAdmin && e.Status == Status.InProgress && e.Date.EndTime < DateTime.Now) || employeeAdmin.GetType() == typeof(Admin))
+        if ((e.Employee == employeeAdmin && e.Status == Status.InProgress && e.Date.EndTime < DateTimeOffset.UtcNow) || employeeAdmin.GetType() == typeof(Admin))
         {
             e.Status = Status.Completed;
             return;

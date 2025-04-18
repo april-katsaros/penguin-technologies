@@ -98,7 +98,7 @@ public class MapsApi
     /// </summary>
     public class RouteResult
     {
-        public string Id { get; set; }
+        public string Id { get; set; } = $"Route_{Guid.NewGuid()}";
         public string Duration { get; init; }
         public int Distance { get; init; }
         

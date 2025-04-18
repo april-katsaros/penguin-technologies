@@ -8,24 +8,24 @@ namespace ITDesk;
 /// </summary>
 public class WorkTime {
     public string Id {get; set;}
-    private DateTime _startTime;
-    public DateTime StartTime {
+    private DateTimeOffset _startTime;
+    public DateTimeOffset StartTime {
         get => _startTime;
         set {
             if(EndTime != null) {
-                if (DateTime.Compare(value, EndTime) >= 0) {
+                if (DateTimeOffset.Compare(value, EndTime) >= 0) {
                     throw new ArgumentOutOfRangeException("Start time cannot be during or after end time!");
                 }
             }
             _startTime = value;
         }
     }
-    private DateTime _endTime;
-    public DateTime EndTime {
+    private DateTimeOffset _endTime;
+    public DateTimeOffset EndTime {
         get => _endTime;
         set {
             if(StartTime != null) {
-                if (DateTime.Compare(value, StartTime) <= 0) {
+                if (DateTimeOffset.Compare(value, StartTime) <= 0) {
                     throw new ArgumentOutOfRangeException("End time cannot be during or before start time!");
                 }
             }
@@ -40,16 +40,20 @@ public class WorkTime {
     /// </summary>
     /// <param name="startTime">date and time representing when an employee's shift starts</param>
     /// <param name="endTime">date and time representing when an employee's shift ends</param>
-    public WorkTime(DateTime startTime, DateTime endTime) {
-        _startTime = startTime;
-        EndTime = endTime;
+    public WorkTime(DateTime startTime, DateTime endTime)
+    {
+        Id = $"WorkTime_{Guid.NewGuid()}";
+        _startTime = new DateTimeOffset(startTime, TimeSpan.Zero);
+        EndTime = new DateTimeOffset(endTime, TimeSpan.Zero);
     }
 
     /// <summary>
     /// Copy constructor for WorkTime
     /// </summary>
     /// <param name="workTime">previous WorkTime object to be copied</param>
-    public WorkTime(WorkTime workTime) {
+    public WorkTime(WorkTime workTime)
+    {
+        Id = workTime.Id;
         StartTime = workTime.StartTime;
         EndTime = workTime.EndTime;
     }

@@ -55,15 +55,15 @@ public abstract class User {
         }
     }
     
-    private readonly DateTime _dateOfBirth;
-    public DateTime DateOfBirth => _dateOfBirth;
+    private readonly DateTimeOffset _dateOfBirth;
+    public DateTimeOffset DateOfBirth => _dateOfBirth;
     [Required]
     public Password Password { get; set; } = null!;
     private int _age;
     public int Age {
         get {
             // Reference: https://learn.microsoft.com/en-us/answers/questions/1661051/how-to-calculate-years-from-two-different-date-in
-            DateTime currentDate = DateTime.Now;
+            DateTimeOffset currentDate = DateTimeOffset.UtcNow;
             TimeSpan timeSpan = currentDate - _dateOfBirth;
             DateTime age = DateTime.MinValue + timeSpan;
             _age = age.Year - 1;
@@ -95,7 +95,7 @@ public abstract class User {
         FirstName = firstName;
         LastName = lastName;
         Pronouns = pronouns;
-        _dateOfBirth = dateOfBirth;
+        _dateOfBirth = new DateTimeOffset(dateOfBirth, TimeSpan.Zero);
         Description = description;
     }
 

@@ -28,6 +28,7 @@ public abstract class Task
     /// </summary>
     public Task(PaymentType paymentType)
     {
+        Id = $"Task_{Guid.NewGuid()}";
         PaymentType = paymentType;
     }
     

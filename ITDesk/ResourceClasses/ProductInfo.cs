@@ -1,3 +1,6 @@
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
 namespace ITDesk.ResourceClasses;
 
 /// <summary>
@@ -6,8 +9,11 @@ namespace ITDesk.ResourceClasses;
 /// </summary>
 public class ProductInfo {
     public string Id {get; set;}
+    [Required]
     public Product Product {get; init;}
+    [NotMapped]
     private int _remainingAmount;
+    [Required]
     public int RemainingAmount {
         get {
             return _remainingAmount;
@@ -17,6 +23,9 @@ public class ProductInfo {
             _remainingAmount = value;
         }
     }
+    
+    public string CleaningResourceId {get; set;}
+    public CleaningResource CleaningResource {get; set;}
 
     /// <summary>
     /// Constructor for the productinfo that sets the product type it is and the amount remaining it has
@@ -24,6 +33,7 @@ public class ProductInfo {
     /// <param name="product">The type of product we are tracking</param>
     /// <param name="remainingAmount">The amount to start with</param>
     public ProductInfo(Product product, int remainingAmount) {
+        Id = $"ProductInfo_{Guid.NewGuid()}";
         this.Product = product;
         this.RemainingAmount = remainingAmount;
     }

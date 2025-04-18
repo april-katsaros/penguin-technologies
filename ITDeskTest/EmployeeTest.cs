@@ -28,7 +28,7 @@ public class EmployeeTest{
     /// </summary>
     [TestMethod]
     public void TestGetStarRating_OneReview() {
-        Review r1 = new Review("name", null, 5);
+        Review r1 = new Review("name", null, 5, "id");
         List<Review> reviews = [r1];
         Employee e = new Employee("id", "username", "fname", "lname", "pronouns", new DateTime(0), "description", null, null, reviews);
     
@@ -43,8 +43,8 @@ public class EmployeeTest{
     /// </summary>
     [TestMethod]
     public void TestGetStarRating_MultipleReviews() {
-        Review r1 = new Review("name", null, 5);
-        Review r2 = new Review("name", null, 4);
+        Review r1 = new Review("name", null, 5, "id");
+        Review r2 = new Review("name", null, 4, "id");
         List<Review> reviews = [r1, r2];
         Employee e = new Employee("id", "username", "fname", "lname", "pronouns", new DateTime(0), "description", null, null, reviews);
     

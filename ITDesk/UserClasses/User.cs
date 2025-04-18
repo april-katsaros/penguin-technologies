@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
 
@@ -7,12 +8,9 @@ namespace ITDesk.UserClasses;
 /// Author: April Katsaros
 /// This abstract class holds information for a user, which can either be an admin, client or employee 
 /// </summary>
-[PrimaryKey(nameof(_id))]
 public abstract class User {
     
-    [JsonProperty]
-    private readonly string _id;
-    public string Id => _id;
+    public string Id { get; set; }
     private string _username;
     public string Username {
         get => _username;
@@ -57,13 +55,15 @@ public abstract class User {
         }
     }
     
-    private readonly DateTime _dateOfBirth;
-    public DateTime DateOfBirth => _dateOfBirth;
+    private readonly DateTimeOffset _dateOfBirth;
+    public DateTimeOffset DateOfBirth => _dateOfBirth;
+    [Required]
+    public Password Password { get; set; } = null!;
     private int _age;
     public int Age {
         get {
             // Reference: https://learn.microsoft.com/en-us/answers/questions/1661051/how-to-calculate-years-from-two-different-date-in
-            DateTime currentDate = DateTime.Now;
+            DateTimeOffset currentDate = DateTimeOffset.UtcNow;
             TimeSpan timeSpan = currentDate - _dateOfBirth;
             DateTime age = DateTime.MinValue + timeSpan;
             _age = age.Year - 1;
@@ -90,12 +90,12 @@ public abstract class User {
     /// <param name="dateOfBirth">user's date of birth which will be used to calculate their age</param>
     /// <param name="description">short description of the user</param>
     public User(string id, string username, string firstName, string lastName, string pronouns, DateTime dateOfBirth, string? description) {
-        _id = id;
+        Id = id;
         Username = username;
         FirstName = firstName;
         LastName = lastName;
         Pronouns = pronouns;
-        _dateOfBirth = dateOfBirth;
+        _dateOfBirth = new DateTimeOffset(dateOfBirth, TimeSpan.Zero);
         Description = description;
     }
 

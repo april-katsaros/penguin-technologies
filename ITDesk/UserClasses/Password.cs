@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace ITDesk.UserClasses;
 
 /// <summary>
@@ -7,12 +9,14 @@ namespace ITDesk.UserClasses;
 public class Password {
     
     public string Id {get; set;}
-    private string _userId;
-    public string UserId => _userId;
-    private byte[] _hash;
-    public byte[] Hash => _hash;
-    private byte[] _salt;
-    public byte[] Salt => _salt;
+    public string UserId { get; set; }
+    [Required] 
+    public User User { get; set; } = null!;
+
+    [Required]
+    public byte[] Hash { get; set; } = null!;
+    [Required]
+    public byte[] Salt { get; set; } = null!;
 
     /// <summary>
     /// Constructor for the password class
@@ -21,9 +25,10 @@ public class Password {
     /// <param name="hash">The generated hash</param>
     /// <param name="salt">The generated salt</param>
     public Password(string userId, byte[] hash, byte[] salt) {
-        this._userId = userId;
-        this._hash = hash;
-        this._salt = salt;
+        Id = $"Password_{Guid.NewGuid()}";
+        this.UserId = userId;
+        this.Hash = hash;
+        this.Salt = salt;
     }
 
     public Password() {}

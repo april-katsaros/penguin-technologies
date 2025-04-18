@@ -23,33 +23,126 @@ namespace ITDesk.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("EmployeeTask", b =>
+                {
+                    b.Property<string>("EmployeesId")
+                        .HasColumnType("text");
+
+                    b.Property<string>("SpecialtiesId")
+                        .HasColumnType("text");
+
+                    b.HasKey("EmployeesId", "SpecialtiesId");
+
+                    b.HasIndex("SpecialtiesId");
+
+                    b.ToTable("EmployeeTask");
+                });
+
+            modelBuilder.Entity("EmployeeWorkTime", b =>
+                {
+                    b.Property<string>("EmployeesId")
+                        .HasColumnType("text");
+
+                    b.Property<string>("WorkingHoursId")
+                        .HasColumnType("text");
+
+                    b.HasKey("EmployeesId", "WorkingHoursId");
+
+                    b.HasIndex("WorkingHoursId");
+
+                    b.ToTable("EmployeeWorkTime");
+                });
+
+            modelBuilder.Entity("EventResource", b =>
+                {
+                    b.Property<string>("EventsId")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ResourcesId")
+                        .HasColumnType("text");
+
+                    b.HasKey("EventsId", "ResourcesId");
+
+                    b.HasIndex("ResourcesId");
+
+                    b.ToTable("EventResource");
+                });
+
             modelBuilder.Entity("ITDesk.EventClasses.Event", b =>
                 {
-                    b.Property<string>("_id")
+                    b.Property<string>("Id")
                         .HasColumnType("text");
 
-                    b.Property<string>("DateId")
+                    b.Property<string>("ClientId")
+                        .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("Employee")
+                    b.Property<string>("Description")
+                        .IsRequired()
                         .HasColumnType("text");
 
-                    b.PrimitiveCollection<List<string>>("Resources")
+                    b.Property<string>("Discriminator")
+                        .IsRequired()
+                        .HasMaxLength(13)
+                        .HasColumnType("character varying(13)");
+
+                    b.Property<string>("EmployeeId")
+                        .HasColumnType("text");
+
+                    b.PrimitiveCollection<List<string>>("ResourceIds")
+                        .IsRequired()
                         .HasColumnType("text[]");
 
                     b.Property<int>("Status")
                         .HasColumnType("integer");
 
                     b.Property<string>("TaskId")
+                        .IsRequired()
                         .HasColumnType("text");
 
-                    b.HasKey("_id");
+                    b.Property<string>("WorkTimeId")
+                        .HasColumnType("text");
 
-                    b.HasIndex("DateId");
+                    b.HasKey("Id");
 
-                    b.HasIndex("TaskId");
+                    b.HasIndex("ClientId");
+
+                    b.HasIndex("EmployeeId");
+
+                    b.HasIndex("TaskId")
+                        .IsUnique();
+
+                    b.HasIndex("WorkTimeId");
 
                     b.ToTable("Events");
+
+                    b.HasDiscriminator().HasValue("Event");
+
+                    b.UseTphMappingStrategy();
+                });
+
+            modelBuilder.Entity("ITDesk.EventClasses.MapsApi+RouteResult", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("text");
+
+                    b.Property<int>("Distance")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Duration")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("RemoteEventId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RemoteEventId")
+                        .IsUnique();
+
+                    b.ToTable("RouteResult");
                 });
 
             modelBuilder.Entity("ITDesk.EventClasses.Task", b =>
@@ -62,12 +155,13 @@ namespace ITDesk.Migrations
                         .HasMaxLength(21)
                         .HasColumnType("character varying(21)");
 
-                    b.Property<string>("Employee_id")
-                        .HasColumnType("text");
+                    b.Property<double>("Hours")
+                        .HasColumnType("double precision");
+
+                    b.Property<int>("PaymentType")
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("Employee_id");
 
                     b.ToTable("Task");
 
@@ -76,26 +170,13 @@ namespace ITDesk.Migrations
                     b.UseTphMappingStrategy();
                 });
 
-            modelBuilder.Entity("ITDesk.ResourceClasses.CleaningResource", b =>
-                {
-                    b.Property<string>("Id")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("CleaningResources");
-                });
-
             modelBuilder.Entity("ITDesk.ResourceClasses.ProductInfo", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("text");
 
                     b.Property<string>("CleaningResourceId")
+                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<int>("Product")
@@ -111,10 +192,15 @@ namespace ITDesk.Migrations
                     b.ToTable("ProductInfo");
                 });
 
-            modelBuilder.Entity("ITDesk.ResourceClasses.ToolKitResource", b =>
+            modelBuilder.Entity("ITDesk.ResourceClasses.Resource", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("text");
+
+                    b.Property<string>("Discriminator")
+                        .IsRequired()
+                        .HasMaxLength(21)
+                        .HasColumnType("character varying(21)");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -122,94 +208,11 @@ namespace ITDesk.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("ToolKitResources");
-                });
+                    b.ToTable("Resource");
 
-            modelBuilder.Entity("ITDesk.UserClasses.Admin", b =>
-                {
-                    b.Property<string>("_id")
-                        .HasColumnType("text");
+                    b.HasDiscriminator().HasValue("Resource");
 
-                    b.Property<string>("Description")
-                        .HasColumnType("text");
-
-                    b.Property<string>("FirstName")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("LastName")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Pronouns")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Username")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.HasKey("_id");
-
-                    b.ToTable("AdminUsers");
-                });
-
-            modelBuilder.Entity("ITDesk.UserClasses.Client", b =>
-                {
-                    b.Property<string>("_id")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Description")
-                        .HasColumnType("text");
-
-                    b.Property<string>("FirstName")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("LastName")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Pronouns")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Username")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.HasKey("_id");
-
-                    b.ToTable("ClientUsers");
-                });
-
-            modelBuilder.Entity("ITDesk.UserClasses.Employee", b =>
-                {
-                    b.Property<string>("_id")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Description")
-                        .HasColumnType("text");
-
-                    b.Property<string>("FirstName")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("LastName")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Pronouns")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Username")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.HasKey("_id");
-
-                    b.ToTable("EmployeeUsers");
+                    b.UseTphMappingStrategy();
                 });
 
             modelBuilder.Entity("ITDesk.UserClasses.Password", b =>
@@ -217,7 +220,22 @@ namespace ITDesk.Migrations
                     b.Property<string>("Id")
                         .HasColumnType("text");
 
+                    b.Property<byte[]>("Hash")
+                        .IsRequired()
+                        .HasColumnType("bytea");
+
+                    b.Property<byte[]>("Salt")
+                        .IsRequired()
+                        .HasColumnType("bytea");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
 
                     b.ToTable("Passwords");
                 });
@@ -227,10 +245,11 @@ namespace ITDesk.Migrations
                     b.Property<string>("Id")
                         .HasColumnType("text");
 
-                    b.Property<string>("Employee_id")
+                    b.Property<string>("ClientId")
+                        .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("ReviewerName")
+                    b.Property<string>("EmployeeId")
                         .IsRequired()
                         .HasColumnType("text");
 
@@ -242,17 +261,54 @@ namespace ITDesk.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Employee_id");
+                    b.HasIndex("ClientId");
+
+                    b.HasIndex("EmployeeId");
 
                     b.ToTable("Reviews");
+                });
+
+            modelBuilder.Entity("ITDesk.UserClasses.User", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Discriminator")
+                        .IsRequired()
+                        .HasMaxLength(8)
+                        .HasColumnType("character varying(8)");
+
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Pronouns")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Username")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Users");
+
+                    b.HasDiscriminator().HasValue("User");
+
+                    b.UseTphMappingStrategy();
                 });
 
             modelBuilder.Entity("ITDesk.WorkTime", b =>
                 {
                     b.Property<string>("Id")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Employee_id")
                         .HasColumnType("text");
 
                     b.Property<DateTime>("EndTime")
@@ -263,9 +319,33 @@ namespace ITDesk.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Employee_id");
-
                     b.ToTable("WorkTime");
+                });
+
+            modelBuilder.Entity("ResourceWorkTime", b =>
+                {
+                    b.Property<string>("ResourcesId")
+                        .HasColumnType("text");
+
+                    b.Property<string>("WorkTimesId")
+                        .HasColumnType("text");
+
+                    b.HasKey("ResourcesId", "WorkTimesId");
+
+                    b.HasIndex("WorkTimesId");
+
+                    b.ToTable("ResourceWorkTime");
+                });
+
+            modelBuilder.Entity("ITDesk.EventClasses.RemoteEvent", b =>
+                {
+                    b.HasBaseType("ITDesk.EventClasses.Event");
+
+                    b.Property<string>("Location")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasDiscriminator().HasValue("RemoteEvent");
                 });
 
             modelBuilder.Entity("ITDesk.EventClasses.InstallationTask", b =>
@@ -279,18 +359,9 @@ namespace ITDesk.Migrations
                 {
                     b.HasBaseType("ITDesk.EventClasses.Task");
 
-                    b.Property<double>("Hours")
-                        .HasColumnType("double precision");
-
                     b.Property<string>("MaintainType")
                         .IsRequired()
                         .HasColumnType("text");
-
-                    b.ToTable("Task", t =>
-                        {
-                            t.Property("Hours")
-                                .HasColumnName("MaintenanceTask_Hours");
-                        });
 
                     b.HasDiscriminator().HasValue("MaintenanceTask");
                 });
@@ -306,53 +377,220 @@ namespace ITDesk.Migrations
                 {
                     b.HasBaseType("ITDesk.EventClasses.Task");
 
-                    b.Property<double>("Hours")
+                    b.HasDiscriminator().HasValue("SetupTask");
+                });
+
+            modelBuilder.Entity("ITDesk.ResourceClasses.CarResource", b =>
+                {
+                    b.HasBaseType("ITDesk.ResourceClasses.Resource");
+
+                    b.Property<double>("AvailableGas")
                         .HasColumnType("double precision");
 
-                    b.HasDiscriminator().HasValue("SetupTask");
+                    b.Property<double>("GasConsumption")
+                        .HasColumnType("double precision");
+
+                    b.HasDiscriminator().HasValue("CarResource");
+                });
+
+            modelBuilder.Entity("ITDesk.ResourceClasses.CleaningResource", b =>
+                {
+                    b.HasBaseType("ITDesk.ResourceClasses.Resource");
+
+                    b.HasDiscriminator().HasValue("CleaningResource");
+                });
+
+            modelBuilder.Entity("ITDesk.ResourceClasses.ToolKitResource", b =>
+                {
+                    b.HasBaseType("ITDesk.ResourceClasses.Resource");
+
+                    b.PrimitiveCollection<int[]>("Tools")
+                        .IsRequired()
+                        .HasColumnType("integer[]");
+
+                    b.HasDiscriminator().HasValue("ToolKitResource");
+                });
+
+            modelBuilder.Entity("ITDesk.UserClasses.Admin", b =>
+                {
+                    b.HasBaseType("ITDesk.UserClasses.User");
+
+                    b.HasDiscriminator().HasValue("Admin");
+                });
+
+            modelBuilder.Entity("ITDesk.UserClasses.Client", b =>
+                {
+                    b.HasBaseType("ITDesk.UserClasses.User");
+
+                    b.HasDiscriminator().HasValue("Client");
+                });
+
+            modelBuilder.Entity("ITDesk.UserClasses.Employee", b =>
+                {
+                    b.HasBaseType("ITDesk.UserClasses.User");
+
+                    b.HasDiscriminator().HasValue("Employee");
+                });
+
+            modelBuilder.Entity("EmployeeTask", b =>
+                {
+                    b.HasOne("ITDesk.UserClasses.Employee", null)
+                        .WithMany()
+                        .HasForeignKey("EmployeesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ITDesk.EventClasses.Task", null)
+                        .WithMany()
+                        .HasForeignKey("SpecialtiesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("EmployeeWorkTime", b =>
+                {
+                    b.HasOne("ITDesk.UserClasses.Employee", null)
+                        .WithMany()
+                        .HasForeignKey("EmployeesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ITDesk.WorkTime", null)
+                        .WithMany()
+                        .HasForeignKey("WorkingHoursId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("EventResource", b =>
+                {
+                    b.HasOne("ITDesk.EventClasses.Event", null)
+                        .WithMany()
+                        .HasForeignKey("EventsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ITDesk.ResourceClasses.Resource", null)
+                        .WithMany()
+                        .HasForeignKey("ResourcesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("ITDesk.EventClasses.Event", b =>
                 {
-                    b.HasOne("ITDesk.WorkTime", "Date")
+                    b.HasOne("ITDesk.UserClasses.Client", "Client")
                         .WithMany()
-                        .HasForeignKey("DateId");
+                        .HasForeignKey("ClientId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ITDesk.UserClasses.Employee", "Employee")
+                        .WithMany("Events")
+                        .HasForeignKey("EmployeeId");
 
                     b.HasOne("ITDesk.EventClasses.Task", "Task")
+                        .WithOne("Event")
+                        .HasForeignKey("ITDesk.EventClasses.Event", "TaskId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ITDesk.WorkTime", "Date")
                         .WithMany()
-                        .HasForeignKey("TaskId");
+                        .HasForeignKey("WorkTimeId");
+
+                    b.Navigation("Client");
 
                     b.Navigation("Date");
+
+                    b.Navigation("Employee");
 
                     b.Navigation("Task");
                 });
 
-            modelBuilder.Entity("ITDesk.EventClasses.Task", b =>
+            modelBuilder.Entity("ITDesk.EventClasses.MapsApi+RouteResult", b =>
                 {
-                    b.HasOne("ITDesk.UserClasses.Employee", null)
-                        .WithMany("Specialties")
-                        .HasForeignKey("Employee_id");
+                    b.HasOne("ITDesk.EventClasses.RemoteEvent", "RemoteEvent")
+                        .WithOne("RouteResult")
+                        .HasForeignKey("ITDesk.EventClasses.MapsApi+RouteResult", "RemoteEventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("RemoteEvent");
                 });
 
             modelBuilder.Entity("ITDesk.ResourceClasses.ProductInfo", b =>
                 {
-                    b.HasOne("ITDesk.ResourceClasses.CleaningResource", null)
+                    b.HasOne("ITDesk.ResourceClasses.CleaningResource", "CleaningResource")
                         .WithMany("Products")
-                        .HasForeignKey("CleaningResourceId");
+                        .HasForeignKey("CleaningResourceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CleaningResource");
+                });
+
+            modelBuilder.Entity("ITDesk.UserClasses.Password", b =>
+                {
+                    b.HasOne("ITDesk.UserClasses.User", "User")
+                        .WithOne("Password")
+                        .HasForeignKey("ITDesk.UserClasses.Password", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("ITDesk.UserClasses.Review", b =>
                 {
-                    b.HasOne("ITDesk.UserClasses.Employee", null)
+                    b.HasOne("ITDesk.UserClasses.Client", "Client")
                         .WithMany("Reviews")
-                        .HasForeignKey("Employee_id");
+                        .HasForeignKey("ClientId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ITDesk.UserClasses.Employee", "Employee")
+                        .WithMany("Reviews")
+                        .HasForeignKey("EmployeeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Client");
+
+                    b.Navigation("Employee");
                 });
 
-            modelBuilder.Entity("ITDesk.WorkTime", b =>
+            modelBuilder.Entity("ResourceWorkTime", b =>
                 {
-                    b.HasOne("ITDesk.UserClasses.Employee", null)
-                        .WithMany("WorkingHours")
-                        .HasForeignKey("Employee_id");
+                    b.HasOne("ITDesk.ResourceClasses.Resource", null)
+                        .WithMany()
+                        .HasForeignKey("ResourcesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ITDesk.WorkTime", null)
+                        .WithMany()
+                        .HasForeignKey("WorkTimesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("ITDesk.EventClasses.Task", b =>
+                {
+                    b.Navigation("Event")
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("ITDesk.UserClasses.User", b =>
+                {
+                    b.Navigation("Password")
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("ITDesk.EventClasses.RemoteEvent", b =>
+                {
+                    b.Navigation("RouteResult")
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("ITDesk.ResourceClasses.CleaningResource", b =>
@@ -360,13 +598,16 @@ namespace ITDesk.Migrations
                     b.Navigation("Products");
                 });
 
-            modelBuilder.Entity("ITDesk.UserClasses.Employee", b =>
+            modelBuilder.Entity("ITDesk.UserClasses.Client", b =>
                 {
                     b.Navigation("Reviews");
+                });
 
-                    b.Navigation("Specialties");
+            modelBuilder.Entity("ITDesk.UserClasses.Employee", b =>
+                {
+                    b.Navigation("Events");
 
-                    b.Navigation("WorkingHours");
+                    b.Navigation("Reviews");
                 });
 #pragma warning restore 612, 618
         }

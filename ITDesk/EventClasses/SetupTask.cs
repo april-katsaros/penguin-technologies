@@ -8,7 +8,6 @@ public class SetupTask : Task
 {
     public override string Name => "Setup Task";
     public override double Rate => 50.0;
-    public double Hours { get; set; }
 
     /// <summary>
     /// Initializes the setup task and sets its payment type

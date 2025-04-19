@@ -58,7 +58,7 @@ List<WorkTime> workTimes = DateTimeListGenerator.GenerateWorkTimes(9, 30, 17, 30
 // {
 //     Console.WriteLine(e);
 // }
-// List<Event> events = new List<Event>();
+List<Event> events = new List<Event>();
 // List<Task> tasks = new List<Task>
 // {
 //     new SetupTask(),
@@ -77,7 +77,20 @@ DBLoader dbLoader = new DBLoader(db);
 // users.Add(client);
 // users.Add(employee);
 // dbLoader.ExportUsers(users);
-// events.Add(new Event("UC001", new SetupTask(), "desc", "ToDo", "UE001", workTimes[0], new List<string>()));
+// List<Resource> resources = new List<Resource>();
+// resources.Add(new ToolKitResource("ToolKit", workTimes, new List<Tool>() {Tool.Hammer, Tool.PhillipsHeadScrewDriver, Tool.ZipTies}));
+// resources.Add(new CarResource("Car", workTimes, 50.0, 10.0));
+// resources.Add(new CleaningResource("Cleaning", workTimes, new List<ProductInfo>(){new(Product.CompressedAir, 50), new(Product.ThermalPaste, 20), new(Product.MicroFiberCloth, 50)}));
+// events.Add(new RemoteEvent("UC001", new SetupTask(), "desc", "3905 Edouard Montpetit Blvd, Montreal, QC H3T 1L1", "ToDo",new MapsApi.RouteResult()
+//         {
+//             Distance = 500,//in metres
+//             Duration = "10 min",
+//         }) {
+//             Resources = new List<Resource>() {resources[0]},
+//             EmployeeId = "UE001",
+//             ResourceIds = new List<string>() {resources[0].Id},
+//         });
+// dbLoader.ExportResources(resources);
 // dbLoader.ExportEvents(events);
 // db.SaveChanges();
 // Console.WriteLine(users.Count);
@@ -95,27 +108,59 @@ foreach(User user in u) {
     }
 }
 List<Review> r = db.Reviews.ToList<Review>();
-foreach(Review review in r) {
-    Console.WriteLine(review.EmployeeId);
+foreach(Review rev in r) {
+    Console.WriteLine(rev.EmployeeId);
 }
-List<Event> e = db.Events.ToList<Event>();
+List<Event> e = dbLoader.LoadEvents();
+Console.WriteLine("EVENT");
 foreach(Event @event in e) {
+    Console.WriteLine(@event.Id);
+    Console.WriteLine(@event.ClientId);
+    Console.WriteLine(@event.TaskId);
+    
+    Console.WriteLine(@event.Task);
+    Console.WriteLine(@event.Description);
+    Console.WriteLine(@event.Status);
+    Console.WriteLine(@event.Date);
+    Console.WriteLine(@event.ResourceIds.Count());
+    Console.WriteLine(@event.Task.Id);
     Console.WriteLine(@event.EmployeeId);
+    Console.WriteLine("resources"+@event.ResourceIds[0]);
+    Console.WriteLine(@event.Resources);
+    if(@event is RemoteEvent) {
+        Console.WriteLine("remote event");
+        RemoteEvent remote = (RemoteEvent)@event;
+        Console.WriteLine(remote.RouteResult.Distance);
+        Console.WriteLine(remote.RouteResult.Duration);
+    }
 }
-List<Resource> resources = new List<Resource>();
-resources.Add(new ToolKitResource("ToolKit", workTimes, new List<Tool>() {Tool.Hammer, Tool.PhillipsHeadScrewDriver, Tool.ZipTies}));
-resources.Add(new CarResource("Car", workTimes, 50.0, 10.0));
-resources.Add(new CleaningResource("Cleaning", workTimes, new List<ProductInfo>(){new(Product.CompressedAir, 50), new(Product.ThermalPaste, 20), new(Product.MicroFiberCloth, 50)}));
 // dbLoader.ExportResources(resources);
 // db.SaveChanges();
 List<Resource> re = dbLoader.LoadResources();
 foreach(Resource resource in re) {
+    Console.WriteLine(resource.Id);
     Console.WriteLine(resource.WorkTimes.Count());
-    Console.WriteLine(resource.Events.Count());
-    Console.WriteLine(resource);
+    Console.WriteLine("event" + resource.Events.Count());
+    // Console.WriteLine(resource);
     if(resource is CleaningResource) {
         CleaningResource cr = (CleaningResource)resource;
         Console.WriteLine(cr.Products.Count());
-        Console.WriteLine(cr);
+        // Console.WriteLine(cr);
     }
+}
+
+List<CleaningResource> crs = db.CleaningResources.ToList<CleaningResource>();
+foreach(CleaningResource cr in crs) {
+    Console.WriteLine(cr.Products.Count());
+    foreach(ProductInfo pi in cr.Products) {
+        Console.WriteLine(pi);
+    }
+}
+
+List<CarResource> cars = db.CarResources.ToList<CarResource>();
+foreach(CarResource car in cars) {
+    Console.WriteLine(car.GasConsumption);
+    Console.WriteLine(car.AvailableGas);
+    Console.WriteLine(car.WorkTimes.Count());
+    Console.WriteLine(car.Events.Count());
 }

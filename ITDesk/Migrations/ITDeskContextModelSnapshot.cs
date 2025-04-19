@@ -142,7 +142,7 @@ namespace ITDesk.Migrations
                     b.HasIndex("RemoteEventId")
                         .IsUnique();
 
-                    b.ToTable("RouteResult");
+                    b.ToTable("RouteResults");
                 });
 
             modelBuilder.Entity("ITDesk.EventClasses.Task", b =>

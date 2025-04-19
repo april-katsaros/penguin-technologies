@@ -41,8 +41,7 @@ public class DBLoader : IDataManager {
             emp.Reviews = Context.Reviews.Where(r => r.EmployeeId == emp.Id).ToList<Review>();
             emp.WorkingHours = Context.WorkTime.Where(wt => wt.Employees.Contains(emp)).ToList<WorkTime>();
             emp.Events = Context.Events.Where(e => e.EmployeeId == emp.Id).ToList<Event>();
-        });
-    }
+        });}
 
     /// <summary>
     /// Loads the resources from a database and returns them as a list of resources
@@ -73,7 +72,27 @@ public class DBLoader : IDataManager {
     /// Loads the events from a database and returns them as a list of events
     /// </summary>
     /// <returns>The list of events</returns>
-    public virtual List<Event> LoadEvents() => Context.Events.ToList<Event>();
+    public virtual List<Event> LoadEvents() {
+        List<Event> events = Context.Events.ToList<Event>();
+        foreach (Event @event in events) {
+            @event.Task = Context.Tasks.FirstOrDefault(t => t.Id == @event.TaskId);
+            @event.Date = Context.WorkTime.FirstOrDefault(wt => wt.Id == @event.WorkTimeId);
+        }
+        GetRemoteEventFields(events);
+        return events;
+
+    }
+
+    /// <summary>
+    /// Gets the fields for the remote events in the list of events
+    /// </summary>
+    /// <param name="events">The list of events</param>
+    private void GetRemoteEventFields(List<Event> events) {
+        events.FindAll(@event => @event is RemoteEvent).ForEach(@event => {
+            RemoteEvent remoteEvent = (RemoteEvent)@event;
+            remoteEvent.RouteResult = Context.RouteResults.FirstOrDefault(rr => rr.RemoteEventId == remoteEvent.Id);
+        });
+    }
     
     /// <summary>
     /// Loads the passwords from a json file and returns them as a list of passwords

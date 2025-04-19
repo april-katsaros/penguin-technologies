@@ -24,7 +24,7 @@ public class ConsoleApp {
     
     /// <summary>
     /// Constructor for ConsoleApp class
-    /// </summary>
+/// </summary>
     public ConsoleApp() {
         authenticator = new Authenticator();
         fileLoader = new FileLoader();

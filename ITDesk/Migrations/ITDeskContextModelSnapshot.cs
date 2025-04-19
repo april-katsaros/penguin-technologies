@@ -163,7 +163,7 @@ namespace ITDesk.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Task");
+                    b.ToTable("Tasks");
 
                     b.HasDiscriminator().HasValue("Task");
 
@@ -208,7 +208,7 @@ namespace ITDesk.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Resource");
+                    b.ToTable("Resources");
 
                     b.HasDiscriminator().HasValue("Resource");
 
@@ -311,10 +311,10 @@ namespace ITDesk.Migrations
                     b.Property<string>("Id")
                         .HasColumnType("text");
 
-                    b.Property<DateTime>("EndTime")
+                    b.Property<DateTimeOffset>("EndTime")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<DateTime>("StartTime")
+                    b.Property<DateTimeOffset>("StartTime")
                         .HasColumnType("timestamp with time zone");
 
                     b.HasKey("Id");

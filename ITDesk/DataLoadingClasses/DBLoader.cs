@@ -23,7 +23,25 @@ public class DBLoader : IDataManager {
     /// Loads the users from a database and returns them as a list of users
     /// </summary>
     /// <returns>The list of users</returns>
-    public virtual List<User> LoadUsers() => Context.Users.ToList<User>();
+    public virtual List<User> LoadUsers() {
+        List<User> users = Context.Users.ToList<User>();
+        GetEmployeeFields(users);
+        return users;
+    }
+
+    /// <summary>
+    /// Gets the employee fields for each employee in the list of users
+    /// </summary>
+    /// <param name="users">The list of users</param>
+    private void GetEmployeeFields(List<User> users) {
+        users.FindAll(user => user is Employee).ForEach(user => {
+            Employee emp = (Employee)user;
+            emp.Specialties = Context.Tasks.Where(t => t.Employees.Contains(emp)).ToList<EventClasses.Task>();
+            emp.Reviews = Context.Reviews.Where(r => r.EmployeeId == emp.Id).ToList<Review>();
+            emp.WorkingHours = Context.WorkTime.Where(wt => wt.Employees.Contains(emp)).ToList<WorkTime>();
+            emp.Events = Context.Events.Where(e => e.EmployeeId == emp.Id).ToList<Event>();
+        });
+    }
 
     /// <summary>
     /// Loads the resources from a database and returns them as a list of resources
@@ -51,6 +69,10 @@ public class DBLoader : IDataManager {
     {
         foreach (User user in users) {
             Context.Users.Add(user);
+            if(user is Employee) {
+                Employee emp = (Employee)user;
+                Context.Reviews.AddRange(emp.Reviews);
+            }
         }
     }
 
@@ -71,8 +93,8 @@ public class DBLoader : IDataManager {
     /// <param name="events">The list of events</param>
     public virtual void ExportEvents(List<Event> events)
     {
-        foreach (Event e in events) {
-            Context.Events.Add(e);
+        foreach (Event @event in events) {
+            Context.Events.Add(@event);
         }
     }
     

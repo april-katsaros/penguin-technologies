@@ -287,11 +287,4 @@ public class EventManager {
         throw new Exception("You must be the same employee as the event, an admin to change its status, or the event must be in progress.");
     }
 
-    /// <summary>
-    /// Finds the next event id
-    /// </summary>
-    /// <returns>The next available event id</returns>
-    // Formats the string to E00X format, where X is the number of events+1 
-    public string FindNextEventId() => string.Format("E{0:D3}" , Events.Count+1);
-
 }

@@ -1,3 +1,4 @@
+using System.Net.NetworkInformation;
 using ITDesk.DatabaseClasses;
 using ITDesk.EventClasses;
 using ITDesk.ResourceClasses;
@@ -47,7 +48,26 @@ public class DBLoader : IDataManager {
     /// Loads the resources from a database and returns them as a list of resources
     /// </summary>
     /// <returns>The list of resources</returns>
-    public virtual List<Resource> LoadResources() => Context.Resources.ToList<Resource>();
+    public virtual List<Resource> LoadResources() {
+        List<Resource> resources = Context.Resources.ToList<Resource>();
+        foreach (Resource resource in resources) {
+            resource.WorkTimes = Context.WorkTime.Where(wt => wt.Resources.Contains(resource)).ToList<WorkTime>();
+            resource.Events = Context.Events.Where(e => e.ResourceIds.Contains(resource.Id)).ToList<Event>();
+        }
+        GetCleaningResourceFields(resources);
+        return resources;
+    }
+
+    /// <summary>
+    /// Gets the product info for each product in the list of resources
+    /// </summary>
+    /// <param name="resources">The list of resources</param>
+    private void GetCleaningResourceFields(List<Resource> resources) {
+        resources.FindAll(resource => resource is CleaningResource).ForEach(resource => {
+            CleaningResource cleaningResource = (CleaningResource)resource;
+            cleaningResource.Products = Context.ProductInfos.Where(pi => pi.CleaningResourceId == cleaningResource.Id).ToList<ProductInfo>();
+        });
+    }
 
     /// <summary>
     /// Loads the events from a database and returns them as a list of events
@@ -107,6 +127,13 @@ public class DBLoader : IDataManager {
         foreach (Password password in passwords) {
             Context.Passwords.Add(password);
         }
+    }
+
+    /// <summary>
+    /// Saves the changes made to the database
+    /// </summary>
+    public virtual void SaveChanges() {
+        Context.SaveChanges();
     }
 
 }

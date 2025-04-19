@@ -27,6 +27,7 @@ public class ITDeskContext : DbContext {
     public DbSet<RepairTask> RepairTasks {get; set;}
     public DbSet<SetupTask> SetupTasks {get; set;}
     public DbSet<RemoteEvent> RemoteEvents {get; set;}
+    public DbSet<ProductInfo> ProductInfos {get; set;}
     private readonly string DbHost = Environment.GetEnvironmentVariable("DB_HOST");
     private readonly string DbDatabase = Environment.GetEnvironmentVariable("DB_DATABASE");
     private readonly string DbPort = Environment.GetEnvironmentVariable("DB_PORT");

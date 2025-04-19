@@ -189,7 +189,7 @@ namespace ITDesk.Migrations
 
                     b.HasIndex("CleaningResourceId");
 
-                    b.ToTable("ProductInfo");
+                    b.ToTable("ProductInfos");
                 });
 
             modelBuilder.Entity("ITDesk.ResourceClasses.Resource", b =>

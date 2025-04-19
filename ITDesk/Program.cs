@@ -2,6 +2,7 @@ using ITDesk;
 using ITDesk.DatabaseClasses;
 using ITDesk.DataLoadingClasses;
 using ITDesk.EventClasses;
+using ITDesk.ResourceClasses;
 using ITDesk.UserClasses;
 using Task = ITDesk.EventClasses.Task;
 
@@ -90,6 +91,7 @@ foreach(User user in u) {
         Console.WriteLine(emp.Reviews.Count());
         Console.WriteLine(emp.Events.Count());
         Console.WriteLine(emp.WorkingHours.Count());
+        Console.WriteLine(emp.Specialties.Count());
     }
 }
 List<Review> r = db.Reviews.ToList<Review>();
@@ -99,4 +101,21 @@ foreach(Review review in r) {
 List<Event> e = db.Events.ToList<Event>();
 foreach(Event @event in e) {
     Console.WriteLine(@event.EmployeeId);
+}
+List<Resource> resources = new List<Resource>();
+resources.Add(new ToolKitResource("ToolKit", workTimes, new List<Tool>() {Tool.Hammer, Tool.PhillipsHeadScrewDriver, Tool.ZipTies}));
+resources.Add(new CarResource("Car", workTimes, 50.0, 10.0));
+resources.Add(new CleaningResource("Cleaning", workTimes, new List<ProductInfo>(){new(Product.CompressedAir, 50), new(Product.ThermalPaste, 20), new(Product.MicroFiberCloth, 50)}));
+// dbLoader.ExportResources(resources);
+// db.SaveChanges();
+List<Resource> re = dbLoader.LoadResources();
+foreach(Resource resource in re) {
+    Console.WriteLine(resource.WorkTimes.Count());
+    Console.WriteLine(resource.Events.Count());
+    Console.WriteLine(resource);
+    if(resource is CleaningResource) {
+        CleaningResource cr = (CleaningResource)resource;
+        Console.WriteLine(cr.Products.Count());
+        Console.WriteLine(cr);
+    }
 }

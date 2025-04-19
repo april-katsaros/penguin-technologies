@@ -333,7 +333,7 @@ public class ConsoleApp {
     private static void GetEmployeeFields(Dictionary<string, object> fieldsAndAnswers) {
         fieldsAndAnswers.Add("specialties", GetSpecialties());
         // Employees will start with a contract that lasts 5 years, where they work from 9-5 
-        fieldsAndAnswers.Add("workTimes", DateTimeListGenerator.GenerateWorkTimes(9, 0, 17, 0, DateTime.Now.Year+5));
+        fieldsAndAnswers.Add("workTimes", DateTimeListGenerator.GenerateWorkTimes(9, 0, 17, 0, DateTime.UtcNow.Year+5));
     }
 
     /// <summary>
@@ -719,7 +719,7 @@ public class ConsoleApp {
     /// <param name="task">The task that is required</param>
     /// <param name="description">The description of the event</param>
     private static void AddLocalEvent(Task task, string description) {
-        eventManager.AddEvent(sessionManager.ActiveUser,new Event(eventManager.FindNextEventId(), 
+        eventManager.AddEvent(sessionManager.ActiveUser,new Event( 
         sessionManager.ActiveUser.Id, task, description, "ToDo"));
     }
 
@@ -730,7 +730,7 @@ public class ConsoleApp {
     /// <param name="description">The description of the event</param>
     /// <param name="location">The location of the event</param>
     private static void AddNonLocalEvent(Task task, string description, string location) {
-        eventManager.AddEvent(sessionManager.ActiveUser, new RemoteEvent(eventManager.FindNextEventId(), 
+        eventManager.AddEvent(sessionManager.ActiveUser, new RemoteEvent( 
         sessionManager.ActiveUser.Id, task, description, location, "ToDo"));
     }
 
@@ -874,10 +874,10 @@ public class ConsoleApp {
     /// <returns>WorkTime</returns>
     private static WorkTime GetWorkTime() {
         consoleDisplay.ClearScreen();
-        Console.WriteLine("Input the start time (yyyy/mm/ddThh:mm:ss): ");
+        Console.WriteLine("Input the start time in UTC (yyyy/mm/ddThh:mm:ss): ");
         DateTime startDate = DateTime.Parse(Console.ReadLine());
 
-        Console.WriteLine("Input the end time [Same date as start date] (yyyy/mm/ddThh:mm:ss): ");
+        Console.WriteLine("Input the end time in UTC  [Same date as start date] (yyyy/mm/ddThh:mm:ss): ");
         DateTime endDate = DateTime.Parse(Console.ReadLine());
         
         return new WorkTime(startDate, endDate);

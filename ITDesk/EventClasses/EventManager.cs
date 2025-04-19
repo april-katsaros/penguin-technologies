@@ -41,7 +41,7 @@ public class EventManager {
     {
         if (client.GetType() != typeof(Client)) throw new Exception("You must be a client to add an event");
         if (HasOutstandingEvents(client)) throw new Exception("You cannot add an event when the client has outstanding events");
-        if (!client.Id.Equals(newevent.Client)) throw new Exception("You are not the same client as the event");
+        if (!client.Id.Equals(newevent.ClientId)) throw new Exception("You are not the same client as the event");
         if (_events.Find(@events => @events.Id == newevent.Id) is not null)
             throw new Exception("You cannot add an event when the event has already been added");
         _events.Add(newevent);
@@ -59,19 +59,19 @@ public class EventManager {
         if (employee.GetType() != typeof(Employee))
             throw new Exception("You must be an employee to mark an event as active");
         if (!FitsInSchedule((Employee)employee, date)) throw new Exception("The given time does not fit in the schedule of the current employee");
-        List<string> resourceStrings = new List<string>();
+        List<string> resourceIds = new();
         foreach (Resource @resource in resources)
         {
             if (!@resource.CheckAvailability(date))
                 throw new Exception(@resource.Name + " does not fit in the schedule");
-            resourceStrings.Add(@resource.Id);
+            resourceIds.Add(@resource.Id);
         }
         foreach (Event @event in _events)
         {
             if (@event.Id == eventid)
             {
-                @event.Employee = employee.Id;
-                @event.Resources = resourceStrings;
+                @event.EmployeeId = employee.Id;
+                @event.ResourceIds = resourceIds;
                 @event.Date = date;
                 @event.Status = Status.InProgress;
             }
@@ -106,7 +106,7 @@ public class EventManager {
         List<Event> events = new List<Event>();
         foreach (Event @event in _events)
         {
-            if (@event.Employee != null && @event.Employee == employeeId) events.Add(@event);
+            if (@event.EmployeeId != null && @event.EmployeeId == employeeId) events.Add(@event);
         }
         return events;
     }
@@ -124,7 +124,7 @@ public class EventManager {
             if (@event.Id.Equals(eventId))
             {
                 if(@event.Employee != null) throw new Exception("An employee is already assigned to this event");
-                @event.Employee = employee.Id;
+                @event.EmployeeId = employee.Id;
                 return;
             }
         }
@@ -141,7 +141,7 @@ public class EventManager {
         if (employeeAdmin.GetType() == typeof(Client)) throw new Exception("User must be an employee or admin to delete the assignee of an event");
         foreach (Event @event in _events)
         {
-            if ((@event.Employee == employeeAdmin.Id) && (@event.Id == eventId))
+            if ((@event.Employee.Id == employeeAdmin.Id) && (@event.Id == eventId))
             {
                 @event.Employee = null;
                 return;
@@ -158,7 +158,7 @@ public class EventManager {
     public List<Event> ViewResourceEvents(User employeeAdmin, string resourceId)
     {
         if (employeeAdmin.GetType() == typeof(Client)) throw new Exception("To view all events using a specific resource you must be an employee or admin.");
-        return _events.Where(e => e.Resources.Contains(resourceId)).ToList();
+        return _events.Where(e => e.ResourceIds.Contains(resourceId)).ToList();
     }
 
     /// <summary>
@@ -200,7 +200,7 @@ public class EventManager {
     {
         foreach (Event @event in _events)
         {
-            if (@event.Client == client.Id && IsEventToDoOrInProgress(@event)) return true;
+            if (@event.ClientId == client.Id && IsEventToDoOrInProgress(@event)) return true;
         }
         return false;
     }
@@ -224,8 +224,8 @@ public class EventManager {
         foreach (Event @event in _events)
         {
             if (@event.Date is null) continue;
-            DateTime checkDate = @event.Date.EndTime.AddDays(1);
-            if (checkDate <= DateTime.Now)
+            DateTimeOffset checkDate = @event.Date.EndTime.AddDays(1);
+            if (checkDate <= DateTimeOffset.UtcNow)
                 @event.Status = Status.Overdue;
         }
     }
@@ -257,7 +257,7 @@ public class EventManager {
     {
         foreach (Event @event in _events)
         {
-            if (@event.Employee == employee.Id)
+            if (@event.Employee == employee)
             {
                 bool isOverlapping = @event.Date.StartTime < date.EndTime && date.StartTime < @event.Date.EndTime;
                 if (isOverlapping && IsEventToDoOrInProgress(@event))
@@ -278,7 +278,7 @@ public class EventManager {
         if (employeeAdmin.GetType() == typeof(Client)) throw new Exception("User must be an employee to Mark an event");
         Event? e = _events.Find(e => e.Id == eventId);
         if (e is null) throw new Exception("No event with id " + eventId + " was found");
-        if ((e.Employee == employeeAdmin.Id && e.Status == Status.InProgress && e.Date.EndTime < DateTime.Now) || employeeAdmin.GetType() == typeof(Admin))
+        if ((e.Employee == employeeAdmin && e.Status == Status.InProgress && e.Date.EndTime < DateTimeOffset.UtcNow) || employeeAdmin.GetType() == typeof(Admin))
         {
             e.Status = Status.Completed;
             return;

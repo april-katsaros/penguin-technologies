@@ -1,4 +1,6 @@
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Text;
+using ITDesk.EventClasses;
 using Microsoft.EntityFrameworkCore;
 
 namespace ITDesk.ResourceClasses;
@@ -16,6 +18,7 @@ public abstract class Resource {
             _id = value;
         }
     }
+    [NotMapped]
     private string _name;
     public string Name {
         get => _name;
@@ -24,7 +27,10 @@ public abstract class Resource {
             _name = value;
         }
     }
-    public List<WorkTime> WorkTimes;
+
+    public List<Event> Events { get; set; } = new();
+
+    public List<WorkTime> WorkTimes { get; set; } = new();
 
     /// <summary>
     /// Constructor for the resource class
@@ -33,7 +39,7 @@ public abstract class Resource {
     /// <param name="name">The name of the resource</param>
     /// <param name="workTimes">A list of the available work times</param>
     public Resource(string id, string name, List<WorkTime> workTimes) {
-        this.Id = id;
+        this.Id = $"Resource_{Guid.NewGuid()}";
         this.Name = name;
         this.WorkTimes = workTimes;
     }
@@ -49,7 +55,7 @@ public abstract class Resource {
     /// <param name="id">Unique id of the resource</param>
     /// <param name="name">The name of the resource</param>
     public Resource(string id, string name) {
-        this.Id = id;
+        this.Id = $"Resource_{Guid.NewGuid()}";
         this.Name = name;
         this.WorkTimes = new List<WorkTime>();
     }

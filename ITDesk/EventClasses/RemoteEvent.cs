@@ -1,45 +1,46 @@
-﻿using Newtonsoft.Json;
+﻿using System.ComponentModel.DataAnnotations;
+using Newtonsoft.Json;
 using ITDesk.ResourceClasses;
+using ITDesk.UserClasses;
 
 namespace ITDesk.EventClasses;
 
 public class RemoteEvent : Event
 {
     public override bool IsLocal => false;
+
+    [Required]
+    public MapsApi.RouteResult RouteResult { get; set; } = null!;
+    [Required]
+    public string Location { get; set; } = null!;
     
-    [JsonProperty]
-    private MapsApi.RouteResult _routeResult;
-    public MapsApi.RouteResult RouteResult => _routeResult;
-    
-    [JsonProperty]
-    private readonly string? _location;
-    public string? Location => _location;
-    
-    public RemoteEvent(string id, string client, Task task, string description, string location, string status, string employee, WorkTime date, List<string>? resources) : base(id, client, task, description, status, employee, date, resources)
+    public RemoteEvent(string client, Task task, string description, string location, string status, string employee, WorkTime date, List<string> resources) : base(client, task, description, status, employee, date, resources)
     {
-        _location = location;
-        _routeResult = GetRoute().GetAwaiter().GetResult();
+        Location = location;
+        RouteResult = GetRoute().GetAwaiter().GetResult();
     }
 
-    public RemoteEvent(string id, string client, Task task, string description, string location, string status) : base(id, client,
+    public RemoteEvent(string client, Task task, string description, string location, string status) : base(client,
         task, description, status)
     {
-        _location = location;
-        _routeResult = GetRoute().GetAwaiter().GetResult();
+        Location = location;
+        RouteResult = GetRoute().GetAwaiter().GetResult();
     }
     
-    public RemoteEvent(string id, string client, Task task, string description, string location, string status, string employee, WorkTime date, List<string>? resources, MapsApi.RouteResult routeResult) : base(id, client, task, description, status, employee, date, resources)
+    public RemoteEvent(string client, Task task, string description, string location, string status, string employee, WorkTime date, List<string> resources, MapsApi.RouteResult routeResult) : base(client, task, description, status, employee, date, resources)
     {
-        _location = location;
-        _routeResult = routeResult;
+        Location = location;
+        RouteResult = routeResult;
     }
 
-    public RemoteEvent(string id, string client, Task task, string description, string location, string status, MapsApi.RouteResult routeResult) : base(id, client,
+    public RemoteEvent(string client, Task task, string description, string location, string status, MapsApi.RouteResult routeResult) : base(client,
         task, description, status)
     {
-        _location = location;
-        _routeResult = routeResult;
+        Location = location;
+        RouteResult = routeResult;
     }
+    
+    public RemoteEvent(){}
     
     /// <summary>
     /// Gets the RouteResult based on an events location
@@ -48,11 +49,9 @@ public class RemoteEvent : Event
     /// <exception cref="Exception">In case a route is not found</exception>
     private async Task<MapsApi.RouteResult> GetRoute()
     {
-        if(_location == null)
-            throw new NullReferenceException("No location provided");
         MapsApi.RouteResult? result;
         MapsApi api = new MapsApi();
-        string origin = _location;
+        string origin = Location;
         result = await api.GetRouteResults(origin);
         if (result is null || result.Distance == 0)
             throw new Exception("Missing route results");
@@ -79,14 +78,14 @@ public class RemoteEvent : Event
     {
         double driveFee = 5; //Because we love to take from others
         //Add way to check resource list and if a car is not present then just break;
-        if (Resources is null) return driveFee;
-        foreach (var resource in Resources)
+        if (ResourceIds.Count() == 0) return driveFee;
+        foreach (var resource in ResourceIds)
         {
             var res = rm.GetResource(resource);
             if (res is not null && res.GetType() == typeof(CarResource))
             {
                 CarResource car = (CarResource)res;
-                double totalDistance = (_routeResult.Distance * 2) / 1000; //The total distance we have to go in km
+                double totalDistance = (RouteResult.Distance * 2) / 1000; //The total distance we have to go in km
                 double fullTank = car.AvailableGas; //The gas before we use it
                 double gasToFill = car.GasConsumption * totalDistance; //Litres the drive will take from the car
                 if (gasToFill > fullTank)
@@ -100,6 +99,6 @@ public class RemoteEvent : Event
 
     public override string ToString()
     {
-        return base.ToString() + $"\n\tAddress: {Location}\n\tDuration: {_routeResult.Duration}\n\tDistance: {_routeResult.Distance}m";
+        return base.ToString() + $"\n\tAddress: {Location}\n\tDuration: {RouteResult.Duration}\n\tDistance: {RouteResult.Distance}m";
     }
 }

@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using ITDesk.EventClasses;
 using Task = ITDesk.EventClasses.Task;
 
@@ -7,10 +8,12 @@ namespace ITDesk.UserClasses;
 /// Author: April Katsaros
 /// Represents an employee
 /// </summary>
-public class Employee : User{
+public class Employee : User
+{
+    [Required]
+    public List<Task> Specialties { get; set; } = null!;
 
-    public List<Task> Specialties {get; set;}
-    public List<WorkTime> WorkingHours {get; set;}
+    public List<WorkTime> WorkingHours { get; set; } = new();
     // average of reviews to be set through expression body
     public double? StarRating {
         get {
@@ -26,8 +29,9 @@ public class Employee : User{
             return totalStarRating/reviewCount;
         }
     }
-    public List<Review> Reviews {get; set;}
+    public List<Review> Reviews {get;} = new();
 
+    public List<Event> Events {get;} = new();
     /// <summary>
     /// Employee constructor which sets their star rating to null and creates an empty list of reviews
     /// </summary>
@@ -40,7 +44,7 @@ public class Employee : User{
     /// <param name="specialties">a List of tasks which the employee specializes in</param>
     /// <param name="workingHours">a List of WorkTime that shows whenever an employee is available</param>
     /// <param name="reviews">a list of reviews about the employee made by clients</param>
-    public Employee(string id, string username, string firstName, string lastName, string pronouns, DateTime dateOfBirth, string? description, List<Task> specialties, List<WorkTime> workingHours, List<Review> reviews) : base(id, username, firstName, lastName, pronouns, dateOfBirth, description) {
+    public Employee(string id, string username, string firstName, string lastName, string pronouns, DateTime dateOfBirth, string? description, List<Task> specialties, List<WorkTime> workingHours, List<Review> reviews) : base($"Employee_{Guid.NewGuid()}", username, firstName, lastName, pronouns, dateOfBirth, description) {
         Specialties = specialties;
         WorkingHours = workingHours;
         Reviews = reviews;

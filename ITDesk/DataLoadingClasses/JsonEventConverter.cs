@@ -88,9 +88,9 @@ public class JsonEventConverter : JsonConverter
         JObject jo = new JObject {
             {"_id", @event.Id},
             {"_isLocal", @event.IsLocal},
-            {"@task", JsonUserConverter.GetTaskName(@event.Task.GetType().Name)},
+            {"@task", JsonUserConverter.GetTaskName(@event.Task.GetType().Name)},/*
             {"Employee", @event.Employee},
-            {"_client", @event.Client},
+            {"_client", @event.Client},*/
             {"_description", @event.Description},
             {"Resources", resources}/*-,
             {"_location", @event.Location},*/
@@ -110,11 +110,11 @@ public class JsonEventConverter : JsonConverter
     /// </summary>
     /// <param name="event">The event that will be checked</param>
     /// <returns>Dictionary holding the start and end times</returns>
-    private Dictionary<string, DateTime> GetDate(Event @event) {
+    private Dictionary<string, DateTimeOffset> GetDate(Event @event) {
         if(@event.Date == null) {
             return null;
         };
-        return new Dictionary<string, DateTime> {
+        return new Dictionary<string, DateTimeOffset> {
             {"StartTime", @event.Date.StartTime},
             {"EndTime", @event.Date.EndTime}
         };

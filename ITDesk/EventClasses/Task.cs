@@ -1,4 +1,6 @@
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using ITDesk.UserClasses;
 
 namespace ITDesk.EventClasses;
 
@@ -12,19 +14,25 @@ public abstract class Task
 {
     public string Id {get; set;}
     public abstract string Name { get; }
-    private readonly PaymentType _paymentType;
     public abstract double Rate { get; }
+    public double Hours { get; set; }
+
+    [Required]
+    public PaymentType PaymentType { get; set; }
+    public Event Event { get; set; } = null!;
     
-    [NotMapped]
-    public PaymentType PaymentType => _paymentType;
+    public List<Employee> Employees { get; set; } = new();
 
     /// <summary>
     /// Assigns the payment type to a task
     /// </summary>
     public Task(PaymentType paymentType)
     {
-        _paymentType = paymentType;
+        Id = $"Task_{Guid.NewGuid()}";
+        PaymentType = paymentType;
     }
+    
+    public Task(){}
 
     /// <summary>
     /// Calculates the total cost of the task, factoring in the payment type and type of task.

@@ -52,9 +52,9 @@ public class UserTest{
     /// </summary>
     [TestMethod]
     public void TestCalculateAgeFromDateOfBirth() {
-        Client c = new Client("id", "username", "firstName", "lastName", "pronouns", new DateTime(2005, 4, 12), "description");
+        Client c = new Client("id", "username", "firstName", "lastName", "pronouns", new DateTime(2005, 1, 1), "description");
 
-        int expected = 19;
+        int expected = 20;
         int actual = c.Age;
 
         Assert.AreEqual(expected, actual);

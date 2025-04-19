@@ -6,7 +6,9 @@ namespace ITDesk.UserClasses;
 /// </summary>
 public class Review {
     public string Id {get; set;}
-    public string ReviewerName {get; set;}
+    public string ClientId {get; set;}
+    public Client Client { get; set; } = null!;
+    public string ReviewerName => Client.Username;
     private string? _text;
     public string? Text {
         get => _text;
@@ -28,17 +30,26 @@ public class Review {
         }
     }
     
+    public string EmployeeId {get; set;}
+    public Employee Employee {get; set;} = null!;
+    
     /// <summary>
     /// Review constructor which takes all necessary information to make an instance of a Review
     /// </summary>
-    /// <param name="reviewerName">Name of the Client writing the review</param>
+    /// <param name="reviewerId">Name of the Client writing the review</param>
     /// <param name="text">text content of the review</param>
     /// <param name="starRating">double representing their star rating of the employee</param>
-    public Review(string reviewerName, string? text, double starRating) {
-        ReviewerName = reviewerName;
+    /// <param name="employeeId">The id of the employee</param>
+    public Review(string reviewerId, string? text, double starRating, string employeeId)
+    {
+        Id = $"Review_{Guid.NewGuid()}";
+        ClientId = reviewerId;
         Text = text;
         StarRating = starRating;
+        EmployeeId = employeeId;
     }
+    
+    public Review(){}
 
     /// <summary>
     /// Converts StarRating double into a representative string
@@ -64,7 +75,7 @@ public class Review {
         if (Text != null) {
             textLength = Text.Trim().Length;
         }
-        int nameLength = ReviewerName.Length;
+        int nameLength = Client.Username.Length == 0 ? ClientId.Length : Client.Username.Length;
         int starRatingLength = BuildStarRatingString().Length;
 
         int borderLength = Math.Max(textLength, Math.Max(nameLength, starRatingLength));
@@ -108,7 +119,8 @@ public class Review {
         string emptyMargin = BuildMargin(2, ' ');
         string starRatingString = BuildStarRatingString();
         string reviewBorder = BuildBorder();
-        string reviewInformation = $"{emptyMargin}{ReviewerName}\n{emptyMargin}{starRatingString}\n{emptyMargin}{Text}";
+        string client = Client == null ? ClientId : Client.Username;
+        string reviewInformation = $"{emptyMargin}{client}\n{emptyMargin}{starRatingString}\n{emptyMargin}{Text}";
         return $"\n{reviewBorder}\n{reviewInformation}\n{reviewBorder}";
     }
 }

@@ -97,70 +97,84 @@ DBLoader dbLoader = new DBLoader(db);
 // Console.WriteLine(events.Count);
 // foreach(User u in users) Console.WriteLine(u);
 // foreach(Event @event in events) Console.WriteLine(@event);
-List<User> u = dbLoader.LoadUsers();
-foreach(User user in u) {
-    if(user is Employee) {
-        Employee emp = (Employee)user;
-        Console.WriteLine(emp.Reviews.Count());
-        Console.WriteLine(emp.Events.Count());
-        Console.WriteLine(emp.WorkingHours.Count());
-        Console.WriteLine(emp.Specialties.Count());
-    }
-}
-List<Review> r = db.Reviews.ToList<Review>();
-foreach(Review rev in r) {
-    Console.WriteLine(rev.EmployeeId);
-}
-List<Event> e = dbLoader.LoadEvents();
-Console.WriteLine("EVENT");
-foreach(Event @event in e) {
-    Console.WriteLine(@event.Id);
-    Console.WriteLine(@event.ClientId);
-    Console.WriteLine(@event.TaskId);
+// List<User> u = dbLoader.LoadUsers();
+// foreach(User user in u) {
+//     if(user is Employee) {
+//         Employee emp = (Employee)user;
+//         Console.WriteLine(emp.Reviews.Count());
+//         Console.WriteLine(emp.Events.Count());
+//         Console.WriteLine(emp.WorkingHours.Count());
+//         Console.WriteLine(emp.Specialties.Count());
+//     }
+// }
+// List<Review> r = db.Reviews.ToList<Review>();
+// foreach(Review rev in r) {
+//     Console.WriteLine(rev.EmployeeId);
+// }
+// List<Event> e = dbLoader.LoadEvents();
+// Console.WriteLine("EVENT");
+// foreach(Event @event in e) {
+//     Console.WriteLine(@event.Id);
+//     Console.WriteLine(@event.ClientId);
+//     Console.WriteLine(@event.TaskId);
     
-    Console.WriteLine(@event.Task);
-    Console.WriteLine(@event.Description);
-    Console.WriteLine(@event.Status);
-    Console.WriteLine(@event.Date);
-    Console.WriteLine(@event.ResourceIds.Count());
-    Console.WriteLine(@event.Task.Id);
-    Console.WriteLine(@event.EmployeeId);
-    Console.WriteLine("resources"+@event.ResourceIds[0]);
-    Console.WriteLine(@event.Resources);
-    if(@event is RemoteEvent) {
-        Console.WriteLine("remote event");
-        RemoteEvent remote = (RemoteEvent)@event;
-        Console.WriteLine(remote.RouteResult.Distance);
-        Console.WriteLine(remote.RouteResult.Duration);
-    }
-}
-// dbLoader.ExportResources(resources);
-// db.SaveChanges();
-List<Resource> re = dbLoader.LoadResources();
-foreach(Resource resource in re) {
-    Console.WriteLine(resource.Id);
-    Console.WriteLine(resource.WorkTimes.Count());
-    Console.WriteLine("event" + resource.Events.Count());
-    // Console.WriteLine(resource);
-    if(resource is CleaningResource) {
-        CleaningResource cr = (CleaningResource)resource;
-        Console.WriteLine(cr.Products.Count());
-        // Console.WriteLine(cr);
-    }
-}
+//     Console.WriteLine(@event.Task);
+//     Console.WriteLine(@event.Description);
+//     Console.WriteLine(@event.Status);
+//     Console.WriteLine(@event.Date);
+//     Console.WriteLine(@event.ResourceIds.Count());
+//     Console.WriteLine(@event.Task.Id);
+//     Console.WriteLine(@event.EmployeeId);
+//     Console.WriteLine("resources"+@event.ResourceIds[0]);
+//     Console.WriteLine(@event.Resources);
+//     if(@event is RemoteEvent) {
+//         Console.WriteLine("remote event");
+//         RemoteEvent remote = (RemoteEvent)@event;
+//         Console.WriteLine(remote.RouteResult.Distance);
+//         Console.WriteLine(remote.RouteResult.Duration);
+//     }
+// }
+// // dbLoader.ExportResources(resources);
+// // db.SaveChanges();
+// List<Resource> re = dbLoader.LoadResources();
+// foreach(Resource resource in re) {
+//     Console.WriteLine(resource.Id);
+//     Console.WriteLine(resource.WorkTimes.Count());
+//     Console.WriteLine("event" + resource.Events.Count());
+//     // Console.WriteLine(resource);
+//     if(resource is CleaningResource) {
+//         CleaningResource cr = (CleaningResource)resource;
+//         Console.WriteLine(cr.Products.Count());
+//         // Console.WriteLine(cr);
+//     }
+// }
 
-List<CleaningResource> crs = db.CleaningResources.ToList<CleaningResource>();
-foreach(CleaningResource cr in crs) {
-    Console.WriteLine(cr.Products.Count());
-    foreach(ProductInfo pi in cr.Products) {
-        Console.WriteLine(pi);
-    }
-}
+// List<CleaningResource> crs = db.CleaningResources.ToList<CleaningResource>();
+// foreach(CleaningResource cr in crs) {
+//     Console.WriteLine(cr.Products.Count());
+//     foreach(ProductInfo pi in cr.Products) {
+//         Console.WriteLine(pi);
+//     }
+// }
 
-List<CarResource> cars = db.CarResources.ToList<CarResource>();
-foreach(CarResource car in cars) {
-    Console.WriteLine(car.GasConsumption);
-    Console.WriteLine(car.AvailableGas);
-    Console.WriteLine(car.WorkTimes.Count());
-    Console.WriteLine(car.Events.Count());
-}
+// List<CarResource> cars = db.CarResources.ToList<CarResource>();
+// foreach(CarResource car in cars) {
+//     Console.WriteLine(car.GasConsumption);
+//     Console.WriteLine(car.AvailableGas);
+//     Console.WriteLine(car.WorkTimes.Count());
+//     Console.WriteLine(car.Events.Count());
+// }
+
+// Authenticator a = new Authenticator();
+// (byte[]hash, byte[]salt) pass = a.HashPassword("password");
+// Password password = new Password("UC001", pass.hash, pass.salt);
+// dbLoader.ExportPasswords(new List<Password>() {password});
+// dbLoader.SaveChanges();
+
+// List<Password> passwords = dbLoader.LoadPasswords();
+// foreach(Password p in passwords) {
+//     Console.WriteLine(p.UserId);
+//     Console.WriteLine(p.Salt.Length);
+//     Console.WriteLine(p.Hash.Length);
+//     Console.WriteLine(p);
+// }

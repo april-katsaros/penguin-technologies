@@ -14,12 +14,14 @@ public class ITDeskContext : DbContext {
     public DbSet<Client> Clients {get; set;}
     public DbSet<Employee> Employees {get; set;}
     public DbSet<Password> Passwords { get; set; }
+    public DbSet<Resource> Resources {get; set;}
     public DbSet<ToolKitResource> ToolKitResources {get; set;}
     public DbSet<CleaningResource> CleaningResources {get; set;}
     public DbSet<CarResource> CarResources {get; set;}
     public DbSet<WorkTime> WorkTime {get; set;}
     public DbSet<Event> Events {get; set;}
     public DbSet<Review> Reviews {get; set;}
+    public DbSet<EventClasses.Task> Tasks {get; set;}
     public DbSet<InstallationTask> InstallationTasks {get; set;}
     public DbSet<MaintenanceTask> MaintenanceTasks {get; set;}
     public DbSet<RepairTask> RepairTasks {get; set;}

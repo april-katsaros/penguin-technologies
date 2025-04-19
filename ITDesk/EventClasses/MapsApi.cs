@@ -10,10 +10,7 @@ namespace ITDesk.EventClasses;
 /// </summary>
 public class MapsApi
 {
-    static readonly HttpClient client = new HttpClient();
-    readonly string? API_KEY = Environment.GetEnvironmentVariable("GOOGLE_API_KEY");
-    private const string DAWSON_ORIGIN_LAT = "45.4895939";
-    private const string DAWSON_ORIGIN_LON = "-73.5880107";
+    static readonly HttpClient client = new();
 
     /// <summary>
     /// Finds the distance and duration for an employee to go to a given location
@@ -43,7 +40,7 @@ public class MapsApi
     /// <exception cref="Exception">If the longitude and latitiude could not be discovered, this exception is thrown</exception>
     private async Task<(double latitude, double longitude)> GetLocation(string address)
     {
-        string url = $"https://maps.googleapis.com/maps/api/geocode/json?address={Uri.EscapeDataString(address)}&key={API_KEY}";
+        string url = $"http://10.172.23.237:5050/address/{address}";
         
         var response = await client.GetAsync(url);
         response.EnsureSuccessStatusCode();
@@ -74,7 +71,7 @@ public class MapsApi
     private async Task<RouteResult> GetRoute(double destinationLatitude, double destinationLongitude)
     {
         string url =
-            $"https://maps.googleapis.com/maps/api/distancematrix/json?origins={DAWSON_ORIGIN_LAT},{DAWSON_ORIGIN_LON}&destinations={destinationLatitude},{destinationLongitude}&mode=driving&key={API_KEY}";
+            $"http://10.172.23.237:5050/route/{destinationLatitude},{destinationLongitude}";
         HttpResponseMessage response = await client.GetAsync(url);
 
         response.EnsureSuccessStatusCode();

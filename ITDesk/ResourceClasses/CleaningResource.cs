@@ -13,11 +13,10 @@ public class CleaningResource : Resource {
     /// <summary>
     /// Constructor for a Cleaning Resource which takes in a list of products
     /// </summary>
-    /// <param name="id">Unique id of the resource</param>
     /// <param name="name">The name of the resource</param>
     /// <param name="workTimes">A list of the available work times</param>
     /// <param name="products">The products that this cleaning resource keeps</param>
-    public CleaningResource(string id, string name, List<WorkTime> workTime, List<ProductInfo> products) : base(id, name, workTime) {
+    public CleaningResource(string name, List<WorkTime> workTime, List<ProductInfo> products) : base(name, workTime) {
         this._products = products;
     }
     
@@ -29,10 +28,9 @@ public class CleaningResource : Resource {
     /// <summary>
     /// Constructor for a Cleaning Resource that does not take in a list of work times
     /// </summary>
-    /// <param name="id">Unique id of the resource</param>
     /// <param name="name">The name of the resource</param>
     /// <param name="products">The products that this cleaning resource keeps</param>
-    public CleaningResource(string id, string name, List<ProductInfo> products) : base(id, name) {
+    public CleaningResource(string name, List<ProductInfo> products) : base(name) {
         this._products = products;
     }
 

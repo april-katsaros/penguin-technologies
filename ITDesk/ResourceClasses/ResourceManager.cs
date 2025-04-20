@@ -75,21 +75,6 @@ public class ResourceManager {
     }
 
     /// <summary>
-    /// Parses the resource type for deep copying
-    /// </summary>
-    /// <param name="resource">Resource that will be copied</param>
-    /// <returns>Copy of the resource given</returns>
-    private Resource ParseResource(Resource resource) {
-        if(resource is CleaningResource) {
-            return new CleaningResource((CleaningResource)resource);
-        }
-        else if(resource is CarResource) {
-            return new CarResource((CarResource)resource);
-        } 
-        return new ToolKitResource((ToolKitResource)resource);
-    }
-
-    /// <summary>
     /// Returns the string representations of all the resource being managed by the resource manager
     /// </summary>
     /// <returns>String representations of the resources</returns>

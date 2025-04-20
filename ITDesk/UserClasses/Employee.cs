@@ -29,9 +29,9 @@ public class Employee : User
             return totalStarRating/reviewCount;
         }
     }
-    public List<Review> Reviews {get;} = new();
+    public List<Review> Reviews {get; set;} = new();
 
-    public List<Event> Events {get;} = new();
+    public List<Event> Events {get; set;} = new();
     /// <summary>
     /// Employee constructor which sets their star rating to null and creates an empty list of reviews
     /// </summary>
@@ -44,7 +44,7 @@ public class Employee : User
     /// <param name="specialties">a List of tasks which the employee specializes in</param>
     /// <param name="workingHours">a List of WorkTime that shows whenever an employee is available</param>
     /// <param name="reviews">a list of reviews about the employee made by clients</param>
-    public Employee(string id, string username, string firstName, string lastName, string pronouns, DateTime dateOfBirth, string? description, List<Task> specialties, List<WorkTime> workingHours, List<Review> reviews) : base($"Employee_{Guid.NewGuid()}", username, firstName, lastName, pronouns, dateOfBirth, description) {
+    public Employee(string id, string username, string firstName, string lastName, string pronouns, DateTime dateOfBirth, string? description, List<Task> specialties, List<WorkTime> workingHours, List<Review> reviews) : base(id, username, firstName, lastName, pronouns, dateOfBirth, description) {
         Specialties = specialties;
         WorkingHours = workingHours;
         Reviews = reviews;

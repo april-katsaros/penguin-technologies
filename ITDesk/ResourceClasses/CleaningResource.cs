@@ -1,4 +1,5 @@
 using System.Text;
+using ITDesk.DatabaseClasses;
 
 namespace ITDesk.ResourceClasses;
 
@@ -7,51 +8,30 @@ namespace ITDesk.ResourceClasses;
 /// Class that represents a resource that is used for cleaning, which holds specific cleaning products
 /// </summary>
 public class CleaningResource : Resource {
-    private List<ProductInfo> _products;
-    public List<ProductInfo> Products { get => _products; set => _products = value; }
+    private List<ProductInfo> _products = new();
+    public List<ProductInfo> Products {
+        get => _context.ProductInfos.Where(p => p.CleaningResource == this).ToList();
+        set {
+            if(value == null) throw new ArgumentException("The products cannot be null.");
+            this._products = value;
+            _context.SaveChanges();
+        }
+    }
     
     /// <summary>
     /// Constructor for a Cleaning Resource which takes in a list of products
     /// </summary>
+    /// <param name="context">The context of the database</param>
     /// <param name="name">The name of the resource</param>
-    /// <param name="workTimes">A list of the available work times</param>
     /// <param name="products">The products that this cleaning resource keeps</param>
-    public CleaningResource(string name, List<WorkTime> workTime, List<ProductInfo> products) : base(name, workTime) {
-        this._products = products;
+    public CleaningResource(ITDeskContext context, string name, List<ProductInfo> products) : base(context, name) {
+        this.Products = products;
     }
     
     /// <summary>
-    /// Empty constructor that should only be used for jsonConversion
+    /// Empty constructor needed for EF
     /// </summary>
     public CleaningResource(){}
-    
-    /// <summary>
-    /// Constructor for a Cleaning Resource that does not take in a list of work times
-    /// </summary>
-    /// <param name="name">The name of the resource</param>
-    /// <param name="products">The products that this cleaning resource keeps</param>
-    public CleaningResource(string name, List<ProductInfo> products) : base(name) {
-        this._products = products;
-    }
-
-    /// <summary>
-    /// Copy constructor for the the Cleaning Resource class
-    /// </summary>
-    /// <param name="other">The cleaning resource that is being copied from</param>
-    public CleaningResource(CleaningResource other) : base(other) {
-        this._products = DeepCopyProducts(other._products);
-    }
-
-    /// <summary>
-    /// Creates a deep copy of the list of product info
-    /// </summary>
-    /// <param name="original">Original list of product info</param>
-    /// <returns>Copy of the list of product info</returns>
-    private List<ProductInfo> DeepCopyProducts(List<ProductInfo> original) {
-        List<ProductInfo> copyList = new();
-        foreach(ProductInfo product in original) copyList.Add(new ProductInfo(product));
-        return copyList;
-    }
 
     /// <summary>
     /// Lowers the remaining amount of a product in the product list
@@ -60,7 +40,7 @@ public class CleaningResource : Resource {
     /// <param name="product">Product to update</param>
     /// <exception cref="ArgumentException">Thrown when the given product is not in the list</exception>
     public void LowerRemainingAmount(Product product) {
-        foreach(ProductInfo productInfo in this._products) {
+        foreach(ProductInfo productInfo in Products) {
             if(productInfo.Product == product) {
                 int remaining = productInfo.RemainingAmount; 
                 productInfo.RemainingAmount = Math.Max(0, remaining-1);
@@ -85,8 +65,8 @@ public class CleaningResource : Resource {
     /// <returns>String representation of the products list</returns>
     private string GetProductsToString() {
         StringBuilder builder = new();
-        for(int i = 0; i < this._products.Count; i++) {
-            ProductInfo productInfo = this._products[i];
+        for(int i = 0; i < Products.Count; i++) {
+            ProductInfo productInfo = Products[i];
             builder.Append($"\n{i+1}) "+productInfo.ToString());
         } 
         return builder.ToString();

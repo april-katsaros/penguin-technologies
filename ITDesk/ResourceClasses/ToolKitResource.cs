@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text;
+using ITDesk.DatabaseClasses;
 using Newtonsoft.Json;
 
 namespace ITDesk.ResourceClasses;
@@ -16,10 +17,10 @@ public class ToolKitResource : Resource
     /// <summary>
     /// Constructor for a toolkit Resource which takes in a list of tools
     /// </summary>
+    /// <param name="context">The context of the database</param>
     /// <param name="name">The name of the resource</param>
-    /// <param name="workTimes">A list of the available work times</param>
     /// <param name="tools">The tools that this cleaning toolkit resource keeps</param>
-    public ToolKitResource(string name, List<WorkTime> workTimes, List<Tool> tools) : base(name, workTimes) {
+    public ToolKitResource(ITDeskContext context, string name, List<Tool> tools) : base(context, name) {
         this.Tools = tools;
     }
     
@@ -27,23 +28,6 @@ public class ToolKitResource : Resource
     /// Empty constructor that should only be used for jsonConversion
     /// </summary>
     public ToolKitResource(){}
-
-    /// <summary>
-    /// Constructor for a toolkit Resource which does not take in a list of work times
-    /// </summary>
-    /// <param name="name">The name of the resource</param>
-    /// <param name="tools">The tools that this cleaning toolkit resource keeps</param>
-    public ToolKitResource(string name, List<Tool> tools) : base(name) {
-        this.Tools = tools;
-    }
-
-    /// <summary>
-    /// Copy constructor for the toolkit Resource
-    /// </summary>
-    /// <param name="other">The other toolkit resource that will be copied from</param>
-    public ToolKitResource(ToolKitResource other) : base(other) {
-        this.Tools = other.Tools;
-    }
 
     /// <summary>
     /// Returns the string representation of the toolkit resource

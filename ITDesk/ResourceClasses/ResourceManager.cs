@@ -1,6 +1,6 @@
 using System.Text;
 using ITDesk.UserClasses;
-using Newtonsoft.Json;
+using ITDesk.DatabaseClasses;
 
 namespace ITDesk.ResourceClasses;
 
@@ -10,29 +10,24 @@ namespace ITDesk.ResourceClasses;
 /// </summary>
 public class ResourceManager {
     
-    [JsonProperty]
-    private List<Resource> _resources;
-    public List<Resource> Resources => _resources;
-    
+    private ITDeskContext _context = new ITDeskContext();
+
     /// <summary>
-    /// Takes in a list of resources that to initialize the _resources field
+    /// Constructor for the resource manager
+    /// <param name="context">The context of the database</param>
     /// </summary>
-    /// <param name="resources">List of resources</param>
-    public ResourceManager(List<Resource> resources) {
-        this._resources = resources;
+    public ResourceManager(ITDeskContext context) {
+        _context = context;
     }
     
     /// <summary>
-    /// Returns a resource from the list of resources if available and does validation
+    /// Returns a resource from the database if available
     /// </summary>
     /// <param name="id">Id of a specific resource</param>
     /// <returns>
     /// Returns a resource given an id if the resource is available, if not, return null
     /// </returns>
-    public Resource? GetResource(string id) {
-        // https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1.find?view=net-9.0
-        return this._resources.Find(resource => resource.Id == id);
-    } 
+    public Resource? GetResource(string id) => _context.Resources.Find(id);
 
     /// <summary>
     /// Inserts a resource to the resource list
@@ -45,7 +40,8 @@ public class ResourceManager {
     /// </exception>
     public void InsertResource(User user, Resource resource) {
         ValidateUserIsNotClient(user);
-        this._resources.Add(resource);
+        _context.Resources.Add(resource);
+        _context.SaveChanges();
     }
 
     /// <summary>
@@ -59,10 +55,10 @@ public class ResourceManager {
     /// </exception>
     public void DeleteResource(User user, string id) {
         ValidateUserIsNotClient(user);
-        Resource? resourceToDelete = this._resources.Find(resource => resource.Id == id);
-        // Early return
-        if(resourceToDelete == null) return;
-        this._resources.Remove(resourceToDelete);
+        Resource? resource = GetResource(id);
+        if(resource == null) throw new ArgumentException("Resource not found");
+        _context.Resources.Remove(resource);
+        _context.SaveChanges();
     }
 
     /// <summary>
@@ -75,16 +71,9 @@ public class ResourceManager {
     }
 
     /// <summary>
-    /// Returns the string representations of all the resource being managed by the resource manager
+    /// Returns a list of all the resources being managed by the resource manager
     /// </summary>
-    /// <returns>String representations of the resources</returns>
-    public override string ToString() {
-        StringBuilder builder = new();
-        for(int i = 0; i < this._resources.Count; i++) {
-            builder.Append($"{this._resources[i]}");
-            if(i != this._resources.Count - 1) builder.Append("\n\n");
-        }
-        return builder.ToString();
-    }
+    /// <returns>The list of all the resources</returns>
+    public List<Resource> GetResources() => _context.Resources.ToList();
 
 }

@@ -24,10 +24,17 @@ public class ResourceManager {
     /// Returns a resource from the database if available
     /// </summary>
     /// <param name="id">Id of a specific resource</param>
+    /// <exception cref="ArgumentException">
+    /// Thrown when the user is not found in the database
+    /// </exception>
     /// <returns>
     /// Returns a resource given an id if the resource is available, if not, return null
     /// </returns>
-    public Resource? GetResource(string id) => _context.Resources.Find(id);
+    public Resource? GetResource(string id) {
+        Resource? resource = _context.Resources.FirstOrDefault(r => r.Id == id);
+        if(resource == null) throw new ArgumentException("Resource not found");
+        return resource;
+    }
 
     /// <summary>
     /// Inserts a resource to the resource list
@@ -56,7 +63,6 @@ public class ResourceManager {
     public void DeleteResource(User user, string id) {
         ValidateUserIsNotClient(user);
         Resource? resource = GetResource(id);
-        if(resource == null) throw new ArgumentException("Resource not found");
         _context.Resources.Remove(resource);
         _context.SaveChanges();
     }

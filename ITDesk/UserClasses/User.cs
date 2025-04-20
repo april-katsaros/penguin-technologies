@@ -72,6 +72,7 @@ public abstract class User {
     /// <summary>
     /// User constructor which takes necessary information to create an instance of the object
     /// </summary>
+    /// <param name="context">The context of the database</param>
     /// <param name="username">user's username</param>
     /// <param name="firstName">user's first name</param>
     /// <param name="lastName">user's last name</param>

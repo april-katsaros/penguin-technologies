@@ -58,7 +58,7 @@ List<WorkTime> workTimes = DateTimeListGenerator.GenerateWorkTimes(9, 30, 17, 30
 // {
 //     Console.WriteLine(e);
 // }
-List<Event> events = new List<Event>();
+// List<Event> events = new List<Event>();
 // List<Task> tasks = new List<Task>
 // {
 //     new SetupTask(),
@@ -77,22 +77,26 @@ DBLoader dbLoader = new DBLoader(db);
 // users.Add(client);
 // users.Add(employee);
 // dbLoader.ExportUsers(users);
-// List<Resource> resources = new List<Resource>();
-// resources.Add(new ToolKitResource("ToolKit", workTimes, new List<Tool>() {Tool.Hammer, Tool.PhillipsHeadScrewDriver, Tool.ZipTies}));
-// resources.Add(new CarResource("Car", workTimes, 50.0, 10.0));
-// resources.Add(new CleaningResource("Cleaning", workTimes, new List<ProductInfo>(){new(Product.CompressedAir, 50), new(Product.ThermalPaste, 20), new(Product.MicroFiberCloth, 50)}));
+List<Resource> resources = new List<Resource>();
+resources.Add(new ToolKitResource("ToolKit", workTimes, new List<Tool>() {Tool.Hammer, Tool.PhillipsHeadScrewDriver, Tool.ZipTies}));
+resources.Add(new CarResource("Car", workTimes, 50.0, 10.0));
+resources.Add(new CleaningResource("Cleaning", workTimes, new List<ProductInfo>(){new(Product.CompressedAir, 50), new(Product.ThermalPaste, 20), new(Product.MicroFiberCloth, 50)}));
 // events.Add(new RemoteEvent("UC001", new SetupTask(), "desc", "3905 Edouard Montpetit Blvd, Montreal, QC H3T 1L1", "ToDo",new MapsApi.RouteResult()
-//         {
-//             Distance = 500,//in metres
-//             Duration = "10 min",
-//         }) {
-//             Resources = new List<Resource>() {resources[0]},
-//             EmployeeId = "UE001",
-//             ResourceIds = new List<string>() {resources[0].Id},
-//         });
+        // {
+        //     Distance = 500,//in metres
+        //     Duration = "10 min",
+        // }) {
+        //     Resources = new List<Resource>() {resources[0]},
+        //     EmployeeId = "UE001",
+        //     ResourceIds = new List<string>() {resources[0].Id},
+        // });
 // dbLoader.ExportResources(resources);
 // dbLoader.ExportEvents(events);
-// db.SaveChanges();
+List<Event> events = dbLoader.LoadEvents();
+events[0].Description = "new desc";
+dbLoader.ExportEvents(events);
+db.SaveChanges();
+Console.WriteLine("EVENTS");
 // Console.WriteLine(users.Count);
 // Console.WriteLine(events.Count);
 // foreach(User u in users) Console.WriteLine(u);

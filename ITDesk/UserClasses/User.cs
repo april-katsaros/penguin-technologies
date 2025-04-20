@@ -12,8 +12,7 @@ namespace ITDesk.UserClasses;
 public abstract class User {
     
     public string Id { get; set; }
-    public string Username {get;}
-    private byte[] _hash;
+    public string Username {get; set;}
     private string _firstName;
     public string FirstName {
         get => _firstName;

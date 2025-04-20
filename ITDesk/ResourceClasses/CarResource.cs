@@ -9,7 +9,7 @@ namespace ITDesk.ResourceClasses;
 public class CarResource : Resource {
     private double _availableGas;
     public double AvailableGas {
-        get => _context.CarResources.FirstOrDefault(c => c.Id == this.Id).AvailableGas;
+        get => _availableGas;
         set {
             if(value < 0) throw new ArgumentException("Cannot set available gas to be less than 0.");
             this._availableGas = value;
@@ -18,7 +18,7 @@ public class CarResource : Resource {
     }
     private double _gasConsumption;
     public double GasConsumption {
-        get => _context.CarResources.FirstOrDefault(c => c.Id == this.Id).GasConsumption;
+        get => _gasConsumption;
         set {
             if(value < 0) throw new ArgumentException("Cannot set the gas consumption to be less than zero.");
             this._gasConsumption = value;

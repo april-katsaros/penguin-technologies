@@ -16,7 +16,7 @@ public class ProductInfo {
     private int _remainingAmount;
     [Required]
     public int RemainingAmount {
-        get => _context.ProductInfos.FirstOrDefault(p => p.Id == this.Id).RemainingAmount;
+        get => _remainingAmount;
         set {
             if(value < 0) throw new ArgumentException("Cannot set the remaining amount to be less than 0.");
             _remainingAmount = value;

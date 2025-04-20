@@ -28,11 +28,10 @@ public class CarResource : Resource {
     /// <summary>
     /// Constructor for a car resource that takes in the basic resource parameters as well as ones that deal with gas
     /// </summary>
-    /// <param name="id">Unique id of the resource</param>
     /// <param name="name">The name of the resource</param>
     /// <param name="workTimes">A list of the available work times</param>
     /// <param name="availableGas">Determines the initial amount of available gas</param>
-    public CarResource(string id, string name, List<WorkTime> workTimes, double availableGas, double gasConsumption) : base(id, name, workTimes) {
+    public CarResource(string name, List<WorkTime> workTimes, double availableGas, double gasConsumption) : base(name, workTimes) {
         this.AvailableGas = availableGas;
         this.GasConsumption = gasConsumption;
     }
@@ -45,10 +44,9 @@ public class CarResource : Resource {
     /// <summary>
     /// Constructor for a car resource that does not take in a list of work times
     /// </summary>
-    /// <param name="id">Unique id of the resource</param>
     /// <param name="name">The name of the resource</param>
     /// <param name="availableGas">Determines the initial amount of available gas</param>
-    public CarResource(string id, string name, double availableGas, double gasConsumption) : base(id, name) {
+    public CarResource(string name, double availableGas, double gasConsumption) : base(name) {
         this.AvailableGas = availableGas;
         this.GasConsumption = gasConsumption;
 

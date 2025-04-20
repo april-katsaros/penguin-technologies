@@ -35,10 +35,9 @@ public abstract class Resource {
     /// <summary>
     /// Constructor for the resource class
     /// </summary>
-    /// <param name="id">Unique id of the resource</param>
     /// <param name="name">The name of the resource</param>
     /// <param name="workTimes">A list of the available work times</param>
-    public Resource(string id, string name, List<WorkTime> workTimes) {
+    public Resource(string name, List<WorkTime> workTimes) {
         this.Id = $"Resource_{Guid.NewGuid()}";
         this.Name = name;
         this.WorkTimes = workTimes;
@@ -52,9 +51,8 @@ public abstract class Resource {
     /// <summary>
     /// Constructor for the resource class, without taking in a list of work times
     /// </summary>
-    /// <param name="id">Unique id of the resource</param>
     /// <param name="name">The name of the resource</param>
-    public Resource(string id, string name) {
+    public Resource(string name) {
         this.Id = $"Resource_{Guid.NewGuid()}";
         this.Name = name;
         this.WorkTimes = new List<WorkTime>();

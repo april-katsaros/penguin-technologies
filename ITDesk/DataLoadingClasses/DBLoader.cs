@@ -39,9 +39,21 @@ public class DBLoader : IDataManager {
             Employee emp = (Employee)user;
             emp.Specialties = Context.Tasks.Where(t => t.Employees.Contains(emp)).ToList<EventClasses.Task>();
             emp.Reviews = Context.Reviews.Where(r => r.EmployeeId == emp.Id).ToList<Review>();
+            SetReviews(emp.Reviews);
             emp.WorkingHours = Context.WorkTime.Where(wt => wt.Employees.Contains(emp)).ToList<WorkTime>();
             emp.Events = Context.Events.Where(e => e.EmployeeId == emp.Id).ToList<Event>();
         });}
+
+    /// <summary>
+    /// Sets the user fields for each review in the list of reviews
+    /// </summary>
+    /// <param name="reviews">The list of reviews</param>
+    private void SetReviews(List<Review> reviews) {
+        foreach (Review review in reviews) {
+            review.Employee = (Employee)Context.Users.FirstOrDefault(u => u.Id == review.EmployeeId);
+            review.Client = (Client)Context.Users.FirstOrDefault(u => u.Id == review.ClientId);
+        }
+    }
 
     /// <summary>
     /// Loads the resources from a database and returns them as a list of resources

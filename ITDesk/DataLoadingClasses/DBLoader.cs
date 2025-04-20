@@ -131,19 +131,19 @@ public class DBLoader : IDataManager {
     /// Takes in a list of resources and adds them to the database
     /// </summary>
     /// <param name="resources">The list of resources</param>
-    public virtual void ExportResources(List<Resource> resources) => resources.ForEach(r => Context.Resources.Add(r));
+    public virtual void ExportResources(List<Resource> resources) => Context.Resources.AddRange(resources);
 
     /// <summary>
     /// Takes in a list of events and adds them to the database
     /// </summary>
     /// <param name="events">The list of events</param>
-    public virtual void ExportEvents(List<Event> events) => events.ForEach(e => Context.Events.Add(e));
+    public virtual void ExportEvents(List<Event> events) => Context.Events.AddRange(events);
     
     /// <summary>
     /// Takes in a list of passwords and adds them to the database
     /// </summary>
     /// <param name="passwords">The list of passwords</param>
-    public virtual void ExportPasswords(List<Password> passwords) => passwords.ForEach(p => Context.Passwords.Add(p));
+    public virtual void ExportPasswords(List<Password> passwords) => Context.Passwords.AddRange(passwords);
 
     /// <summary>
     /// Saves the changes made to the database

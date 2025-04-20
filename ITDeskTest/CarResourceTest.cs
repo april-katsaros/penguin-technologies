@@ -9,7 +9,7 @@ using ITDesk;
 /// </summary>
 [TestClass]
 public class CarResourceTest {
-
+    /* NOT NEEDED SINCE IDS AUTOGENERATE NOW
     /// <summary>
     /// Tests if an empty Id in the constructor returns an argument exception
     /// </summary>
@@ -19,7 +19,8 @@ public class CarResourceTest {
     public void TestConstructor_EmptyId() {
         CarResource testResource = new CarResource("", "TestCarResource", 50.0, 5);
     }
-
+    */
+    
     /// <summary>
     /// Tests if an empty name in the constructor returns an argument exception
     /// </summary>
@@ -27,7 +28,7 @@ public class CarResourceTest {
     [ExpectedException(typeof(ArgumentException),
     "The name of a resource cannot be an empty string")]
     public void TestConstructor_EmptyName() {
-        CarResource testResource = new CarResource("1", "", 50.0, 5);
+        CarResource testResource = new CarResource("", 50.0, 5);
     }
 
     /// <summary>
@@ -35,7 +36,7 @@ public class CarResourceTest {
     /// </summary>
     [TestMethod]
     public void TestCopyConstructor() {
-        CarResource testResource = new CarResource("1", "TestCarResource", 50.0, 5);
+        CarResource testResource = new CarResource("TestCarResource", 50.0, 5);
         CarResource copyResource = new CarResource(testResource);
         Assert.AreEqual(testResource.Id, copyResource.Id, "The Id of the copied resource should be the same as the original resource.");
         Assert.AreEqual(testResource.Name, copyResource.Name, "The name of the copied resource should be the same as the original resource.");
@@ -52,7 +53,7 @@ public class CarResourceTest {
     [ExpectedException(typeof(ArgumentException),
     "The available gas of a resource cannot be less than zero")]
     public void TestConstructor_AvailableGasLessThanZero() {
-        CarResource testResource = new CarResource("1", "TestCarResource", -1, 5);
+        CarResource testResource = new CarResource("TestCarResource", -1, 5);
     }
 
     /// <summary>
@@ -62,7 +63,7 @@ public class CarResourceTest {
     [ExpectedException(typeof(ArgumentException),
     "The gas consumption of a resource cannot be less than zero")]
     public void TestConstructor_GasConsumptionLessThanZero() {
-        CarResource testResource = new CarResource("1", "TestCarResource", 1, -5);
+        CarResource testResource = new CarResource("TestCarResource", 1, -5);
     }
 
     /// <summary>
@@ -70,7 +71,7 @@ public class CarResourceTest {
     /// </summary>
     [TestMethod]
     public void TestConstructor() {
-        CarResource testResource = new CarResource("1", "TestCarResource", 50.5, 5);
+        CarResource testResource = new CarResource("TestCarResource", 50.5, 5);
     }
 
     /// <summary>
@@ -78,7 +79,7 @@ public class CarResourceTest {
     /// </summary>
     [TestMethod]
     public void TestCheckAvailability_ValidTime() {
-        CarResource testResource = new CarResource("1", "TestCarResource", 50.0, 5);
+        CarResource testResource = new CarResource("TestCarResource", 50.0, 5);
         DateTime startTime = new DateTime(2024, 1, 1);
         DateTime endTime = new DateTime(2025, 1, 1);
         WorkTime testWorkTime = new WorkTime(startTime, endTime);
@@ -92,7 +93,7 @@ public class CarResourceTest {
     public void TestCheckAvailability_InvalidTime() {
         List<WorkTime> workTimes = new List<WorkTime>();
         workTimes.Add(new WorkTime(new DateTime(2024, 1, 1), new DateTime(2025, 1, 1)));
-        CarResource testResource = new CarResource("1", "TestCarResource", workTimes, 50.0, 5);
+        CarResource testResource = new CarResource("TestCarResource", workTimes, 50.0, 5);
         // Create a work time that is in between the example work time
         WorkTime conflictingWorkTime = new WorkTime(new DateTime(2024, 6, 1), new DateTime(2024, 9, 1));
         Assert.IsFalse(testResource.CheckAvailability(conflictingWorkTime), "The CheckAvailability method should return false"
@@ -106,10 +107,11 @@ public class CarResourceTest {
     public void TestToString() {
         List<WorkTime> workTimes = new List<WorkTime>();
         workTimes.Add(new WorkTime(new DateTime(2024, 1, 1), new DateTime(2025, 1, 1)));
-        CarResource testResource = new CarResource("1", "TestCarResource", workTimes, 50.0, 5);
-        string expected =   "Id = 1\n"
+        CarResource testResource = new CarResource("TestCarResource", workTimes, 50.0, 5);
+        string id = testResource.Id;
+        string expected =   $"Id = {id}\n"
                             + "Name = TestCarResource\n"
-                            + "Time Slots being used = 2024-01-01 00:00:00 - 2025-01-01 00:00:00\n"
+                            + "Time Slots being used = 2024/01/01 00:00:00 - 2025/01/01 00:00:00\n"
                             + "Available Gas = 50\n"
                             + "Gas Consumption = 5";
         Assert.AreEqual(expected, testResource.ToString(), "The ToString method should return the proper string representation in the correct format");
@@ -122,7 +124,7 @@ public class CarResourceTest {
     [ExpectedException(typeof(ArgumentException),
     "The available gas of a car resource cannot be set to a value less than zero.")]
     public void TestSetAvailableGas_LessThanZero() {
-        CarResource testResource = new CarResource("1", "TestCarResource", 50.0, 5);
+        CarResource testResource = new CarResource("TestCarResource", 50.0, 5);
         testResource.AvailableGas = -1;
     }
 
@@ -133,7 +135,7 @@ public class CarResourceTest {
     [ExpectedException(typeof(ArgumentException),
     "The gas consumption of a resource cannot be set to a value less than zero.")]
     public void TestSetGasConsumption_LessThanZero() {
-        CarResource testResource = new CarResource("1", "TestCarResource", 50.0, 5);
+        CarResource testResource = new CarResource("TestCarResource", 50.0, 5);
         testResource.AvailableGas = -1;
     }
 
@@ -143,7 +145,7 @@ public class CarResourceTest {
     [TestMethod]
     public void TestGetGasCost() {
         // Calls the get gas cost with a mock gas caller class
-        CarResource testResource = new CarResource("1", "TestCarResource", 50.0, 5);
+        CarResource testResource = new CarResource("TestCarResource", 50.0, 5);
         testResource.GasPriceCaller = new MockGasPriceCaller();
         double? expected = 145.5;
         double? actual = testResource.GetGasCost();

@@ -89,10 +89,34 @@ public class ITDeskService {
         if (user == null) {
             return false;
         }
+
+        // RemoveUserDependency(user);
+
         _context.Users.Remove(user);
         _context.SaveChanges();
         return true;
     }
+
+    // /// <summary>
+    // /// Removes all the dependencies of a user from the database.
+    // /// </summary>
+    // /// <param name="user">The user that will be removed</param>
+    // private void RemoveUserDependency(User user) {
+    //     if(user is Employee) {
+    //         Employee employee = (Employee) user;
+    //         // Remove all the events associated with the employee
+    //         _context.Events.RemoveRange(employee.Events);
+    //         // Remove all the reviews associated with the employee
+    //         _context.Reviews.RemoveRange(employee.Reviews);
+    //         // Remove all the 
+    //         _context.Events.RemoveRange(employee.Events);
+    //     } 
+    //     else if (user is Client) {
+    //         Client client = (Client) user;
+    //         // Remove all the reviews associated with the client
+    //         _context.Reviews.RemoveRange(client.Reviews);
+    //     }
+    // }
 
     /// <summary>
     /// Adds a tool kit resource to the database.
@@ -147,6 +171,11 @@ public class ITDeskService {
         if (resource == null) {
             return false;
         }
+        // Remove all the products associated with a cleaning resource resource
+        // if(resource is CleaningResource) {
+        //     CleaningResource cleaningResource = (CleaningResource) resource;
+        //     _context.ProductInfos.RemoveRange(cleaningResource.Products);
+        // }
         _context.Resources.Remove(resource);
         _context.SaveChanges();
         return true;

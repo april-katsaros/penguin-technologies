@@ -61,28 +61,28 @@ public class EmployeeTest{
     public void TestGetEvents() {
         List<Event> events = new List<Event>
         {
-            new ("E3", "ClientC", new SetupTask(), "description3", "ToDo", "e1", new WorkTime(
+            new ("ClientC", new SetupTask(), "description3", "ToDo", "e1", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit3",
                 "Toolkit2",
                 "CleaningKit1",
             }),
-            new ("E4", "ClientA", new SetupTask(), "description4", "Completed", "e1", new WorkTime(
+            new ("ClientA", new SetupTask(), "description4", "Completed", "e1", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "CleaningKit2",
             }),
-            new ("E5", "ClientB", new SetupTask(), "description5", "InProgress", "e1", new WorkTime(
+            new ("ClientB", new SetupTask(), "description5", "InProgress", "e1", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "Car1",
             }),
-            new ("E6", "ClientD", new SetupTask(), "description6", "ToDo", "e1", new WorkTime(
+            new ("ClientD", new SetupTask(), "description6", "ToDo", "e1", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
@@ -95,7 +95,9 @@ public class EmployeeTest{
 
         List<Event> list = e1.GetEvents(em, Status.ToDo);
 
-        string expected = "E3\nE6\n";
+        string idA = events[0].Id;
+        string idB = events[3].Id;
+        string expected = $"{idA}\n{idB}\n";
         string actual = "";
         foreach (Event e in list) {
             actual += e.Id + "\n";

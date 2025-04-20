@@ -9,12 +9,29 @@ namespace ITDeskTest;
 /// </summary>
 [TestClass]
 public class ReviewTest {
+  
+  /// <summary>
+  /// Sample client list
+  /// </summary>
+  /// <returns>Client list</returns>
+  private List<Client> clients()
+  {
+    List<Client> clients = new List<Client>
+    {
+      new("C1", "fname lname", "f", "l", "he", new DateTime(1999, 1, 1), null),
+      new("C2", "reallylong name", "f", "l", "he", new DateTime(1999, 1, 1), null),
+      new("C3", "a b", "f", "l", "he", new DateTime(1999, 1, 1), null),
+      new("C4", "fnam lname", "f", "l", "he", new DateTime(1999, 1, 1), null)
+    };
+    return clients;
+  }
   /// <summary>
   /// Tests Review ToString
   /// </summary>
   [TestMethod]
   public void TestToString() {
-    Review r = new Review("fname lname", "text", 1, "id");
+    Review r = new Review("C1", "text", 1, "id");
+    r.Client = clients()[0];
 
     string expected = "\n---------------\n  fname lname\n  ★\n  text\n---------------";
     string actual = r.ToString();
@@ -27,9 +44,10 @@ public class ReviewTest {
   /// </summary>
   [TestMethod]
   public void TestGetBorderLength_NameLongest() {
-    Review r = new Review("reallylong nameguy", "shorttext", 1, "id");
+    Review r = new Review("C2", "shorttext", 1, "id");
+    r.Client = clients()[1];
 
-    int expected = 18;
+    int expected = 15;
     int actual = r.GetBorderLength();
 
     Assert.AreEqual(expected, actual);
@@ -40,7 +58,8 @@ public class ReviewTest {
   /// </summary>
   [TestMethod]
   public void TestGetBorderLength_TextLongest() {
-    Review r = new Review("a b", "longtext", 1, "id");
+    Review r = new Review("C3", "longtext", 1, "id");
+    r.Client = clients()[2];
 
     int expected = 8;
     int actual = r.GetBorderLength();
@@ -53,7 +72,8 @@ public class ReviewTest {
   /// </summary>
   [TestMethod]
   public void TestGetBorderLength_StarRatingLongest() {
-    Review r = new Review("a b", "c", 5, "id");
+    Review r = new Review("C3", "c", 5, "id");
+    r.Client = clients()[2];
 
     int expected = 5;
     int actual = r.GetBorderLength();
@@ -67,6 +87,7 @@ public class ReviewTest {
   [TestMethod]
   public void TestBuildStarRatingString_WholeNumber() {
     Review r = new Review("fnam lname", "text", 3, "id");
+    r.Client = clients()[3];
 
     string expected = "★★★";
     string actual = r.BuildStarRatingString();
@@ -79,7 +100,8 @@ public class ReviewTest {
   /// </summary>
   [TestMethod]
   public void TestBuildStarRatingString_Decimal() {
-    Review r = new Review("fname lname", "text", 0.5, "id");
+    Review r = new Review("C1", "text", 0.5, "id");
+    r.Client = clients()[0];
 
     string expected = "⯨";
     string actual = r.BuildStarRatingString();
@@ -92,7 +114,8 @@ public class ReviewTest {
   /// </summary>
   [TestMethod]
   public void TestBuildStarRatingString_WholeNumberAndDecimal() {
-    Review r = new Review("fname lname", "text", 3.5, "id");
+    Review r = new Review("C1", "text", 3.5, "id");
+    r.Client = clients()[0];
 
     string expected = "★★★⯨";
     string actual = r.BuildStarRatingString();
@@ -116,7 +139,8 @@ public class ReviewTest {
   /// </summary>
   [TestMethod]
   public void TestBuildBorder() {
-    Review r = new Review("a b", "c", 1, "id");
+    Review r = new Review("C3", "c", 1, "id");
+    r.Client = clients()[2];
 
     string expected = "-------";
     string actual = r.BuildBorder();

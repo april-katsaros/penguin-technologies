@@ -25,13 +25,13 @@ public class EventTest
         };
         ResourceManager rm = new ResourceManager(new List<Resource>
         {
-            new ToolKitResource("R1", "Kit", workTimes, new List<Tool>
+            new ToolKitResource("Kit", workTimes, new List<Tool>
             {
                 Tool.Hammer,
                 Tool.PowerDrill
             })
         });
-        Event @event = new Event("Test Id", "Client", task, "Test description", "Completed", "Employee", workTimes[0], new List<string>(){"R1"});
+        Event @event = new Event("Client", task, "Test description", "Completed", "Employee", workTimes[0], new List<string>(){rm.Resources[0].Id});
         Assert.AreEqual(@event.TotalCost(rm), 172.5);
     }
 
@@ -49,7 +49,7 @@ public class EventTest
         };
         ResourceManager rm = new ResourceManager(new List<Resource>
         {
-            new CarResource("TestCar", "Car A", workTimes, 80, 0.086)
+            new CarResource("Car A", workTimes, 80, 0.086)
         });
         
         MapsApi.RouteResult rR = new MapsApi.RouteResult
@@ -57,7 +57,7 @@ public class EventTest
             Distance = 4919,
             Duration = "14 mins"
         };
-        Event @event = new RemoteEvent("TestId", "Client", task, "description", "Location","Completed", "Employee", workTimes[0], new List<string>(){"TestCar"}, rR);
-        Assert.AreEqual(@event.TotalCost(rm), 179.54);
+        Event @event = new MoqRemoteEvent("Client", task, "description", "Location","Completed", "Employee", workTimes[0], new List<string>(){rm.Resources[0].Id}, rR);
+        Assert.AreEqual(188.6, @event.TotalCost(rm));
     }
 }

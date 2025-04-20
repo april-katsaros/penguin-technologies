@@ -17,12 +17,12 @@ public class ResourceManagerTests {
     /// <returns>List of sample resources</returns>
     private List<Resource> GetResources() {
         return new List<Resource>() {
-            new CarResource("1", "TestCarResource", 50.0, 5),
-            new CleaningResource("2", "TestCleaningResource", new List<ProductInfo>() {
+            new CarResource("TestCarResource", 50.0, 5),
+            new CleaningResource("TestCleaningResource", new List<ProductInfo>() {
                 new ProductInfo(Product.CompressedAir, 5),
                 new ProductInfo(Product.IsopropylAlcohol, 10)
             }),
-            new ToolKitResource("3", "TestToolkitResource", new List<Tool>() {
+            new ToolKitResource("TestToolkitResource", new List<Tool>() {
                 Tool.Hammer,
                 Tool.PhillipsHeadScrewDriver,
             }),
@@ -34,19 +34,20 @@ public class ResourceManagerTests {
     /// </summary>
     [TestMethod]
     public void TestGetResource() {
-        CleaningResource testResource = new CleaningResource("CleaningResourceId", "TestCleaningResource", new List<ProductInfo>() {
+        CleaningResource testResource = new CleaningResource( "TestCleaningResource", new List<ProductInfo>() {
             new ProductInfo(Product.CompressedAir, 5),
             new ProductInfo(Product.IsopropylAlcohol, 10)
         });
         List<Resource> resources = new List<Resource>() {
             testResource,
-            new ToolKitResource("ToolKitId", "TestToolkitResource", new List<Tool>() {
+            new ToolKitResource("TestToolkitResource", new List<Tool>() {
                 Tool.Hammer,
                 Tool.PhillipsHeadScrewDriver,
             })
         };
         ResourceManager rm = new ResourceManager(resources);
-        Assert.AreEqual(testResource, rm.GetResource("CleaningResourceId"), "The resource returned should be the same as the one in the list.");
+        string id = testResource.Id;
+        Assert.AreEqual(testResource, rm.GetResource(id), "The resource returned should be the same as the one in the list.");
     }
 
     /// <summary>
@@ -65,7 +66,7 @@ public class ResourceManagerTests {
     public void TestInsertResource_Admin() {
         User admin = new Admin("testId", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test admin");
         ResourceManager rm = new ResourceManager(GetResources());
-        rm.InsertResource(admin, new CarResource("4", "TestCarResource", 50.0, 5));
+        rm.InsertResource(admin, new CarResource("TestCarResource", 50.0, 5));
     }
 
     /// <summary>
@@ -76,7 +77,7 @@ public class ResourceManagerTests {
         User employee = new Employee("testId", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test employee",
         new List<ITDesk.EventClasses.Task>(), new List<WorkTime>(), new List<Review>());
         ResourceManager rm = new ResourceManager(GetResources());
-        rm.InsertResource(employee, new CarResource("4", "TestCarResource", 50.0, 5));
+        rm.InsertResource(employee, new CarResource("TestCarResource", 50.0, 5));
     }
 
     /// <summary>
@@ -88,7 +89,7 @@ public class ResourceManagerTests {
     public void TestInsertResource_Client() {
         User client = new Client("testId", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test client");
         ResourceManager rm = new ResourceManager(GetResources());
-        rm.InsertResource(client, new CarResource("4", "TestCarResource", 50.0, 5));
+        rm.InsertResource(client, new CarResource("TestCarResource", 50.0, 5));
     }
 
     /// <summary>
@@ -99,7 +100,8 @@ public class ResourceManagerTests {
         User admin = new Admin("testId", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test admin");
         ResourceManager rm = new ResourceManager(GetResources());
         int expected = rm.Resources.Count-1;
-        rm.DeleteResource(admin, "2");
+        string id = rm.Resources[1].Id;
+        rm.DeleteResource(admin, id);
         Assert.AreEqual(expected, rm.Resources.Count, "The resource should be deleted from the list of resources.");
     }
 
@@ -112,7 +114,8 @@ public class ResourceManagerTests {
         new List<ITDesk.EventClasses.Task>(), new List<WorkTime>(), new List<Review>());
         ResourceManager rm = new ResourceManager(GetResources());
         int expected = rm.Resources.Count-1;
-        rm.DeleteResource(employee, "2");
+        string id = rm.Resources[1].Id;
+        rm.DeleteResource(employee, id);
         Assert.AreEqual(expected, rm.Resources.Count, "The resource should be deleted from the list of resources.");
     }
 
@@ -138,7 +141,8 @@ public class ResourceManagerTests {
     public void TestDeleteResource_Client() {
         User client = new Client("testId", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test client");
         ResourceManager rm = new ResourceManager(GetResources());
-        rm.DeleteResource(client, "TestCleaningResource");
+        string id = rm.Resources[1].Id;
+        rm.DeleteResource(client, id);
     }
 
     /// <summary>
@@ -147,15 +151,18 @@ public class ResourceManagerTests {
     [TestMethod]
     public void TestToString() {
         ResourceManager rm = new ResourceManager(GetResources());
-        string expected = "Id = 1\n"
+        string idA = rm.Resources[0].Id;
+        string idB = rm.Resources[1].Id;
+        string idC = rm.Resources[2].Id;
+        string expected = $"Id = {idA}\n"
                             + "Name = TestCarResource\n"
                             + "Available Gas = 50\n"
                             + "Gas Consumption = 5\n"
-                            + "\nId = 2\n"
+                            + $"\nId = {idB}\n"
                             + "Name = TestCleaningResource\n"
                             + "1) Product Type: CompressedAir, Amount Remaining: 5\n"
                             + "2) Product Type: IsopropylAlcohol, Amount Remaining: 10\n"
-                            + "\nId = 3\n"
+                            + $"\nId = {idC}\n"
                             + "Name = TestToolkitResource\n"
                             + "Hammer\n"
                             + "PhillipsHeadScrewDriver";

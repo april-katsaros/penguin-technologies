@@ -69,6 +69,22 @@ public class Event
     }
 
     /// <summary>
+    /// Complete clone of an event
+    /// </summary>
+    /// <param name="source">The event to copy</param>
+    public Event(Event source)
+    {
+        Id = source.Id;
+        ClientId = source.ClientId;
+        TaskId = source.TaskId;
+        Description = source.Description;
+        Status = source.Status;
+        EmployeeId = source.EmployeeId;
+        Date = source.Date is not null ? new WorkTime(source.Date) : null;
+        ResourceIds = source.ResourceIds;
+    }
+
+    /// <summary>
     /// Generates a easily readable string for the user representing this Event
     /// </summary>
     /// <returns>A neatly formated string dependent on locality</returns>

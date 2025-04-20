@@ -28,29 +28,29 @@ public class EventManagerTest
     {
         List<Event> events = new List<Event>
         {
-            new ("E2", "Client1", new SetupTask(), "description2", "ToDo"),
-            new ("E3", "ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
+            new ("Client1", new SetupTask(), "description2", "ToDo"),
+            new ("ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit3",
                 "Toolkit2",
                 "CleaningKit1",
             }),
-            new ("E4", "ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
+            new ("ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "CleaningKit2",
             }),
-            new ("E5", "ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
+            new ("ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "Car1",
             }),
-            new ("E6", "ClientD", new SetupTask(), "description6", "Completed", "Employee4", new WorkTime(
+            new ("ClientD", new SetupTask(), "description6", "Completed", "Employee4", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
@@ -58,7 +58,7 @@ public class EventManagerTest
                 "CleaningKit2",
             })
         };
-        User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.EventClasses.Task>()
+        User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", new DateTime(1999, 1, 1), "Manager", new List<ITDesk.EventClasses.Task>()
         {
             new InstallationTask()
         }, new List<WorkTime>()
@@ -66,7 +66,7 @@ public class EventManagerTest
             new WorkTime(DateTime.Parse("2025-04-01T08:00:00"), DateTime.Parse("2025-04-01T17:00:00"))
         }, new List<Review>());
         EventManager em = new EventManager(events);
-        Resource tk = new ToolKitResource("Toolkit1", "The kit" ,new List<Tool>
+        Resource tk = new ToolKitResource("The kit" ,new List<Tool>
         {
             Tool.Hammer,
             Tool.PowerDrill
@@ -74,9 +74,11 @@ public class EventManagerTest
         List<Resource> res = new List<Resource>{tk};
         WorkTime wt = new WorkTime(DateTime.Parse("2025-04-01T09:00:00"), DateTime.Parse("2025-04-01T13:00:00"));
         
-        em.MarkEventAsActive(emp, "E2", res, wt);
+        string id = events[0].Id;
+        string tid = tk.Id;
+        em.MarkEventAsActive(emp, id, res, wt);
         string result = $"{em.Events[0].EmployeeId} {em.Events[0].ResourceIds[0]} {em.Events[0].Date}";
-        string desired = "Employee1 Toolkit1 2025-04-01 09:00:00 - 2025-04-01 13:00:00";
+        string desired = $"Employee1 {tid} 2025/04/01 09:00:00 - 2025/04/01 13:00:00";
         Assert.AreEqual(desired, result);
     }
 
@@ -89,29 +91,29 @@ public class EventManagerTest
     {
         List<Event> events = new List<Event>
         {
-            new ("E2", "Client1", new SetupTask(), "description2", "ToDo"),
-            new ("E3", "ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
+            new ("Client1", new SetupTask(), "description2", "ToDo"),
+            new ("ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit3",
                 "Toolkit2",
                 "CleaningKit1",
             }),
-            new ("E4", "ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
+            new ("ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "CleaningKit2",
             }),
-            new ("E5", "ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
+            new ("ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "Car1",
             }),
-            new ("E6", "ClientD", new SetupTask(), "description6", "ToDo", "Employee1", new WorkTime(
+            new ("ClientD", new SetupTask(), "description6", "ToDo", "Employee1", new WorkTime(
                 DateTime.Parse("2025-04-01T12:00:00"), DateTime.Parse("2025-04-01T15:00:00")), new List<string>()
             {
                 "Toolkit1",
@@ -119,7 +121,7 @@ public class EventManagerTest
                 "CleaningKit2",
             })
         };
-        User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.EventClasses.Task>()
+        User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", new DateTime(1999, 1, 1), "Manager", new List<ITDesk.EventClasses.Task>()
         {
             new InstallationTask()
         }, new List<WorkTime>()
@@ -127,7 +129,7 @@ public class EventManagerTest
             new WorkTime(DateTime.Parse("2025-04-01T08:00:00"), DateTime.Parse("2025-04-01T17:00:00"))
         }, new List<Review>());
         EventManager em = new EventManager(events);
-        Resource tk = new ToolKitResource("Toolkit1", "The kit" ,new List<Tool>
+        Resource tk = new ToolKitResource("The kit" ,new List<Tool>
         {
             Tool.Hammer,
             Tool.PowerDrill
@@ -135,9 +137,10 @@ public class EventManagerTest
         List<Resource> res = new List<Resource>{tk};
         WorkTime wt = new WorkTime(DateTime.Parse("2025-04-01T09:00:00"), DateTime.Parse("2025-04-01T13:00:00"));
 
+        string id = events[0].Id;
         try
         {
-            em.MarkEventAsActive(emp, "E2", res, wt);
+            em.MarkEventAsActive(emp, id, res, wt);
             Assert.Fail();
         }
         catch (Exception e)
@@ -155,9 +158,9 @@ public class EventManagerTest
     {
         List<Event> events = new List<Event>
         {
-            new ("E2", "Client1", new SetupTask(), "description2", "ToDo")
+            new ("Client1", new SetupTask(), "description2", "ToDo")
         };
-        User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.EventClasses.Task>()
+        User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", new DateTime(1999, 1, 1), "Manager", new List<ITDesk.EventClasses.Task>()
         {
             new InstallationTask()
         }, new List<WorkTime>()
@@ -166,7 +169,7 @@ public class EventManagerTest
         }, new List<Review>());
         
         EventManager em = new EventManager(events);
-        Resource tk = new ToolKitResource("Toolkit1", "The kit", new List<WorkTime>
+        Resource tk = new ToolKitResource("The kit", new List<WorkTime>
         {
             new (DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T15:00:00"))
         },new List<Tool>());
@@ -174,9 +177,10 @@ public class EventManagerTest
         List<Resource> res = new List<Resource>{tk};
         WorkTime wt = new WorkTime(DateTime.Parse("2025-04-01T09:00:00"), DateTime.Parse("2025-04-01T13:00:00"));
 
+        string id = events[0].Id;
         try
         {
-            em.MarkEventAsActive(emp, "E2", res, wt);
+            em.MarkEventAsActive(emp, id, res, wt);
             Assert.Fail();
         }
         catch (Exception e)
@@ -194,35 +198,35 @@ public class EventManagerTest
     {
         List<Event> events = new List<Event>
         {
-            new ("E2", "Client1", new SetupTask(), "description2", "ToDo", null, new WorkTime(
+            new ("Client1", new SetupTask(), "description2", "ToDo", null, new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "CleaningKit3",
             }),
-            new ("E3", "ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
+            new ("ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit3",
                 "Toolkit2",
                 "CleaningKit1",
             }),
-            new ("E4", "ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
+            new ("ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "CleaningKit2",
             }),
-            new ("E5", "ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
+            new ("ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "Car1",
             }),
-            new ("E6", "ClientD", new SetupTask(), "description6", "Completed", "Employee4", new WorkTime(
+            new ("ClientD", new SetupTask(), "description6", "Completed", "Employee4", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
@@ -230,8 +234,8 @@ public class EventManagerTest
                 "CleaningKit2",
             })
         };
-        Event newEvent = new Event("E1", "Client1", new InstallationTask(), "description", "InProgress");
-        User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.EventClasses.Task>()
+        Event newEvent = new Event("Client1", new InstallationTask(), "description", "InProgress");
+        User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", new DateTime(1999, 1, 1), "Manager", new List<ITDesk.EventClasses.Task>()
         {
             new InstallationTask()
         }, new List<WorkTime>()
@@ -239,7 +243,8 @@ public class EventManagerTest
             new WorkTime(DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00"))
         }, new List<Review>());
         EventManager em = new EventManager(events);
-        em.ChangeEventAsignee(emp, "E2");
+        string id = events[0].Id;
+        em.ChangeEventAsignee(emp, id);
         Assert.AreEqual(emp.Id, em.Events[0].EmployeeId);
     }
 
@@ -252,35 +257,35 @@ public class EventManagerTest
     {
         List<Event> events = new List<Event>
         {
-            new ("E2", "Client1", new SetupTask(), "description2", "ToDo", "Employee1", new WorkTime(
+            new ("Client1", new SetupTask(), "description2", "ToDo", "Employee1", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "CleaningKit3",
             }),
-            new ("E3", "ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
+            new ("ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit3",
                 "Toolkit2",
                 "CleaningKit1",
             }),
-            new ("E4", "ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
+            new ("ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "CleaningKit2",
             }),
-            new ("E5", "ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
+            new ("ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "Car1",
             }),
-            new ("E6", "ClientD", new SetupTask(), "description6", "Completed", "Employee4", new WorkTime(
+            new ("ClientD", new SetupTask(), "description6", "Completed", "Employee4", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
@@ -288,8 +293,8 @@ public class EventManagerTest
                 "CleaningKit2",
             })
         };
-        Event newEvent = new Event("E1", "Client1", new InstallationTask(), "description", "InProgress");
-        User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.EventClasses.Task>()
+        Event newEvent = new Event("Client1", new InstallationTask(), "description", "InProgress");
+        User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", new DateTime(1999, 1, 1), "Manager", new List<ITDesk.EventClasses.Task>()
         {
             new InstallationTask()
         }, new List<WorkTime>()
@@ -297,7 +302,8 @@ public class EventManagerTest
             new WorkTime(DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00"))
         }, new List<Review>());
         EventManager em = new EventManager(events);
-        em.RemoveCurrentEmployeeFromEvent(emp, "E2");
+        string id = events[0].Id;
+        em.RemoveCurrentEmployeeFromEvent(emp, id);
         Assert.AreEqual(null, em.Events[0].Employee);
     }
 
@@ -309,35 +315,35 @@ public class EventManagerTest
     {
         List<Event> events = new List<Event>
         {
-            new ("E2", "Client1", new SetupTask(), "description2", "ToDo", "Employee1", new WorkTime(
+            new ("Client1", new SetupTask(), "description2", "ToDo", "Employee1", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "CleaningKit3",
             }),
-            new ("E3", "ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
+            new ("ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit3",
                 "Toolkit2",
                 "CleaningKit1",
             }),
-            new ("E4", "ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
+            new ("ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "CleaningKit2",
             }),
-            new ("E5", "ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
+            new ("ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "Car1",
             }),
-            new ("E6", "ClientD", new SetupTask(), "description6", "Completed", "Employee4", new WorkTime(
+            new ("ClientD", new SetupTask(), "description6", "Completed", "Employee4", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
@@ -345,8 +351,7 @@ public class EventManagerTest
                 "CleaningKit2",
             })
         };
-        Event newEvent = new Event("E1", "Client1", new InstallationTask(), "description", "InProgress");
-        User emp = new Employee("Employee2", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.EventClasses.Task>()
+        User emp = new Employee("Employee2", "Guy", "Dude", "Boy", "he", new DateTime(1999, 1, 1), "Manager", new List<ITDesk.EventClasses.Task>()
         {
             new InstallationTask()
         }, new List<WorkTime>()
@@ -354,14 +359,15 @@ public class EventManagerTest
             new WorkTime(DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00"))
         }, new List<Review>());
         EventManager em = new EventManager(events);
+        string id = events[0].Id;
         try
         {
-            em.RemoveCurrentEmployeeFromEvent(emp, "E2");
+            em.RemoveCurrentEmployeeFromEvent(emp, id);
             Assert.Fail();
         }
         catch (Exception e)
         {
-            Assert.AreEqual("Event with id E2 was not found or you are not the designated employee.", e.Message);
+            Assert.AreEqual($"Event with id {id} was not found or you are not the designated employee.", e.Message);
         }
     }
     
@@ -374,53 +380,55 @@ public class EventManagerTest
     {
         List<Event> events = new List<Event>
         {
-            new ("E1", "ClientA", new SetupTask(), "description1", "Completed", "Employee1", new WorkTime(
+            new ("ClientA", new SetupTask(), "description1", "Completed", "Employee1", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
                 {
                     "Toolkit1",
                     "Toolkit2",
                     "CleaningKit1",
                 }),
-            new ("E2", "ClientA", new SetupTask(), "description2", "Completed", "Employee1", new WorkTime(
+            new ("ClientA", new SetupTask(), "description2", "Completed", "Employee1", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "CleaningKit3",
             }),
-            new ("E3", "ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
+            new ("ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit3",
                 "Toolkit2",
                 "CleaningKit1",
             }),
-            new ("E4", "ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
+            new ("ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "CleaningKit2",
             }),
-            new ("E5", "ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
+            new ("ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "Car1",
             }),
-            new ("E6", "ClientD", new SetupTask(), "description6", "Completed", "Employee4", new WorkTime(
+            new ("ClientD", new SetupTask(), "description6", "Completed", "Employee4", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit3",
                 "CleaningKit2",
-            }),
+            })
         };
         EventManager em = new EventManager(events);
         List<Event> newEvents = em.ViewEmployeeEvents("Employee4");
         string result = "";
-        string expected = "E5\nE6\n";
+        string idA = events[4].Id;
+        string idB = events[5].Id;
+        string expected = $"{idA}\n{idB}\n";
         foreach (Event e in newEvents)
         {
             result += e.Id + "\n";
@@ -435,63 +443,66 @@ public class EventManagerTest
     [TestMethod]
     public void TestViewResourceEvents()
     {
+        Resource r = new CleaningResource("Clean", new List<ProductInfo>());
         List<Event> events = new List<Event>
         {
-            new ("E1", "ClientA", new SetupTask(), "description1", "Completed", "Employee1", new WorkTime(
+            new ("ClientA", new SetupTask(), "description1", "Completed", "Employee1", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
                 {
                     "Toolkit1",
                     "Toolkit2",
                     "CleaningKit1",
                 }),
-            new ("E2", "ClientA", new SetupTask(), "description2", "Completed", "Employee1", new WorkTime(
+            new ("ClientA", new SetupTask(), "description2", "Completed", "Employee1", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "CleaningKit3",
             }),
-            new ("E3", "ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
+            new ("ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit3",
                 "Toolkit2",
                 "CleaningKit1",
             }),
-            new ("E4", "ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
+            new ("ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
-                "CleaningKit2",
+                r.Id
             }),
-            new ("E5", "ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
+            new ("ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "Car1",
             }),
-            new ("E6", "ClientD", new SetupTask(), "description6", "Completed", "Employee4", new WorkTime(
+            new ("ClientD", new SetupTask(), "description6", "Completed", "Employee4", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit3",
-                "CleaningKit2"
+                r.Id
             }),
         };
-        User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.EventClasses.Task>()
+        User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", new DateTime(1999, 1, 1), "Manager", new List<ITDesk.EventClasses.Task>()
         {
             new InstallationTask()
         }, new List<WorkTime>()
         {
             new WorkTime(DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00"))
         }, new List<Review>());
-        Resource r = new CleaningResource("CleaningKit2", "Clean", new List<ProductInfo>());
+        
         EventManager em = new EventManager(events);
         string result = "";
         List<Event> newEvents = em.ViewResourceEvents(emp, r.Id);
-        string expected = "E4\nE6\n";
+        string idA = events[3].Id;
+        string idB = events[5].Id;
+        string expected = $"{idA}\n{idB}\n";
         foreach (Event e in newEvents)
         {
             result += e.Id + "\n";
@@ -508,21 +519,21 @@ public class EventManagerTest
     {
         List<Event> events = new List<Event>
         {
-            new ("E1", "ClientA", new SetupTask(), "description1", "Completed", "Employee1", new WorkTime(
+            new ("ClientA", new SetupTask(), "description1", "Completed", "Employee1", new WorkTime(
                 DateTime.Parse("2025-06-01T10:00:00"), DateTime.Parse("2025-06-01T13:00:00")), new List<string>()
                 {
                     "Toolkit1",
                     "Toolkit2",
                     "CleaningKit1",
                 }),
-            new ("E2", "ClientA", new SetupTask(), "description2", "Completed", "Employee1", new WorkTime(
+            new ("ClientA", new SetupTask(), "description2", "Completed", "Employee1", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "CleaningKit3",
             }),
-            new ("E3", "ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
+            new ("ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit3",
@@ -530,12 +541,13 @@ public class EventManagerTest
                 "CleaningKit1",
             })
         };
-        User admin = new Admin("A1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager");
+        User admin = new Admin("A1", "Guy", "Dude", "Boy", "he", new DateTime(1999, 1, 1), "Manager");
         EventManager em = new EventManager(events);
         string result = "";
         WorkTime wt = new WorkTime(DateTime.Parse("2025-06-01T10:00:00"), DateTime.Parse("2025-06-01T13:00:00"));
         List<Event> newEvents = em.ViewEventsInDateRange(admin, wt);
-        string expected = "E1\n";
+        string id = events[0].Id;
+        string expected = $"{id}\n";
         foreach (Event e in newEvents)
         {
             result += e.Id + "\n";
@@ -552,35 +564,35 @@ public class EventManagerTest
     {
         List<Event> events = new List<Event>
         {
-            new ("E2", "ClientA", new SetupTask(), "description2", "Completed", "Employee1", new WorkTime(
+            new ("ClientA", new SetupTask(), "description2", "Completed", "Employee1", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "CleaningKit3",
             }),
-            new ("E3", "ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
+            new ("ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit3",
                 "Toolkit2",
                 "CleaningKit1",
             }),
-            new ("E4", "ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
+            new ("ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "CleaningKit2",
             }),
-            new ("E5", "ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
+            new ("ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "Car1",
             }),
-            new ("E6", "ClientD", new SetupTask(), "description6", "Completed", "Employee4", new WorkTime(
+            new ("ClientD", new SetupTask(), "description6", "Completed", "Employee4", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
@@ -588,8 +600,8 @@ public class EventManagerTest
                 "CleaningKit2",
             }),
         };
-        Event newEvent = new Event("E1", "Client1", new InstallationTask(), "description", "ToDo");
-        User client = new Client("Client1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Radno");
+        Event newEvent = new Event("Client1", new InstallationTask(), "description", "ToDo");
+        User client = new Client("Client1", "Guy", "Dude", "Boy", "he", new DateTime(1999, 1, 1), "Radno");
         EventManager em = new EventManager(events);
         em.AddEvent(client, newEvent);
     }
@@ -602,35 +614,35 @@ public class EventManagerTest
     {
         List<Event> events = new List<Event>
         {
-            new ("E2", "Client1", new SetupTask(), "description2", "ToDo", "Employee1", new WorkTime(
+            new ("Client1", new SetupTask(), "description2", "ToDo", "Employee1", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "CleaningKit3",
             }),
-            new ("E3", "ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
+            new ("ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit3",
                 "Toolkit2",
                 "CleaningKit1",
             }),
-            new ("E4", "ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
+            new ("ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "CleaningKit2",
             }),
-            new ("E5", "ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
+            new ("ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "Car1",
             }),
-            new ("E6", "ClientD", new SetupTask(), "description6", "Completed", "Employee4", new WorkTime(
+            new ("ClientD", new SetupTask(), "description6", "Completed", "Employee4", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
@@ -638,8 +650,8 @@ public class EventManagerTest
                 "CleaningKit2",
             })
         };
-        Event newEvent = new Event("E1", "Client1", new InstallationTask(), "description", "ToDo");
-        User client = new Client("Client1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Radno");
+        Event newEvent = new Event("Client1", new InstallationTask(), "description", "ToDo");
+        User client = new Client("Client1", "Guy", "Dude", "Boy", "he", new DateTime(1999, 1, 1), "Radno");
         EventManager em = new EventManager(events);
         try
         {
@@ -660,35 +672,35 @@ public class EventManagerTest
     {
         List<Event> events = new List<Event>
         {
-            new ("E2", "Client1", new SetupTask(), "description2", "Completed", "Employee1", new WorkTime(
+            new ("Client1", new SetupTask(), "description2", "Completed", "Employee1", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "CleaningKit3",
             }),
-            new ("E3", "ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
+            new ("ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit3",
                 "Toolkit2",
                 "CleaningKit1",
             }),
-            new ("E4", "ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
+            new ("ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "CleaningKit2",
             }),
-            new ("E5", "ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
+            new ("ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "Car1",
             }),
-            new ("E6", "ClientD", new SetupTask(), "description6", "Completed", "Employee4", new WorkTime(
+            new ("ClientD", new SetupTask(), "description6", "Completed", "Employee4", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
@@ -696,8 +708,8 @@ public class EventManagerTest
                 "CleaningKit2",
             })
         };
-        Event newEvent = new Event("E1", "Client2", new InstallationTask(), "description", "ToDo");
-        User client = new Client("Client1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Radno");
+        Event newEvent = new Event("Client2", new InstallationTask(), "description", "ToDo");
+        User client = new Client("Client1", "Guy", "Dude", "Boy", "he", new DateTime(1999, 1, 1), "Radno");
         EventManager em = new EventManager(events);
         try
         {
@@ -719,35 +731,35 @@ public class EventManagerTest
     {
         List<Event> events = new List<Event>
         {
-            new ("E2", "ClientA", new SetupTask(), "description2", "Completed", "Employee1", new WorkTime(
+            new ("ClientA", new SetupTask(), "description2", "Completed", "Employee1", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "CleaningKit3",
             }),
-            new ("E3", "ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
+            new ("ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit3",
                 "Toolkit2",
                 "CleaningKit1",
             }),
-            new ("E4", "ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
+            new ("ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "CleaningKit2",
             }),
-            new ("E5", "ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
+            new ("ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "Car1",
             }),
-            new ("E6", "ClientD", new SetupTask(), "description6", "Completed", "Employee4", new WorkTime(
+            new ("ClientD", new SetupTask(), "description6", "Completed", "Employee4", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
@@ -755,8 +767,8 @@ public class EventManagerTest
                 "CleaningKit2",
             }),
         };
-        Event newEvent = new Event("E1", "Client1", new InstallationTask(), "description", "ToDo");
-        User employee = new Employee("Employee1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.EventClasses.Task>()
+        Event newEvent = new Event("Client1", new InstallationTask(), "description", "ToDo");
+        User employee = new Employee("Employee1", "Guy", "Dude", "Boy", "he", new DateTime(1999, 1, 1), "Manager", new List<ITDesk.EventClasses.Task>()
         {
             new InstallationTask()
         }, new List<WorkTime>()
@@ -782,7 +794,7 @@ public class EventManagerTest
     [TestMethod]
     public void TestGetSpecificEvent()
     {
-        Event desired = new("E1", "ClientA", new SetupTask(), "description1", "Completed", "Employee1", new WorkTime(
+        Event desired = new("ClientA", new SetupTask(), "description1", "Completed", "Employee1", new WorkTime(
             DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
         {
             "Toolkit1",
@@ -792,35 +804,35 @@ public class EventManagerTest
         List<Event> events = new List<Event>
         {
             desired,
-            new ("E2", "ClientA", new SetupTask(), "description2", "Completed", "Employee1", new WorkTime(
+            new ("ClientA", new SetupTask(), "description2", "Completed", "Employee1", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "CleaningKit3",
             }),
-            new ("E3", "ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
+            new ("ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit3",
                 "Toolkit2",
                 "CleaningKit1",
             }),
-            new ("E4", "ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
+            new ("ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "CleaningKit2",
             }),
-            new ("E5", "ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
+            new ("ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "Car1",
             }),
-            new ("E6", "ClientD", new SetupTask(), "description6", "Completed", "Employee4", new WorkTime(
+            new ("ClientD", new SetupTask(), "description6", "Completed", "Employee4", new WorkTime(
                 DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
@@ -829,8 +841,8 @@ public class EventManagerTest
             }),
         };
         EventManager em = new EventManager(events);
-        User admin = new Admin("A1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager");
-        Event result = em.GetSpecificEvent(admin, "E1");
+        User admin = new Admin("A1", "Guy", "Dude", "Boy", "he", new DateTime(1999, 1, 1), "Manager");
+        Event result = em.GetSpecificEvent(admin, desired.Id);
         Assert.AreEqual(desired, result);
     }
 
@@ -842,14 +854,14 @@ public class EventManagerTest
     {
         List<Event> events = new List<Event>
         {
-            new ("E3", "ClientC", new SetupTask(), "description3", "ToDo", "Employee3", new WorkTime(
+            new ("ClientC", new SetupTask(), "description3", "ToDo", "Employee3", new WorkTime(
                 DateTime.Parse("2025-03-01T10:00:00"), DateTime.Parse("2025-03-01T13:00:00")), new List<string>()
             {
                 "Toolkit3",
                 "Toolkit2",
                 "CleaningKit1",
             }),
-            new ("E4", "ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
+            new ("ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
                 DateTime.Parse("2027-04-01T10:00:00"), DateTime.Parse("2027-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
@@ -871,14 +883,14 @@ public class EventManagerTest
     {
         List<Event> events = new List<Event>
         {
-            new ("E3", "ClientC", new SetupTask(), "description3", "InProgress", "Employee2", new WorkTime(
+            new ("ClientC", new SetupTask(), "description3", "InProgress", "Employee2", new WorkTime(
                 DateTime.Parse("2025-03-30T10:00:00"), DateTime.Parse("2025-03-30T13:00:00")), new List<string>()
             {
                 "Toolkit3",
                 "Toolkit2",
                 "CleaningKit1",
             }),
-            new ("E4", "ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
+            new ("ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
                 DateTime.Parse("2027-04-01T10:00:00"), DateTime.Parse("2027-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
@@ -887,14 +899,15 @@ public class EventManagerTest
             })
         };
         EventManager em = new EventManager(events);
-        User emp = new Employee("Employee2", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.EventClasses.Task>()
+        User emp = new Employee("Employee2", "Guy", "Dude", "Boy", "he", new DateTime(1999, 1, 1), "Manager", new List<ITDesk.EventClasses.Task>()
         {
             new InstallationTask()
         }, new List<WorkTime>()
         {
             new WorkTime(DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00"))
         }, new List<Review>());
-        em.MarkEventAsCompleted(emp, "E3");
+        string id = events[0].Id;
+        em.MarkEventAsCompleted(emp, id);
         Assert.AreEqual(Status.Completed, em.Events[0].Status);
     }
     
@@ -906,14 +919,14 @@ public class EventManagerTest
     {
         List<Event> events = new List<Event>
         {
-            new ("E3", "ClientC", new SetupTask(), "description3", "InProgress", "Employee2", new WorkTime(
+            new ("ClientC", new SetupTask(), "description3", "InProgress", "Employee2", new WorkTime(
                 DateTime.Parse("2025-03-01T10:00:00"), DateTime.Parse("2025-03-01T13:00:00")), new List<string>()
             {
                 "Toolkit3",
                 "Toolkit2",
                 "CleaningKit1",
             }),
-            new ("E4", "ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
+            new ("ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
                 DateTime.Parse("2027-04-01T10:00:00"), DateTime.Parse("2027-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
@@ -922,16 +935,17 @@ public class EventManagerTest
             })
         };
         EventManager em = new EventManager(events);
-        User emp = new Employee("Employee3", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager", new List<ITDesk.EventClasses.Task>()
+        User emp = new Employee("Employee3", "Guy", "Dude", "Boy", "he", new DateTime(1999, 1, 1), "Manager", new List<ITDesk.EventClasses.Task>()
         {
             new InstallationTask()
         }, new List<WorkTime>()
         {
             new WorkTime(DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00"))
         }, new List<Review>());
+        string id = events[0].Id;
         try
         {
-            em.MarkEventAsCompleted(emp, "E3");
+            em.MarkEventAsCompleted(emp, id);
             Assert.Fail();
         }
         catch (Exception e)
@@ -945,15 +959,15 @@ public class EventManagerTest
     {
         List<Event> events = new List<Event>
         {
-            new ("E2", "Client1", new SetupTask(), "description2", "Completed"),
-            new ("E3", "ClientC", new SetupTask(), "description3", "InProgress", "Employee2", new WorkTime(
+            new ("Client1", new SetupTask(), "description2", "Completed"),
+            new ("ClientC", new SetupTask(), "description3", "InProgress", "Employee2", new WorkTime(
                 DateTime.Parse("2025-03-01T10:00:00"), DateTime.Parse("2025-03-01T13:00:00")), new List<string>()
             {
                 "Toolkit3",
                 "Toolkit2",
                 "CleaningKit1",
             }),
-            new ("E4", "ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
+            new ("ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
                 DateTime.Parse("2027-04-01T10:00:00"), DateTime.Parse("2027-04-01T13:00:00")), new List<string>()
             {
                 "Toolkit1",
@@ -961,9 +975,9 @@ public class EventManagerTest
                 "CleaningKit2",
             })
         };
-        User admin = new Client("Client1", "Guy", "Dude", "Boy", "he", DateTime.Now, "Manager");
+        User admin = new Client("Client1", "Guy", "Dude", "Boy", "he", new DateTime(1999, 1, 1), "Manager");
         EventManager em = new EventManager(events);
-        Event ev = new Event("E2", "Client1", new InstallationTask(), "description3", "ToDo");
+        Event ev = new Event(events[0]);
         try
         {
             em.AddEvent(admin, ev);
@@ -974,31 +988,4 @@ public class EventManagerTest
             Assert.AreEqual("You cannot add an event when the event has already been added", e.Message);
         }
     }
-
-    /// <summary>
-    /// Tests the findNextEventId method
-    /// </summary>
-    [TestMethod]
-    public void TestFindNextEventId() {
-        List<Event> events = new() {
-            new ("E001", "ClientC", new SetupTask(), "description3", "InProgress", "Employee2", new WorkTime(
-                DateTime.Parse("2025-03-01T10:00:00"), DateTime.Parse("2025-03-01T13:00:00")), new List<string>()
-            {
-                "Toolkit3",
-                "Toolkit2",
-                "CleaningKit1",
-            }),
-            new ("E002", "ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
-                DateTime.Parse("2027-04-01T10:00:00"), DateTime.Parse("2027-04-01T13:00:00")), new List<string>()
-            {
-                "Toolkit1",
-                "Toolkit2",
-                "CleaningKit2",
-            })
-        };
-        EventManager em = new EventManager(events);
-        string expected = "E003";
-        Assert.AreEqual(expected, em.FindNextEventId());
-    }
-
 }

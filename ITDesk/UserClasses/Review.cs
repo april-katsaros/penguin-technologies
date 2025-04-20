@@ -8,7 +8,7 @@ public class Review {
     public string Id {get; set;}
     public string ClientId {get; set;}
     public Client Client { get; set; } = null!;
-    public string ReviewerName => Client.Username;
+    public string? ReviewerName => Client.Username;
     private string? _text;
     public string? Text {
         get => _text;
@@ -75,7 +75,7 @@ public class Review {
         if (Text != null) {
             textLength = Text.Trim().Length;
         }
-        int nameLength = Client.Username.Length == 0 ? ClientId.Length : Client.Username.Length;
+        int nameLength = ReviewerName == null ? ClientId.Length : ReviewerName.Length;
         int starRatingLength = BuildStarRatingString().Length;
 
         int borderLength = Math.Max(textLength, Math.Max(nameLength, starRatingLength));
@@ -119,7 +119,7 @@ public class Review {
         string emptyMargin = BuildMargin(2, ' ');
         string starRatingString = BuildStarRatingString();
         string reviewBorder = BuildBorder();
-        string client = Client == null ? ClientId : Client.Username;
+        string client = ReviewerName == null ? ClientId : ReviewerName;
         string reviewInformation = $"{emptyMargin}{client}\n{emptyMargin}{starRatingString}\n{emptyMargin}{Text}";
         return $"\n{reviewBorder}\n{reviewInformation}\n{reviewBorder}";
     }

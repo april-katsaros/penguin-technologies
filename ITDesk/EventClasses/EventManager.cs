@@ -44,6 +44,7 @@ public class EventManager {
         if (!client.Id.Equals(newevent.ClientId)) throw new Exception("You are not the same client as the event");
         if (_events.Find(@events => @events.Id == newevent.Id) is not null)
             throw new Exception("You cannot add an event when the event has already been added");
+        newevent.Client = (Client)client;
         _events.Add(newevent);
     }
 
@@ -70,6 +71,7 @@ public class EventManager {
         {
             if (@event.Id == eventid)
             {
+                @event.Employee = (Employee)employee;
                 @event.EmployeeId = employee.Id;
                 @event.ResourceIds = resourceIds;
                 @event.Date = date;
@@ -125,6 +127,7 @@ public class EventManager {
             {
                 if(@event.Employee != null) throw new Exception("An employee is already assigned to this event");
                 @event.EmployeeId = employee.Id;
+                @event.Employee = (Employee)employee;
                 return;
             }
         }
@@ -141,9 +144,10 @@ public class EventManager {
         if (employeeAdmin.GetType() == typeof(Client)) throw new Exception("User must be an employee or admin to delete the assignee of an event");
         foreach (Event @event in _events)
         {
-            if ((@event.Employee.Id == employeeAdmin.Id) && (@event.Id == eventId))
+            if ((@event.EmployeeId == employeeAdmin.Id) && (@event.Id == eventId))
             {
                 @event.Employee = null;
+                @event.EmployeeId = null;
                 return;
             }
         }
@@ -257,7 +261,7 @@ public class EventManager {
     {
         foreach (Event @event in _events)
         {
-            if (@event.Employee == employee)
+            if (@event.EmployeeId == employee.Id)
             {
                 bool isOverlapping = @event.Date.StartTime < date.EndTime && date.StartTime < @event.Date.EndTime;
                 if (isOverlapping && IsEventToDoOrInProgress(@event))
@@ -278,7 +282,7 @@ public class EventManager {
         if (employeeAdmin.GetType() == typeof(Client)) throw new Exception("User must be an employee to Mark an event");
         Event? e = _events.Find(e => e.Id == eventId);
         if (e is null) throw new Exception("No event with id " + eventId + " was found");
-        if ((e.Employee == employeeAdmin && e.Status == Status.InProgress && e.Date.EndTime < DateTimeOffset.UtcNow) || employeeAdmin.GetType() == typeof(Admin))
+        if ((e.EmployeeId == employeeAdmin.Id && e.Status == Status.InProgress && e.Date.EndTime < DateTimeOffset.UtcNow) || employeeAdmin.GetType() == typeof(Admin))
         {
             e.Status = Status.Completed;
             return;

@@ -74,7 +74,7 @@ public class RemoteEvent : Event
     /// <returns>The fee for the drive</returns>
     /// <exception cref="NullReferenceException">If a location is not provided then we should not be able to calculate for a remote event</exception>
     /// <exception cref="Exception">If the amount of gas we need for the trip exceeds the gas in the car</exception>
-    private double CostRemote(ResourceManager rm)
+    protected virtual double CostRemote(ResourceManager rm)
     {
         double driveFee = 5; //Because we love to take from others
         //Add way to check resource list and if a car is not present then just break;

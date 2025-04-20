@@ -30,11 +30,12 @@ public abstract class Resource {
 
     public List<Event> Events { get; set; } = new();
 
+    private List<WorkTime> _workTimes;
     public List<WorkTime> WorkTimes {
         get => _context.WorkTime.Where(w => w.Resources.Contains(this)).ToList();
         set {
             if(value == null) throw new ArgumentException("The work times cannot be null.");
-            this.WorkTimes = value;
+            this._workTimes = value;
             _context.SaveChanges();
         }
     }

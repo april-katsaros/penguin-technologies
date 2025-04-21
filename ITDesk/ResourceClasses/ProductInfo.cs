@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using ITDesk.DatabaseClasses;
 
 namespace ITDesk.ResourceClasses;
 
@@ -16,37 +17,30 @@ public class ProductInfo {
     private int _remainingAmount;
     [Required]
     public int RemainingAmount {
-        get {
-            return _remainingAmount;
-        }
+        get => _remainingAmount;
         set {
             if(value < 0) throw new ArgumentException("Cannot set the remaining amount to be less than 0.");
             _remainingAmount = value;
+            _context.SaveChanges();
         }
     }
     
     [MaxLength(45)]
     public string CleaningResourceId {get; set;}
     public CleaningResource CleaningResource {get; set;}
+    private ITDeskContext _context;
 
     /// <summary>
     /// Constructor for the productinfo that sets the product type it is and the amount remaining it has
     /// </summary>
+    /// <param name="context">The context of the database</param>
     /// <param name="product">The type of product we are tracking</param>
     /// <param name="remainingAmount">The amount to start with</param>
-    public ProductInfo(Product product, int remainingAmount) {
+    public ProductInfo(ITDeskContext context, Product product, int remainingAmount) {
+        _context = context;
         Id = $"ProductInfo_{Guid.NewGuid()}";
         this.Product = product;
         this.RemainingAmount = remainingAmount;
-    }
-
-    /// <summary>
-    /// Copy Constructor for the productinfo class
-    /// </summary>
-    /// <param name="other">The product info object that is being copied from</param>
-    public ProductInfo(ProductInfo other) {
-        this.Product = other.Product;
-        this._remainingAmount = other._remainingAmount;
     }
 
     /// <summary>

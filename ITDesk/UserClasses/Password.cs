@@ -8,7 +8,9 @@ namespace ITDesk.UserClasses;
 /// </summary>
 public class Password {
     
+    [MaxLength(45)]
     public string Id {get; set;}
+    [MaxLength(5)]
     public string UserId { get; set; }
     [Required] 
     public User User { get; set; } = null!;

@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using ITDesk.DatabaseClasses;
 
 namespace ITDesk.UserClasses;
@@ -7,11 +8,14 @@ namespace ITDesk.UserClasses;
 /// This class represents a review made by a client
 /// </summary>
 public class Review {
+    [MaxLength(43)]
     public string Id {get; set;}
+    [MaxLength(5)]
     public string ClientId {get; set;}
     public Client Client { get; set; } = null!;
     public string? ReviewerName => Client.Username;
     private string? _text;
+    [MaxLength(300)]
     public string? Text {
         get => _text;
         set {
@@ -23,6 +27,7 @@ public class Review {
         }
     }
     private double _starRating;
+    [Range(0.5, 5)]
     public double StarRating {
         get => _starRating;
         set {
@@ -34,6 +39,7 @@ public class Review {
         }
     }
     
+    [MaxLength(5)]
     public string EmployeeId {get; set;}
     public Employee Employee {get; set;} = null!;
 

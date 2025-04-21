@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using ITDesk.DatabaseClasses;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
 
@@ -11,36 +12,23 @@ namespace ITDesk.UserClasses;
 public abstract class User {
     
     public string Id { get; set; }
-    private string _username;
-    public string Username {
-        get => _username;
-        set {
-            if (value.Trim().Length < 3 || value.Trim().Length > 15) {
-                throw new ArgumentOutOfRangeException("Username must be between 3 and 15 characters!");
-            }
-            _username = value.Trim();
-        }
-    }
-    
-    private byte[] _hash;
+    public string Username {get; set;}
     private string _firstName;
     public string FirstName {
         get => _firstName;
         set {
-            if (value.Trim().Length < 1) {
-                throw new ArgumentOutOfRangeException("First name cannot be empty");
-            }
+            if (value.Trim().Length < 1) throw new ArgumentOutOfRangeException("First name cannot be empty");
             _firstName = value.Trim();
+            _context.SaveChanges();
         }
     }
     private string _lastName;
     public string LastName {
         get => _lastName;
         set {
-            if (value.Trim().Length < 1) {
-                throw new ArgumentOutOfRangeException("Last name cannot be empty");
-            }
+            if (value.Trim().Length < 1) throw new ArgumentOutOfRangeException("Last name cannot be empty");
             _lastName = value.Trim();
+            _context.SaveChanges();
         }
     }
     public string Name => _firstName + " " + _lastName;
@@ -48,10 +36,9 @@ public abstract class User {
     public string Pronouns {
         get => _pronouns;
         set {
-            if (value.Trim().Length < 1) {
-                throw new ArgumentOutOfRangeException("Pronouns cannot be empty");
-            }
+            if (value.Trim().Length < 1) throw new ArgumentOutOfRangeException("Pronouns cannot be empty");
             _pronouns = value.Trim();
+            _context.SaveChanges();
         }
     }
     
@@ -74,22 +61,25 @@ public abstract class User {
     public string? Description {
         get => _description;
         set {
-            if (value?.Length > 150) {
-                throw new ArgumentOutOfRangeException("Description cannot exceed 150 characters!");
-            }
+            if (value?.Length > 150) throw new ArgumentOutOfRangeException("Description cannot exceed 150 characters!");
             _description = value?.Trim();
+            _context.SaveChanges();
         }
     }
+
+    protected ITDeskContext _context;
     
     /// <summary>
     /// User constructor which takes necessary information to create an instance of the object
     /// </summary>
+    /// <param name="context">The context of the database</param>
     /// <param name="username">user's username</param>
     /// <param name="firstName">user's first name</param>
     /// <param name="lastName">user's last name</param>
     /// <param name="dateOfBirth">user's date of birth which will be used to calculate their age</param>
     /// <param name="description">short description of the user</param>
-    public User(string id, string username, string firstName, string lastName, string pronouns, DateTime dateOfBirth, string? description) {
+    public User(ITDeskContext context, string id, string username, string firstName, string lastName, string pronouns, DateTime dateOfBirth, string? description) {
+        _context = context;
         Id = id;
         Username = username;
         FirstName = firstName;

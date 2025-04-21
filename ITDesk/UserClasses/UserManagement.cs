@@ -1,28 +1,29 @@
+using ITDesk.DatabaseClasses;
+
 namespace ITDesk.UserClasses;
 /// <summary>
 /// Author: April Katsaros and Tin Tran
 /// This represents actions a user may want to do to update account information 
 /// </summary>
 public class UserManagement {
-    public readonly List<User> Users;
-    public readonly List<Password> Passwords;
+    private ITDeskContext _context;
 
     /// <summary>
     /// Constructor for UserManagement class
     /// </summary>
-    /// <param name="users">The users that will be managed</param>
-    /// <param name="passwords">The passwords that will be managed</param>
-    public UserManagement(List<User> users, List<Password> passwords) {
-        Users = users;
-        Passwords = passwords;
+    /// <param name="context">The context of the database</param>
+    public UserManagement(ITDeskContext context) {
+        _context = context;
     }
 
     /// <summary>
-    /// Returns user with the given id or null if no user is found
+    /// Returns user with the given id or null
     /// </summary>
     /// <param name="id">user's id</param>
+    /// <exception cref="ArgumentException">Thrown if the user does not exist</exception>
+    /// <returns>User object</returns>
     public User? GetUserById(string id) {
-        User? user = Users.Find(@user => @user.Id == id);
+        User? user = _context.Users.FirstOrDefault(u => u.Id == id);
         if (user == null) {
             throw new ArgumentException($"User with id {id} does not exist");
         }
@@ -30,24 +31,27 @@ public class UserManagement {
     }
 
     /// <summary>
-    /// Returns user with the given username or null if no user is found
+    /// Returns user with the given username
     /// </summary>
-    /// <param name="id">username</param>
+    /// <param name="username">username</param>
+    /// <exception cref="ArgumentException">Thrown if the user does not exist</exception>
+    /// <returns>User object</returns>
     public User? GetUserByUsername(string username) {
-        User? user = Users.Find(user => user.Username == username);
+        User? user = _context.Users.FirstOrDefault(u => u.Username == username);
         if (user == null) {
-            Console.WriteLine($"User with the username {username} does not exist");
+            throw new ArgumentException($"User with the username {username} does not exist");
         }
         return user;
     }
 
     /// <summary>
-    /// Gets the password for the user with the given id or null if no password is found
+    /// Gets the password for the user with the given id
     /// </summary>
     /// <param name="id">User id</param>
+    /// <exception cref="ArgumentException">Thrown if the password of that user does not exist</exception>
     /// <returns>Password</returns>
     public Password? GetPassword(string id) {
-        Password? password = Passwords.Find(password => password.UserId == id);
+        Password? password = _context.Passwords.FirstOrDefault(p => p.UserId == id);
         if (password == null) {
             Console.WriteLine($"Password with the id {id} does not exist");
         }
@@ -57,29 +61,26 @@ public class UserManagement {
     /// <summary>
     /// Searches Users property for a user with input username, returns true if the username is available and false if it's not
     /// </summary>
-    /// <param name="username"></param>
-    /// <returns></returns>
-    public bool FindUniqueUsername(string username) {
-        if (Users.Find(user => user.Username == username) == null) {
-            return true;
-        }
-        return false;
-    }
+    /// <param name="username">That will be searched</param>
+    /// <returns>True if the username is available, false if the username is already in use</returns>
+    public bool FindUniqueUsername(string username) => _context.Users.FirstOrDefault(u => u.Username == username) == null;
 
     /// <summary>
-    /// Adds input user to Users List
+    /// Adds a new user to the database
     /// </summary>
     /// <param name="user">user object</param>
     public void AddNewUser(User user) {
-        Users.Add(user);
+        _context.Users.Add(user);
+        _context.SaveChanges();
     }
 
     /// <summary>
-    /// Adds input password to Passwords List
+    /// Adds a new password to the database
     /// </summary>
     /// <param name="password">password object</param>
     public void AddNewPassword(Password password) {
-        Passwords.Add(password);
+        _context.Passwords.Add(password);
+        _context.SaveChanges();
     }
 
     /// <summary>
@@ -88,11 +89,12 @@ public class UserManagement {
     /// <param name="user">user object</param>
     /// <param name="property">property to be updated</param>
     /// <param name="value">value to update property to</param>
-    /// <returns>bool username updated successfully or unsuccessfully</returns>
+    /// <returns>updated successfully or unsuccessfully</returns>
     public bool ValidateUpdate(User user, string property, string value) {
-        if (Users.Contains(user)) {
+        if (GetUserById(user.Id) != null) {
             try {
                 UpdateProperty(user, property, value);
+                _context.SaveChanges();
                 return true;
             }
             catch (Exception e) {
@@ -110,9 +112,6 @@ public class UserManagement {
     /// <param name="value">value to update property to</param>
     public void UpdateProperty(User user, string property, string value) {
         switch (property.ToLower()) {
-            case "username":
-                user.Username = value;
-                break;
             case "firstname":
                 user.FirstName = value;
                 break;
@@ -130,18 +129,12 @@ public class UserManagement {
     /// <summary>
     /// This method allows a user to delete their account which requires them to correctly supply their password to ensure it's them
     /// </summary>
-    public void DeleteUser(User user) {
-        Users.Remove(user);
-        DeletePassword(user);
-    }
-        
-
-    /// <summary>
-    /// Removes the password from a given user
-    /// </summary>
-    /// <param name="user">The user whose password will be removed from the passwords list</param>
-    public void DeletePassword(User user) {
-        Passwords.Remove(Passwords.Find(password => password.UserId == user.Id));
+    /// <param name="user">The user that is being deleted</param>
+    /// <param name="password">The password that the user has to supply to delete their account</param>
+    public void DeleteUser(User user, Password password) {
+        _context.Passwords.Remove(password);
+        _context.Users.Remove(user);
+        _context.SaveChanges();
     }
 
     /// <summary>
@@ -151,7 +144,7 @@ public class UserManagement {
     /// <returns>The next available user id</returns>
     public string FindNextUserId(string userType) {
         int sameTypeCount = 0;
-        foreach(User u in Users) {
+        foreach(User u in _context.Users.ToList()) {
             if(u.GetType().Name == userType) sameTypeCount++;
         }
         // Formats the string to UX00Z format, where X is the user type and Z is the number of users+1 
@@ -165,11 +158,12 @@ public class UserManagement {
     /// <param name="newPassword">The updated password</param>
     /// <exception cref="ArgumentException">Thrown if the user or the password is not stored in the Users or Passwords list</exception>
     public void UpdatePassword(string userId, Password newPassword) {
-        Password oldPassword = Passwords.Find(password => password.UserId == userId);
-        if(Users.Find(userCheck => userCheck.Id == userId) == null || oldPassword == null) {
+        Password oldPassword = _context.Passwords.FirstOrDefault(p => p.UserId == userId);
+        if(_context.Users.FirstOrDefault(u => u.Id == userId) == null || oldPassword == null) {
             throw new ArgumentException("User or Password does not exist.");
         }
-        Passwords[Passwords.IndexOf(oldPassword)] = newPassword;
+        oldPassword = newPassword;
+        _context.SaveChanges();
     }
 
 }

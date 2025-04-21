@@ -8,6 +8,7 @@ namespace ITDesk.ResourceClasses;
 /// Class that represents a product and its remaining amount
 /// </summary>
 public class ProductInfo {
+    [MaxLength(48)]
     public string Id {get; set;}
     [Required]
     public Product Product {get; init;}
@@ -24,6 +25,7 @@ public class ProductInfo {
         }
     }
     
+    [MaxLength(45)]
     public string CleaningResourceId {get; set;}
     public CleaningResource CleaningResource {get; set;}
 

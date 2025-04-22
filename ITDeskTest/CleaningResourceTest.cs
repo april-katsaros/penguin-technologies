@@ -1,6 +1,7 @@
 using ITDesk;
 using ITDesk.ResourceClasses;
 using ITDesk.DatabaseClasses;
+using Moq;
 
 namespace ITDeskTest;
 
@@ -16,12 +17,12 @@ public class CleaningResourceTest {
     /// </summary>
     /// <param name="context">The database context</param>
     /// <returns>Sample list of products</returns>
-    private List<ProductInfo> GetTestProducts(ITDeskContext context) {
+    private List<ProductInfo> GetTestProducts(Mock<ITDeskContext> context) {
         return new List<ProductInfo>() {
-            new ProductInfo(context, Product.CompressedAir, 5),
-            new ProductInfo(context, Product.ThermalPaste, 10),
-            new ProductInfo(context, Product.MicroFiberCloth, 15),
-            new ProductInfo(context, Product.IsopropylAlcohol, 20),
+            new ProductInfo(context.Object, Product.CompressedAir, 5),
+            new ProductInfo(context.Object, Product.ThermalPaste, 10),
+            new ProductInfo(context.Object, Product.MicroFiberCloth, 15),
+            new ProductInfo(context.Object, Product.IsopropylAlcohol, 20),
         };
     }
 
@@ -32,8 +33,8 @@ public class CleaningResourceTest {
     [ExpectedException(typeof(ArgumentException),
     "The name of a resource cannot be an empty string")]
     public void TestConstructor_EmptyName() {
-        ITDeskContext context = new ITDeskContext();
-        CleaningResource testResource = new CleaningResource(context, "", GetTestProducts(context));
+        var mockContext = new Mock<ITDeskContext>();
+        CleaningResource testResource = new CleaningResource(mockContext.Object, "", GetTestProducts(mockContext));
     }
 
     /// <summary>
@@ -41,8 +42,8 @@ public class CleaningResourceTest {
     /// </summary>
     [TestMethod]
     public void TestConstructor() {
-        ITDeskContext context = new ITDeskContext();
-        CleaningResource testResource = new CleaningResource(context, "TestCleaningResource", GetTestProducts(context));
+        var mockContext = new Mock<ITDeskContext>();
+        CleaningResource testResource = new CleaningResource(mockContext.Object, "TestCleaningResource", GetTestProducts(mockContext));
     }
 
     /// <summary>
@@ -50,8 +51,8 @@ public class CleaningResourceTest {
     /// </summary>
     [TestMethod]
     public void TestCheckAvailability_ValidTime() {
-        ITDeskContext context = new ITDeskContext();
-        CleaningResource testResource = new CleaningResource(context, "TestCleaningResource", GetTestProducts(context));
+        var mockContext = new Mock<ITDeskContext>();
+        CleaningResource testResource = new CleaningResource(mockContext.Object, "TestCleaningResource", GetTestProducts(mockContext));
         DateTime startTime = new DateTime(2024, 1, 1);
         DateTime endTime = new DateTime(2025, 1, 1);
         WorkTime testWorkTime = new WorkTime(startTime, endTime);
@@ -63,10 +64,10 @@ public class CleaningResourceTest {
     /// </summary>
     [TestMethod]
     public void TestCheckAvailability_InvalidTime() {
-        ITDeskContext context = new ITDeskContext();
+        var mockContext = new Mock<ITDeskContext>();
         List<WorkTime> workTimes = new List<WorkTime>();
         workTimes.Add(new WorkTime(new DateTime(2024, 1, 1), new DateTime(2025, 1, 1)));
-        CleaningResource testResource = new CleaningResource(context, "TestCleaningResource", GetTestProducts(context));
+        CleaningResource testResource = new CleaningResource(mockContext.Object, "TestCleaningResource", GetTestProducts(mockContext));
         testResource.WorkTimes = workTimes;
         // Create a work time that is in between the example work time
         WorkTime conflictingWorkTime = new WorkTime(new DateTime(2024, 6, 1), new DateTime(2024, 9, 1));
@@ -79,8 +80,8 @@ public class CleaningResourceTest {
     /// </summary>
     [TestMethod]
     public void TestLowerRemainingAmount() {
-        ITDeskContext context = new ITDeskContext();
-        CleaningResource testResource = new CleaningResource(context, "TestCleaningResource", new List<ProductInfo>(){new ProductInfo(context, Product.CompressedAir, 5)});
+        var mockContext = new Mock<ITDeskContext>();
+        CleaningResource testResource = new CleaningResource(mockContext.Object, "TestCleaningResource", new List<ProductInfo>(){new ProductInfo(mockContext.Object, Product.CompressedAir, 5)});
         testResource.LowerRemainingAmount(Product.CompressedAir);
         // There are 5 compressed air in the list, so after lowering it, there should be 4 left
         int expected = 4;
@@ -93,8 +94,8 @@ public class CleaningResourceTest {
     /// </summary>
     [TestMethod]
     public void TestLowerRemainingAmount_RemainingAmountAlreadyZero() {
-        ITDeskContext context = new ITDeskContext();
-        CleaningResource testResource = new CleaningResource(context, "TestCleaningResource", new List<ProductInfo>(){new ProductInfo(context, Product.CompressedAir, 0)});
+        var mockContext = new Mock<ITDeskContext>();
+        CleaningResource testResource = new CleaningResource(mockContext.Object, "TestCleaningResource", new List<ProductInfo>(){new ProductInfo(mockContext.Object, Product.CompressedAir, 0)});
         testResource.LowerRemainingAmount(Product.CompressedAir);
         int expected = 0;
         Assert.AreEqual(expected, testResource.Products[0].RemainingAmount, "The remaining amount of the product should stay at zero.");
@@ -107,8 +108,8 @@ public class CleaningResourceTest {
     public void TestToString() {
         List<WorkTime> workTimes = new List<WorkTime>();
         workTimes.Add(new WorkTime(new DateTime(2024, 1, 1), new DateTime(2025, 1, 1)));
-        ITDeskContext context = new ITDeskContext();
-        CleaningResource testResource = new CleaningResource(context, "TestCleaningResource", GetTestProducts(context));
+        var mockContext = new Mock<ITDeskContext>();
+        CleaningResource testResource = new CleaningResource(mockContext.Object, "TestCleaningResource", GetTestProducts(mockContext));
         testResource.WorkTimes = workTimes;
         string id = testResource.Id;
         string expected =   $"Id = {id}\n"

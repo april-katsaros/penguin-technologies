@@ -1,4 +1,4 @@
-﻿
+﻿/*
 using System.Collections;
 using System.Runtime.InteropServices;
 using ITDesk.DataLoadingClasses;
@@ -31,7 +31,7 @@ public class ConsoleApp {
         resourceManager = new ResourceManager(fileLoader.LoadResources());
         sessionManager = new SessionManager();
         userManagement = new UserManagement(fileLoader.LoadUsers(), fileLoader.LoadPasswords());
-        eventManager = new EventManager(fileLoader.LoadEvents());
+        //eventManager = new EventManager(fileLoader.LoadEvents());
         consoleDisplay = new ConsoleDisplay();
         options = new HashSet<int>();
     }
@@ -126,7 +126,7 @@ public class ConsoleApp {
     /// </summary>
     private static void ExitApp() {
         consoleDisplay.ClearScreen();
-        fileLoader.ExportEvents(eventManager.Events);
+        //fileLoader.ExportEvents(eventManager.Events);
         fileLoader.ExportPasswords(userManagement.Passwords);
         fileLoader.ExportResources(resourceManager.Resources);
         fileLoader.ExportUsers(userManagement.Users);
@@ -980,4 +980,4 @@ public class ConsoleApp {
         }
     }
 
-}
+}*/

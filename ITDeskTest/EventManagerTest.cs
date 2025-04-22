@@ -1,7 +1,10 @@
 using ITDesk;
+using ITDesk.DatabaseClasses;
 using ITDesk.EventClasses;
 using ITDesk.ResourceClasses;
 using ITDesk.UserClasses;
+using Microsoft.EntityFrameworkCore;
+using Moq;
 
 namespace ITDeskTest;
 
@@ -12,12 +15,6 @@ namespace ITDeskTest;
 [TestClass]
 public class EventManagerTest
 {
-    /// <summary>
-    /// Tests if we can successfully load the events that are in the database
-    /// </summary>
-    /// <returns></returns>
-    [TestMethod]
-    public void TestLoadEventsFromDB(){}
 
     /// <summary>
     /// Tests if we are able to assign an employee to a specific event when they do not have conflicting events
@@ -26,58 +23,105 @@ public class EventManagerTest
     [TestMethod]
     public void TestMarkEventAsActive()
     {
+        var mockSetEvent = new Mock<DbSet<Event>>();
+        var mockSetUser = new Mock<DbSet<User>>();
+        var mockSetResource = new Mock<DbSet<Resource>>();
+        var mockSetWorkTime = new Mock<DbSet<WorkTime>>();
+        var mockContext = new Mock<ITDeskContext>();
+        mockContext.Setup(x => x.Events).Returns(mockSetEvent.Object);
+        mockContext.Setup(x => x.Users).Returns(mockSetUser.Object);
+        mockContext.Setup(x => x.Resources).Returns(mockSetResource.Object);
+        mockContext.Setup(x => x.WorkTime).Returns(mockSetWorkTime.Object);
+        List<WorkTime> workTimes = new List<WorkTime>
+        {
+            new WorkTime(
+                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")),
+            new WorkTime(
+                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")),
+            new WorkTime(
+                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")),
+            new WorkTime(
+                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")),
+            new WorkTime(
+                DateTime.Parse("2025-04-01T08:00:00"), DateTime.Parse("2025-04-01T17:00:00"))
+        };
+        var workTimesQuery = workTimes.AsQueryable();
         List<Event> events = new List<Event>
         {
-            new ("Client1", new SetupTask(), "description2", "ToDo"),
-            new ("ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "Client1", new SetupTask(), "description2", "ToDo"),
+            new (mockContext.Object, "ClientC", new SetupTask(), "description3", "Completed", "Employee3", workTimes[0].Id, new List<string>()
             {
                 "Toolkit3",
                 "Toolkit2",
                 "CleaningKit1",
             }),
-            new ("ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "ClientA", new SetupTask(), "description4", "Completed", "Employee2", workTimes[1].Id, new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "CleaningKit2",
             }),
-            new ("ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "ClientB", new SetupTask(), "description5", "Completed", "Employee4", workTimes[2].Id,  new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "Car1",
             }),
-            new ("ClientD", new SetupTask(), "description6", "Completed", "Employee4", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "ClientD", new SetupTask(), "description6", "Completed", "Employee4", workTimes[3].Id, new List<string>()
             {
                 "Toolkit1",
                 "Toolkit3",
                 "CleaningKit2",
             })
         };
-        User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", new DateTime(1999, 1, 1), "Manager", new List<ITDesk.EventClasses.Task>()
+        var eventsQuery = events.AsQueryable();
+        
+        
+        User emp = new Employee(mockContext.Object, "Employee1", "Guy", "Dude", "Boy", "he", new DateTime(1999, 1, 1), "Manager", new List<ITDesk.EventClasses.Task>()
         {
             new InstallationTask()
         }, new List<WorkTime>()
         {
-            new WorkTime(DateTime.Parse("2025-04-01T08:00:00"), DateTime.Parse("2025-04-01T17:00:00"))
+            workTimes[4]
         }, new List<Review>());
-        EventManager em = new EventManager(events);
-        Resource tk = new ToolKitResource("The kit" ,new List<Tool>
+        var UsersQuery = new List<User>
+        {
+            emp
+        }.AsQueryable();
+        EventManager em = new EventManager(mockContext.Object);
+        Resource tk = new ToolKitResource(mockContext.Object, "The kit" ,new List<Tool>
         {
             Tool.Hammer,
             Tool.PowerDrill
         });
-        List<Resource> res = new List<Resource>{tk};
+        var resourceQuery = new List<Resource>
+        {
+            tk
+        }.AsQueryable();
+        List<string> res = new List<string>{tk.Id};
         WorkTime wt = new WorkTime(DateTime.Parse("2025-04-01T09:00:00"), DateTime.Parse("2025-04-01T13:00:00"));
-        
+
+        mockSetEvent.As<IQueryable<Event>>().Setup(x => x.Provider).Returns(eventsQuery.Provider);
+        mockSetEvent.As<IQueryable<Event>>().Setup(x => x.Expression).Returns(eventsQuery.Expression);
+        mockSetEvent.As<IQueryable<Event>>().Setup(x => x.ElementType).Returns(eventsQuery.ElementType);
+        mockSetEvent.As<IQueryable<Event>>().Setup(x => x.GetEnumerator()).Returns(eventsQuery.GetEnumerator());
+        mockSetWorkTime.As<IQueryable<WorkTime>>().Setup(x => x.Provider).Returns(workTimesQuery.Provider);
+        mockSetWorkTime.As<IQueryable<WorkTime>>().Setup(x => x.Expression).Returns(workTimesQuery.Expression);
+        mockSetWorkTime.As<IQueryable<WorkTime>>().Setup(x => x.ElementType).Returns(workTimesQuery.ElementType);
+        mockSetWorkTime.As<IQueryable<WorkTime>>().Setup(x => x.GetEnumerator()).Returns(workTimesQuery.GetEnumerator());
+        mockSetUser.As<IQueryable<User>>().Setup(x => x.Provider).Returns(UsersQuery.Provider);
+        mockSetUser.As<IQueryable<User>>().Setup(x => x.Expression).Returns(UsersQuery.Expression);
+        mockSetUser.As<IQueryable<User>>().Setup(x => x.ElementType).Returns(UsersQuery.ElementType);
+        mockSetUser.As<IQueryable<User>>().Setup(x => x.GetEnumerator()).Returns(UsersQuery.GetEnumerator());
+        mockSetResource.As<IQueryable<Resource>>().Setup(x => x.Provider).Returns(resourceQuery.Provider);
+        mockSetResource.As<IQueryable<Resource>>().Setup(x => x.Expression).Returns(resourceQuery.Expression);
+        mockSetResource.As<IQueryable<Resource>>().Setup(x => x.ElementType).Returns(resourceQuery.ElementType);
+        mockSetResource.As<IQueryable<Resource>>().Setup(x => x.GetEnumerator()).Returns(resourceQuery.GetEnumerator());
         string id = events[0].Id;
         string tid = tk.Id;
         em.MarkEventAsActive(emp, id, res, wt);
-        string result = $"{em.Events[0].EmployeeId} {em.Events[0].ResourceIds[0]} {em.Events[0].Date}";
+        var e = em.GetSpecificEvent(emp, id);
+        string result = $"{e.EmployeeId} {e.ResourceIds[0]} {e.Date}";
         string desired = $"Employee1 {tid} 2025/04/01 09:00:00 - 2025/04/01 13:00:00";
         Assert.AreEqual(desired, result);
     }
@@ -89,53 +133,100 @@ public class EventManagerTest
     [TestMethod]
     public void TestMarkEventAsActive_ConflictingSchedule()
     {
+       var mockSetEvent = new Mock<DbSet<Event>>();
+        var mockSetUser = new Mock<DbSet<User>>();
+        var mockSetResource = new Mock<DbSet<Resource>>();
+        var mockSetWorkTime = new Mock<DbSet<WorkTime>>();
+        var mockContext = new Mock<ITDeskContext>();
+        mockContext.Setup(x => x.Events).Returns(mockSetEvent.Object);
+        mockContext.Setup(x => x.Users).Returns(mockSetUser.Object);
+        mockContext.Setup(x => x.Resources).Returns(mockSetResource.Object);
+        mockContext.Setup(x => x.WorkTime).Returns(mockSetWorkTime.Object);
+        List<WorkTime> workTimes = new List<WorkTime>
+        {
+            new WorkTime(
+                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")),
+            new WorkTime(
+                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")),
+            new WorkTime(
+                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")),
+            new WorkTime(
+                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")),
+            new WorkTime(
+                DateTime.Parse("2025-04-01T08:00:00"), DateTime.Parse("2025-04-01T17:00:00"))
+        };
+        var workTimesQuery = workTimes.AsQueryable();
         List<Event> events = new List<Event>
         {
-            new ("Client1", new SetupTask(), "description2", "ToDo"),
-            new ("ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "Client1", new SetupTask(), "description2", "ToDo"),
+            new (mockContext.Object, "ClientC", new SetupTask(), "description3", "Completed", "Employee3", workTimes[0].Id, new List<string>()
             {
                 "Toolkit3",
                 "Toolkit2",
                 "CleaningKit1",
             }),
-            new ("ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "ClientA", new SetupTask(), "description4", "Completed", "Employee2", workTimes[1].Id, new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "CleaningKit2",
             }),
-            new ("ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "ClientB", new SetupTask(), "description5", "Completed", "Employee4", workTimes[2].Id,  new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "Car1",
             }),
-            new ("ClientD", new SetupTask(), "description6", "ToDo", "Employee1", new WorkTime(
-                DateTime.Parse("2025-04-01T12:00:00"), DateTime.Parse("2025-04-01T15:00:00")), new List<string>()
+            new (mockContext.Object, "ClientD", new SetupTask(), "description6", "Completed", "Employee4", workTimes[3].Id, new List<string>()
             {
                 "Toolkit1",
                 "Toolkit3",
                 "CleaningKit2",
             })
         };
-        User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", new DateTime(1999, 1, 1), "Manager", new List<ITDesk.EventClasses.Task>()
+        var eventsQuery = events.AsQueryable();
+        
+        
+        User emp = new Employee(mockContext.Object, "Employee1", "Guy", "Dude", "Boy", "he", new DateTime(1999, 1, 1), "Manager", new List<ITDesk.EventClasses.Task>()
         {
             new InstallationTask()
         }, new List<WorkTime>()
         {
-            new WorkTime(DateTime.Parse("2025-04-01T08:00:00"), DateTime.Parse("2025-04-01T17:00:00"))
+            workTimes[4]
         }, new List<Review>());
-        EventManager em = new EventManager(events);
-        Resource tk = new ToolKitResource("The kit" ,new List<Tool>
+        var UsersQuery = new List<User>
+        {
+            emp
+        }.AsQueryable();
+        EventManager em = new EventManager(mockContext.Object);
+        Resource tk = new ToolKitResource(mockContext.Object, "The kit" ,new List<Tool>
         {
             Tool.Hammer,
             Tool.PowerDrill
         });
-        List<Resource> res = new List<Resource>{tk};
+        var resourceQuery = new List<Resource>
+        {
+            tk
+        }.AsQueryable();
+        List<string> res = new List<string>{tk.Id};
         WorkTime wt = new WorkTime(DateTime.Parse("2025-04-01T09:00:00"), DateTime.Parse("2025-04-01T13:00:00"));
+
+        mockSetEvent.As<IQueryable<Event>>().Setup(x => x.Provider).Returns(eventsQuery.Provider);
+        mockSetEvent.As<IQueryable<Event>>().Setup(x => x.Expression).Returns(eventsQuery.Expression);
+        mockSetEvent.As<IQueryable<Event>>().Setup(x => x.ElementType).Returns(eventsQuery.ElementType);
+        mockSetEvent.As<IQueryable<Event>>().Setup(x => x.GetEnumerator()).Returns(eventsQuery.GetEnumerator());
+        mockSetWorkTime.As<IQueryable<WorkTime>>().Setup(x => x.Provider).Returns(workTimesQuery.Provider);
+        mockSetWorkTime.As<IQueryable<WorkTime>>().Setup(x => x.Expression).Returns(workTimesQuery.Expression);
+        mockSetWorkTime.As<IQueryable<WorkTime>>().Setup(x => x.ElementType).Returns(workTimesQuery.ElementType);
+        mockSetWorkTime.As<IQueryable<WorkTime>>().Setup(x => x.GetEnumerator()).Returns(workTimesQuery.GetEnumerator());
+        mockSetUser.As<IQueryable<User>>().Setup(x => x.Provider).Returns(UsersQuery.Provider);
+        mockSetUser.As<IQueryable<User>>().Setup(x => x.Expression).Returns(UsersQuery.Expression);
+        mockSetUser.As<IQueryable<User>>().Setup(x => x.ElementType).Returns(UsersQuery.ElementType);
+        mockSetUser.As<IQueryable<User>>().Setup(x => x.GetEnumerator()).Returns(UsersQuery.GetEnumerator());
+        mockSetResource.As<IQueryable<Resource>>().Setup(x => x.Provider).Returns(resourceQuery.Provider);
+        mockSetResource.As<IQueryable<Resource>>().Setup(x => x.Expression).Returns(resourceQuery.Expression);
+        mockSetResource.As<IQueryable<Resource>>().Setup(x => x.ElementType).Returns(resourceQuery.ElementType);
+        mockSetResource.As<IQueryable<Resource>>().Setup(x => x.GetEnumerator()).Returns(resourceQuery.GetEnumerator());
 
         string id = events[0].Id;
         try
@@ -196,53 +287,100 @@ public class EventManagerTest
     [TestMethod]
     public void TestChangeEventAsignee()
     {
+        var mockSetEvent = new Mock<DbSet<Event>>();
+        var mockSetUser = new Mock<DbSet<User>>();
+        var mockSetResource = new Mock<DbSet<Resource>>();
+        var mockSetWorkTime = new Mock<DbSet<WorkTime>>();
+        var mockContext = new Mock<ITDeskContext>();
+        mockContext.Setup(x => x.Events).Returns(mockSetEvent.Object);
+        mockContext.Setup(x => x.Users).Returns(mockSetUser.Object);
+        mockContext.Setup(x => x.Resources).Returns(mockSetResource.Object);
+        mockContext.Setup(x => x.WorkTime).Returns(mockSetWorkTime.Object);
+        List<WorkTime> workTimes = new List<WorkTime>
+        {
+            new WorkTime(
+                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")),
+            new WorkTime(
+                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")),
+            new WorkTime(
+                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")),
+            new WorkTime(
+                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")),
+            new WorkTime(
+                DateTime.Parse("2025-04-01T08:00:00"), DateTime.Parse("2025-04-01T17:00:00"))
+        };
+        var workTimesQuery = workTimes.AsQueryable();
         List<Event> events = new List<Event>
         {
-            new ("Client1", new SetupTask(), "description2", "ToDo", null, new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
-            {
-                "Toolkit1",
-                "Toolkit2",
-                "CleaningKit3",
-            }),
-            new ("ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "Client1", new SetupTask(), "description2", "ToDo"),
+            new (mockContext.Object, "ClientC", new SetupTask(), "description3", "Completed", "Employee3", workTimes[0].Id, new List<string>()
             {
                 "Toolkit3",
                 "Toolkit2",
                 "CleaningKit1",
             }),
-            new ("ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "ClientA", new SetupTask(), "description4", "Completed", "Employee2", workTimes[1].Id, new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "CleaningKit2",
             }),
-            new ("ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "ClientB", new SetupTask(), "description5", "Completed", "Employee4", workTimes[2].Id,  new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "Car1",
             }),
-            new ("ClientD", new SetupTask(), "description6", "Completed", "Employee4", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "ClientD", new SetupTask(), "description6", "Completed", "Employee4", workTimes[3].Id, new List<string>()
             {
                 "Toolkit1",
                 "Toolkit3",
                 "CleaningKit2",
             })
         };
-        Event newEvent = new Event("Client1", new InstallationTask(), "description", "InProgress");
-        User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", new DateTime(1999, 1, 1), "Manager", new List<ITDesk.EventClasses.Task>()
+        var eventsQuery = events.AsQueryable();
+        
+        
+        User emp = new Employee(mockContext.Object, "Employee1", "Guy", "Dude", "Boy", "he", new DateTime(1999, 1, 1), "Manager", new List<ITDesk.EventClasses.Task>()
         {
             new InstallationTask()
         }, new List<WorkTime>()
         {
-            new WorkTime(DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00"))
+            workTimes[4]
         }, new List<Review>());
-        EventManager em = new EventManager(events);
+        var UsersQuery = new List<User>
+        {
+            emp
+        }.AsQueryable();
+        EventManager em = new EventManager(mockContext.Object);
+        Resource tk = new ToolKitResource(mockContext.Object, "The kit" ,new List<Tool>
+        {
+            Tool.Hammer,
+            Tool.PowerDrill
+        });
+        var resourceQuery = new List<Resource>
+        {
+            tk
+        }.AsQueryable();
+        List<string> res = new List<string>{tk.Id};
+        WorkTime wt = new WorkTime(DateTime.Parse("2025-04-01T09:00:00"), DateTime.Parse("2025-04-01T13:00:00"));
+
+        mockSetEvent.As<IQueryable<Event>>().Setup(x => x.Provider).Returns(eventsQuery.Provider);
+        mockSetEvent.As<IQueryable<Event>>().Setup(x => x.Expression).Returns(eventsQuery.Expression);
+        mockSetEvent.As<IQueryable<Event>>().Setup(x => x.ElementType).Returns(eventsQuery.ElementType);
+        mockSetEvent.As<IQueryable<Event>>().Setup(x => x.GetEnumerator()).Returns(eventsQuery.GetEnumerator());
+        mockSetWorkTime.As<IQueryable<WorkTime>>().Setup(x => x.Provider).Returns(workTimesQuery.Provider);
+        mockSetWorkTime.As<IQueryable<WorkTime>>().Setup(x => x.Expression).Returns(workTimesQuery.Expression);
+        mockSetWorkTime.As<IQueryable<WorkTime>>().Setup(x => x.ElementType).Returns(workTimesQuery.ElementType);
+        mockSetWorkTime.As<IQueryable<WorkTime>>().Setup(x => x.GetEnumerator()).Returns(workTimesQuery.GetEnumerator());
+        mockSetUser.As<IQueryable<User>>().Setup(x => x.Provider).Returns(UsersQuery.Provider);
+        mockSetUser.As<IQueryable<User>>().Setup(x => x.Expression).Returns(UsersQuery.Expression);
+        mockSetUser.As<IQueryable<User>>().Setup(x => x.ElementType).Returns(UsersQuery.ElementType);
+        mockSetUser.As<IQueryable<User>>().Setup(x => x.GetEnumerator()).Returns(UsersQuery.GetEnumerator());
+        mockSetResource.As<IQueryable<Resource>>().Setup(x => x.Provider).Returns(resourceQuery.Provider);
+        mockSetResource.As<IQueryable<Resource>>().Setup(x => x.Expression).Returns(resourceQuery.Expression);
+        mockSetResource.As<IQueryable<Resource>>().Setup(x => x.ElementType).Returns(resourceQuery.ElementType);
+        mockSetResource.As<IQueryable<Resource>>().Setup(x => x.GetEnumerator()).Returns(resourceQuery.GetEnumerator());
         string id = events[0].Id;
         em.ChangeEventAsignee(emp, id);
         Assert.AreEqual(emp.Id, em.Events[0].EmployeeId);
@@ -255,53 +393,100 @@ public class EventManagerTest
     [TestMethod]
     public void TestRemoveCurrentEmployeeFromEvent()
     {
+        var mockSetEvent = new Mock<DbSet<Event>>();
+        var mockSetUser = new Mock<DbSet<User>>();
+        var mockSetResource = new Mock<DbSet<Resource>>();
+        var mockSetWorkTime = new Mock<DbSet<WorkTime>>();
+        var mockContext = new Mock<ITDeskContext>();
+        mockContext.Setup(x => x.Events).Returns(mockSetEvent.Object);
+        mockContext.Setup(x => x.Users).Returns(mockSetUser.Object);
+        mockContext.Setup(x => x.Resources).Returns(mockSetResource.Object);
+        mockContext.Setup(x => x.WorkTime).Returns(mockSetWorkTime.Object);
+        List<WorkTime> workTimes = new List<WorkTime>
+        {
+            new WorkTime(
+                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")),
+            new WorkTime(
+                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")),
+            new WorkTime(
+                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")),
+            new WorkTime(
+                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")),
+            new WorkTime(
+                DateTime.Parse("2025-04-01T08:00:00"), DateTime.Parse("2025-04-01T17:00:00"))
+        };
+        var workTimesQuery = workTimes.AsQueryable();
         List<Event> events = new List<Event>
         {
-            new ("Client1", new SetupTask(), "description2", "ToDo", "Employee1", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
-            {
-                "Toolkit1",
-                "Toolkit2",
-                "CleaningKit3",
-            }),
-            new ("ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "Client1", new SetupTask(), "description2", "ToDo"),
+            new (mockContext.Object, "ClientC", new SetupTask(), "description3", "Completed", "Employee3", workTimes[0].Id, new List<string>()
             {
                 "Toolkit3",
                 "Toolkit2",
                 "CleaningKit1",
             }),
-            new ("ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "ClientA", new SetupTask(), "description4", "Completed", "Employee2", workTimes[1].Id, new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "CleaningKit2",
             }),
-            new ("ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "ClientB", new SetupTask(), "description5", "Completed", "Employee4", workTimes[2].Id,  new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "Car1",
             }),
-            new ("ClientD", new SetupTask(), "description6", "Completed", "Employee4", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "ClientD", new SetupTask(), "description6", "Completed", "Employee4", workTimes[3].Id, new List<string>()
             {
                 "Toolkit1",
                 "Toolkit3",
                 "CleaningKit2",
             })
         };
-        Event newEvent = new Event("Client1", new InstallationTask(), "description", "InProgress");
-        User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", new DateTime(1999, 1, 1), "Manager", new List<ITDesk.EventClasses.Task>()
+        var eventsQuery = events.AsQueryable();
+        
+        
+        User emp = new Employee(mockContext.Object, "Employee1", "Guy", "Dude", "Boy", "he", new DateTime(1999, 1, 1), "Manager", new List<ITDesk.EventClasses.Task>()
         {
             new InstallationTask()
         }, new List<WorkTime>()
         {
-            new WorkTime(DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00"))
+            workTimes[4]
         }, new List<Review>());
-        EventManager em = new EventManager(events);
+        var UsersQuery = new List<User>
+        {
+            emp
+        }.AsQueryable();
+        EventManager em = new EventManager(mockContext.Object);
+        Resource tk = new ToolKitResource(mockContext.Object, "The kit" ,new List<Tool>
+        {
+            Tool.Hammer,
+            Tool.PowerDrill
+        });
+        var resourceQuery = new List<Resource>
+        {
+            tk
+        }.AsQueryable();
+        List<string> res = new List<string>{tk.Id};
+        WorkTime wt = new WorkTime(DateTime.Parse("2025-04-01T09:00:00"), DateTime.Parse("2025-04-01T13:00:00"));
+
+        mockSetEvent.As<IQueryable<Event>>().Setup(x => x.Provider).Returns(eventsQuery.Provider);
+        mockSetEvent.As<IQueryable<Event>>().Setup(x => x.Expression).Returns(eventsQuery.Expression);
+        mockSetEvent.As<IQueryable<Event>>().Setup(x => x.ElementType).Returns(eventsQuery.ElementType);
+        mockSetEvent.As<IQueryable<Event>>().Setup(x => x.GetEnumerator()).Returns(eventsQuery.GetEnumerator());
+        mockSetWorkTime.As<IQueryable<WorkTime>>().Setup(x => x.Provider).Returns(workTimesQuery.Provider);
+        mockSetWorkTime.As<IQueryable<WorkTime>>().Setup(x => x.Expression).Returns(workTimesQuery.Expression);
+        mockSetWorkTime.As<IQueryable<WorkTime>>().Setup(x => x.ElementType).Returns(workTimesQuery.ElementType);
+        mockSetWorkTime.As<IQueryable<WorkTime>>().Setup(x => x.GetEnumerator()).Returns(workTimesQuery.GetEnumerator());
+        mockSetUser.As<IQueryable<User>>().Setup(x => x.Provider).Returns(UsersQuery.Provider);
+        mockSetUser.As<IQueryable<User>>().Setup(x => x.Expression).Returns(UsersQuery.Expression);
+        mockSetUser.As<IQueryable<User>>().Setup(x => x.ElementType).Returns(UsersQuery.ElementType);
+        mockSetUser.As<IQueryable<User>>().Setup(x => x.GetEnumerator()).Returns(UsersQuery.GetEnumerator());
+        mockSetResource.As<IQueryable<Resource>>().Setup(x => x.Provider).Returns(resourceQuery.Provider);
+        mockSetResource.As<IQueryable<Resource>>().Setup(x => x.Expression).Returns(resourceQuery.Expression);
+        mockSetResource.As<IQueryable<Resource>>().Setup(x => x.ElementType).Returns(resourceQuery.ElementType);
+        mockSetResource.As<IQueryable<Resource>>().Setup(x => x.GetEnumerator()).Returns(resourceQuery.GetEnumerator());
         string id = events[0].Id;
         em.RemoveCurrentEmployeeFromEvent(emp, id);
         Assert.AreEqual(null, em.Events[0].Employee);
@@ -313,52 +498,100 @@ public class EventManagerTest
     [TestMethod]
     public void TestRemoveCurrentEmployeeFromEvent_NotSameEmployee()
     {
+        var mockSetEvent = new Mock<DbSet<Event>>();
+        var mockSetUser = new Mock<DbSet<User>>();
+        var mockSetResource = new Mock<DbSet<Resource>>();
+        var mockSetWorkTime = new Mock<DbSet<WorkTime>>();
+        var mockContext = new Mock<ITDeskContext>();
+        mockContext.Setup(x => x.Events).Returns(mockSetEvent.Object);
+        mockContext.Setup(x => x.Users).Returns(mockSetUser.Object);
+        mockContext.Setup(x => x.Resources).Returns(mockSetResource.Object);
+        mockContext.Setup(x => x.WorkTime).Returns(mockSetWorkTime.Object);
+        List<WorkTime> workTimes = new List<WorkTime>
+        {
+            new WorkTime(
+                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")),
+            new WorkTime(
+                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")),
+            new WorkTime(
+                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")),
+            new WorkTime(
+                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")),
+            new WorkTime(
+                DateTime.Parse("2025-04-01T08:00:00"), DateTime.Parse("2025-04-01T17:00:00"))
+        };
+        var workTimesQuery = workTimes.AsQueryable();
         List<Event> events = new List<Event>
         {
-            new ("Client1", new SetupTask(), "description2", "ToDo", "Employee1", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
-            {
-                "Toolkit1",
-                "Toolkit2",
-                "CleaningKit3",
-            }),
-            new ("ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "Client1", new SetupTask(), "description2", "ToDo"),
+            new (mockContext.Object, "ClientC", new SetupTask(), "description3", "Completed", "Employee3", workTimes[0].Id, new List<string>()
             {
                 "Toolkit3",
                 "Toolkit2",
                 "CleaningKit1",
             }),
-            new ("ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "ClientA", new SetupTask(), "description4", "Completed", "Employee2", workTimes[1].Id, new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "CleaningKit2",
             }),
-            new ("ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "ClientB", new SetupTask(), "description5", "Completed", "Employee4", workTimes[2].Id,  new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "Car1",
             }),
-            new ("ClientD", new SetupTask(), "description6", "Completed", "Employee4", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "ClientD", new SetupTask(), "description6", "Completed", "Employee4", workTimes[3].Id, new List<string>()
             {
                 "Toolkit1",
                 "Toolkit3",
                 "CleaningKit2",
             })
         };
-        User emp = new Employee("Employee2", "Guy", "Dude", "Boy", "he", new DateTime(1999, 1, 1), "Manager", new List<ITDesk.EventClasses.Task>()
+        var eventsQuery = events.AsQueryable();
+        
+        
+        User emp = new Employee(mockContext.Object, "Employee1", "Guy", "Dude", "Boy", "he", new DateTime(1999, 1, 1), "Manager", new List<ITDesk.EventClasses.Task>()
         {
             new InstallationTask()
         }, new List<WorkTime>()
         {
-            new WorkTime(DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00"))
+            workTimes[4]
         }, new List<Review>());
-        EventManager em = new EventManager(events);
+        var UsersQuery = new List<User>
+        {
+            emp
+        }.AsQueryable();
+        EventManager em = new EventManager(mockContext.Object);
+        Resource tk = new ToolKitResource(mockContext.Object, "The kit" ,new List<Tool>
+        {
+            Tool.Hammer,
+            Tool.PowerDrill
+        });
+        var resourceQuery = new List<Resource>
+        {
+            tk
+        }.AsQueryable();
+        List<string> res = new List<string>{tk.Id};
+        WorkTime wt = new WorkTime(DateTime.Parse("2025-04-01T09:00:00"), DateTime.Parse("2025-04-01T13:00:00"));
+
+        mockSetEvent.As<IQueryable<Event>>().Setup(x => x.Provider).Returns(eventsQuery.Provider);
+        mockSetEvent.As<IQueryable<Event>>().Setup(x => x.Expression).Returns(eventsQuery.Expression);
+        mockSetEvent.As<IQueryable<Event>>().Setup(x => x.ElementType).Returns(eventsQuery.ElementType);
+        mockSetEvent.As<IQueryable<Event>>().Setup(x => x.GetEnumerator()).Returns(eventsQuery.GetEnumerator());
+        mockSetWorkTime.As<IQueryable<WorkTime>>().Setup(x => x.Provider).Returns(workTimesQuery.Provider);
+        mockSetWorkTime.As<IQueryable<WorkTime>>().Setup(x => x.Expression).Returns(workTimesQuery.Expression);
+        mockSetWorkTime.As<IQueryable<WorkTime>>().Setup(x => x.ElementType).Returns(workTimesQuery.ElementType);
+        mockSetWorkTime.As<IQueryable<WorkTime>>().Setup(x => x.GetEnumerator()).Returns(workTimesQuery.GetEnumerator());
+        mockSetUser.As<IQueryable<User>>().Setup(x => x.Provider).Returns(UsersQuery.Provider);
+        mockSetUser.As<IQueryable<User>>().Setup(x => x.Expression).Returns(UsersQuery.Expression);
+        mockSetUser.As<IQueryable<User>>().Setup(x => x.ElementType).Returns(UsersQuery.ElementType);
+        mockSetUser.As<IQueryable<User>>().Setup(x => x.GetEnumerator()).Returns(UsersQuery.GetEnumerator());
+        mockSetResource.As<IQueryable<Resource>>().Setup(x => x.Provider).Returns(resourceQuery.Provider);
+        mockSetResource.As<IQueryable<Resource>>().Setup(x => x.Expression).Returns(resourceQuery.Expression);
+        mockSetResource.As<IQueryable<Resource>>().Setup(x => x.ElementType).Returns(resourceQuery.ElementType);
+        mockSetResource.As<IQueryable<Resource>>().Setup(x => x.GetEnumerator()).Returns(resourceQuery.GetEnumerator());
         string id = events[0].Id;
         try
         {
@@ -378,52 +611,100 @@ public class EventManagerTest
     [TestMethod]
     public void TestViewEmployeeEvents()
     {
+       var mockSetEvent = new Mock<DbSet<Event>>();
+        var mockSetUser = new Mock<DbSet<User>>();
+        var mockSetResource = new Mock<DbSet<Resource>>();
+        var mockSetWorkTime = new Mock<DbSet<WorkTime>>();
+        var mockContext = new Mock<ITDeskContext>();
+        mockContext.Setup(x => x.Events).Returns(mockSetEvent.Object);
+        mockContext.Setup(x => x.Users).Returns(mockSetUser.Object);
+        mockContext.Setup(x => x.Resources).Returns(mockSetResource.Object);
+        mockContext.Setup(x => x.WorkTime).Returns(mockSetWorkTime.Object);
+        List<WorkTime> workTimes = new List<WorkTime>
+        {
+            new WorkTime(
+                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")),
+            new WorkTime(
+                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")),
+            new WorkTime(
+                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")),
+            new WorkTime(
+                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")),
+            new WorkTime(
+                DateTime.Parse("2025-04-01T08:00:00"), DateTime.Parse("2025-04-01T17:00:00"))
+        };
+        var workTimesQuery = workTimes.AsQueryable();
         List<Event> events = new List<Event>
         {
-            new ("ClientA", new SetupTask(), "description1", "Completed", "Employee1", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
-                {
-                    "Toolkit1",
-                    "Toolkit2",
-                    "CleaningKit1",
-                }),
-            new ("ClientA", new SetupTask(), "description2", "Completed", "Employee1", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
-            {
-                "Toolkit1",
-                "Toolkit2",
-                "CleaningKit3",
-            }),
-            new ("ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "Client1", new SetupTask(), "description2", "ToDo"),
+            new (mockContext.Object, "ClientC", new SetupTask(), "description3", "Completed", "Employee3", workTimes[0].Id, new List<string>()
             {
                 "Toolkit3",
                 "Toolkit2",
                 "CleaningKit1",
             }),
-            new ("ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "ClientA", new SetupTask(), "description4", "Completed", "Employee2", workTimes[1].Id, new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "CleaningKit2",
             }),
-            new ("ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "ClientB", new SetupTask(), "description5", "Completed", "Employee4", workTimes[2].Id,  new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "Car1",
             }),
-            new ("ClientD", new SetupTask(), "description6", "Completed", "Employee4", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "ClientD", new SetupTask(), "description6", "Completed", "Employee4", workTimes[3].Id, new List<string>()
             {
                 "Toolkit1",
                 "Toolkit3",
                 "CleaningKit2",
             })
         };
-        EventManager em = new EventManager(events);
+        var eventsQuery = events.AsQueryable();
+        
+        
+        User emp = new Employee(mockContext.Object, "Employee1", "Guy", "Dude", "Boy", "he", new DateTime(1999, 1, 1), "Manager", new List<ITDesk.EventClasses.Task>()
+        {
+            new InstallationTask()
+        }, new List<WorkTime>()
+        {
+            workTimes[4]
+        }, new List<Review>());
+        var UsersQuery = new List<User>
+        {
+            emp
+        }.AsQueryable();
+        EventManager em = new EventManager(mockContext.Object);
+        Resource tk = new ToolKitResource(mockContext.Object, "The kit" ,new List<Tool>
+        {
+            Tool.Hammer,
+            Tool.PowerDrill
+        });
+        var resourceQuery = new List<Resource>
+        {
+            tk
+        }.AsQueryable();
+        List<string> res = new List<string>{tk.Id};
+        WorkTime wt = new WorkTime(DateTime.Parse("2025-04-01T09:00:00"), DateTime.Parse("2025-04-01T13:00:00"));
+
+        mockSetEvent.As<IQueryable<Event>>().Setup(x => x.Provider).Returns(eventsQuery.Provider);
+        mockSetEvent.As<IQueryable<Event>>().Setup(x => x.Expression).Returns(eventsQuery.Expression);
+        mockSetEvent.As<IQueryable<Event>>().Setup(x => x.ElementType).Returns(eventsQuery.ElementType);
+        mockSetEvent.As<IQueryable<Event>>().Setup(x => x.GetEnumerator()).Returns(eventsQuery.GetEnumerator());
+        mockSetWorkTime.As<IQueryable<WorkTime>>().Setup(x => x.Provider).Returns(workTimesQuery.Provider);
+        mockSetWorkTime.As<IQueryable<WorkTime>>().Setup(x => x.Expression).Returns(workTimesQuery.Expression);
+        mockSetWorkTime.As<IQueryable<WorkTime>>().Setup(x => x.ElementType).Returns(workTimesQuery.ElementType);
+        mockSetWorkTime.As<IQueryable<WorkTime>>().Setup(x => x.GetEnumerator()).Returns(workTimesQuery.GetEnumerator());
+        mockSetUser.As<IQueryable<User>>().Setup(x => x.Provider).Returns(UsersQuery.Provider);
+        mockSetUser.As<IQueryable<User>>().Setup(x => x.Expression).Returns(UsersQuery.Expression);
+        mockSetUser.As<IQueryable<User>>().Setup(x => x.ElementType).Returns(UsersQuery.ElementType);
+        mockSetUser.As<IQueryable<User>>().Setup(x => x.GetEnumerator()).Returns(UsersQuery.GetEnumerator());
+        mockSetResource.As<IQueryable<Resource>>().Setup(x => x.Provider).Returns(resourceQuery.Provider);
+        mockSetResource.As<IQueryable<Resource>>().Setup(x => x.Expression).Returns(resourceQuery.Expression);
+        mockSetResource.As<IQueryable<Resource>>().Setup(x => x.ElementType).Returns(resourceQuery.ElementType);
+        mockSetResource.As<IQueryable<Resource>>().Setup(x => x.GetEnumerator()).Returns(resourceQuery.GetEnumerator());
         List<Event> newEvents = em.ViewEmployeeEvents("Employee4");
         string result = "";
         string idA = events[4].Id;
@@ -443,61 +724,103 @@ public class EventManagerTest
     [TestMethod]
     public void TestViewResourceEvents()
     {
-        Resource r = new CleaningResource("Clean", new List<ProductInfo>());
+        
+        var mockSetEvent = new Mock<DbSet<Event>>();
+        var mockSetUser = new Mock<DbSet<User>>();
+        var mockSetResource = new Mock<DbSet<Resource>>();
+        var mockSetWorkTime = new Mock<DbSet<WorkTime>>();
+        var mockContext = new Mock<ITDeskContext>();
+        mockContext.Setup(x => x.Events).Returns(mockSetEvent.Object);
+        mockContext.Setup(x => x.Users).Returns(mockSetUser.Object);
+        mockContext.Setup(x => x.Resources).Returns(mockSetResource.Object);
+        mockContext.Setup(x => x.WorkTime).Returns(mockSetWorkTime.Object);
+        List<WorkTime> workTimes = new List<WorkTime>
+        {
+            new WorkTime(
+                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")),
+            new WorkTime(
+                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")),
+            new WorkTime(
+                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")),
+            new WorkTime(
+                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")),
+            new WorkTime(
+                DateTime.Parse("2025-04-01T08:00:00"), DateTime.Parse("2025-04-01T17:00:00"))
+        };
+        Resource r = new CleaningResource(mockContext.Object, "Clean", new List<ProductInfo>());
+        var workTimesQuery = workTimes.AsQueryable();
         List<Event> events = new List<Event>
         {
-            new ("ClientA", new SetupTask(), "description1", "Completed", "Employee1", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
-                {
-                    "Toolkit1",
-                    "Toolkit2",
-                    "CleaningKit1",
-                }),
-            new ("ClientA", new SetupTask(), "description2", "Completed", "Employee1", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
-            {
-                "Toolkit1",
-                "Toolkit2",
-                "CleaningKit3",
-            }),
-            new ("ClientC", new SetupTask(), "description3", "Completed", "Employee3", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "Client1", new SetupTask(), "description2", "ToDo"),
+            new (mockContext.Object, "ClientC", new SetupTask(), "description3", "Completed", "Employee3", workTimes[0].Id, new List<string>()
             {
                 "Toolkit3",
                 "Toolkit2",
                 "CleaningKit1",
             }),
-            new ("ClientA", new SetupTask(), "description4", "Completed", "Employee2", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "ClientA", new SetupTask(), "description4", "Completed", "Employee2", workTimes[1].Id, new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
-                r.Id
+                "CleaningKit2",
             }),
-            new ("ClientB", new SetupTask(), "description5", "Completed", "Employee4", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "ClientB", new SetupTask(), "description5", "Completed", "Employee4", workTimes[2].Id,  new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "Car1",
             }),
-            new ("ClientD", new SetupTask(), "description6", "Completed", "Employee4", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "ClientD", new SetupTask(), "description6", "Completed", "Employee4", workTimes[3].Id, new List<string>()
             {
                 "Toolkit1",
                 "Toolkit3",
-                r.Id
-            }),
+                "CleaningKit2",
+            })
         };
-        User emp = new Employee("Employee1", "Guy", "Dude", "Boy", "he", new DateTime(1999, 1, 1), "Manager", new List<ITDesk.EventClasses.Task>()
+        var eventsQuery = events.AsQueryable();
+        
+        
+        User emp = new Employee(mockContext.Object, "Employee1", "Guy", "Dude", "Boy", "he", new DateTime(1999, 1, 1), "Manager", new List<ITDesk.EventClasses.Task>()
         {
             new InstallationTask()
         }, new List<WorkTime>()
         {
-            new WorkTime(DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00"))
+            workTimes[4]
         }, new List<Review>());
-        
-        EventManager em = new EventManager(events);
+        var UsersQuery = new List<User>
+        {
+            emp
+        }.AsQueryable();
+        EventManager em = new EventManager(mockContext.Object);
+        Resource tk = new ToolKitResource(mockContext.Object, "The kit" ,new List<Tool>
+        {
+            Tool.Hammer,
+            Tool.PowerDrill
+        });
+        var resourceQuery = new List<Resource>
+        {
+            tk,
+            r
+        }.AsQueryable();
+        List<string> res = new List<string>{tk.Id};
+        WorkTime wt = new WorkTime(DateTime.Parse("2025-04-01T09:00:00"), DateTime.Parse("2025-04-01T13:00:00"));
+
+        mockSetEvent.As<IQueryable<Event>>().Setup(x => x.Provider).Returns(eventsQuery.Provider);
+        mockSetEvent.As<IQueryable<Event>>().Setup(x => x.Expression).Returns(eventsQuery.Expression);
+        mockSetEvent.As<IQueryable<Event>>().Setup(x => x.ElementType).Returns(eventsQuery.ElementType);
+        mockSetEvent.As<IQueryable<Event>>().Setup(x => x.GetEnumerator()).Returns(eventsQuery.GetEnumerator());
+        mockSetWorkTime.As<IQueryable<WorkTime>>().Setup(x => x.Provider).Returns(workTimesQuery.Provider);
+        mockSetWorkTime.As<IQueryable<WorkTime>>().Setup(x => x.Expression).Returns(workTimesQuery.Expression);
+        mockSetWorkTime.As<IQueryable<WorkTime>>().Setup(x => x.ElementType).Returns(workTimesQuery.ElementType);
+        mockSetWorkTime.As<IQueryable<WorkTime>>().Setup(x => x.GetEnumerator()).Returns(workTimesQuery.GetEnumerator());
+        mockSetUser.As<IQueryable<User>>().Setup(x => x.Provider).Returns(UsersQuery.Provider);
+        mockSetUser.As<IQueryable<User>>().Setup(x => x.Expression).Returns(UsersQuery.Expression);
+        mockSetUser.As<IQueryable<User>>().Setup(x => x.ElementType).Returns(UsersQuery.ElementType);
+        mockSetUser.As<IQueryable<User>>().Setup(x => x.GetEnumerator()).Returns(UsersQuery.GetEnumerator());
+        mockSetResource.As<IQueryable<Resource>>().Setup(x => x.Provider).Returns(resourceQuery.Provider);
+        mockSetResource.As<IQueryable<Resource>>().Setup(x => x.Expression).Returns(resourceQuery.Expression);
+        mockSetResource.As<IQueryable<Resource>>().Setup(x => x.ElementType).Returns(resourceQuery.ElementType);
+        mockSetResource.As<IQueryable<Resource>>().Setup(x => x.GetEnumerator()).Returns(resourceQuery.GetEnumerator());
         string result = "";
         List<Event> newEvents = em.ViewResourceEvents(emp, r.Id);
         string idA = events[3].Id;

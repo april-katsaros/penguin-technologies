@@ -32,8 +32,7 @@ public class ToolKitResourceTest {
     [ExpectedException(typeof(ArgumentException),
     "The name of a resource cannot be an empty string")]
     public void TestConstructor_EmptyName() {
-        var mockContext = new Mock<ITDeskContext>();
-        ToolKitResource testResource = new ToolKitResource(mockContext.Object, "", GetTestTools());
+        ToolKitResource testResource = new ToolKitResource("", GetTestTools());
     }
 
     /// <summary>
@@ -41,8 +40,7 @@ public class ToolKitResourceTest {
     /// </summary>
     [TestMethod]
     public void TestConstructor() {
-        var mockContext = new Mock<ITDeskContext>();
-        ToolKitResource testResource = new ToolKitResource(mockContext.Object, "TestToolkitResource", GetTestTools());
+        ToolKitResource testResource = new ToolKitResource("TestToolkitResource", GetTestTools());
     }
 
     /// <summary>
@@ -50,8 +48,7 @@ public class ToolKitResourceTest {
     /// </summary>
     [TestMethod]
     public void TestCheckAvailability_ValidTime() {
-        var mockContext = new Mock<ITDeskContext>();
-        ToolKitResource testResource = new ToolKitResource(mockContext.Object, "TestToolkitResource", GetTestTools());
+        ToolKitResource testResource = new ToolKitResource("TestToolkitResource", GetTestTools());
         DateTime startTime = new DateTime(2024, 1, 1);
         DateTime endTime = new DateTime(2025, 1, 1);
         WorkTime testWorkTime = new WorkTime(startTime, endTime);
@@ -63,10 +60,9 @@ public class ToolKitResourceTest {
     /// </summary>
     [TestMethod]
     public void TestCheckAvailability_InvalidTime() {
-        var mockContext = new Mock<ITDeskContext>();
         List<WorkTime> workTimes = new List<WorkTime>();
         workTimes.Add(new WorkTime(new DateTime(2024, 1, 1), new DateTime(2025, 1, 1)));
-        ToolKitResource testResource = new ToolKitResource(mockContext.Object, "TestToolkitResource", GetTestTools());
+        ToolKitResource testResource = new ToolKitResource("TestToolkitResource", GetTestTools());
         testResource.WorkTimes = workTimes;
         // Create a work time that is in between the example work time
         WorkTime conflictingWorkTime = new WorkTime(new DateTime(2024, 6, 1), new DateTime(2024, 9, 1));
@@ -79,10 +75,9 @@ public class ToolKitResourceTest {
     /// </summary>
     [TestMethod]
     public void TestToString() {
-        var mockContext = new Mock<ITDeskContext>();
         List<WorkTime> workTimes = new List<WorkTime>();
         workTimes.Add(new WorkTime(new DateTime(2024, 1, 1), new DateTime(2025, 1, 1)));
-        ToolKitResource testResource = new ToolKitResource(mockContext.Object, "TestToolkitResource", GetTestTools());
+        ToolKitResource testResource = new ToolKitResource("TestToolkitResource", GetTestTools());
         testResource.WorkTimes = workTimes;
         string id = testResource.Id;
         string expected =   $"Id = {id}\n"

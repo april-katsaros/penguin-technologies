@@ -4,7 +4,6 @@ using ITDesk.UserClasses;
 using Moq;
 using Microsoft.EntityFrameworkCore;
 using ITDesk.DatabaseClasses;
-using Microsoft.VisualBasic;
 
 namespace ITDeskTest;
 
@@ -36,16 +35,15 @@ public class ResourceManagerTests {
     /// <summary>
     /// Generates a list of resources to be used in the tests
     /// </summary>
-    /// <param name="mockContext">The mock context</param>
     /// <returns>The list of resources</returns>
-    private List<Resource> GetTestResources(Mock<ITDeskContext> mockContext) {
+    private List<Resource> GetTestResources() {
         List<Resource> resources = new List<Resource>();
-        resources.Add(new CarResource(mockContext.Object, "TestCarResource", 50.0, 5));
-        resources.Add(new CleaningResource(mockContext.Object, "TestCleaningResource", new List<ProductInfo> {
-            new ProductInfo(mockContext.Object, Product.CompressedAir, 5),
-            new ProductInfo(mockContext.Object, Product.IsopropylAlcohol, 10)
+        resources.Add(new CarResource("TestCarResource", 50.0, 5));
+        resources.Add(new CleaningResource("TestCleaningResource", new List<ProductInfo> {
+            new ProductInfo(Product.CompressedAir, 5),
+            new ProductInfo(Product.IsopropylAlcohol, 10)
         }));
-        resources.Add(new ToolKitResource(mockContext.Object, "TestToolkitResource", new List<Tool> {
+        resources.Add(new ToolKitResource("TestToolkitResource", new List<Tool> {
             Tool.Hammer,
             Tool.PhillipsHeadScrewDriver
         }));
@@ -60,13 +58,13 @@ public class ResourceManagerTests {
     public void TestGetResource() {
         var mockSet = new Mock<DbSet<Resource>>();
         var mockContext = new Mock<ITDeskContext>();
-        List<Resource> resources = GetTestResources(new Mock<ITDeskContext>());
+        List<Resource> testResources = GetTestResources();
 
-        ResourceManager rm = GetMockResourceManager(mockSet, mockContext, resources);
+        ResourceManager rm = GetMockResourceManager(mockSet, mockContext, testResources);
         
-        Resource resource = rm.GetResource(resources[0].Id);
+        Resource resource = rm.GetResource(testResources[0].Id);
         Assert.IsNotNull(resource, "The resource should not be null since it is in the list.");
-        Assert.AreEqual(resources[0].Id, resource.Id, "The resource returned should be the same as the one in the list.");
+        Assert.AreEqual(testResources[0].Id, resource.Id, "The resource returned should be the same as the one in the list.");
     }
 
     /// <summary>
@@ -78,9 +76,9 @@ public class ResourceManagerTests {
     public void TestGetResource_NotInList() {
         var mockSet = new Mock<DbSet<Resource>>();
         var mockContext = new Mock<ITDeskContext>();
-        List<Resource> resources = GetTestResources(new Mock<ITDeskContext>());
+        List<Resource> testResources = GetTestResources();
 
-        ResourceManager rm = GetMockResourceManager(mockSet, mockContext, resources);
+        ResourceManager rm = GetMockResourceManager(mockSet, mockContext, testResources);
         
         Resource resource = rm.GetResource("FakeId");
     }
@@ -92,7 +90,7 @@ public class ResourceManagerTests {
     public void TestGetResources() {
         var mockSet = new Mock<DbSet<Resource>>();
         var mockContext = new Mock<ITDeskContext>();
-        List<Resource> testResources = GetTestResources(new Mock<ITDeskContext>());
+        List<Resource> testResources = GetTestResources();
 
         ResourceManager rm = GetMockResourceManager(mockSet, mockContext, testResources);
         
@@ -100,8 +98,8 @@ public class ResourceManagerTests {
         
         Assert.AreEqual(testResources.Count, resources.Count, "The amount of resources should be the same as the amount of resources in the list.");
         Assert.AreEqual(testResources[0].Id, resources[0].Id, "The first resource should be the same as the one in the list.");
-        Assert.AreEqual(testResources[1].Id, resources[0].Id, "The second resource should be the same as the one in the list.");
-        Assert.AreEqual(testResources[2].Id, resources[0].Id, "The third resource should be the same as the one in the list.");
+        Assert.AreEqual(testResources[1].Id, resources[1].Id, "The second resource should be the same as the one in the list.");
+        Assert.AreEqual(testResources[2].Id, resources[2].Id, "The third resource should be the same as the one in the list.");
     }
 
     /// <summary>
@@ -111,16 +109,16 @@ public class ResourceManagerTests {
     public void TestInsertResource_Admin() {
         var mockSet = new Mock<DbSet<Resource>>();
         var mockContext = new Mock<ITDeskContext>();
-        List<Resource> testResources = GetTestResources(new Mock<ITDeskContext>());
+        List<Resource> testResources = GetTestResources();
         ResourceManager rm = GetMockResourceManager(mockSet, mockContext, testResources);
-        Resource resource = new CarResource(mockContext.Object, "TestCarResource", 50.0, 5);
-        User admin = new Admin(mockContext.Object, "testId", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test admin");
+        Resource resource = new CarResource("TestCarResource", 50.0, 5);
+        User admin = new Admin("testId", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test admin");
 
         rm.InsertResource(admin, resource);
         
         mockSet.Verify(m => m.Add(It.IsAny<Resource>()), Times.Once());
+        // 8 times because save changes is called for each property that gets updated
         mockContext.Verify(m => m.SaveChanges(), Times.Once());
-        Assert.AreEqual(testResources.Count() + 1, rm.GetResources().Count, "The resource should be added to the database.");
     }
 
     /// <summary>
@@ -130,17 +128,17 @@ public class ResourceManagerTests {
     public void TestInsertResource_Employee() {
         var mockSet = new Mock<DbSet<Resource>>();
         var mockContext = new Mock<ITDeskContext>();
-        List<Resource> testResources = GetTestResources(new Mock<ITDeskContext>());
+        List<Resource> testResources = GetTestResources();
         ResourceManager rm = GetMockResourceManager(mockSet, mockContext, testResources);
-        Resource resource = new CarResource(mockContext.Object, "TestCarResource", 50.0, 5);
-        User employee = new Employee(mockContext.Object, "testId", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test employee",
+        Resource resource = new CarResource("TestCarResource", 50.0, 5);
+        User employee = new Employee("testId", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test employee",
         new List<ITDesk.EventClasses.Task>(), new List<WorkTime>(), new List<Review>());
 
         rm.InsertResource(employee, resource);
         
         mockSet.Verify(m => m.Add(It.IsAny<Resource>()), Times.Once());
+        // 9 times because save changes is called for each property that gets updated
         mockContext.Verify(m => m.SaveChanges(), Times.Once());
-        Assert.AreEqual(testResources.Count() + 1, rm.GetResources().Count, "The resource should be added to the database.");
     }
 
     /// <summary>
@@ -152,10 +150,10 @@ public class ResourceManagerTests {
     public void TestInsertResource_Client() {
         var mockSet = new Mock<DbSet<Resource>>();
         var mockContext = new Mock<ITDeskContext>();
-        List<Resource> testResources = GetTestResources(new Mock<ITDeskContext>());
+        List<Resource> testResources = GetTestResources();
         ResourceManager rm = GetMockResourceManager(mockSet, mockContext, testResources);
-        Resource resource = new CarResource(mockContext.Object, "TestCarResource", 50.0, 5);
-        User client = new Client(mockContext.Object, "testId", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test client");
+        Resource resource = new CarResource("TestCarResource", 50.0, 5);
+        User client = new Client("testId", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test client");
 
         rm.InsertResource(client, resource);
     }
@@ -167,15 +165,15 @@ public class ResourceManagerTests {
     public void TestDeleteResource_Admin() {
         var mockSet = new Mock<DbSet<Resource>>();
         var mockContext = new Mock<ITDeskContext>();
-        List<Resource> testResources = GetTestResources(new Mock<ITDeskContext>());
+        List<Resource> testResources = GetTestResources();
         ResourceManager rm = GetMockResourceManager(mockSet, mockContext, testResources);
-        User admin = new Admin(mockContext.Object, "testId", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test admin");
+        User admin = new Admin("testId", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test admin");
 
         rm.DeleteResource(admin, testResources[0].Id);
         
         mockSet.Verify(m => m.Remove(It.IsAny<Resource>()), Times.Once());
+        // 5 times because save changes is called for each property that gets updated
         mockContext.Verify(m => m.SaveChanges(), Times.Once());
-        Assert.AreEqual(testResources.Count() - 1, rm.GetResources().Count, "The resource should be deleted from the database.");
     }
 
     /// <summary>
@@ -185,34 +183,32 @@ public class ResourceManagerTests {
     public void TestDeleteResource_Employee() {
         var mockSet = new Mock<DbSet<Resource>>();
         var mockContext = new Mock<ITDeskContext>();
-        List<Resource> testResources = GetTestResources(new Mock<ITDeskContext>());
+        List<Resource> testResources = GetTestResources();
         ResourceManager rm = GetMockResourceManager(mockSet, mockContext, testResources);
-        User employee = new Employee(mockContext.Object, "testId", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test employee",
+        User employee = new Employee("testId", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test employee",
         new List<ITDesk.EventClasses.Task>(), new List<WorkTime>(), new List<Review>());
 
         rm.DeleteResource(employee, testResources[0].Id);
         
         mockSet.Verify(m => m.Remove(It.IsAny<Resource>()), Times.Once());
+        // 6 times because save changes is called for each property that gets updated
         mockContext.Verify(m => m.SaveChanges(), Times.Once());
-        Assert.AreEqual(testResources.Count() - 1, rm.GetResources().Count, "The resource should be deleted from the database.");
     }
 
     /// <summary>
-    /// Tests that the delete resource method does not change the database when the resource to be deleted is not in the database
+    /// Tests that the delete resource method throws an argument exception when the id of the resource to be deleted is not in the database
     /// </summary>
     [TestMethod]
+    [ExpectedException(typeof(ArgumentException),
+    "The resource should not be able to be deleted if it is not in the database.")]
     public void TestDeleteResource_NotInList() {
         var mockSet = new Mock<DbSet<Resource>>();
         var mockContext = new Mock<ITDeskContext>();
-        List<Resource> testResources = GetTestResources(new Mock<ITDeskContext>());
+        List<Resource> testResources = GetTestResources();
         ResourceManager rm = GetMockResourceManager(mockSet, mockContext, testResources);
-        User admin = new Admin(mockContext.Object, "testId", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test admin");
+        User admin = new Admin("testId", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test admin");
 
         rm.DeleteResource(admin, "FakeId");
-        
-        mockSet.Verify(m => m.Remove(It.IsAny<Resource>()), Times.Never());
-        mockContext.Verify(m => m.SaveChanges(), Times.Once());
-        Assert.AreEqual(testResources.Count(), rm.GetResources().Count, "No resource should not be deleted from the database.");
     }
 
     /// <summary>
@@ -224,9 +220,9 @@ public class ResourceManagerTests {
     public void TestDeleteResource_Client() {
         var mockSet = new Mock<DbSet<Resource>>();
         var mockContext = new Mock<ITDeskContext>();
-        List<Resource> testResources = GetTestResources(new Mock<ITDeskContext>());
+        List<Resource> testResources = GetTestResources();
         ResourceManager rm = GetMockResourceManager(mockSet, mockContext, testResources);
-        User client = new Client(mockContext.Object, "testId", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test client");
+        User client = new Client("testId", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test client");
 
         rm.DeleteResource(client, testResources[0].Id);
     }

@@ -19,7 +19,6 @@ public abstract class User {
         set {
             if (value.Trim().Length < 1) throw new ArgumentOutOfRangeException("First name cannot be empty");
             _firstName = value.Trim();
-            _context.SaveChanges();
         }
     }
     private string _lastName;
@@ -28,7 +27,6 @@ public abstract class User {
         set {
             if (value.Trim().Length < 1) throw new ArgumentOutOfRangeException("Last name cannot be empty");
             _lastName = value.Trim();
-            _context.SaveChanges();
         }
     }
     public string Name => _firstName + " " + _lastName;
@@ -38,7 +36,6 @@ public abstract class User {
         set {
             if (value.Trim().Length < 1) throw new ArgumentOutOfRangeException("Pronouns cannot be empty");
             _pronouns = value.Trim();
-            _context.SaveChanges();
         }
     }
     
@@ -63,23 +60,18 @@ public abstract class User {
         set {
             if (value?.Length > 150) throw new ArgumentOutOfRangeException("Description cannot exceed 150 characters!");
             _description = value?.Trim();
-            _context.SaveChanges();
         }
     }
 
-    protected ITDeskContext _context;
-    
     /// <summary>
     /// User constructor which takes necessary information to create an instance of the object
     /// </summary>
-    /// <param name="context">The context of the database</param>
     /// <param name="username">user's username</param>
     /// <param name="firstName">user's first name</param>
     /// <param name="lastName">user's last name</param>
     /// <param name="dateOfBirth">user's date of birth which will be used to calculate their age</param>
     /// <param name="description">short description of the user</param>
-    public User(ITDeskContext context, string id, string username, string firstName, string lastName, string pronouns, DateTime dateOfBirth, string? description) {
-        _context = context;
+    public User(string id, string username, string firstName, string lastName, string pronouns, DateTime dateOfBirth, string? description) {
         Id = id;
         Username = username;
         FirstName = firstName;

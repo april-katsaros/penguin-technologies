@@ -10,7 +10,7 @@ namespace ITDeskTest;
 /// </summary>
 [TestClass]
 public class CarResourceTest {
-    
+
     /// <summary>
     /// Tests if an empty name in the constructor returns an argument exception
     /// </summary>
@@ -18,8 +18,7 @@ public class CarResourceTest {
     [ExpectedException(typeof(ArgumentException),
     "The name of a resource cannot be an empty string")]
     public void TestConstructor_EmptyName() {
-        var mockContext = new Mock<ITDeskContext>();
-        CarResource testResource = new CarResource(mockContext.Object, "", 50.0, 5);
+        CarResource testResource = new CarResource("", 50.0, 5);
     }
 
     /// <summary>
@@ -29,8 +28,7 @@ public class CarResourceTest {
     [ExpectedException(typeof(ArgumentException),
     "The available gas of a resource cannot be less than zero")]
     public void TestConstructor_AvailableGasLessThanZero() {
-        var mockContext = new Mock<ITDeskContext>();
-        CarResource testResource = new CarResource(mockContext.Object, "TestCarResource", -1, 5);
+        CarResource testResource = new CarResource("TestCarResource", -1, 5);
     }
 
     /// <summary>
@@ -40,8 +38,7 @@ public class CarResourceTest {
     [ExpectedException(typeof(ArgumentException),
     "The gas consumption of a resource cannot be less than zero")]
     public void TestConstructor_GasConsumptionLessThanZero() {
-        var mockContext = new Mock<ITDeskContext>();
-        CarResource testResource = new CarResource(mockContext.Object, "TestCarResource", 1, -5);
+        CarResource testResource = new CarResource("TestCarResource", 1, -5);
     }
 
     /// <summary>
@@ -49,8 +46,7 @@ public class CarResourceTest {
     /// </summary>
     [TestMethod]
     public void TestConstructor() {
-        var mockContext = new Mock<ITDeskContext>();
-        CarResource testResource = new CarResource(mockContext.Object, "TestCarResource", 50.5, 5);
+        CarResource testResource = new CarResource("TestCarResource", 50.5, 5);
     }
 
     /// <summary>
@@ -58,12 +54,15 @@ public class CarResourceTest {
     /// </summary>
     [TestMethod]
     public void TestCheckAvailability_ValidTime() {
-        var mockContext = new Mock<ITDeskContext>();
-        CarResource testResource = new CarResource(mockContext.Object, "TestCarResource", 50.0, 5);
+
+        CarResource testResource = new CarResource("TestCarResource", 50.0, 5);
         DateTime startTime = new DateTime(2024, 1, 1);
         DateTime endTime = new DateTime(2025, 1, 1);
         WorkTime testWorkTime = new WorkTime(startTime, endTime);
-        Assert.IsTrue(testResource.CheckAvailability(testWorkTime), "A work time should be available if there is no conflicting work time in the work times list.");
+        
+        bool result = testResource.CheckAvailability(testWorkTime);
+        
+        Assert.IsTrue(result, "A work time should be available if there is no conflicting work time in the work times list.");
     }
     
     /// <summary>
@@ -72,13 +71,15 @@ public class CarResourceTest {
     [TestMethod]
     public void TestCheckAvailability_InvalidTime() {
         List<WorkTime> workTimes = new List<WorkTime>();
-        workTimes.Add(new WorkTime(new DateTime(2024, 1, 1), new DateTime(2025, 1, 1)));
-        var mockContext = new Mock<ITDeskContext>();
-        CarResource testResource = new CarResource(mockContext.Object, "TestCarResource", 50.0, 5);
+        workTimes.Add(new WorkTime(new DateTime(2024, 1, 1, 1, 1, 0), new DateTime(2024, 1, 1, 11, 59, 0)));
+        CarResource testResource = new CarResource("TestCarResource", 50.0, 5);
         testResource.WorkTimes = workTimes;
         // Create a work time that is in between the example work time
-        WorkTime conflictingWorkTime = new WorkTime(new DateTime(2024, 6, 1), new DateTime(2024, 9, 1));
-        Assert.IsFalse(testResource.CheckAvailability(conflictingWorkTime), "The CheckAvailability method should return false"
+        WorkTime conflictingWorkTime = new WorkTime(new DateTime(2024, 1, 1, 3, 30, 0), new DateTime(2024, 1, 1, 4, 30, 0));
+
+        bool result = testResource.CheckAvailability(conflictingWorkTime);
+
+        Assert.IsFalse(result, "The CheckAvailability method should return false"
         + "if the work time given is conflicting with another work time already in the work times list");
     }
 
@@ -89,8 +90,7 @@ public class CarResourceTest {
     public void TestToString() {
         List<WorkTime> workTimes = new List<WorkTime>();
         workTimes.Add(new WorkTime(new DateTime(2024, 1, 1), new DateTime(2025, 1, 1)));
-        var mockContext = new Mock<ITDeskContext>();
-        CarResource testResource = new CarResource(mockContext.Object, "TestCarResource", 50.0, 5);
+        CarResource testResource = new CarResource("TestCarResource", 50.0, 5);
         testResource.WorkTimes = workTimes;
         string id = testResource.Id;
         string expected =   $"Id = {id}\n"
@@ -108,8 +108,7 @@ public class CarResourceTest {
     [ExpectedException(typeof(ArgumentException),
     "The available gas of a car resource cannot be set to a value less than zero.")]
     public void TestSetAvailableGas_LessThanZero() {
-        var mockContext = new Mock<ITDeskContext>();
-        CarResource testResource = new CarResource(mockContext.Object, "TestCarResource", 50.0, 5);
+        CarResource testResource = new CarResource("TestCarResource", 50.0, 5);
         testResource.AvailableGas = -1;
     }
 
@@ -120,8 +119,7 @@ public class CarResourceTest {
     [ExpectedException(typeof(ArgumentException),
     "The gas consumption of a resource cannot be set to a value less than zero.")]
     public void TestSetGasConsumption_LessThanZero() {
-        var mockContext = new Mock<ITDeskContext>();
-        CarResource testResource = new CarResource(mockContext.Object, "TestCarResource", 50.0, 5);
+        CarResource testResource = new CarResource("TestCarResource", 50.0, 5);
         testResource.AvailableGas = -1;
     }
 
@@ -131,8 +129,7 @@ public class CarResourceTest {
     [TestMethod]
     public void TestGetGasCost() {
         // Calls the get gas cost with a mock gas caller class
-        var mockContext = new Mock<ITDeskContext>();
-        CarResource testResource = new CarResource(mockContext.Object, "TestCarResource", 50.0, 5);
+        CarResource testResource = new CarResource("TestCarResource", 50.0, 5);
         testResource.GasPriceCaller = new MockGasPriceCaller();
         double? expected = 145.5;
         double? actual = testResource.GetGasCost();

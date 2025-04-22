@@ -18,6 +18,8 @@ public class ResourceManagerTests {
     /// <summary>
     /// Creates a mock resource manager with a list of resources to test the functionality of the ResourceManager class
     /// </summary>
+    /// <param name="mockSet">The Mock DbSet</param>
+    /// <param name="mockContext">The mock context</param>
     /// <param name="resources">The list of resources to be used in the tests</param>
     /// <returns>Returns the mock resource manager</returns>
     private ResourceManager GetMockResourceManager(Mock<DbSet<Resource>> mockSet, Mock<ITDeskContext> mockContext, List<Resource> resources) {

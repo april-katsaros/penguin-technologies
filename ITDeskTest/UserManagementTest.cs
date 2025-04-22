@@ -1,5 +1,8 @@
 using ITDesk;
 using ITDesk.UserClasses;
+using ITDesk.DatabaseClasses;
+using Moq;
+using Microsoft.EntityFrameworkCore;
 
 namespace ITDeskTest;
 /// <summary>
@@ -8,6 +11,41 @@ namespace ITDeskTest;
 /// </summary>
 [TestClass]
 public class UserManagementTest {
+
+    /// <summary>
+    /// Creates a mock usermanagement class with a list of users to test the functionality of the UserManagement class
+    /// </summary>
+    /// <param name="mockSet">The Mock DbSet</param>
+    /// <param name="mockContext">The mock context</param>
+    /// <param name="users">The list of users to be used in the tests</param>
+    /// <returns>Returns the mock usermanagement class</returns>
+    private UserManagement GetMockUserManagement(Mock<DbSet<User>> mockSet, Mock<ITDeskContext> mockContext, List<User> users) {
+
+        var data = users.AsQueryable();
+        
+        mockSet.As<IQueryable<User>>().Setup(m => m.Provider).Returns(data.Provider);
+        mockSet.As<IQueryable<User>>().Setup(m => m.Expression).Returns(data.Expression);
+        mockSet.As<IQueryable<User>>().Setup(m => m.ElementType).Returns(data.ElementType);
+        mockSet.As<IQueryable<User>>().Setup(m => m.GetEnumerator()).Returns(data.GetEnumerator());
+        
+        mockContext.Setup(m => m.Users).Returns(mockSet.Object);
+        return new UserManagement(mockContext.Object);
+    }
+
+    /// <summary>
+    /// Generates a list of users to be used in the tests
+    /// </summary>
+    /// <param name="mockContext">The mock context</param>
+    /// <returns>The list of users</returns>
+    private List<User> GetTestUsers(Mock<ITDeskContext> mockContext) {
+        List<User> users = new List<User>();
+        users.Add(new Client(mockContext.Object, "testId", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test client"));
+        users.Add(new Employee(mockContext.Object, "testId", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test employee",
+        new List<ITDesk.EventClasses.Task>(), new List<WorkTime>(), new List<Review>()));
+        users.Add(new Admin(mockContext.Object, "testId", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test admin"));
+        return users;
+    }
+
     /// <summary>
     /// Tests that users are properly added to the Users List
     /// </summary>

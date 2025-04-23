@@ -1,11 +1,11 @@
-﻿
-// using System.Collections;
-// using System.Runtime.InteropServices;
-// using ITDesk.DataLoadingClasses;
-// using ITDesk.EventClasses;
-// using ITDesk.ResourceClasses;
-// using ITDesk.UserClasses;
-// using Task = ITDesk.EventClasses.Task;
+﻿﻿/*
+using System.Collections;
+using System.Runtime.InteropServices;
+using ITDesk.DataLoadingClasses;
+using ITDesk.EventClasses;
+using ITDesk.ResourceClasses;
+using ITDesk.UserClasses;
+using Task = ITDesk.EventClasses.Task;
 
 // namespace ITDesk;
 // /// <summary>
@@ -21,19 +21,19 @@
 //     private static ConsoleDisplay consoleDisplay;
 //     private static HashSet<int> options;
     
-//     /// <summary>
-//     /// Constructor for ConsoleApp class
-// /// </summary>
-//     public ConsoleApp() {
-//         authenticator = new Authenticator();
-//         fileLoader = new FileLoader();
-//         resourceManager = new ResourceManager(fileLoader.LoadResources());
-//         sessionManager = new SessionManager();
-//         userManagement = new UserManagement(fileLoader.LoadUsers(), fileLoader.LoadPasswords());
-//         eventManager = new EventManager(fileLoader.LoadEvents());
-//         consoleDisplay = new ConsoleDisplay();
-//         options = new HashSet<int>();
-//     }
+    /// <summary>
+    /// Constructor for ConsoleApp class
+/// </summary>
+    public ConsoleApp() {
+        authenticator = new Authenticator();
+        fileLoader = new FileLoader();
+        resourceManager = new ResourceManager(fileLoader.LoadResources());
+        sessionManager = new SessionManager();
+        userManagement = new UserManagement(fileLoader.LoadUsers(), fileLoader.LoadPasswords());
+        //eventManager = new EventManager(fileLoader.LoadEvents());
+        consoleDisplay = new ConsoleDisplay();
+        options = new HashSet<int>();
+    }
 
 //     /// <summary>
 //     /// Runs the app
@@ -120,19 +120,19 @@
 //         return false;
 //     }
 
-//     /// <summary>
-//     /// Exits the program and exports data
-//     /// </summary>
-//     private static void ExitApp() {
-//         consoleDisplay.ClearScreen();
-//         fileLoader.ExportEvents(eventManager.Events);
-//         fileLoader.ExportPasswords(userManagement.Passwords);
-//         fileLoader.ExportResources(resourceManager.Resources);
-//         fileLoader.ExportUsers(userManagement.Users);
-//         PrintAndSleep("Exiting the program...", 3000);
-//         // https://learn.microsoft.com/en-us/dotnet/api/system.environment.exit?view=net-9.0
-//         Environment.Exit(0);
-//     }
+    /// <summary>
+    /// Exits the program and exports data
+    /// </summary>
+    private static void ExitApp() {
+        consoleDisplay.ClearScreen();
+        //fileLoader.ExportEvents(eventManager.Events);
+        fileLoader.ExportPasswords(userManagement.Passwords);
+        fileLoader.ExportResources(resourceManager.Resources);
+        fileLoader.ExportUsers(userManagement.Users);
+        PrintAndSleep("Exiting the program...", 3000);
+        // https://learn.microsoft.com/en-us/dotnet/api/system.environment.exit?view=net-9.0
+        Environment.Exit(0);
+    }
 
 //     /// <summary>
 //     /// Gets a valid input from the user
@@ -979,4 +979,4 @@
 //         }
 //     }
 
-// }
+}*/

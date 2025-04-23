@@ -54,6 +54,8 @@ public class EventManager {
         if (!FitsInSchedule(emp, date)) throw new Exception($"The given time does not fit in the schedule of {employee.Username}, {date}");
         HashSet<string> ids = new HashSet<string>(resourceIds);
         List<Resource> resources = _context.Resources.Where(r => ids.Contains(r.Id)).ToList();
+        Event? e = _context.Events.FirstOrDefault(e => e.Id == eventid);
+        if (e is null) throw new Exception($"Event with id {eventid} was not found");
         foreach (Resource @resource in resources)
         {
             if (!@resource.CheckAvailability(date))
@@ -62,9 +64,8 @@ public class EventManager {
         foreach (Resource @resource in resources)
         {
             @resource.WorkTimes.Add(date);
+            @resource.Events.Add(e);
         }
-        Event? e = _context.Events.FirstOrDefault(e => e.Id == eventid);
-        if (e is null) throw new Exception($"Event with id {eventid} was not found");
         e.EmployeeId = employee.Id;
         e.Resources = resources;
         e.ResourceIds = resourceIds;

@@ -156,7 +156,6 @@ public class EventTest
             Distance = 4919,
             Duration = "14 mins"
         };
-
         // Create Event with taskId instead of task
         Event @event = new MoqRemoteEvent(
             mockContext.Object,
@@ -170,7 +169,19 @@ public class EventTest
             new List<string> { resources[0].Id },  // Use the resource ID
             rR
         );
-
+        rR.RemoteEvent = (MoqRemoteEvent)@event;
+        var routeresults = new List<MapsApi.RouteResult>
+        {
+            rR
+        }.AsQueryable();
+        var mockRouteResultSet = new Mock<DbSet<MapsApi.RouteResult>>();
+        mockRouteResultSet.As<IQueryable<MapsApi.RouteResult>>().Setup(m => m.Provider).Returns(routeresults.Provider);
+        mockRouteResultSet.As<IQueryable<MapsApi.RouteResult>>().Setup(m => m.Expression).Returns(routeresults.AsQueryable().Expression);
+        mockRouteResultSet.As<IQueryable<MapsApi.RouteResult>>().Setup(m => m.ElementType).Returns(routeresults.AsQueryable().ElementType);
+        mockRouteResultSet.As<IQueryable<MapsApi.RouteResult>>().Setup(m => m.GetEnumerator()).Returns(routeresults.GetEnumerator());
+        mockContext.Setup(c => c.RouteResults).Returns(mockRouteResultSet.Object);
+        
+        Assert.AreEqual(1, mockContext.Object.RouteResults.ToList().Count);
         // Act: Calculate the total cost
         double totalCost = @event.TotalCost(rm);
 

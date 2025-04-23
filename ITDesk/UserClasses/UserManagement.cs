@@ -1,4 +1,5 @@
 using ITDesk.DatabaseClasses;
+using Microsoft.EntityFrameworkCore;
 
 namespace ITDesk.UserClasses;
 /// <summary>
@@ -23,7 +24,7 @@ public class UserManagement {
     /// <exception cref="ArgumentException">Thrown if the user does not exist</exception>
     /// <returns>User object</returns>
     public User? GetUserById(string id) {
-        User? user = _context.Users.FirstOrDefault(u => u.Id == id);
+        User? user = _context.Users.AsNoTracking().FirstOrDefault(u => u.Id == id);
         if (user == null) {
             throw new ArgumentException($"User with id {id} does not exist");
         }
@@ -38,7 +39,7 @@ public class UserManagement {
     /// <exception cref="ArgumentException">Thrown if the user does not exist</exception>
     /// <returns>User object</returns>
     public User? GetUserByUsername(string username) {
-        User? user = _context.Users.FirstOrDefault(u => u.Username == username);
+        User? user = _context.Users.AsNoTracking().FirstOrDefault(u => u.Username == username);
         if (user == null) {
             throw new ArgumentException($"User with the username {username} does not exist");
         }

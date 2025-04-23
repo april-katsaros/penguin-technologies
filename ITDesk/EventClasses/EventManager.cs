@@ -66,6 +66,7 @@ public class EventManager {
         Event? e = _context.Events.FirstOrDefault(e => e.Id == eventid);
         if (e is null) throw new Exception($"Event with id {eventid} was not found");
         e.EmployeeId = employee.Id;
+        e.Resources = resources;
         e.ResourceIds = resourceIds;
         e.WorkTimeId = date.Id;
         e.Status = Status.InProgress;
@@ -163,7 +164,13 @@ public class EventManager {
     public List<Event> ViewEventsInDateRange(User employeeAdmin, WorkTime date)
     {
         if (employeeAdmin.GetType() == typeof(Client)) throw new Exception("To view all events at a specific time you must be an employee or admin.");
-        return _context.Events.Where(e => e.Date.StartTime >= date.StartTime && e.Date.EndTime <= date.EndTime).ToList();
+        List<Event> events = _context.Events.ToList();
+        List<Event> eventsInRange = new();
+        foreach(Event e in events) {
+            if(e.Date == null) continue;
+            if(e.Date.StartTime >= date.StartTime && e.Date.EndTime <= date.EndTime) eventsInRange.Add(e);
+        }
+        return eventsInRange;
     }
 
     /// <summary>

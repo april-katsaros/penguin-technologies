@@ -16,18 +16,17 @@ public class Event
     [MaxLength(42)]
     public string Id { get; set; }
     public virtual bool IsLocal => true;
-    [MaxLength(41)]
+    [MaxLength(41), Required]
     public string TaskId { get; set; }
-    [Required]
-    public Task Task { get; set; } = null!;
+    public Task Task => db.Tasks.FirstOrDefault(t => t.Id == TaskId);
     [MaxLength(5)]
     public string? EmployeeId { get; set; }
     public Employee? Employee => db.Employees.FirstOrDefault(e => e.Id == EmployeeId);
     [Required, MaxLength(5)]
     public string ClientId { get; set; }
     public Client Client => db.Clients.FirstOrDefault(client => client.Id == ClientId);
-    public List<string> ResourceIds { get; set; }
-    public List<Resource> Resources => db.Resources.Where(r => ResourceIds.Contains(r.Id)).ToList();
+    public List<string>? ResourceIds { get; set; }
+    public List<Resource>? Resources => db.Resources.Where(r => r.Events.Contains(this)).ToList();
     public string Description { get; set; } = null!;
     
     [MaxLength(45)]
@@ -36,7 +35,7 @@ public class Event
     [Required]
     public Status Status { get; set; }
 
-    ITDeskContext db;
+    protected ITDeskContext db;
 
     
     /// <summary>
@@ -46,22 +45,22 @@ public class Event
     /// <param name="clientId">The client that is currently logged-in</param>
     /// <param name="task">The task that shall be associated with this event</param>
     /// <param name="description">The clients description on the issue at hand</param>
-    public Event(ITDeskContext context, string clientId, Task task, string description, string status)
+    public Event(ITDeskContext context, string clientId, string taskid, string description, string status)
     {
         db = context;
         Id = $"Event_{Guid.NewGuid()}";
         ClientId = clientId;
-        Task = task;
+        TaskId = taskid;
         Description = description;
         Status = SetStatus(status);
     }
 
-    public Event(ITDeskContext context, string clientId, Task task, string description, string status, string employeeId, string dateId, List<string>? resources)
+    public Event(ITDeskContext context, string clientId, string taskid, string description, string status, string employeeId, string dateId, List<string>? resources)
     {
         db = context;
         Id = $"Event_{Guid.NewGuid()}";
         ClientId = clientId;
-        Task = task;
+        TaskId = taskid;
         Description = description;
         Status = SetStatus(status);
         EmployeeId = employeeId;
@@ -93,7 +92,7 @@ public class Event
         WorkTimeId = source.WorkTimeId;
         ResourceIds = source.ResourceIds;
     }
-
+    /*
     /// <summary>
     /// Generates a easily readable string for the user representing this Event
     /// </summary>
@@ -125,7 +124,7 @@ public class Event
                       $"\tDescription: {Description}"; 
         return print;
     }
-
+    */
     /// <summary>
     /// This method is used to set the status of an event from a given string
     /// </summary>

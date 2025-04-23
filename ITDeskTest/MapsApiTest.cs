@@ -4,7 +4,7 @@ namespace ITDeskTest;
 
 /// <summary>
 /// Author: Khymari Sandy
-/// This class is to test the functionality of the 
+/// This class is to test the functionality of the maps api. Only really needed once
 /// </summary>
 [TestClass]
 public class MapsApiTest

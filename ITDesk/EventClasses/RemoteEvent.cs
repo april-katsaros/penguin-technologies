@@ -9,14 +9,16 @@ namespace ITDesk.EventClasses;
 public class RemoteEvent : Event
 {
     public override bool IsLocal => false;
+    private MapsApi.RouteResult _routeResult;
 
     [Required]
     public MapsApi.RouteResult RouteResult
     {
         get { return db.RouteResults.First(r => r.RemoteEvent == this); }
-        private set => RouteResult = value;
+        private set => _routeResult = value;
     }
-        [Required]
+    
+    [Required]
     public string Location { get; set; } = null!;
     
     public RemoteEvent(ITDeskContext context, string client, string taskid, string description, string location, string status, string employee, string dateId, List<string> resources) : base(context, client, taskid, description, status, employee, dateId, resources)

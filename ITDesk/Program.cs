@@ -1,9 +1,9 @@
-// using ITDesk;
-// using ITDesk.DatabaseClasses;
-// using ITDesk.EventClasses;
-// using ITDesk.ResourceClasses;
-// using ITDesk.UserClasses;
-// using Task = ITDesk.EventClasses.Task;
+using ITDesk;
+using ITDesk.DatabaseClasses;
+using ITDesk.EventClasses;
+using ITDesk.ResourceClasses;
+using ITDesk.UserClasses;
+using Task = ITDesk.EventClasses.Task;
 
 Console.WriteLine("starting...");
 

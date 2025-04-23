@@ -34,28 +34,23 @@ public abstract class Resource {
 
     public List<Event> Events { get; set; } = new();
 
-    private List<WorkTime> _workTimes;
+    private List<WorkTime> _workTimes = new();
     public List<WorkTime> WorkTimes {
-        get => _context.WorkTime.Where(w => w.Resources.Contains(this)).ToList();
+        get => _workTimes;
         set {
             if(value == null) throw new ArgumentException("The work times cannot be null.");
-            this._workTimes = value;
-            _context.SaveChanges();
+            _workTimes = value;
         }
     }
-    protected ITDeskContext _context;
 
     /// <summary>
     /// Constructor for the resource class
     /// </summary>
-    /// <param name="context">The context of the database</param>
     /// <param name="name">The name of the resource</param>
     /// <param name="workTimes">All the work times that the resource is being used</param>
-    public Resource(ITDeskContext context, string name) {
-        this._context = context;
+    public Resource(string name) {
         this.Id = $"Resource_{Guid.NewGuid()}";
         this.Name = name;
-        this.WorkTimes = new List<WorkTime>();
     }
     
     /// <summary>

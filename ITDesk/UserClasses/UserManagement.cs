@@ -27,6 +27,7 @@ public class UserManagement {
         if (user == null) {
             throw new ArgumentException($"User with id {id} does not exist");
         }
+        if(user.GetType() == typeof(Employee)) GetEmployeeFields(user);
         return user;
     }
 
@@ -41,7 +42,20 @@ public class UserManagement {
         if (user == null) {
             throw new ArgumentException($"User with the username {username} does not exist");
         }
+        if(user.GetType() == typeof(Employee)) GetEmployeeFields(user);
         return user;
+    }
+
+    /// <summary>
+    /// Gets the work times, specialties, events, and reviews for an employee
+    /// </summary>
+    /// <param name="user">The employee</param>
+    private void GetEmployeeFields(User user) {
+        Employee employee = (Employee)user;
+        employee.WorkingHours = _context.WorkTime.Where(w => w.Employees.Contains(employee)).ToList();
+        employee.Specialties = _context.Tasks.Where(t => t.Employees.Contains(employee)).ToList();
+        employee.Reviews = _context.Reviews.Where(r => r.EmployeeId == user.Id).ToList();
+        employee.Events = _context.Events.Where(e => e.EmployeeId == employee.Id).ToList();
     }
 
     /// <summary>
@@ -84,24 +98,12 @@ public class UserManagement {
     }
 
     /// <summary>
-    /// Checks if user is registered and returns true if updated successfully, returns false if not
+    /// Removes a password from the database
     /// </summary>
-    /// <param name="user">user object</param>
-    /// <param name="property">property to be updated</param>
-    /// <param name="value">value to update property to</param>
-    /// <returns>updated successfully or unsuccessfully</returns>
-    public bool ValidateUpdate(User user, string property, string value) {
-        if (GetUserById(user.Id) != null) {
-            try {
-                UpdateProperty(user, property, value);
-                _context.SaveChanges();
-                return true;
-            }
-            catch (Exception e) {
-                Console.WriteLine(e.Message);
-            }
-        }
-        return false;
+    /// <param name="password">The password to be removed</param>
+    public void RemovePassword(Password password) {
+        _context.Passwords.Remove(password);
+        _context.SaveChanges();
     }
 
     /// <summary>
@@ -124,15 +126,14 @@ public class UserManagement {
             default:
                 throw new ArgumentException($"Property {property} not found");
         }
+        _context.SaveChanges();
     }
 
     /// <summary>
     /// This method allows a user to delete their account which requires them to correctly supply their password to ensure it's them
     /// </summary>
     /// <param name="user">The user that is being deleted</param>
-    /// <param name="password">The password that the user has to supply to delete their account</param>
-    public void DeleteUser(User user, Password password) {
-        _context.Passwords.Remove(password);
+    public void DeleteUser(User user) {
         _context.Users.Remove(user);
         _context.SaveChanges();
     }
@@ -145,7 +146,7 @@ public class UserManagement {
     public string FindNextUserId(string userType) {
         int sameTypeCount = 0;
         foreach(User u in _context.Users.ToList()) {
-            if(u.GetType().Name == userType) sameTypeCount++;
+            if(u.GetType().Name.ToLower() == userType.ToLower()) sameTypeCount++;
         }
         // Formats the string to UX00Z format, where X is the user type and Z is the number of users+1 
         return string.Format("U{0}{1:D3}" , userType[0], sameTypeCount+1);
@@ -162,7 +163,8 @@ public class UserManagement {
         if(_context.Users.FirstOrDefault(u => u.Id == userId) == null || oldPassword == null) {
             throw new ArgumentException("User or Password does not exist.");
         }
-        oldPassword = newPassword;
+        oldPassword.Hash = newPassword.Hash;
+        oldPassword.Salt = newPassword.Salt;
         _context.SaveChanges();
     }
 

@@ -12,6 +12,7 @@ namespace ITDesk.EventClasses;
 
 public abstract class Task
 {
+    [MaxLength(41)]
     public string Id {get; set;}
     public abstract string Name { get; }
     public abstract double Rate { get; }

@@ -1,16 +1,20 @@
-// using ITDesk;
-// using ITDesk.DatabaseClasses;
-// using ITDesk.EventClasses;
-// using ITDesk.ResourceClasses;
-// using ITDesk.UserClasses;
-// using Task = ITDesk.EventClasses.Task;
+using ITDesk;
+using ITDesk.DatabaseClasses;
+using ITDesk.EventClasses;
+using ITDesk.ResourceClasses;
+using ITDesk.UserClasses;
+using Task = ITDesk.EventClasses.Task;
 
-/* The line `// Console.WriteLine("starting...");` is a commented-out line of code in C#. This means
-that it is not being executed as part of the program. It is simply a comment that serves as a note
-or reminder for the developer. In this case, it looks like it was intended to print out
-"starting..." to the console at the beginning of the program execution, but it has been commented
-out and is not active in the current code. */
+using ITDesk.UserClasses;
+
 Console.WriteLine("starting...");
+
+ITDeskContext context = new ITDeskContext();
+UserManagement um = new UserManagement(context);
+Employee emp = (Employee)um.GetUserById("UE001");
+Console.WriteLine(emp.WorkingHours.Count);
+Console.WriteLine(emp.Reviews.Count);
+Console.WriteLine(emp.Specialties.Count);
 
 // List<WorkTime> workTimes = DateTimeListGenerator.GenerateWorkTimes(9, 30, 17, 30, 2028);
 // // List<Task> tasks = new List<Task>

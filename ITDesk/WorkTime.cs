@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using ITDesk.ResourceClasses;
 using ITDesk.UserClasses;
 
@@ -7,6 +8,7 @@ namespace ITDesk;
 /// This class represents the time of a single shift that an employee is working for
 /// </summary>
 public class WorkTime {
+    [MaxLength(45)]
     public string Id {get; set;}
     private DateTimeOffset _startTime;
     public DateTimeOffset StartTime {

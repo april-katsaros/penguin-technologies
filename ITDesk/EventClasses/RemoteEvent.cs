@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using ITDesk.DatabaseClasses;
 using Newtonsoft.Json;
 using ITDesk.ResourceClasses;
 using ITDesk.UserClasses;
@@ -14,26 +15,26 @@ public class RemoteEvent : Event
     [Required]
     public string Location { get; set; } = null!;
     
-    public RemoteEvent(string client, Task task, string description, string location, string status, string employee, WorkTime date, List<string> resources) : base(client, task, description, status, employee, date, resources)
+    public RemoteEvent(ITDeskContext context, string client, Task task, string description, string location, string status, string employee, string dateId, List<string> resources) : base(context, client, task, description, status, employee, dateId, resources)
     {
         Location = location;
         RouteResult = GetRoute().GetAwaiter().GetResult();
     }
 
-    public RemoteEvent(string client, Task task, string description, string location, string status) : base(client,
+    public RemoteEvent(ITDeskContext context, string client, Task task, string description, string location, string status) : base(context, client,
         task, description, status)
     {
         Location = location;
         RouteResult = GetRoute().GetAwaiter().GetResult();
     }
     
-    public RemoteEvent(string client, Task task, string description, string location, string status, string employee, WorkTime date, List<string> resources, MapsApi.RouteResult routeResult) : base(client, task, description, status, employee, date, resources)
+    public RemoteEvent(ITDeskContext context, string client, Task task, string description, string location, string status, string employee, string dateId, List<string> resources, MapsApi.RouteResult routeResult) : base(context, client, task, description, status, employee, dateId, resources)
     {
         Location = location;
         RouteResult = routeResult;
     }
 
-    public RemoteEvent(string client, Task task, string description, string location, string status, MapsApi.RouteResult routeResult) : base(client,
+    public RemoteEvent(ITDeskContext context, string client, Task task, string description, string location, string status, MapsApi.RouteResult routeResult) : base(context, client,
         task, description, status)
     {
         Location = location;

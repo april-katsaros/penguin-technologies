@@ -11,8 +11,10 @@ namespace ITDesk.UserClasses;
 /// </summary>
 public abstract class User {
     
+    [MaxLength(5)]
     public string Id { get; set; }
     private string _username;
+    [StringLength(15, MinimumLength = 3)]
     public string Username {
         get => _username;
         set {
@@ -21,7 +23,9 @@ public abstract class User {
             _username = value.Trim();
         }
     }
+
     private string _firstName;
+    [MinLength(1)]
     public string FirstName {
         get => _firstName;
         set {
@@ -30,6 +34,7 @@ public abstract class User {
         }
     }
     private string _lastName;
+    [MinLength(1)]
     public string LastName {
         get => _lastName;
         set {
@@ -39,6 +44,7 @@ public abstract class User {
     }
     public string Name => _firstName + " " + _lastName;
     private string _pronouns;
+    [MinLength(1)]
     public string Pronouns {
         get => _pronouns;
         set {
@@ -63,6 +69,7 @@ public abstract class User {
         }
     }
     private string? _description;
+    [MaxLength(150)]
     public string? Description {
         get => _description;
         set {

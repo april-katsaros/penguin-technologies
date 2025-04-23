@@ -15,7 +15,7 @@ public class EmployeeTest{
     /// </summary>
     [TestMethod]
     public void TestGetStarRating_NoReviews() {
-        Employee e = new Employee("id", "username", "fname", "lname", "pronouns", new DateTime(0), "description", null, null, null);
+        Employee e = new Employee("id", "username", "fname", "lname", "pronouns", new DateTime(0), "description", new List<ITDesk.EventClasses.Task>(), new List<WorkTime>(), null);
     
         double? expected = null;
         double? actual = e.StarRating;
@@ -30,7 +30,7 @@ public class EmployeeTest{
     public void TestGetStarRating_OneReview() {
         Review r1 = new Review("name", null, 5, "id");
         List<Review> reviews = [r1];
-        Employee e = new Employee("id", "username", "fname", "lname", "pronouns", new DateTime(0), "description", null, null, reviews);
+        Employee e = new Employee("id", "username", "fname", "lname", "pronouns", new DateTime(0), "description", new List<ITDesk.EventClasses.Task>(), new List<WorkTime>(), reviews);
     
         double expected = 5;
         double? actual = e.StarRating;
@@ -46,7 +46,7 @@ public class EmployeeTest{
         Review r1 = new Review("name", null, 5, "id");
         Review r2 = new Review("name", null, 4, "id");
         List<Review> reviews = [r1, r2];
-        Employee e = new Employee("id", "username", "fname", "lname", "pronouns", new DateTime(0), "description", null, null, reviews);
+        Employee e = new Employee("id", "username", "fname", "lname", "pronouns", new DateTime(0), "description", new List<ITDesk.EventClasses.Task>(), new List<WorkTime>(), reviews);
     
         double expected = 4.5;
         double? actual = e.StarRating;
@@ -90,20 +90,13 @@ public class EmployeeTest{
                 "CleaningKit2",
             })
         };
-        Employee e1 = new Employee("e1", "username", "fname", "lname", "pronouns", new DateTime(0), "description", null, null, null);
-        EventManager em = new EventManager(events);
+        Employee e1 = new Employee("e1", "username", "fname", "lname", "pronouns", new DateTime(0), "description", null, new List<WorkTime>(), null);
+        e1.Events = events;
 
-        List<Event> list = e1.GetEvents(em, Status.ToDo);
+        List<Event> expected = new List<Event>(){events[0], events[3]};
+        List<Event> actual = e1.GetEvents(Status.ToDo);
 
-        string idA = events[0].Id;
-        string idB = events[3].Id;
-        string expected = $"{idA}\n{idB}\n";
-        string actual = "";
-        foreach (Event e in list) {
-            actual += e.Id + "\n";
-        }
-
-        Assert.AreEqual(expected, actual);
+        CollectionAssert.AreEqual(expected, actual);
 
     }
     

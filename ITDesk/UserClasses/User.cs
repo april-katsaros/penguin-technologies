@@ -12,12 +12,20 @@ namespace ITDesk.UserClasses;
 public abstract class User {
     
     public string Id { get; set; }
-    public string Username {get; set;}
+    private string _username;
+    public string Username {
+        get => _username;
+        set {
+            if (value.Trim().Length < 1) throw new ArgumentException("Username cannot be empty");
+            if (value.Trim().Length > 15 || value.Trim().Length < 3) throw new ArgumentException("Username must be between 3 and 15 characters");
+            _username = value.Trim();
+        }
+    }
     private string _firstName;
     public string FirstName {
         get => _firstName;
         set {
-            if (value.Trim().Length < 1) throw new ArgumentOutOfRangeException("First name cannot be empty");
+            if (value.Trim().Length < 1) throw new ArgumentException("First name cannot be empty");
             _firstName = value.Trim();
         }
     }
@@ -25,7 +33,7 @@ public abstract class User {
     public string LastName {
         get => _lastName;
         set {
-            if (value.Trim().Length < 1) throw new ArgumentOutOfRangeException("Last name cannot be empty");
+            if (value.Trim().Length < 1) throw new ArgumentException("Last name cannot be empty");
             _lastName = value.Trim();
         }
     }
@@ -34,7 +42,7 @@ public abstract class User {
     public string Pronouns {
         get => _pronouns;
         set {
-            if (value.Trim().Length < 1) throw new ArgumentOutOfRangeException("Pronouns cannot be empty");
+            if (value.Trim().Length < 1) throw new ArgumentException("Pronouns cannot be empty");
             _pronouns = value.Trim();
         }
     }
@@ -58,7 +66,7 @@ public abstract class User {
     public string? Description {
         get => _description;
         set {
-            if (value?.Length > 150) throw new ArgumentOutOfRangeException("Description cannot exceed 150 characters!");
+            if (value?.Length > 150) throw new ArgumentException("Description cannot exceed 150 characters!");
             _description = value?.Trim();
         }
     }

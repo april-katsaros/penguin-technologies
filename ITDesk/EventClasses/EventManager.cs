@@ -3,8 +3,8 @@ using ITDesk.DatabaseClasses;
 using ITDesk.ResourceClasses;
 using ITDesk.UserClasses;
 
-[assembly: InternalsVisibleTo("ITDesk.Tests")]
-namespace ITDesk.EventClasses;
+// [assembly: InternalsVisibleTo("ITDesk.Tests")]
+// namespace ITDesk.EventClasses;
 
 /// <summary>
 /// Author: Khymari Sandy
@@ -189,16 +189,16 @@ public class EventManager {
         
     }
 
-    /// <summary>
-    /// This method is to determine if the status of a given event is to do or completed
-    /// </summary>
-    /// <param name="event">The event we wish to check</param>
-    /// <returns>True if the status is to do or completed false otherwise</returns>
-    private bool IsEventToDoOrInProgress(Event @event)
-    {
-        if (@event.Status == Status.InProgress || @event.Status == Status.ToDo) return true;
-        return false;
-    }
+//     /// <summary>
+//     /// This method is to determine if the status of a given event is to do or completed
+//     /// </summary>
+//     /// <param name="event">The event we wish to check</param>
+//     /// <returns>True if the status is to do or completed false otherwise</returns>
+//     private bool IsEventToDoOrInProgress(Event @event)
+//     {
+//         if (@event.Status == Status.InProgress || @event.Status == Status.ToDo) return true;
+//         return false;
+//     }
 
     /// <summary>
     /// Will set all events to be overdue if more than 24hrs have passed since the due end time
@@ -218,22 +218,22 @@ public class EventManager {
         }
     }
 
-    /// <summary>
-    /// Checks if a given WorkTime fits in the schedule of an employee
-    /// </summary>
-    /// <param name="employee">The employee we wish to check</param>
-    /// <param name="date">The WorkTime we want see fits in the employee schedule</param>
-    /// <returns>True if the date fits in the schedule, false otherwise</returns>
-    private bool FitsInSchedule(Employee employee, WorkTime date)
-    {
-        foreach (WorkTime wt in employee.WorkingHours)
-        {
-            bool eventAtSameTime = !HasEventsAtSameTime(employee, date);
-            bool fitsInBracket = date.StartTime >= wt.StartTime && date.EndTime <= wt.EndTime;
-            if (fitsInBracket && eventAtSameTime) return true;
-        } 
-        return false;
-    }
+//     /// <summary>
+//     /// Checks if a given WorkTime fits in the schedule of an employee
+//     /// </summary>
+//     /// <param name="employee">The employee we wish to check</param>
+//     /// <param name="date">The WorkTime we want see fits in the employee schedule</param>
+//     /// <returns>True if the date fits in the schedule, false otherwise</returns>
+//     private bool FitsInSchedule(Employee employee, WorkTime date)
+//     {
+//         foreach (WorkTime wt in employee.WorkingHours)
+//         {
+//             bool eventAtSameTime = !HasEventsAtSameTime(employee, date);
+//             bool fitsInBracket = date.StartTime >= wt.StartTime && date.EndTime <= wt.EndTime;
+//             if (fitsInBracket && eventAtSameTime) return true;
+//         } 
+//         return false;
+//     }
 
     /// <summary>
     /// Checks if an employee has events they are already assigned to that conflict with a worktime
@@ -273,4 +273,4 @@ public class EventManager {
         throw new Exception("You must be the same employee as the event, an admin to change its status, or the event must be in progress.");
     }
 
-}
+// }

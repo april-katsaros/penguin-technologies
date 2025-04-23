@@ -17,10 +17,9 @@ public class ToolKitResource : Resource
     /// <summary>
     /// Constructor for a toolkit Resource which takes in a list of tools
     /// </summary>
-    /// <param name="context">The context of the database</param>
     /// <param name="name">The name of the resource</param>
     /// <param name="tools">The tools that this cleaning toolkit resource keeps</param>
-    public ToolKitResource(ITDeskContext context, string name, List<Tool> tools) : base(context, name) {
+    public ToolKitResource(string name, List<Tool> tools) : base(name) {
         this.Tools = tools;
     }
     

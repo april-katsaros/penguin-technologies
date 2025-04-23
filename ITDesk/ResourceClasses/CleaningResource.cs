@@ -10,22 +10,20 @@ namespace ITDesk.ResourceClasses;
 public class CleaningResource : Resource {
     private List<ProductInfo> _products = new();
     public List<ProductInfo> Products {
-        get => _context.ProductInfos.Where(p => p.CleaningResource == this).ToList();
+        get => _products;
         set {
             if(value == null) throw new ArgumentException("The products cannot be null.");
-            this._products = value;
-            _context.SaveChanges();
+            _products = value;
         }
     }
     
     /// <summary>
     /// Constructor for a Cleaning Resource which takes in a list of products
     /// </summary>
-    /// <param name="context">The context of the database</param>
     /// <param name="name">The name of the resource</param>
     /// <param name="products">The products that this cleaning resource keeps</param>
-    public CleaningResource(ITDeskContext context, string name, List<ProductInfo> products) : base(context, name) {
-        this.Products = products;
+    public CleaningResource(string name, List<ProductInfo> products) : base(name) {
+        Products = products;
     }
     
     /// <summary>

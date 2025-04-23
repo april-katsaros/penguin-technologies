@@ -35,8 +35,8 @@ public class WorkTime {
         }
     }
 
-    public List<Employee> Employees { get; } = new();
-    public List<Resource> Resources { get; } = new();
+    public List<Employee> Employees { get; set; } = new();
+    public List<Resource> Resources { get; set; } = new();
     /// <summary>
     /// WorkTime constructor which takes all necessary information to create an instance of the object
     /// </summary>

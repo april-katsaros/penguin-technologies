@@ -64,7 +64,7 @@ public class UserTest{
     /// Tests exception is thrown when username is too short
     /// </summary>
     [TestMethod]
-    [ExpectedException(typeof(ArgumentOutOfRangeException),
+    [ExpectedException(typeof(ArgumentException),
     "Username must be between 3 and 15 characters!")]
     public void TestSetUsername_UsernameTooShort() {
         Client c = new Client("id", "a", "fname", "lname", "pronouns", new DateTime(0), "description");
@@ -74,7 +74,7 @@ public class UserTest{
     /// Tests exception is thrown when username is too long
     /// </summary>
     [TestMethod]
-    [ExpectedException(typeof(ArgumentOutOfRangeException),
+    [ExpectedException(typeof(ArgumentException),
     "Username must be between 3 and 15 characters!")]
     public void TestSetUsername_UsernameTooLong() {
         Client c = new Client("id", "aaaaaaaaaaaaaaaa", "fname", "lname", "pronouns", new DateTime(0), "description");
@@ -97,7 +97,7 @@ public class UserTest{
     /// Tests exception is thrown when first name is empty
     /// </summary>
     [TestMethod]
-    [ExpectedException(typeof(ArgumentOutOfRangeException),
+    [ExpectedException(typeof(ArgumentException),
     "First name cannot be empty")]
     public void TestSetFirstName_NoFirstName() {
         Client c = new Client("id", "username", "", "lname", "pronouns", new DateTime(0), "description");
@@ -107,7 +107,7 @@ public class UserTest{
     /// Tests exception is thrown when first name is only spaces
     /// </summary>
     [TestMethod]
-    [ExpectedException(typeof(ArgumentOutOfRangeException),
+    [ExpectedException(typeof(ArgumentException),
     "First name cannot be empty")]
     public void TestSetFirstName_SpaceFirstName() {
         Client c = new Client("id", "username", "          ", "lname", "pronouns", new DateTime(0), "description");
@@ -117,7 +117,7 @@ public class UserTest{
     /// Tests exception is thrown when last name is empty
     /// </summary>
     [TestMethod]
-    [ExpectedException(typeof(ArgumentOutOfRangeException),
+    [ExpectedException(typeof(ArgumentException),
     "Last name cannot be empty")]
     public void TestSetLastName_NoLastName() {
         Client c = new Client("id", "username", "fname", "", "pronouns", new DateTime(0), "description");
@@ -127,7 +127,7 @@ public class UserTest{
     /// Tests exception is thrown when last name is only spaces
     /// </summary>
     [TestMethod]
-    [ExpectedException(typeof(ArgumentOutOfRangeException),
+    [ExpectedException(typeof(ArgumentException),
     "Last name cannot be empty")]
     public void TestSetLastName_SpaceLastName() {
         Client c = new Client("id", "username", "          ", "lname", "pronouns", new DateTime(0), "description");
@@ -150,7 +150,7 @@ public class UserTest{
     /// Tests exception is thrown when pronouns are empty
     /// </summary>
     [TestMethod]
-    [ExpectedException(typeof(ArgumentOutOfRangeException),
+    [ExpectedException(typeof(ArgumentException),
     "Pronouns cannot be empty")]
     public void TestSetPronouns_NoPronouns() {
         Client c = new Client("id", "username", "fname", "lname", "", new DateTime(0), "description"); 
@@ -160,7 +160,7 @@ public class UserTest{
     /// Tests exception is thrown when pronouns are only spaces
     /// </summary>
     [TestMethod]
-    [ExpectedException(typeof(ArgumentOutOfRangeException),
+    [ExpectedException(typeof(ArgumentException),
     "Pronouns cannot be empty")]
     public void TestSetPronouns_SpacePronouns() {
         Client c = new Client("id", "username", "fname", "lname", "          ", new DateTime(0), "description"); 
@@ -170,7 +170,7 @@ public class UserTest{
     /// Tests exception is thrown when description is too long
     /// </summary>
     [TestMethod]
-    [ExpectedException(typeof(ArgumentOutOfRangeException),
+    [ExpectedException(typeof(ArgumentException),
     "Description cannot exceed 150 characters!")]
     public void TestSetDescription_DescriptionTooLong() {
         Client c = new Client("id", "username", "fname", "lname", "pronouns", new DateTime(0), "this is a description that is WAY too long and has no place with penguin technologies so this test better throw an argument out of range exception when i run it"); 

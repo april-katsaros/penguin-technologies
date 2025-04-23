@@ -14,13 +14,12 @@ public class Employee : User
     [Required]
     public List<Task> Specialties { get; set; } = null!;
 
-    private List<WorkTime> _workingHours;
+    private List<WorkTime> _workingHours = new();
     public List<WorkTime> WorkingHours {
-        get => _context.WorkTime.Where(w => w.Employees.Contains(this)).ToList();
+        get => _workingHours;
         set {
             if(value == null) throw new ArgumentException("The work times cannot be null.");
             this._workingHours = value;
-            _context.SaveChanges();
         }
     }
     // average of reviews to be set through expression body
@@ -44,7 +43,6 @@ public class Employee : User
     /// <summary>
     /// Employee constructor which sets their star rating to null and creates an empty list of reviews
     /// </summary>
-    /// <param name="context">The context of the database</param>
     /// <param name="id">user's unique id</param>
     /// <param name="username">user's username</param>
     /// <param name="firstName">user's first name</param>
@@ -54,7 +52,7 @@ public class Employee : User
     /// <param name="specialties">a List of tasks which the employee specializes in</param>
     /// <param name="workingHours">a List of WorkTime that shows whenever an employee is available</param>
     /// <param name="reviews">a list of reviews about the employee made by clients</param>
-    public Employee(ITDeskContext context, string id, string username, string firstName, string lastName, string pronouns, DateTime dateOfBirth, string? description, List<Task> specialties, List<WorkTime> workingHours, List<Review> reviews) : base(context, id, username, firstName, lastName, pronouns, dateOfBirth, description) {
+    public Employee(string id, string username, string firstName, string lastName, string pronouns, DateTime dateOfBirth, string? description, List<Task> specialties, List<WorkTime> workingHours, List<Review> reviews) : base(id, username, firstName, lastName, pronouns, dateOfBirth, description) {
         Specialties = specialties;
         WorkingHours = workingHours;
         Reviews = reviews;
@@ -70,8 +68,6 @@ public class Employee : User
     /// </summary>
     /// <param name="status">status of the event</param>
     /// <returns>List of events</returns>
-    public List<Event> GetEvents(Status status) {
-        return _context.Events.Where(e => e.Employee == this).Where(e => e.Status == status).ToList();
-    }
+    public List<Event> GetEvents(Status status) => Events.FindAll(e => e.Status == status);
 
 }

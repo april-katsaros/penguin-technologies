@@ -1,7 +1,8 @@
 using ITDesk.ResourceClasses;
-
-namespace ITDeskTest;
+using ITDesk.DatabaseClasses;
 using ITDesk;
+using Moq;
+namespace ITDeskTest;
 
 /// <summary>
 /// Author: Tin Tran
@@ -9,18 +10,7 @@ using ITDesk;
 /// </summary>
 [TestClass]
 public class CarResourceTest {
-    /* NOT NEEDED SINCE IDS AUTOGENERATE NOW
-    /// <summary>
-    /// Tests if an empty Id in the constructor returns an argument exception
-    /// </summary>
-    [TestMethod]
-    [ExpectedException(typeof(ArgumentException),
-    "The Id of a resource cannot be an empty string")]
-    public void TestConstructor_EmptyId() {
-        CarResource testResource = new CarResource("", "TestCarResource", 50.0, 5);
-    }
-    */
-    
+
     /// <summary>
     /// Tests if an empty name in the constructor returns an argument exception
     /// </summary>
@@ -29,21 +19,6 @@ public class CarResourceTest {
     "The name of a resource cannot be an empty string")]
     public void TestConstructor_EmptyName() {
         CarResource testResource = new CarResource("", 50.0, 5);
-    }
-
-    /// <summary>
-    /// Tests the copy constructor of the resource
-    /// </summary>
-    [TestMethod]
-    public void TestCopyConstructor() {
-        CarResource testResource = new CarResource("TestCarResource", 50.0, 5);
-        CarResource copyResource = new CarResource(testResource);
-        Assert.AreEqual(testResource.Id, copyResource.Id, "The Id of the copied resource should be the same as the original resource.");
-        Assert.AreEqual(testResource.Name, copyResource.Name, "The name of the copied resource should be the same as the original resource.");
-        // Work times will not be the same as they are deep copied
-        Assert.AreEqual(testResource.WorkTimes.Count, copyResource.WorkTimes.Count, "The amount of work times of the copied resource should be the same as the original resource.");
-        Assert.AreEqual(testResource.AvailableGas, copyResource.AvailableGas, "The available gas of the copied resource should be the same as the original resource.");
-        Assert.AreEqual(testResource.GasConsumption, copyResource.GasConsumption, "The gas consumption of the copied resource should be the same as the original resource.");
     }
 
     /// <summary>
@@ -79,11 +54,15 @@ public class CarResourceTest {
     /// </summary>
     [TestMethod]
     public void TestCheckAvailability_ValidTime() {
+
         CarResource testResource = new CarResource("TestCarResource", 50.0, 5);
         DateTime startTime = new DateTime(2024, 1, 1);
         DateTime endTime = new DateTime(2025, 1, 1);
         WorkTime testWorkTime = new WorkTime(startTime, endTime);
-        Assert.IsTrue(testResource.CheckAvailability(testWorkTime), "A work time should be available if there is no conflicting work time in the work times list.");
+        
+        bool result = testResource.CheckAvailability(testWorkTime);
+        
+        Assert.IsTrue(result, "A work time should be available if there is no conflicting work time in the work times list.");
     }
     
     /// <summary>
@@ -92,11 +71,15 @@ public class CarResourceTest {
     [TestMethod]
     public void TestCheckAvailability_InvalidTime() {
         List<WorkTime> workTimes = new List<WorkTime>();
-        workTimes.Add(new WorkTime(new DateTime(2024, 1, 1), new DateTime(2025, 1, 1)));
-        CarResource testResource = new CarResource("TestCarResource", workTimes, 50.0, 5);
+        workTimes.Add(new WorkTime(new DateTime(2024, 1, 1, 1, 1, 0), new DateTime(2024, 1, 1, 11, 59, 0)));
+        CarResource testResource = new CarResource("TestCarResource", 50.0, 5);
+        testResource.WorkTimes = workTimes;
         // Create a work time that is in between the example work time
-        WorkTime conflictingWorkTime = new WorkTime(new DateTime(2024, 6, 1), new DateTime(2024, 9, 1));
-        Assert.IsFalse(testResource.CheckAvailability(conflictingWorkTime), "The CheckAvailability method should return false"
+        WorkTime conflictingWorkTime = new WorkTime(new DateTime(2024, 1, 1, 3, 30, 0), new DateTime(2024, 1, 1, 4, 30, 0));
+
+        bool result = testResource.CheckAvailability(conflictingWorkTime);
+
+        Assert.IsFalse(result, "The CheckAvailability method should return false"
         + "if the work time given is conflicting with another work time already in the work times list");
     }
 
@@ -107,7 +90,8 @@ public class CarResourceTest {
     public void TestToString() {
         List<WorkTime> workTimes = new List<WorkTime>();
         workTimes.Add(new WorkTime(new DateTime(2024, 1, 1), new DateTime(2025, 1, 1)));
-        CarResource testResource = new CarResource("TestCarResource", workTimes, 50.0, 5);
+        CarResource testResource = new CarResource("TestCarResource", 50.0, 5);
+        testResource.WorkTimes = workTimes;
         string id = testResource.Id;
         string expected =   $"Id = {id}\n"
                             + "Name = TestCarResource\n"

@@ -103,7 +103,7 @@ public class MapsApi
         
         [MaxLength(42)]
         public string RemoteEventId { get; set; }
-        public RemoteEvent RemoteEvent { get; init; } = null!;
+        public RemoteEvent RemoteEvent { get; set; } = null!;
 
         /// <summary>
         /// Checks if two route results are the same

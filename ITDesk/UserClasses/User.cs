@@ -23,7 +23,6 @@ public abstract class User {
             _username = value.Trim();
         }
     }
-
     private string _firstName;
     [MinLength(1)]
     public string FirstName {

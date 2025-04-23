@@ -35,6 +35,7 @@ public class EventManager {
         if (eventExists) throw new Exception("You cannot add an event when the event has already been added");
         if (HasOutstandingEvents(client)) throw new Exception("You cannot add an event when the client has outstanding events");
         _context.Events.Add(newevent);
+        _context.SaveChanges();
     }
 
     /// <summary>

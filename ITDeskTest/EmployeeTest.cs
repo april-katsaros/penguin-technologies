@@ -1,6 +1,8 @@
 using ITDesk;
 using ITDesk.EventClasses;
 using ITDesk.UserClasses;
+using ITDesk.DatabaseClasses;
+using Moq;
 
 namespace ITDeskTest;
 /// <summary>
@@ -59,31 +61,28 @@ public class EmployeeTest{
     /// </summary>
     [TestMethod]
     public void TestGetEvents() {
+        Mock<ITDeskContext> mockContext = new Mock<ITDeskContext>();
         List<Event> events = new List<Event>
         {
-            new ("ClientC", new SetupTask(), "description3", "ToDo", "e1", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "ClientC", new SetupTask().Id, "description3", "ToDo", "e1", "dateId", new List<string>()
             {
                 "Toolkit3",
                 "Toolkit2",
                 "CleaningKit1",
             }),
-            new ("ClientA", new SetupTask(), "description4", "Completed", "e1", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "ClientA", new SetupTask().Id, "description4", "Completed", "e1", "dateId", new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "CleaningKit2",
             }),
-            new ("ClientB", new SetupTask(), "description5", "InProgress", "e1", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "ClientB", new SetupTask().Id, "description5", "InProgress", "e1", "dateId", new List<string>()
             {
                 "Toolkit1",
                 "Toolkit2",
                 "Car1",
             }),
-            new ("ClientD", new SetupTask(), "description6", "ToDo", "e1", new WorkTime(
-                DateTime.Parse("2025-04-01T10:00:00"), DateTime.Parse("2025-04-01T13:00:00")), new List<string>()
+            new (mockContext.Object, "ClientD", new SetupTask().Id, "description6", "ToDo", "e1", "dateId", new List<string>()
             {
                 "Toolkit1",
                 "Toolkit3",

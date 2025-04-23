@@ -92,7 +92,6 @@ public class Event
         WorkTimeId = source.WorkTimeId;
         ResourceIds = source.ResourceIds;
     }
-    /*
     /// <summary>
     /// Generates a easily readable string for the user representing this Event
     /// </summary>
@@ -124,7 +123,7 @@ public class Event
                       $"\tDescription: {Description}"; 
         return print;
     }
-    */
+
     /// <summary>
     /// This method is used to set the status of an event from a given string
     /// </summary>

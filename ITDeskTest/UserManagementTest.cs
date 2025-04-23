@@ -3,6 +3,7 @@ using ITDesk.UserClasses;
 using ITDesk.DatabaseClasses;
 using Moq;
 using Microsoft.EntityFrameworkCore;
+using ITDesk.EventClasses;
 
 namespace ITDeskTest;
 /// <summary>
@@ -43,15 +44,66 @@ public class UserManagementTest {
     }
 
     /// <summary>
+    /// Sets up the mock context for the employee
+    /// </summary>
+    /// <param name="context">The mock context</param>
+    private void SetupMockEmployeeContext(Mock<ITDeskContext> context) {
+        List<WorkTime> workTimes = new();
+        var mockWorkTimeSet = new Mock<DbSet<WorkTime>>();
+        
+        var  workTimeData = workTimes.AsQueryable();
+        mockWorkTimeSet.As<IQueryable<WorkTime>>().Setup(m => m.Provider).Returns(workTimeData.Provider);
+        mockWorkTimeSet.As<IQueryable<WorkTime>>().Setup(m => m.Expression).Returns(workTimeData.Expression);
+        mockWorkTimeSet.As<IQueryable<WorkTime>>().Setup(m => m.ElementType).Returns(workTimeData.ElementType);
+        mockWorkTimeSet.As<IQueryable<WorkTime>>().Setup(m => m.GetEnumerator()).Returns(() => workTimeData.GetEnumerator());
+        mockWorkTimeSet.Setup(m => m.Add(It.IsAny<WorkTime>())).Callback<WorkTime>(wt => workTimes.Add(wt));
+        
+        List<ITDesk.EventClasses.Task> tasks = new();
+        var mockTaskSet = new Mock<DbSet<ITDesk.EventClasses.Task>>();
+        
+        var taskData = tasks.AsQueryable();
+        mockTaskSet.As<IQueryable<ITDesk.EventClasses.Task>>().Setup(m => m.Provider).Returns(taskData.Provider);
+        mockTaskSet.As<IQueryable<ITDesk.EventClasses.Task>>().Setup(m => m.Expression).Returns(taskData.Expression);
+        mockTaskSet.As<IQueryable<ITDesk.EventClasses.Task>>().Setup(m => m.ElementType).Returns(taskData.ElementType);
+        mockTaskSet.As<IQueryable<ITDesk.EventClasses.Task>>().Setup(m => m.GetEnumerator()).Returns(() => taskData.GetEnumerator());
+        mockTaskSet.Setup(m => m.Add(It.IsAny<ITDesk.EventClasses.Task>())).Callback<ITDesk.EventClasses.Task>(t => tasks.Add(t));
+        
+        List<Review> reviews = new();
+        var mockReviewSet = new Mock<DbSet<Review>>();
+
+        var reviewData = reviews.AsQueryable();
+        mockReviewSet.As<IQueryable<Review>>().Setup(m => m.Provider).Returns(reviewData.Provider);
+        mockReviewSet.As<IQueryable<Review>>().Setup(m => m.Expression).Returns(reviewData.Expression);
+        mockReviewSet.As<IQueryable<Review>>().Setup(m => m.ElementType).Returns(reviewData.ElementType);
+        mockReviewSet.As<IQueryable<Review>>().Setup(m => m.GetEnumerator()).Returns(() => reviewData.GetEnumerator());
+        mockReviewSet.Setup(m => m.Add(It.IsAny<Review>())).Callback<Review>(r => reviews.Add(r));
+        
+        List<Event> events = new();
+        var mockEventSet = new Mock<DbSet<Event>>();
+        
+        var eventData = events.AsQueryable();
+        mockEventSet.As<IQueryable<Event>>().Setup(m => m.Provider).Returns(eventData.Provider);
+        mockEventSet.As<IQueryable<Event>>().Setup(m => m.Expression).Returns(eventData.Expression);
+        mockEventSet.As<IQueryable<Event>>().Setup(m => m.ElementType).Returns(eventData.ElementType);
+        mockEventSet.As<IQueryable<Event>>().Setup(m => m.GetEnumerator()).Returns(() => eventData.GetEnumerator());
+        mockEventSet.Setup(m => m.Add(It.IsAny<Event>())).Callback<Event>(e => events.Add(e));
+
+        context.Setup(m => m.WorkTime).Returns(mockWorkTimeSet.Object);
+        context.Setup(m => m.Tasks).Returns(mockTaskSet.Object);
+        context.Setup(m => m.Reviews).Returns(mockReviewSet.Object);
+        context.Setup(m => m.Events).Returns(mockEventSet.Object);
+    }
+
+    /// <summary>
     /// Generates a list of users to be used in the tests
     /// </summary>
     /// <returns>The list of users</returns>
     private List<User> GetTestUsers() {
         List<User> users = new List<User>();
-        users.Add(new Client("testId1", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test client"));
-        users.Add(new Employee("testId2", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test employee",
+        users.Add(new Client("testId1", "testUser1", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test client"));
+        users.Add(new Employee("testId2", "testUser2", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test employee",
         new List<ITDesk.EventClasses.Task>(), new List<WorkTime>(), new List<Review>()));
-        users.Add(new Admin("testId3", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test admin"));
+        users.Add(new Admin("testId3", "testUser3", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test admin"));
         return users;
     }
 
@@ -103,6 +155,44 @@ public class UserManagementTest {
     }
 
     /// <summary>
+    /// Tests that employee fields are properly retrieved by id
+    /// </summary>
+    [TestMethod]
+    public void TestGetUserById_Employee() {
+        var mockSet = new Mock<DbSet<User>>();
+        var mockContext = new Mock<ITDeskContext>();
+        SetupMockEmployeeContext(mockContext);
+        UserManagement um = GetMockUserManagement(mockSet, new Mock<DbSet<Password>>(), mockContext, GetTestUsers(), new List<Password>());
+    
+        Employee emp = new Employee("testId", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test client", new(), new(), new());
+        um.AddNewUser(emp);
+        
+        List<WorkTime> workTimes = DateTimeListGenerator.GenerateWorkTimes(9, 30, 17, 30, 2028);
+        foreach (WorkTime wt in workTimes) {
+            wt.Employees.Add(emp);
+            mockContext.Object.WorkTime.Add(wt);
+        }
+
+        List<ITDesk.EventClasses.Task> tasks = new() {new SetupTask(), new RepairTask(), new InstallationTask()};
+        foreach (ITDesk.EventClasses.Task t in tasks) {
+            t.Employees.Add(emp);
+            mockContext.Object.Tasks.Add(t);
+        }
+
+        List<Review> reviews = new() {new Review("testId1", "review", 5, "testId")};   
+        foreach (Review r in reviews) {
+            r.Employee = emp;
+            mockContext.Object.Reviews.Add(r);
+        }
+
+        Employee retrieved = (Employee)um.GetUserById("testId");
+        
+        Assert.AreEqual(workTimes.Count, retrieved.WorkingHours.Count, "The number of work times is not correct.");
+        Assert.AreEqual(tasks.Count, retrieved.Specialties.Count, "The number of tasks is not correct.");
+        Assert.AreEqual(reviews.Count, retrieved.Reviews.Count, "The number of reviews is not correct.");
+    }
+
+    /// <summary>
     /// Tests that an ArgumentException is thrown when trying to access a user with an id that doesnt exist
     /// </summary>
     [TestMethod]
@@ -114,6 +204,73 @@ public class UserManagementTest {
         UserManagement um = GetMockUserManagement(mockSet, new Mock<DbSet<Password>>(), mockContext, GetTestUsers(), new List<Password>());
 
         User retrieved = um.GetUserById("FakeId");
+    }
+
+    /// <summary>
+    /// Tests that users are properly retrieved when given the username of an existing user
+    /// </summary>
+    [TestMethod]
+    public void TestGetUserByUsername_ValidUsername() {
+        var mockSet = new Mock<DbSet<User>>();
+        var mockContext = new Mock<ITDeskContext>();
+        UserManagement um = GetMockUserManagement(mockSet, new Mock<DbSet<Password>>(), mockContext, GetTestUsers(), new List<Password>());
+
+        User retrieved = um.GetUserByUsername("testUser1");
+        
+        Assert.IsNotNull(retrieved, "The retrieved user should not be null.");
+        Assert.AreEqual("testId1", retrieved.Id, "The id of the retrieved user is not correct.");
+    }
+
+    /// <summary>
+    /// Tests that employee fields are properly retrieved by username
+    /// </summary>
+    [TestMethod]
+    public void TestGetUserByUsername_Employee() {
+        var mockSet = new Mock<DbSet<User>>();
+        var mockContext = new Mock<ITDeskContext>();
+        SetupMockEmployeeContext(mockContext);
+        UserManagement um = GetMockUserManagement(mockSet, new Mock<DbSet<Password>>(), mockContext, GetTestUsers(), new List<Password>());
+    
+        Employee emp = new Employee("testId", "testUser5", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test client", new(), new(), new());
+        um.AddNewUser(emp);
+        
+        List<WorkTime> workTimes = DateTimeListGenerator.GenerateWorkTimes(9, 30, 17, 30, 2028);
+        foreach (WorkTime wt in workTimes) {
+            wt.Employees.Add(emp);
+            mockContext.Object.WorkTime.Add(wt);
+        }
+
+        List<ITDesk.EventClasses.Task> tasks = new() {new SetupTask(), new RepairTask(), new InstallationTask()};
+        foreach (ITDesk.EventClasses.Task t in tasks) {
+            t.Employees.Add(emp);
+            mockContext.Object.Tasks.Add(t);
+        }
+
+        List<Review> reviews = new() {new Review("testId1", "review", 5, "testId")};   
+        foreach (Review r in reviews) {
+            r.Employee = emp;
+            mockContext.Object.Reviews.Add(r);
+        }
+
+        Employee retrieved = (Employee)um.GetUserByUsername("testUser5");
+        
+        Assert.AreEqual(workTimes.Count, retrieved.WorkingHours.Count, "The number of work times is not correct.");
+        Assert.AreEqual(tasks.Count, retrieved.Specialties.Count, "The number of tasks is not correct.");
+        Assert.AreEqual(reviews.Count, retrieved.Reviews.Count, "The number of reviews is not correct.");
+    }
+
+    /// <summary>
+    /// Tests that an ArgumentException is thrown when trying to access a user with a username that doesnt exist
+    /// </summary>
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException),
+    "User with username FakeUsername does not exist")]
+    public void TestGetUserByUsername_InvalidUsername() {
+        var mockSet = new Mock<DbSet<User>>();
+        var mockContext = new Mock<ITDeskContext>();
+        UserManagement um = GetMockUserManagement(mockSet, new Mock<DbSet<Password>>(), mockContext, GetTestUsers(), new List<Password>());
+
+        User retrieved = um.GetUserByUsername("FakeUsername");
     }
 
     /// <summary>

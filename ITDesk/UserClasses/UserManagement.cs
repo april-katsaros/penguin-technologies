@@ -27,6 +27,7 @@ public class UserManagement {
         if (user == null) {
             throw new ArgumentException($"User with id {id} does not exist");
         }
+        if(user.GetType() == typeof(Employee)) GetEmployeeFields(user);
         return user;
     }
 
@@ -41,7 +42,20 @@ public class UserManagement {
         if (user == null) {
             throw new ArgumentException($"User with the username {username} does not exist");
         }
+        if(user.GetType() == typeof(Employee)) GetEmployeeFields(user);
         return user;
+    }
+
+    /// <summary>
+    /// Gets the work times, specialties, events, and reviews for an employee
+    /// </summary>
+    /// <param name="user">The employee</param>
+    private void GetEmployeeFields(User user) {
+        Employee employee = (Employee)user;
+        employee.WorkingHours = _context.WorkTime.Where(w => w.Employees.Contains(employee)).ToList();
+        employee.Specialties = _context.Tasks.Where(t => t.Employees.Contains(employee)).ToList();
+        employee.Reviews = _context.Reviews.Where(r => r.EmployeeId == user.Id).ToList();
+        employee.Events = _context.Events.Where(e => e.EmployeeId == employee.Id).ToList();
     }
 
     /// <summary>

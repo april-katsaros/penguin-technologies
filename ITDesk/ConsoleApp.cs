@@ -14,7 +14,6 @@
 // /// </summary>
 // public class ConsoleApp {
 //     private static ResourceManager resourceManager;
-//     private static FileLoader fileLoader;
 //     private static SessionManager sessionManager;
 //     private static Authenticator authenticator;
 //     private static UserManagement userManagement;

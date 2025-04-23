@@ -6,6 +6,7 @@ using ITDesk.UserClasses;
 using Task = ITDesk.EventClasses.Task;
 
 Console.WriteLine("starting...");
+ITDeskContext context = new();
 
 // List<WorkTime> workTimes = DateTimeListGenerator.GenerateWorkTimes(9, 30, 17, 30, 2028);
 // // List<Task> tasks = new List<Task>

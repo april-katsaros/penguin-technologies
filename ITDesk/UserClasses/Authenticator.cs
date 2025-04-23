@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 
-namespace ITDesk.UserClasses;
+namespace ITDesk;
 
 /// <summary>
 /// Author: Tin Tran

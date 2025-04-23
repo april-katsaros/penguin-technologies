@@ -26,10 +26,10 @@ namespace ITDesk.Migrations
             modelBuilder.Entity("EmployeeTask", b =>
                 {
                     b.Property<string>("EmployeesId")
-                        .HasColumnType("text");
+                        .HasColumnType("character varying(5)");
 
                     b.Property<string>("SpecialtiesId")
-                        .HasColumnType("text");
+                        .HasColumnType("character varying(41)");
 
                     b.HasKey("EmployeesId", "SpecialtiesId");
 
@@ -41,10 +41,10 @@ namespace ITDesk.Migrations
             modelBuilder.Entity("EmployeeWorkTime", b =>
                 {
                     b.Property<string>("EmployeesId")
-                        .HasColumnType("text");
+                        .HasColumnType("character varying(5)");
 
                     b.Property<string>("WorkingHoursId")
-                        .HasColumnType("text");
+                        .HasColumnType("character varying(45)");
 
                     b.HasKey("EmployeesId", "WorkingHoursId");
 
@@ -56,10 +56,10 @@ namespace ITDesk.Migrations
             modelBuilder.Entity("EventResource", b =>
                 {
                     b.Property<string>("EventsId")
-                        .HasColumnType("text");
+                        .HasColumnType("character varying(42)");
 
                     b.Property<string>("ResourcesId")
-                        .HasColumnType("text");
+                        .HasColumnType("character varying(45)");
 
                     b.HasKey("EventsId", "ResourcesId");
 
@@ -71,11 +71,13 @@ namespace ITDesk.Migrations
             modelBuilder.Entity("ITDesk.EventClasses.Event", b =>
                 {
                     b.Property<string>("Id")
-                        .HasColumnType("text");
+                        .HasMaxLength(42)
+                        .HasColumnType("character varying(42)");
 
                     b.Property<string>("ClientId")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(5)
+                        .HasColumnType("character varying(5)");
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -87,10 +89,10 @@ namespace ITDesk.Migrations
                         .HasColumnType("character varying(13)");
 
                     b.Property<string>("EmployeeId")
-                        .HasColumnType("text");
+                        .HasMaxLength(5)
+                        .HasColumnType("character varying(5)");
 
                     b.PrimitiveCollection<List<string>>("ResourceIds")
-                        .IsRequired()
                         .HasColumnType("text[]");
 
                     b.Property<int>("Status")
@@ -98,21 +100,19 @@ namespace ITDesk.Migrations
 
                     b.Property<string>("TaskId")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(41)
+                        .HasColumnType("character varying(41)");
 
                     b.Property<string>("WorkTimeId")
-                        .HasColumnType("text");
+                        .HasMaxLength(45)
+                        .HasColumnType("character varying(45)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("ClientId");
 
                     b.HasIndex("EmployeeId");
 
                     b.HasIndex("TaskId")
                         .IsUnique();
-
-                    b.HasIndex("WorkTimeId");
 
                     b.ToTable("Events");
 
@@ -124,7 +124,8 @@ namespace ITDesk.Migrations
             modelBuilder.Entity("ITDesk.EventClasses.MapsApi+RouteResult", b =>
                 {
                     b.Property<string>("Id")
-                        .HasColumnType("text");
+                        .HasMaxLength(42)
+                        .HasColumnType("character varying(42)");
 
                     b.Property<int>("Distance")
                         .HasColumnType("integer");
@@ -135,7 +136,8 @@ namespace ITDesk.Migrations
 
                     b.Property<string>("RemoteEventId")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(42)
+                        .HasColumnType("character varying(42)");
 
                     b.HasKey("Id");
 
@@ -148,7 +150,8 @@ namespace ITDesk.Migrations
             modelBuilder.Entity("ITDesk.EventClasses.Task", b =>
                 {
                     b.Property<string>("Id")
-                        .HasColumnType("text");
+                        .HasMaxLength(41)
+                        .HasColumnType("character varying(41)");
 
                     b.Property<string>("Discriminator")
                         .IsRequired()
@@ -173,11 +176,13 @@ namespace ITDesk.Migrations
             modelBuilder.Entity("ITDesk.ResourceClasses.ProductInfo", b =>
                 {
                     b.Property<string>("Id")
-                        .HasColumnType("text");
+                        .HasMaxLength(48)
+                        .HasColumnType("character varying(48)");
 
                     b.Property<string>("CleaningResourceId")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(45)
+                        .HasColumnType("character varying(45)");
 
                     b.Property<int>("Product")
                         .HasColumnType("integer");
@@ -195,7 +200,8 @@ namespace ITDesk.Migrations
             modelBuilder.Entity("ITDesk.ResourceClasses.Resource", b =>
                 {
                     b.Property<string>("Id")
-                        .HasColumnType("text");
+                        .HasMaxLength(45)
+                        .HasColumnType("character varying(45)");
 
                     b.Property<string>("Discriminator")
                         .IsRequired()
@@ -204,7 +210,8 @@ namespace ITDesk.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
 
                     b.HasKey("Id");
 
@@ -218,7 +225,8 @@ namespace ITDesk.Migrations
             modelBuilder.Entity("ITDesk.UserClasses.Password", b =>
                 {
                     b.Property<string>("Id")
-                        .HasColumnType("text");
+                        .HasMaxLength(45)
+                        .HasColumnType("character varying(45)");
 
                     b.Property<byte[]>("Hash")
                         .IsRequired()
@@ -230,7 +238,8 @@ namespace ITDesk.Migrations
 
                     b.Property<string>("UserId")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(5)
+                        .HasColumnType("character varying(5)");
 
                     b.HasKey("Id");
 
@@ -243,21 +252,25 @@ namespace ITDesk.Migrations
             modelBuilder.Entity("ITDesk.UserClasses.Review", b =>
                 {
                     b.Property<string>("Id")
-                        .HasColumnType("text");
+                        .HasMaxLength(43)
+                        .HasColumnType("character varying(43)");
 
                     b.Property<string>("ClientId")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(5)
+                        .HasColumnType("character varying(5)");
 
                     b.Property<string>("EmployeeId")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(5)
+                        .HasColumnType("character varying(5)");
 
                     b.Property<double>("StarRating")
                         .HasColumnType("double precision");
 
                     b.Property<string>("Text")
-                        .HasColumnType("text");
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)");
 
                     b.HasKey("Id");
 
@@ -271,10 +284,12 @@ namespace ITDesk.Migrations
             modelBuilder.Entity("ITDesk.UserClasses.User", b =>
                 {
                     b.Property<string>("Id")
-                        .HasColumnType("text");
+                        .HasMaxLength(5)
+                        .HasColumnType("character varying(5)");
 
                     b.Property<string>("Description")
-                        .HasColumnType("text");
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
 
                     b.Property<string>("Discriminator")
                         .IsRequired()
@@ -295,7 +310,8 @@ namespace ITDesk.Migrations
 
                     b.Property<string>("Username")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(15)
+                        .HasColumnType("character varying(15)");
 
                     b.HasKey("Id");
 
@@ -309,7 +325,8 @@ namespace ITDesk.Migrations
             modelBuilder.Entity("ITDesk.WorkTime", b =>
                 {
                     b.Property<string>("Id")
-                        .HasColumnType("text");
+                        .HasMaxLength(45)
+                        .HasColumnType("character varying(45)");
 
                     b.Property<DateTimeOffset>("EndTime")
                         .HasColumnType("timestamp with time zone");
@@ -325,10 +342,10 @@ namespace ITDesk.Migrations
             modelBuilder.Entity("ResourceWorkTime", b =>
                 {
                     b.Property<string>("ResourcesId")
-                        .HasColumnType("text");
+                        .HasColumnType("character varying(45)");
 
                     b.Property<string>("WorkTimesId")
-                        .HasColumnType("text");
+                        .HasColumnType("character varying(45)");
 
                     b.HasKey("ResourcesId", "WorkTimesId");
 
@@ -479,33 +496,15 @@ namespace ITDesk.Migrations
 
             modelBuilder.Entity("ITDesk.EventClasses.Event", b =>
                 {
-                    b.HasOne("ITDesk.UserClasses.Client", "Client")
-                        .WithMany()
-                        .HasForeignKey("ClientId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("ITDesk.UserClasses.Employee", "Employee")
+                    b.HasOne("ITDesk.UserClasses.Employee", null)
                         .WithMany("Events")
                         .HasForeignKey("EmployeeId");
 
-                    b.HasOne("ITDesk.EventClasses.Task", "Task")
+                    b.HasOne("ITDesk.EventClasses.Task", null)
                         .WithOne("Event")
                         .HasForeignKey("ITDesk.EventClasses.Event", "TaskId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.HasOne("ITDesk.WorkTime", "Date")
-                        .WithMany()
-                        .HasForeignKey("WorkTimeId");
-
-                    b.Navigation("Client");
-
-                    b.Navigation("Date");
-
-                    b.Navigation("Employee");
-
-                    b.Navigation("Task");
                 });
 
             modelBuilder.Entity("ITDesk.EventClasses.MapsApi+RouteResult", b =>

@@ -117,7 +117,6 @@ public class ResourceManagerTests {
         rm.InsertResource(admin, resource);
         
         mockSet.Verify(m => m.Add(It.IsAny<Resource>()), Times.Once());
-        // 8 times because save changes is called for each property that gets updated
         mockContext.Verify(m => m.SaveChanges(), Times.Once());
     }
 
@@ -137,7 +136,6 @@ public class ResourceManagerTests {
         rm.InsertResource(employee, resource);
         
         mockSet.Verify(m => m.Add(It.IsAny<Resource>()), Times.Once());
-        // 9 times because save changes is called for each property that gets updated
         mockContext.Verify(m => m.SaveChanges(), Times.Once());
     }
 
@@ -172,7 +170,6 @@ public class ResourceManagerTests {
         rm.DeleteResource(admin, testResources[0].Id);
         
         mockSet.Verify(m => m.Remove(It.IsAny<Resource>()), Times.Once());
-        // 5 times because save changes is called for each property that gets updated
         mockContext.Verify(m => m.SaveChanges(), Times.Once());
     }
 
@@ -191,7 +188,6 @@ public class ResourceManagerTests {
         rm.DeleteResource(employee, testResources[0].Id);
         
         mockSet.Verify(m => m.Remove(It.IsAny<Resource>()), Times.Once());
-        // 6 times because save changes is called for each property that gets updated
         mockContext.Verify(m => m.SaveChanges(), Times.Once());
     }
 

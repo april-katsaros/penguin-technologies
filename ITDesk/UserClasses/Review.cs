@@ -19,7 +19,6 @@ public class Review {
                 throw new ArgumentOutOfRangeException("Text cannot exceed 300 characters!");
             }
             _text = value;
-            _context.SaveChanges();
         }
     }
     private double _starRating;
@@ -30,26 +29,22 @@ public class Review {
                 throw new ArgumentOutOfRangeException("Star rating must be between 0.5 and 5 stars!");
             }
             _starRating = value;
-            _context.SaveChanges();
         }
     }
     
     public string EmployeeId {get; set;}
     public Employee Employee {get; set;} = null!;
 
-    private ITDeskContext _context;
     
     /// <summary>
     /// Review constructor which takes all necessary information to make an instance of a Review
     /// </summary>
-    /// <param name="context">The context of the database</param>
     /// <param name="reviewerId">Name of the Client writing the review</param>
     /// <param name="text">text content of the review</param>
     /// <param name="starRating">double representing their star rating of the employee</param>
     /// <param name="employeeId">The id of the employee</param>
-    public Review(ITDeskContext context, string reviewerId, string? text, double starRating, string employeeId)
+    public Review(string reviewerId, string? text, double starRating, string employeeId)
     {
-        _context = context;
         Id = $"Review_{Guid.NewGuid()}";
         ClientId = reviewerId;
         Text = text;

@@ -26,7 +26,16 @@ public class Event
     public string ClientId { get; set; }
     public Client Client => db.Clients.FirstOrDefault(client => client.Id == ClientId);
     public List<string>? ResourceIds { get; set; }
-    public List<Resource>? Resources => db.Resources.Where(r => r.Events.Contains(this)).ToList();
+    private List<Resource>? _resources;
+    public List<Resource>? Resources {
+        get {
+            return db.Resources.Where(r => r.Events.Contains(this)).ToList();
+        }
+        set {
+            _resources = value;
+        }
+    } 
+
     public string Description { get; set; } = null!;
     
     [MaxLength(45)]

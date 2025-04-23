@@ -50,6 +50,7 @@ public class ConsoleApp {
             hasExited = ShowHomeScreen();
             if(hasExited) break;
         }
+        ExitApp();
     }
 
     /// <summary>
@@ -186,9 +187,13 @@ public class ConsoleApp {
         Console.WriteLine("Please enter your password (type q go back): ");
         string password = Console.ReadLine();
         if(password.ToLower() == "q") return;
-        User? user = userManagement.GetUserByUsername(username);
-        if (user != null) PerformLoginProcedure(user, password);
-        else PrintAndSleep("User not found. Please try again.", 2000);
+        try {
+            User? user = userManagement.GetUserByUsername(username);
+            PerformLoginProcedure(user, password);
+        }
+        catch(ArgumentException) {
+            PrintAndSleep("User not found. Please try again.", 2000);
+        }
     }
 
     /// <summary>
@@ -299,7 +304,7 @@ public class ConsoleApp {
             return fieldsAndAnswers;
         }
         catch (ArgumentException e) {
-            PrintAndSleep(e.ToString(), 2000);
+            PrintAndSleep(e.Message, 2000);
         }
         catch (FormatException) {
             PrintAndSleep("The date of birth was incorrectly formatted.", 2000);
@@ -561,6 +566,18 @@ public class ConsoleApp {
     /// </summary>
     private static void DeleteAccount() {
         userManagement.DeleteUser(sessionManager.ActiveUser);
+        if(sessionManager.ActiveUser.GetType().Name == "Client") {
+            Event @event = context.Events.FirstOrDefault(e => e.ClientId == sessionManager.ActiveUser.Id);
+            List<Resource> resources = context.Resources.Where(r => r.Events.Contains(@event)).ToList();
+            resources.ForEach(r => r.Events.Remove(@event));
+            @event.ClientId = null;
+            context.Events.Remove(@event);
+        }
+        else {
+            List<Event> empEvents = context.Events.Where(e => e.EmployeeId == sessionManager.ActiveUser.Id).ToList();
+            empEvents.ForEach(e => e.EmployeeId = null);
+        }
+        context.SaveChanges();
         sessionManager.LogoutUser();
     }
 
@@ -569,7 +586,7 @@ public class ConsoleApp {
     /// </summary>
     private static void ShowEventManagementScreen() {
         bool isClient = sessionManager.ActiveUser.GetType() == typeof(Client);
-        int numOptions = isClient ? 4 : 10;
+        int numOptions = isClient ? 4 : 11;
         consoleDisplay.ClearScreen();
         SetEventManagementOptions();
         SetValidOptions(numOptions);
@@ -615,6 +632,9 @@ public class ConsoleApp {
                 MarkEventAsComplete();
                 break;
             case 10:
+                CreateResource();
+                break;
+            case 11:
                 return;            
             default:    
                 Console.WriteLine("Invalid option. Please try again.");
@@ -633,15 +653,7 @@ public class ConsoleApp {
         if(sessionManager.ActiveUser.GetType() == typeof(Client)) {
             eventManagementOptions.Add("Add Event");
         }
-        else {
-            eventManagementOptions.Add("Mark an Event as active");
-            eventManagementOptions.Add("Assign Yourself to an Event");
-            eventManagementOptions.Add("Remove current Employee from an Event");
-            eventManagementOptions.Add("View all Events requiring a specific Resource");
-            eventManagementOptions.Add("View all Events that lie in a specific Range");
-            eventManagementOptions.Add("Get specific Event (with Id)");
-            eventManagementOptions.Add("Mark an Event as completed (with Id)");
-        }
+        else AddEventManagementOptionsForEmployees(eventManagementOptions);
         eventManagementOptions.Add("Go Back");
         consoleDisplay.Options = eventManagementOptions;
     }
@@ -658,6 +670,7 @@ public class ConsoleApp {
         eventManagementOptions.Add("View all Events that lie in a specific Range");
         eventManagementOptions.Add("Get specific Event (with Id)");
         eventManagementOptions.Add("Mark an Event as completed (with Id)");
+        eventManagementOptions.Add("Add a new resource");
     }
 
     /// <summary>
@@ -687,6 +700,10 @@ public class ConsoleApp {
     /// </summary>
     private static void AddEvent() {
         consoleDisplay.ClearScreen();
+        if(context.Events.FirstOrDefault(e => e.ClientId == sessionManager.ActiveUser.Id) != null) {
+            PrintAndSleep("You already have an outstanding event.", 2000);
+            return;
+        }
         try {
             bool isLocal;
             string location = "";
@@ -706,7 +723,7 @@ public class ConsoleApp {
             PrintAndSleep("Wrong format for date", 2000);
         }
         catch(ArgumentException e) {
-            PrintAndSleep(e.ToString(), 2000);
+            PrintAndSleep(e.Message, 2000);
         }
     }
 
@@ -754,13 +771,16 @@ public class ConsoleApp {
         };
         Console.WriteLine("What task do you need for this event?: ");
         Console.WriteLine(consoleDisplay.DisplayOptions());
-        return GetValidInput() switch {
+        Task task = GetValidInput() switch {
             1 => new SetupTask(),
             2 => new RepairTask(),
             3 => new MaintenanceTask(GetMaintainType()),
             4 => new InstallationTask(),
             _ => throw new ArgumentException("Invalid input.")
         };
+        context.Tasks.Add(task);
+        context.SaveChanges();
+        return task;
     } 
 
     /// <summary>
@@ -794,13 +814,16 @@ public class ConsoleApp {
             List<string> resourceIds = new List<string>();
             resources.ForEach(resource => resourceIds.Add(resource.Id));
             WorkTime workTime = GetWorkTime();
+            context.WorkTime.Add(workTime);
+            context.Resources.AddRange(resources);
+            context.SaveChanges();
             eventManager.MarkEventAsActive(sessionManager.ActiveUser, eventId, resourceIds, workTime);
         }
         catch(FormatException e) {
             PrintAndSleep("Incorrect format for date", 2000);
         }
         catch(Exception e) {
-            PrintAndSleep(e.ToString(), 2000);
+            PrintAndSleep(e.Message, 2000);
         }
     }
 
@@ -810,7 +833,7 @@ public class ConsoleApp {
     /// <returns>Event id</returns>
     private static string GetEventId() {
         ViewEvents();
-        Console.WriteLine("Type in the event Id that you would like to mark as active: ");
+        Console.WriteLine("Enter the event Id: ");
         return Console.ReadLine();
     }
 
@@ -830,7 +853,7 @@ public class ConsoleApp {
             PrintAndSleep("An invalid option was inputted", 2000);
         }
         catch(ArgumentException e) {
-            PrintAndSleep(e.ToString(), 2000);
+            PrintAndSleep(e.Message, 2000);
         }
         return resources;
     }
@@ -842,8 +865,8 @@ public class ConsoleApp {
     /// <returns>If the user has exited or not</returns>
     /// <exception cref="ArgumentException">Thrown when the user inputs an invalid choice</exception>
     private static bool GetResourcesProcedure(List<Resource> resources) {
-        resources = resourceManager.GetResources();
-        SetValidOptions(resources.Count);
+        List<Resource> dbResources = resourceManager.GetResources();
+        SetValidOptions(dbResources.Count);
         consoleDisplay.Options = GetResourceOptions();
         if(options.Count == 0) return true;
         Console.WriteLine("Choose which resource you need for the event (q to quit): ");
@@ -852,7 +875,7 @@ public class ConsoleApp {
         if(choice.ToLower() == "q") return true;
         int choiceInt = int.Parse(choice);
         if(!options.Contains(choiceInt)) throw new ArgumentException("Not a valid choice");
-        Resource chosenResource = resources[choiceInt-1];
+        Resource chosenResource = dbResources[choiceInt-1];
         resources.Add(chosenResource);
         resourceManager.DeleteResource(sessionManager.ActiveUser, chosenResource.Id);
         return false;
@@ -892,7 +915,7 @@ public class ConsoleApp {
             eventManager.ChangeEventAsignee(sessionManager.ActiveUser, eventId);
         }
         catch (Exception e) {
-            PrintAndSleep(e.ToString(), 2000);
+            PrintAndSleep(e.Message, 2000);
         }
     }
 
@@ -905,7 +928,7 @@ public class ConsoleApp {
             eventManager.RemoveCurrentEmployeeFromEvent(sessionManager.ActiveUser, eventId);
         }
         catch (Exception e) {
-            PrintAndSleep(e.ToString(), 2000);
+            PrintAndSleep(e.Message, 2000);
         }
     }
     
@@ -925,7 +948,7 @@ public class ConsoleApp {
             consoleDisplay.Sleep(5000);
         }
         catch (Exception e) {
-            PrintAndSleep(e.ToString(), 2000);
+            PrintAndSleep(e.Message, 2000);
         }
     }
 
@@ -944,7 +967,7 @@ public class ConsoleApp {
             consoleDisplay.Sleep(5000);
         }
         catch (Exception e) {
-            PrintAndSleep(e.ToString(), 2000);
+            PrintAndSleep(e.Message, 2000);
         }
     }
 
@@ -961,7 +984,7 @@ public class ConsoleApp {
             PrintAndSleep(@event.ToString(), 5000);
         }
         catch (Exception e) {
-            PrintAndSleep(e.ToString(), 2000);
+            PrintAndSleep(e.Message, 2000);
         }
     }
 
@@ -976,8 +999,57 @@ public class ConsoleApp {
             eventManager.MarkEventAsCompleted(sessionManager.ActiveUser, eventId);
         }
         catch (Exception e) {
-            PrintAndSleep(e.ToString(), 2000);
+            PrintAndSleep(e.Message, 2000);
+            PrintAndSleep(e.Message, 2000);
         }
+    }
+
+    /// <summary>
+    /// Allows for the creation of resources
+    /// </summary>
+    /// <exception cref="ArgumentException">Thrown when the user inputs an invalid option</exception>
+    private static void CreateResource() {
+        const int NUM_RESOURCES = 3;
+        SetValidOptions(NUM_RESOURCES);
+        consoleDisplay.Options = new List<string>() {
+            "ToolKit Resource",
+            "Cleaning Resource",
+            "Car Resource",
+        };
+        Console.WriteLine("What type of resource would you like to add?: ");
+        Console.WriteLine(consoleDisplay.DisplayOptions());
+        string resourceType = GetValidInput() switch {
+            1 => "toolkit",
+            2 => "cleaning",
+            3 => "car",
+            _ => throw new ArgumentException("Invalid input.")
+        };
+        InsertResource(resourceType);
+    }
+
+    /// <summary>
+    /// Creates the resource and inserts into db
+    /// </summary>
+    /// <param name="resourceType">The type of resource that will be created</param>
+    private static void InsertResource(string resourceType) {
+        // Temporarily not allowed to choose some values
+        Resource resource = resourceType switch {
+            "toolkit" => 
+                new ToolKitResource("ToolKit", new List<Tool>() {
+                    Tool.Hammer,
+                    Tool.PhillipsHeadScrewDriver,
+                    Tool.PowerDrill,
+                    Tool.ZipTies
+                }),
+            "cleaning" => new CleaningResource("Cleaning", new List<ProductInfo> {
+                new ProductInfo(Product.CompressedAir, 50),
+                new ProductInfo(Product.IsopropylAlcohol, 50),
+                new ProductInfo(Product.MicroFiberCloth, 50),
+                new ProductInfo(Product.ThermalPaste, 50)
+            }),
+            "car" => new CarResource("Car", 100, 10)
+        };
+        resourceManager.InsertResource(sessionManager.ActiveUser, resource);
     }
 
 }

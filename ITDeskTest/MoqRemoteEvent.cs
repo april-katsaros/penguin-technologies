@@ -1,4 +1,5 @@
 using ITDesk;
+using ITDesk.DatabaseClasses;
 using ITDesk.EventClasses;
 using ITDesk.ResourceClasses;
 
@@ -33,7 +34,7 @@ public class MoqRemoteEvent : RemoteEvent
     /// <param name="date">The date</param>
     /// <param name="resources">The resource</param>
     /// <param name="routeResult">The route result</param>
-    public MoqRemoteEvent(string client, ITDesk.EventClasses.Task task, string description, string location, string status, string employee, WorkTime date, List<string> resources, MapsApi.RouteResult routeResult) : 
-    base (client, task, description, location, status, employee, date, resources, routeResult)
+    public MoqRemoteEvent(ITDeskContext context, string client, string taskid, string description, string location, string status, string employee, string dateId, List<string> resources, MapsApi.RouteResult routeResult) : 
+    base (context, client, taskid, description, location, status, employee, dateId, resources, routeResult)
     {}
 }

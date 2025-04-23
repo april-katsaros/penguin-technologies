@@ -5,16 +5,7 @@ using ITDesk.ResourceClasses;
 using ITDesk.UserClasses;
 using Task = ITDesk.EventClasses.Task;
 
-using ITDesk.UserClasses;
-
 Console.WriteLine("starting...");
-
-ITDeskContext context = new ITDeskContext();
-UserManagement um = new UserManagement(context);
-Employee emp = (Employee)um.GetUserById("UE001");
-Console.WriteLine(emp.WorkingHours.Count);
-Console.WriteLine(emp.Reviews.Count);
-Console.WriteLine(emp.Specialties.Count);
 
 // List<WorkTime> workTimes = DateTimeListGenerator.GenerateWorkTimes(9, 30, 17, 30, 2028);
 // // List<Task> tasks = new List<Task>

@@ -3,8 +3,8 @@ using ITDesk.DatabaseClasses;
 using ITDesk.ResourceClasses;
 using ITDesk.UserClasses;
 
-// [assembly: InternalsVisibleTo("ITDesk.Tests")]
-// namespace ITDesk.EventClasses;
+[assembly: InternalsVisibleTo("ITDesk.Tests")]
+namespace ITDesk.EventClasses;
 
 /// <summary>
 /// Author: Khymari Sandy
@@ -30,11 +30,12 @@ public class EventManager {
     public void AddEvent(User client, Event newevent)
     {
         if (client.GetType() != typeof(Client)) throw new Exception("You must be a client to add an event");
-        if (HasOutstandingEvents(client)) throw new Exception("You cannot add an event when the client has outstanding events");
         if (!client.Id.Equals(newevent.ClientId)) throw new Exception("You are not the same client as the event");
         bool eventExists = _context.Events.FirstOrDefault(e => e.Id == newevent.Id) != null;
         if (eventExists) throw new Exception("You cannot add an event when the event has already been added");
+        if (HasOutstandingEvents(client)) throw new Exception("You cannot add an event when the client has outstanding events");
         _context.Events.Add(newevent);
+        _context.SaveChanges();
     }
 
     /// <summary>
@@ -49,7 +50,8 @@ public class EventManager {
         if (employee.GetType() != typeof(Employee))
             throw new Exception("You must be an employee to mark an event as active");
         Employee emp = (Employee)employee;
-        if (!FitsInSchedule(emp, date)) throw new Exception("The given time does not fit in the schedule of the current employee");
+        if(HasEventsAtSameTime((Employee)employee, date)) throw new Exception($"{employee.Username} has an event at the same time");
+        if (!FitsInSchedule(emp, date)) throw new Exception($"The given time does not fit in the schedule of {employee.Username}, {date}");
         HashSet<string> ids = new HashSet<string>(resourceIds);
         List<Resource> resources = _context.Resources.Where(r => ids.Contains(r.Id)).ToList();
         foreach (Resource @resource in resources)
@@ -60,7 +62,6 @@ public class EventManager {
         foreach (Resource @resource in resources)
         {
             @resource.WorkTimes.Add(date);
-            _context.SaveChanges();
         }
         Event? e = _context.Events.FirstOrDefault(e => e.Id == eventid);
         if (e is null) throw new Exception($"Event with id {eventid} was not found");
@@ -126,12 +127,18 @@ public class EventManager {
     {
         if (employeeAdmin.GetType() == typeof(Client)) throw new Exception("User must be an employee or admin to delete the assignee of an event");
         Event? @event = _context.Events.FirstOrDefault(e => e.Id == eventId);
-        if (@event == null) throw new Exception("Event with id " + eventId + " was not found or you are not the designated employee.");
-        if ((@event.EmployeeId == employeeAdmin.Id) && (@event.Id == eventId))
+        if (@event == null) throw new Exception("Can not find event with id: " + eventId);
+        if (@event.EmployeeId is null) return;
+        if (employeeAdmin.GetType() == typeof(Admin))
         {
             @event.EmployeeId = null;
             _context.SaveChanges();
+            return;
         }
+        if (@event.EmployeeId != employeeAdmin.Id) throw new Exception($"You are not the designated employee of this event {employeeAdmin.Id}.");
+        
+        @event.EmployeeId = null;
+        _context.SaveChanges();
     }
 
     /// <summary>
@@ -142,7 +149,7 @@ public class EventManager {
     public List<Event> ViewResourceEvents(User employeeAdmin, string resourceId)
     {
         if (employeeAdmin.GetType() == typeof(Client)) throw new Exception("To view all events using a specific resource you must be an employee or admin.");
-        return _context.Events.Where(e=> e.ResourceIds.Contains(resourceId)).ToList();
+        return _context.Events.Where(e=> e.ResourceIds != null && e.ResourceIds.Contains(resourceId) == true).ToList();
     }
 
     /// <summary>
@@ -189,16 +196,16 @@ public class EventManager {
         
     }
 
-//     /// <summary>
-//     /// This method is to determine if the status of a given event is to do or completed
-//     /// </summary>
-//     /// <param name="event">The event we wish to check</param>
-//     /// <returns>True if the status is to do or completed false otherwise</returns>
-//     private bool IsEventToDoOrInProgress(Event @event)
-//     {
-//         if (@event.Status == Status.InProgress || @event.Status == Status.ToDo) return true;
-//         return false;
-//     }
+    /// <summary>
+    /// This method is to determine if the status of a given event is to do or completed
+    /// </summary>
+    /// <param name="event">The event we wish to check</param>
+    /// <returns>True if the status is to do or completed false otherwise</returns>
+    private bool IsEventToDoOrInProgress(Event @event)
+    {
+        if (@event.Status == Status.InProgress || @event.Status == Status.ToDo) return true;
+        return false;
+    }
 
     /// <summary>
     /// Will set all events to be overdue if more than 24hrs have passed since the due end time
@@ -210,30 +217,29 @@ public class EventManager {
         {
             if (@event.Date is null) continue;
             DateTimeOffset checkDate = @event.Date.EndTime.AddDays(1);
-            if (checkDate <= DateTimeOffset.UtcNow)
+            if (checkDate <= DateTimeOffset.UtcNow && IsEventToDoOrInProgress(@event))
             {
                 @event.Status = Status.Overdue;
-                _context.SaveChanges();
             }
         }
+        _context.SaveChanges();
     }
 
-//     /// <summary>
-//     /// Checks if a given WorkTime fits in the schedule of an employee
-//     /// </summary>
-//     /// <param name="employee">The employee we wish to check</param>
-//     /// <param name="date">The WorkTime we want see fits in the employee schedule</param>
-//     /// <returns>True if the date fits in the schedule, false otherwise</returns>
-//     private bool FitsInSchedule(Employee employee, WorkTime date)
-//     {
-//         foreach (WorkTime wt in employee.WorkingHours)
-//         {
-//             bool eventAtSameTime = !HasEventsAtSameTime(employee, date);
-//             bool fitsInBracket = date.StartTime >= wt.StartTime && date.EndTime <= wt.EndTime;
-//             if (fitsInBracket && eventAtSameTime) return true;
-//         } 
-//         return false;
-//     }
+    /// <summary>
+    /// Checks if a given WorkTime fits in the schedule of an employee
+    /// </summary>
+    /// <param name="employee">The employee we wish to check</param>
+    /// <param name="date">The WorkTime we want see fits in the employee schedule</param>
+    /// <returns>True if the date fits in the schedule, false otherwise</returns>
+    private bool FitsInSchedule(Employee employee, WorkTime date)
+    {
+        foreach (WorkTime wt in employee.WorkingHours)
+        {
+            bool fitsInBracket = date.StartTime >= wt.StartTime && date.EndTime <= wt.EndTime;
+            if (fitsInBracket) return true;
+        } 
+        return false;
+    }
 
     /// <summary>
     /// Checks if an employee has events they are already assigned to that conflict with a worktime
@@ -246,7 +252,7 @@ public class EventManager {
         List<Event> events = _context.Events.Where(e => e.EmployeeId == employee.Id).ToList();
         foreach (Event @event in events)
         {
-            bool isOverlapping = @event.Date.StartTime < date.EndTime && date.StartTime < @event.Date.EndTime;
+            bool isOverlapping = @event.Date is not null && @event.Date.StartTime < date.EndTime && date.StartTime < @event.Date.EndTime;
             if (isOverlapping && IsEventToDoOrInProgress(@event))
                 return true;
         }
@@ -273,4 +279,4 @@ public class EventManager {
         throw new Exception("You must be the same employee as the event, an admin to change its status, or the event must be in progress.");
     }
 
-// }
+}

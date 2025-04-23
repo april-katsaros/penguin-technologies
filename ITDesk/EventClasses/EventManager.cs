@@ -2,11 +2,9 @@ using System.Runtime.CompilerServices;
 using ITDesk.DatabaseClasses;
 using ITDesk.ResourceClasses;
 using ITDesk.UserClasses;
-using ITDesk;
-using ITDesk.EventClasses;
 
-// [assembly: InternalsVisibleTo("ITDesk.Tests")]
-// namespace ITDesk.EventClasses;
+[assembly: InternalsVisibleTo("ITDesk.Tests")]
+namespace ITDesk.EventClasses;
 
 /// <summary>
 /// Author: Khymari Sandy
@@ -236,9 +234,8 @@ public class EventManager {
     {
         foreach (WorkTime wt in employee.WorkingHours)
         {
-            bool eventAtSameTime = !HasEventsAtSameTime(employee, date);
             bool fitsInBracket = date.StartTime >= wt.StartTime && date.EndTime <= wt.EndTime;
-            if (fitsInBracket && eventAtSameTime) return true;
+            if (fitsInBracket) return true;
         } 
         return false;
     }

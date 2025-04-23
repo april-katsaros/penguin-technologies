@@ -5,7 +5,7 @@ using ITDesk.ResourceClasses;
 using Microsoft.EntityFrameworkCore;
 using Moq;
 
-// namespace ITDeskTest;
+namespace ITDeskTest;
 
 /// <summary>
 /// Author: Khymari Sandy

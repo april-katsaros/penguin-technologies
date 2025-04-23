@@ -27,6 +27,7 @@ public class UserManagement {
         if (user == null) {
             throw new ArgumentException($"User with id {id} does not exist");
         }
+        if(user.GetType() == typeof(Employee)) GetEmployeeWorkTimes(user);
         return user;
     }
 
@@ -41,7 +42,13 @@ public class UserManagement {
         if (user == null) {
             throw new ArgumentException($"User with the username {username} does not exist");
         }
+        if(user.GetType() == typeof(Employee)) GetEmployeeWorkTimes(user);
         return user;
+    }
+
+    private void GetEmployeeWorkTimes(User user) {
+        Employee employee = (Employee)user;
+        employee.WorkingHours = _context.WorkTime.Where(w => w.Employees.Contains(employee)).ToList();
     }
 
     /// <summary>

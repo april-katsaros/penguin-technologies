@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using System.Text.Json;
 
 namespace ITDesk.EventClasses;
@@ -95,10 +96,12 @@ public class MapsApi
     /// </summary>
     public class RouteResult
     {
+        [MaxLength(42)]
         public string Id { get; set; } = $"Route_{Guid.NewGuid()}";
         public string Duration { get; init; }
         public int Distance { get; init; }
         
+        [MaxLength(42)]
         public string RemoteEventId { get; set; }
         public RemoteEvent RemoteEvent { get; init; } = null!;
 

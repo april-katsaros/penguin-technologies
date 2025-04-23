@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using ITDesk.DatabaseClasses;
 using ITDesk.ResourceClasses;
 using ITDesk.UserClasses;
 using Microsoft.EntityFrameworkCore;
@@ -12,23 +13,30 @@ namespace ITDesk.EventClasses;
 /// </summary>
 public class Event
 {
+    [MaxLength(42)]
     public string Id { get; set; }
     public virtual bool IsLocal => true;
+    [MaxLength(41)]
     public string TaskId { get; set; }
     [Required]
     public Task Task { get; set; } = null!;
+    [MaxLength(5)]
     public string? EmployeeId { get; set; }
-    public Employee? Employee { get; set; }
+    public Employee? Employee => db.Employees.FirstOrDefault(e => e.Id == EmployeeId);
+    [Required, MaxLength(5)]
     public string ClientId { get; set; }
-    public Client Client { get; set; } = null!;
+    public Client Client => db.Clients.FirstOrDefault(client => client.Id == ClientId);
     public List<string> ResourceIds { get; set; }
-    public List<Resource> Resources { get; set; } = new();
+    public List<Resource> Resources => db.Resources.Where(r => ResourceIds.Contains(r.Id)).ToList();
     public string Description { get; set; } = null!;
     
+    [MaxLength(45)]
     public string? WorkTimeId { get; set; }
-    public WorkTime? Date { get; set; }
+    public WorkTime? Date => db.WorkTime.FirstOrDefault(w => w.Id == WorkTimeId);
     [Required]
     public Status Status { get; set; }
+
+    ITDeskContext db;
 
     
     /// <summary>
@@ -38,8 +46,9 @@ public class Event
     /// <param name="clientId">The client that is currently logged-in</param>
     /// <param name="task">The task that shall be associated with this event</param>
     /// <param name="description">The clients description on the issue at hand</param>
-    public Event(string clientId, Task task, string description, string status)
+    public Event(ITDeskContext context, string clientId, Task task, string description, string status)
     {
+        db = context;
         Id = $"Event_{Guid.NewGuid()}";
         ClientId = clientId;
         Task = task;
@@ -47,15 +56,16 @@ public class Event
         Status = SetStatus(status);
     }
 
-    public Event(string clientId, Task task, string description, string status, string employeeId, WorkTime date, List<string>? resources)
+    public Event(ITDeskContext context, string clientId, Task task, string description, string status, string employeeId, string dateId, List<string>? resources)
     {
+        db = context;
         Id = $"Event_{Guid.NewGuid()}";
         ClientId = clientId;
         Task = task;
         Description = description;
         Status = SetStatus(status);
         EmployeeId = employeeId;
-        Date = date;
+        WorkTimeId = dateId;
         ResourceIds = resources;
     }
 
@@ -80,7 +90,7 @@ public class Event
         Description = source.Description;
         Status = source.Status;
         EmployeeId = source.EmployeeId;
-        Date = source.Date is not null ? new WorkTime(source.Date) : null;
+        WorkTimeId = source.WorkTimeId;
         ResourceIds = source.ResourceIds;
     }
 
@@ -107,8 +117,8 @@ public class Event
         string print =$"------ {Status} Event ------\n" + 
                       $"\tId: {Id}\n" +
                       $"\tDate: {dateString}\n" +
-                      $"\tClient: {ClientId}\n" +
-                      $"\tEmployee: {EmployeeId}\n" +
+                      $"\tClient: {Client}\n" +
+                      $"\tEmployee: {Employee}\n" +
                       $"\tTask Type: {Task.Name}\n" +
                       $"\tPayment Type: {Task.PaymentType}\n" +
                       $"\tResources: {resources}\n" +

@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text;
 using ITDesk.DatabaseClasses;
@@ -11,6 +12,7 @@ namespace ITDesk.ResourceClasses;
 /// </summary>
 public abstract class Resource {
     private string _id;
+    [MaxLength(45)]
     public string Id {
         get => _id;
         init {
@@ -20,6 +22,8 @@ public abstract class Resource {
     }
     [NotMapped]
     private string _name;
+    
+    [StringLength(50, MinimumLength = 1)]
     public string Name {
         get => _name;
         init {

@@ -1,2 +1,4 @@
-﻿// See https://aka.ms/new-console-template for more information
-Console.WriteLine("Hello, World!");
+using ITDesk;
+
+ConsoleApp app = new ConsoleApp();
+app.RunApp();

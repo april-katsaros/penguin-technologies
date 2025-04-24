@@ -14,7 +14,43 @@
              to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
         <vm:MainWindowViewModel/>
     </Design.DataContext>
-
-    <TextBlock Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-
+    
+    <SplitView x:Name="View" PanePlacement="{Binding NavigationPlacement}" IsPaneOpen="{Binding IsPaneOpen}" OpenPaneLength="200" DisplayMode="CompactInline" Background="#1e1e1e" PaneBackground="#1e1e1e">
+        <SplitView.Pane>
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Spacing="10" Margin="5">
+                    <Button Command="{Binding ToggleSidePaneCommand}">
+                        <PathIcon Data="{Binding SidePanelIcon}"></PathIcon>
+                    </Button>
+                    <ListBox ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedPage}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:ListItemTemplate}">
+                                <StackPanel Spacing="15" Orientation="Horizontal">
+                                    <PathIcon Data="{Binding Icon}" Margin="-2 0 0 0"></PathIcon>
+                                    <TextBlock Text="{Binding Label}"></TextBlock>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Bottom" Spacing="10" Margin="5" VerticalAlignment="Bottom">
+                    <ListBox ItemsSource="{Binding DefaultItems}" SelectedItem="{Binding SelectedPage}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:ListItemTemplate}">
+                                <StackPanel Spacing="15" Orientation="Horizontal">
+                                    <PathIcon Data="{Binding Icon}" Margin="-2 0 0 0"></PathIcon>
+                                    <TextBlock Text="{Binding Label}"></TextBlock>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+            </DockPanel>
+        </SplitView.Pane>
+        <SplitView.Content>
+            <Border CornerRadius="12 0 0 0" Background="#2d2d2d">
+                <TransitioningContentControl Content="{Binding ActivePage}"></TransitioningContentControl>
+            </Border>
+        </SplitView.Content>
+    </SplitView>
 </Window>

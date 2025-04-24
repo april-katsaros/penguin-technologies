@@ -1,0 +1,10 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ITDesk.Views.SplashScreenView">
+    <Panel Background="#1e1e1e">
+        <StackPanel Spacing="10" VerticalAlignment="Center">
+            <ProgressBar Name="AppLoadingProgressBar" MaxWidth="200" Margin="0" />
+            <TextBlock Text="Loading..." Name="AppLoadingTextBlock" HorizontalAlignment="Center" FontSize="20" Foreground="White" />
+        </StackPanel>
+    </Panel>
+</UserControl>

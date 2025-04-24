@@ -4,9 +4,9 @@ using Avalonia.Markup.Xaml;
 
 namespace ITDesk.Views;
 
-public partial class ManageResourcesView : UserControl
+public partial class ManageResourcesPageView : UserControl
 {
-    public ManageResourcesView()
+    public ManageResourcesPageView()
     {
         InitializeComponent();
     }

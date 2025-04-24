@@ -12,7 +12,7 @@ namespace ITDesk;
 
 public partial class App : Application
 {
-    public static SessionManager SessionManager { get; set; } = new SessionManager();
+    public static SessionManager SessionManager { get; } = new SessionManager();
     
     public override void Initialize()
     {
@@ -21,10 +21,6 @@ public partial class App : Application
 
     public override void OnFrameworkInitializationCompleted()
     {
-        //These lines are for testing, just set the type of user
-        User user = new Client();
-        SessionManager.LoginUser(user);
-        
         //End of testing
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {

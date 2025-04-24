@@ -14,8 +14,6 @@ namespace ITDesk.ViewModels;
 
 public partial class MainWindowViewModel : ViewModelBase
 {
-    private User? _currentUser = App.SessionManager.ActiveUser;
-
     [ObservableProperty] 
     private StreamGeometry _sidePanelIcon;
     
@@ -30,7 +28,7 @@ public partial class MainWindowViewModel : ViewModelBase
     [ObservableProperty]
     private ListItemTemplate? _selectedPage;
 
-    public ObservableCollection<ListItemTemplate> Items { get; } = new() { new ListItemTemplate(typeof(HomePageViewModel)) };
+    public ObservableCollection<ListItemTemplate> Items { get; } = new();
     public ObservableCollection<ListItemTemplate> DefaultItems { get; } = new() { };
 
     [RelayCommand]
@@ -55,12 +53,21 @@ public partial class MainWindowViewModel : ViewModelBase
         Application.Current!.TryFindResource("sidepanelclose", out var res);
         SidePanelIcon = (StreamGeometry)res;
         PanelItems();
+        App.SessionManager.PropertyChanged += (s, e) =>
+        {
+            bool matches = e.PropertyName == nameof(App.SessionManager.ActiveUser);
+            Console.WriteLine($"this: {matches}");
+            if (matches) PanelItems();
+        };
     }
     
     public void PanelItems()
     {
+        DefaultItems.Clear();
+        Items.Clear();
+        Items.Add(new ListItemTemplate(typeof(HomePageViewModel)));
         DefaultItems.Add(new ListItemTemplate(typeof(SettingsPageViewModel)));
-        switch (_currentUser)
+        switch (App.SessionManager.ActiveUser)
         {
             case null:
             {

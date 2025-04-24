@@ -4,6 +4,7 @@ using Avalonia.Data.Core;
 using Avalonia.Data.Core.Plugins;
 using System.Linq;
 using Avalonia.Markup.Xaml;
+using ITDesk.UserClasses;
 using ITDesk.ViewModels;
 using ITDesk.Views;
 
@@ -11,6 +12,8 @@ namespace ITDesk;
 
 public partial class App : Application
 {
+    public static SessionManager SessionManager { get; set; } = new SessionManager();
+    
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
@@ -18,6 +21,11 @@ public partial class App : Application
 
     public override void OnFrameworkInitializationCompleted()
     {
+        //These lines are for testing, just set the type of user
+        User user = new Client();
+        SessionManager.LoginUser(user);
+        
+        //End of testing
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             // Avoid duplicate validations from both Avalonia and the CommunityToolkit. 

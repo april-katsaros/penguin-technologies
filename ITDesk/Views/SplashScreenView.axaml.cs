@@ -27,7 +27,7 @@ public partial class SplashScreenView : UserControl
         }
 
         start = time;
-        Dispatcher.UIThread.Post(() => AppLoadingTextBlock.Text = "Initializing settings");
+        Dispatcher.UIThread.Post(() => AppLoadingTextBlock.Text = "Feeding the penguins...");
         var limit = TimeSpan.TicksPerSecond * 2.5;
         while ((time - start) < limit)
         {
@@ -37,8 +37,17 @@ public partial class SplashScreenView : UserControl
             time = DateTime.Now.Ticks;
         }
 
-        Dispatcher.UIThread.Post(() => AppLoadingTextBlock.Text = "Preparing app...");
+        Dispatcher.UIThread.Post(() => AppLoadingTextBlock.Text = "Bowing to the penguins...");
 
+        while (progressValue < 85)
+        {
+            progressValue += 1;
+            Dispatcher.UIThread.Post(() => AppLoadingProgressBar.Value = progressValue);
+            await Task.Delay(10);
+        }
+        
+        Dispatcher.UIThread.Post(() => AppLoadingTextBlock.Text = "The penguins are satisfied!");
+        
         while (progressValue < 100)
         {
             progressValue += 1;

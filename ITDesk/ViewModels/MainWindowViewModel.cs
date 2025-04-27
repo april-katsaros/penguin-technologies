@@ -8,6 +8,7 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using ITDesk.Models;
 using ITDesk.UserClasses;
 
 namespace ITDesk.ViewModels;
@@ -103,21 +104,5 @@ public partial class MainWindowViewModel : ViewModelBase
         Console.WriteLine(ActivePage.GetType().Name);
         ActivePage = (ViewModelBase)instance;
         Console.WriteLine(ActivePage.GetType().Name);
-    }
-}
-
-public class ListItemTemplate
-{
-    public string Label { get; }
-    public Type ModelType { get; }
-    public StreamGeometry Icon { get; }
-
-    public ListItemTemplate(Type type)
-    {
-        ModelType = type;
-        Label = Regex.Replace(type.Name.Replace("PageViewModel", string.Empty), "(?<!^)([A-Z])", " $1");
-        
-        Application.Current!.TryFindResource(Label.Replace(" ", string.Empty).ToLower(), out var res);
-        Icon = (StreamGeometry)res;
     }
 }

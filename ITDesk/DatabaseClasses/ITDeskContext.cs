@@ -40,7 +40,7 @@ public class ITDeskContext : DbContext {
     }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder) 
-        => optionsBuilder.UseNpgsql($"Host={DbHost};Port={DbPort};Database={DbDatabase};Username={DbUsername};Password={DbPassword};Include Error Detail=true;");
+        => optionsBuilder.UseNpgsql($"Host={DbHost};Port={DbPort};Database={DbDatabase};Username={DbUsername};Password={DbPassword};");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder) {
         modelBuilder.Entity<MaintenanceTask>()

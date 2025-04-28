@@ -10,9 +10,10 @@
              x:CompileBindings="True">
     <StackPanel>
         <TextBlock Margin="10">Login</TextBlock>
-        <Button Content="Client" Command="{Binding LoginUserCommand}" CommandParameter="Client" />
-        <Button Content="Employee" Command="{Binding LoginUserCommand}" CommandParameter="Employee" />
-        <Button Content="Admin" Command="{Binding LoginUserCommand}" CommandParameter="Admin" />
-        <Button Content="Logout" Command="{Binding LoginUserCommand}" CommandParameter="Logout" />
+        <Label>Username</Label>
+        <TextBox Name="Username"></TextBox>
+        <Label>Password</Label>
+        <TextBox Name="Password"></TextBox>
+        <Button Content="Login" Click="LoginUser" />
     </StackPanel>
 </UserControl>

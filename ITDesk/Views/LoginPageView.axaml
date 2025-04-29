@@ -11,9 +11,9 @@
     <StackPanel>
         <TextBlock Margin="10">Login</TextBlock>
         <Label>Username</Label>
-        <TextBox Name="Username"></TextBox>
+        <TextBox Name="Username" />
         <Label>Password</Label>
-        <TextBox Name="Password"></TextBox>
+        <PasswordBox x:Name="PasswordInput" />
         <Button Content="Login" Click="LoginUser" />
     </StackPanel>
 </UserControl>

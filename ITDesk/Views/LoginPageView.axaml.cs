@@ -16,19 +16,21 @@ public partial class LoginPageView : UserControl
     }
 
     private void LoginUser(object? sender, RoutedEventArgs e) {
-        bool nullCheck = Username.Text is null || Password.Text is null;
-        if( nullCheck || Username.Text.Trim() == "" || Password.Text.Trim() == "") {
+        string username = Username.Text;
+        string password = PasswordInput.Password;
+        bool nullInput = string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password);
+        if(nullInput) {
             Console.WriteLine("Please enter a username and password.");
             return;
         }
-        User? user = App.UserManagement.GetUserByUsername(Username.Text.Trim());
+        User? user = App.UserManagement.GetUserByUsername(username.Trim());
         // TODO: FLASH MESSAGE IF NOT WORK
         if(user == null) {
             Console.WriteLine("User not found.");
             return;
         }
         Password passwordCheck = App.UserManagement.GetPassword(user.Id);
-        bool successfulLogin = _authenticator.VerifyPassword(Password.Text, passwordCheck);
+        bool successfulLogin = _authenticator.VerifyPassword(password, passwordCheck);
         if (!successfulLogin) {
             Console.WriteLine("Invalid username or password.");
             return;

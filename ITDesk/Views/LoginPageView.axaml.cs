@@ -13,11 +13,13 @@ public partial class LoginPageView : UserControl
     public LoginPageView()
     {
         InitializeComponent();
+        // https://docs.avaloniaui.net/docs/concepts/input/hotkeys
+        HotKeyManager.SetHotKey(LoginButton, new Avalonia.Input.KeyGesture(Avalonia.Input.Key.Enter));
     }
 
     private void LoginUser(object? sender, RoutedEventArgs e) {
         string username = Username.Text;
-        string password = PasswordInput.Password;
+        string password = Password.Text;
         bool nullInput = string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password);
         if(nullInput) {
             Console.WriteLine("Please enter a username and password.");

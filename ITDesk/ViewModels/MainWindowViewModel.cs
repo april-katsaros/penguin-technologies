@@ -59,6 +59,7 @@ public partial class MainWindowViewModel : ViewModelBase
             bool matches = e.PropertyName == nameof(App.SessionManager.ActiveUser);
             Console.WriteLine($"this: {matches}");
             if (matches) PanelItems();
+            SelectedPage = Items[0];
         };
     }
     

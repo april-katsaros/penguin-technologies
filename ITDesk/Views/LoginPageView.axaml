@@ -11,10 +11,13 @@
     <StackPanel>
         <TextBlock Margin="10">Login</TextBlock>
         <Label>Username</Label>
-        <TextBox Name="Username"></TextBox>
+        <TextBox Name="Username" Text="{Binding Username}"></TextBox>
         <Label>Password</Label>
-        <TextBox Name="Password" PasswordChar="*"></TextBox>
-        <Button Content="Login" Click="LoginUser" Name="LoginButton" />
+        <TextBox Name="Password" PasswordChar="*" Text="{Binding Password}"></TextBox>
+        <Button Content="Login" Command="{Binding LoginUserCommand}" Name="LoginButton" />
+        <StackPanel.KeyBindings>
+            <KeyBinding Gesture="Enter" Command="{Binding LoginUserCommand}" />
+        </StackPanel.KeyBindings>
     </StackPanel>
 
 </UserControl>

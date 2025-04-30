@@ -1,0 +1,18 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             xmlns:vm="clr-namespace:ITDesk.ViewModels"
+             d:DataContext="{d:DesignInstance Type=vm:LoginPageViewModel, IsDesignTimeCreatable=False}"
+             x:Class="ITDesk.Views.LoginPageView"
+             x:DataType="vm:LoginPageViewModel"
+             x:CompileBindings="True">
+    <StackPanel>
+        <TextBlock Margin="10">Login</TextBlock>
+        <Button Content="Client" Command="{Binding LoginUserCommand}" CommandParameter="Client" />
+        <Button Content="Employee" Command="{Binding LoginUserCommand}" CommandParameter="Employee" />
+        <Button Content="Admin" Command="{Binding LoginUserCommand}" CommandParameter="Admin" />
+        <Button Content="Logout" Command="{Binding LoginUserCommand}" CommandParameter="Logout" />
+    </StackPanel>
+</UserControl>

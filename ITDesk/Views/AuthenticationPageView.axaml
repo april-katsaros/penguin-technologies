@@ -32,14 +32,16 @@
                 Name="Role" 
                 SelectedItem="{Binding SelectedRole}"
                 ItemsSource="{Binding AvailableRoles}"/>
-            <StackPanel IsVisible="{Binding EmployeeSelected}">
-                <Label>Specialties (Ctrl+Click)</Label>
-                <ListBox 
-                    Name="Specialties"
-                    SelectionMode="Multiple"
-                    ItemsSource="{Binding AvailableSpecialties}"
-                    SelectedItems="{Binding SelectedSpecialties}" />
-            </StackPanel>
+            <TextBlock IsVisible="{Binding EmployeeSelected}">Specialties (Ctrl+Click)</TextBlock>
+            <ScrollViewer IsVisible="{Binding EmployeeSelected}" VerticalScrollBarVisibility="Auto" Height="100">
+                <StackPanel>
+                    <ListBox 
+                        Name="Specialties"
+                        SelectionMode="Multiple"
+                        ItemsSource="{Binding AvailableSpecialties}"
+                        SelectedItems="{Binding SelectedSpecialties}" />
+                </StackPanel>
+            </ScrollViewer>
         </StackPanel>
 
         <Button Content="{Binding LoginOrRegisterPrompt}" Command="{Binding SubmitFieldsCommand}" Name="LoginButton" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="15" />

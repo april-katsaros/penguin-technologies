@@ -1,4 +1,5 @@
 using System.Security.Cryptography;
+using ITDesk.UserClasses;
 
 namespace ITDesk;
 
@@ -32,13 +33,12 @@ public class Authenticator {
     /// <summary>
     /// Verifies a password against a hash and salt
     /// </summary>
-    /// <param name="password">The input password</param>
-    /// <param name="hash">The original hash</param>
-    /// <param name="salt">The original salt</param>
+    /// <param name="passwordToCheck">The input password</param>
+    /// <param name="passwordChecked">The hash and salt of the password that will be checked</param>
     /// <returns>True if the passwords match, false if they do not</returns>
-    public bool VerifyPassword(string password, byte[] hash, byte[] salt) {
-        var hashToCompare = Rfc2898DeriveBytes.Pbkdf2(password, salt, ITERATIONS, hashAlgorithm, KEY_SIZE);
-        return CryptographicOperations.FixedTimeEquals(hashToCompare, hash);
+    public bool VerifyPassword(string passwordToCheck, Password passwordChecked) {
+        var hashToCompare = Rfc2898DeriveBytes.Pbkdf2(passwordToCheck, passwordChecked.Salt, ITERATIONS, hashAlgorithm, KEY_SIZE);
+        return CryptographicOperations.FixedTimeEquals(hashToCompare, passwordChecked.Hash);
     }
 
 }

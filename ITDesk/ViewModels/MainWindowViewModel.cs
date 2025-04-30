@@ -59,6 +59,7 @@ public partial class MainWindowViewModel : ViewModelBase
             bool matches = e.PropertyName == nameof(App.SessionManager.ActiveUser);
             Console.WriteLine($"this: {matches}");
             if (matches) PanelItems();
+            SelectedPage = Items[0];
         };
     }
     
@@ -72,7 +73,7 @@ public partial class MainWindowViewModel : ViewModelBase
         {
             case null:
             {
-                DefaultItems.Insert(0, new ListItemTemplate(typeof(LoginPageViewModel)));
+                DefaultItems.Insert(0, new ListItemTemplate("Login", typeof(AuthenticationPageViewModel)));
                 return;
             }
             case Client:

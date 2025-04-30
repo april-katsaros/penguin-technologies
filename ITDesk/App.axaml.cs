@@ -7,11 +7,14 @@ using Avalonia.Markup.Xaml;
 using ITDesk.UserClasses;
 using ITDesk.ViewModels;
 using ITDesk.Views;
+using ITDesk.DatabaseClasses;
 
 namespace ITDesk;
 
 public partial class App : Application
 {
+    public static ITDeskContext Context { get; } = new ITDeskContext();
+    public static UserManagement UserManagement { get; } = new UserManagement(Context);
     public static SessionManager SessionManager { get; } = new SessionManager();
     
     public override void Initialize()

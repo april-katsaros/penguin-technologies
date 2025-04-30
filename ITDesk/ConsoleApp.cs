@@ -203,7 +203,7 @@ public class ConsoleApp {
     /// <param name="password">The password the user has inputted</param>
     private static void PerformLoginProcedure(User? user, string inputPassword) {
         Password? userPassword = userManagement.GetPassword(user.Id);
-        bool successfulLogin = userPassword != null && authenticator.VerifyPassword(inputPassword, userPassword.Hash, userPassword.Salt);
+        bool successfulLogin = userPassword != null && authenticator.VerifyPassword(inputPassword, userPassword);
         if (successfulLogin) ManageSuccessfulLogin(user);
         else PrintAndSleep("Invalid username or password. Please try again.", 2000);
     }

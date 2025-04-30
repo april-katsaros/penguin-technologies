@@ -8,10 +8,9 @@
              x:Class="ITDesk.Views.AuthenticationPageView"
              x:DataType="vm:AuthenticationPageViewModel"
              x:CompileBindings="True">
-    <StackPanel>
-        <Button Content="{Binding ToggleLoginRegisterText}" Command ="{Binding ToggleLoginRegisterCommand}"/>
-        <TextBlock Margin="10" Text="{Binding LoginOrRegisterPrompt}" />
-        <TextBlock Text="{Binding ErrorMessage}" IsVisible="{Binding ErrorMessageExists}"/>
+
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold" Text="{Binding LoginOrRegisterPrompt}" />
         <Label>Username</Label>
         <TextBox Name="Username" Text="{Binding Username}" />
         <Label>Password</Label>
@@ -43,7 +42,9 @@
             </StackPanel>
         </StackPanel>
 
-        <Button Content="Login" Command="{Binding SubmitFieldsCommand}" Name="LoginButton" />
+        <Button Content="{Binding LoginOrRegisterPrompt}" Command="{Binding SubmitFieldsCommand}" Name="LoginButton" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="15" />
+        <Button Content="{Binding ToggleLoginRegisterText}" Command ="{Binding ToggleLoginRegisterCommand}" />
+        <TextBlock Text="{Binding ErrorMessage}" IsVisible="{Binding ErrorMessageExists}" Margin="10" HorizontalAlignment="Center" FontWeight="Bold" TextElement.Foreground="Red"/>
         <StackPanel.KeyBindings>
             <KeyBinding Gesture="Enter" Command="{Binding SubmitFieldsCommand}" />
         </StackPanel.KeyBindings>

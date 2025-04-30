@@ -38,7 +38,7 @@ public partial class AuthenticationPageViewModel : ViewModelBase
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SubmitFieldsCommand))]
     // Start off with invalid date of birth to force the user to select a date
-    private DateTime _dateOfBirth = DateTime.Now;
+    private DateTime _dateOfBirth = DateTime.SpecifyKind(DateTime.Now.AddYears(-18), DateTimeKind.Utc);
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SubmitFieldsCommand))]
@@ -87,7 +87,7 @@ public partial class AuthenticationPageViewModel : ViewModelBase
     /// The maximum date that can be selected
     /// </summary>
     [ObservableProperty]
-    private DateTime _maxDate = DateTime.Now;
+    private DateTime _maxDate = DateTime.Now.AddYears(-18);
 
     public AuthenticationPageViewModel() {}
 

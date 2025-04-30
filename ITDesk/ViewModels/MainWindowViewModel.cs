@@ -73,7 +73,7 @@ public partial class MainWindowViewModel : ViewModelBase
         {
             case null:
             {
-                DefaultItems.Insert(0, new ListItemTemplate(typeof(LoginPageViewModel)));
+                DefaultItems.Insert(0, new ListItemTemplate("Login", typeof(AuthenticationPageViewModel)));
                 return;
             }
             case Client:

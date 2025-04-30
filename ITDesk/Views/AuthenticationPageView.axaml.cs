@@ -7,9 +7,9 @@ using ITDesk.UserClasses;
 
 namespace ITDesk.Views;
 
-public partial class LoginPageView : UserControl
+public partial class AuthenticationPageView : UserControl
 {
-    public LoginPageView()
+    public AuthenticationPageView()
     {
         InitializeComponent();
     }

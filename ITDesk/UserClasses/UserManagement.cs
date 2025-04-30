@@ -28,7 +28,6 @@ public class UserManagement {
         if (user == null) {
             throw new ArgumentException($"User with id {id} does not exist");
         }
-        if(user.GetType() == typeof(Employee)) GetEmployeeFields(user);
         return user;
     }
 
@@ -47,7 +46,7 @@ public class UserManagement {
     /// Gets the work times, specialties, events, and reviews for an employee
     /// </summary>
     /// <param name="user">The employee</param>
-    private void GetEmployeeFields(User user) {
+    public void GetEmployeeFields(User user) {
         // TODO: MAKE THIS BE DONE IN THE APP AND ONLY GET IT WHEN YOU NEED IT
         Employee employee = (Employee)user;
         employee.WorkingHours = _context.WorkTime.Where(w => w.Employees.Contains(employee)).ToList();

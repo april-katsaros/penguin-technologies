@@ -1,10 +1,23 @@
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
+
 namespace ITDesk.UserClasses;
 /// <summary>
 /// Author: April Katsaros
 /// This class deals with logging users in and out
 /// </summary>
-public class SessionManager {
-    public User? ActiveUser {get; private set;}
+public class SessionManager : INotifyPropertyChanged {
+    private User? _activeUser;
+
+    public User? ActiveUser
+    {
+        get => _activeUser;
+        set
+        {
+            _activeUser = value;
+            OnPropertyChanged();
+        }
+    }
 
     public SessionManager() {
         ActiveUser = null;
@@ -29,4 +42,11 @@ public class SessionManager {
         }
     }
 
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    private void OnPropertyChanged([CallerMemberName] string propertyName = null!)
+    {
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        Console.WriteLine($"Changed: {propertyName}");
+    }
 }

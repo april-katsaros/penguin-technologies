@@ -1,7 +1,5 @@
 # Penguin Technologies
 
-
-
 ## Teamwork Agreements
 1. What will you do to ensure your code is readable? For example, will you share your code frequently with your partners?
     - We will frequently share our ideas and code with each other, we will have effective documentation, and we will follow good programming practices.
@@ -34,3 +32,6 @@
 
 ## Client Profile
 ![client_profile.jpg](assets/images/client_profile.jpg)
+
+## Logo License
+- Our Logo is free public use and obtained from [IconArchive](https://www.iconarchive.com/show/seo-icons-by-thehoth/seo-penguin-icon.html) 

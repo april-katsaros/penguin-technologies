@@ -3,18 +3,78 @@
         xmlns:vm="using:ITDesk.ViewModels"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:models="clr-namespace:ITDesk.Models"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="ITDesk.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
-        Icon="/Assets/avalonia-logo.ico"
-        Title="Penguin Technologies">
+        Icon="avares://ITDesk/Assets/Logo.ico"
+        Title="Penguin Technologies" Width="1150" Height="647" MinWidth="1024" MinHeight="576">
 
     <Design.DataContext>
         <!-- This only sets the DataContext for the previewer in an IDE,
              to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
         <vm:MainWindowViewModel/>
     </Design.DataContext>
-
-    <TextBlock Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-
+    
+    <Grid RowDefinitions="Auto, *">
+        <Border Grid.Row="0" Height="32">
+            <TextBlock Text="{Binding Title, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}" VerticalAlignment="Center" Margin="10 0"/>
+        </Border>
+        <SplitView Grid.Row="1" 
+                   x:Name="View" 
+                   PanePlacement="{Binding NavigationPlacement}" 
+                   IsPaneOpen="{Binding IsPaneOpen}" 
+                   CompactPaneLength="46" 
+                   OpenPaneLength="200" 
+                   DisplayMode="CompactInline" 
+                   Background="#1e1e1e" 
+                   PaneBackground="#1e1e1e">
+            <SplitView.Pane>
+                <DockPanel>
+                    <StackPanel 
+                        DockPanel.Dock="Top" 
+                        Spacing="5" 
+                        Margin="5"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Top">
+                        <Button 
+                            Command="{Binding ToggleSidePaneCommand}" 
+                            Width="32"
+                            Height="32"
+                            HorizontalAlignment="Left"
+                            Margin="2 10">
+                            <PathIcon Data="{Binding SidePanelIcon}"></PathIcon>
+                        </Button>
+                        <ListBox Margin="-10 0 -100 0" ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedPage}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate DataType="{x:Type models:ListItemTemplate}">
+                                    <StackPanel Spacing="15" Orientation="Horizontal">
+                                        <PathIcon Data="{Binding Icon}"></PathIcon>
+                                        <TextBlock VerticalAlignment="Center" Text="{Binding Label}"></TextBlock>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </StackPanel>
+                    <StackPanel DockPanel.Dock="Bottom" Spacing="10" Margin="5" VerticalAlignment="Bottom">
+                        <ListBox Margin="-10 0 -100 0" ItemsSource="{Binding DefaultItems}" SelectedItem="{Binding SelectedPage}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate DataType="{x:Type models:ListItemTemplate}">
+                                    <StackPanel Spacing="15" Orientation="Horizontal">
+                                        <PathIcon Data="{Binding Icon}"></PathIcon>
+                                        <TextBlock VerticalAlignment="Center" Text="{Binding Label}"></TextBlock>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </StackPanel>
+                </DockPanel>
+            </SplitView.Pane>
+            <SplitView.Content>
+                <Border CornerRadius="12 0 0 0" Background="#2d2d2d">
+                    <TransitioningContentControl Content="{Binding ActivePage}"></TransitioningContentControl>
+                </Border>
+            </SplitView.Content>
+        </SplitView>
+    </Grid>
 </Window>

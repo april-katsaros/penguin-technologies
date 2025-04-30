@@ -21,7 +21,7 @@ public partial class MainWindowViewModel : ViewModelBase
     [ObservableProperty]
     private bool _isPaneOpen = false;
 
-    [ObservableProperty] private string _navigationPlacement = "Bottom";
+    [ObservableProperty] private string _navigationPlacement = "Right";
     
     [ObservableProperty]
     private ViewModelBase _activePage = new HomePageViewModel();
@@ -57,7 +57,6 @@ public partial class MainWindowViewModel : ViewModelBase
         App.SessionManager.PropertyChanged += (s, e) =>
         {
             bool matches = e.PropertyName == nameof(App.SessionManager.ActiveUser);
-            Console.WriteLine($"this: {matches}");
             if (matches) PanelItems();
             SelectedPage = Items[0];
         };
@@ -102,8 +101,6 @@ public partial class MainWindowViewModel : ViewModelBase
         if (value is null) return;
         var instance = Activator.CreateInstance(value.ModelType);
         if (instance is null) return;
-        Console.WriteLine(ActivePage.GetType().Name);
         ActivePage = (ViewModelBase)instance;
-        Console.WriteLine(ActivePage.GetType().Name);
     }
 }

@@ -46,6 +46,7 @@ public class ITDeskContext : DbContext {
         modelBuilder.Entity<MaintenanceTask>()
             .Property(c => c.MaintainType)
             .HasConversion<string>();
+        modelBuilder.HasDefaultSchema("itdesk");
     }
 
 }

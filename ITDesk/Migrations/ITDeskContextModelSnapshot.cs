@@ -18,6 +18,7 @@ namespace ITDesk.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
+                .HasDefaultSchema("itdesk")
                 .HasAnnotation("ProductVersion", "9.0.4")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
@@ -35,7 +36,7 @@ namespace ITDesk.Migrations
 
                     b.HasIndex("SpecialtiesId");
 
-                    b.ToTable("EmployeeTask");
+                    b.ToTable("EmployeeTask", "itdesk");
                 });
 
             modelBuilder.Entity("EmployeeWorkTime", b =>
@@ -50,7 +51,7 @@ namespace ITDesk.Migrations
 
                     b.HasIndex("WorkingHoursId");
 
-                    b.ToTable("EmployeeWorkTime");
+                    b.ToTable("EmployeeWorkTime", "itdesk");
                 });
 
             modelBuilder.Entity("EventResource", b =>
@@ -65,7 +66,7 @@ namespace ITDesk.Migrations
 
                     b.HasIndex("ResourcesId");
 
-                    b.ToTable("EventResource");
+                    b.ToTable("EventResource", "itdesk");
                 });
 
             modelBuilder.Entity("ITDesk.EventClasses.Event", b =>
@@ -114,7 +115,7 @@ namespace ITDesk.Migrations
                     b.HasIndex("TaskId")
                         .IsUnique();
 
-                    b.ToTable("Events");
+                    b.ToTable("Events", "itdesk");
 
                     b.HasDiscriminator().HasValue("Event");
 
@@ -144,7 +145,7 @@ namespace ITDesk.Migrations
                     b.HasIndex("RemoteEventId")
                         .IsUnique();
 
-                    b.ToTable("RouteResults");
+                    b.ToTable("RouteResults", "itdesk");
                 });
 
             modelBuilder.Entity("ITDesk.EventClasses.Task", b =>
@@ -166,7 +167,7 @@ namespace ITDesk.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Tasks");
+                    b.ToTable("Tasks", "itdesk");
 
                     b.HasDiscriminator().HasValue("Task");
 
@@ -194,7 +195,7 @@ namespace ITDesk.Migrations
 
                     b.HasIndex("CleaningResourceId");
 
-                    b.ToTable("ProductInfos");
+                    b.ToTable("ProductInfos", "itdesk");
                 });
 
             modelBuilder.Entity("ITDesk.ResourceClasses.Resource", b =>
@@ -215,7 +216,7 @@ namespace ITDesk.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Resources");
+                    b.ToTable("Resources", "itdesk");
 
                     b.HasDiscriminator().HasValue("Resource");
 
@@ -246,7 +247,7 @@ namespace ITDesk.Migrations
                     b.HasIndex("UserId")
                         .IsUnique();
 
-                    b.ToTable("Passwords");
+                    b.ToTable("Passwords", "itdesk");
                 });
 
             modelBuilder.Entity("ITDesk.UserClasses.Review", b =>
@@ -278,7 +279,7 @@ namespace ITDesk.Migrations
 
                     b.HasIndex("EmployeeId");
 
-                    b.ToTable("Reviews");
+                    b.ToTable("Reviews", "itdesk");
                 });
 
             modelBuilder.Entity("ITDesk.UserClasses.User", b =>
@@ -315,7 +316,7 @@ namespace ITDesk.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", "itdesk");
 
                     b.HasDiscriminator().HasValue("User");
 
@@ -336,7 +337,7 @@ namespace ITDesk.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("WorkTime");
+                    b.ToTable("WorkTime", "itdesk");
                 });
 
             modelBuilder.Entity("ResourceWorkTime", b =>
@@ -351,7 +352,7 @@ namespace ITDesk.Migrations
 
                     b.HasIndex("WorkTimesId");
 
-                    b.ToTable("ResourceWorkTime");
+                    b.ToTable("ResourceWorkTime", "itdesk");
                 });
 
             modelBuilder.Entity("ITDesk.EventClasses.RemoteEvent", b =>

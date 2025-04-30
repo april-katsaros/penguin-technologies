@@ -19,4 +19,10 @@ public class ListItemTemplate
         Application.Current!.TryFindResource(Label.Replace(" ", string.Empty).ToLower(), out var res);
         Icon = (StreamGeometry)res;
     }
+
+    public ListItemTemplate(string label, Type type) {
+        ModelType = type;
+        Application.Current!.TryFindResource(label.Replace(" ", string.Empty).ToLower(), out var res);
+        Icon = (StreamGeometry)res;
+    }
 }

@@ -28,7 +28,6 @@ public class UserManagement {
         if (user == null) {
             throw new ArgumentException($"User with id {id} does not exist");
         }
-        if(user.GetType() == typeof(Employee)) GetEmployeeFields(user);
         return user;
     }
 
@@ -40,10 +39,6 @@ public class UserManagement {
     /// <returns>User object</returns>
     public User? GetUserByUsername(string username) {
         User? user = _context.Users.AsNoTracking().FirstOrDefault(u => u.Username == username);
-        if (user == null) {
-            throw new ArgumentException($"User with the username {username} does not exist");
-        }
-        if(user.GetType() == typeof(Employee)) GetEmployeeFields(user);
         return user;
     }
 
@@ -51,7 +46,8 @@ public class UserManagement {
     /// Gets the work times, specialties, events, and reviews for an employee
     /// </summary>
     /// <param name="user">The employee</param>
-    private void GetEmployeeFields(User user) {
+    public void GetEmployeeFields(User user) {
+        // TODO: MAKE THIS BE DONE IN THE APP AND ONLY GET IT WHEN YOU NEED IT
         Employee employee = (Employee)user;
         employee.WorkingHours = _context.WorkTime.Where(w => w.Employees.Contains(employee)).ToList();
         employee.Specialties = _context.Tasks.Where(t => t.Employees.Contains(employee)).ToList();
@@ -67,9 +63,6 @@ public class UserManagement {
     /// <returns>Password</returns>
     public Password? GetPassword(string id) {
         Password? password = _context.Passwords.FirstOrDefault(p => p.UserId == id);
-        if (password == null) {
-            Console.WriteLine($"Password with the id {id} does not exist");
-        }
         return password;
     }
 

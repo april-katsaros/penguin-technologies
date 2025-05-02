@@ -21,7 +21,7 @@ public partial class MainWindowViewModel : ViewModelBase
     [ObservableProperty]
     private bool _isPaneOpen = false;
 
-    [ObservableProperty] private string _navigationPlacement = "Right";
+    [ObservableProperty] private string _navigationPlacement = "Left";
     
     [ObservableProperty]
     private ViewModelBase _activePage = new HomePageViewModel();

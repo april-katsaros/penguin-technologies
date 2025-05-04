@@ -18,13 +18,13 @@ public class Event
     public virtual bool IsLocal => true;
     [MaxLength(41), Required]
     public string TaskId { get; set; }
-    public Task Task => db.Tasks.FirstOrDefault(t => t.Id == TaskId);
+    public Task Task => db.Tasks.First(t => t.Id == TaskId);
     [MaxLength(5)]
     public string? EmployeeId { get; set; }
     public Employee? Employee => db.Employees.FirstOrDefault(e => e.Id == EmployeeId);
     [Required, MaxLength(5)]
     public string ClientId { get; set; }
-    public Client Client => db.Clients.FirstOrDefault(client => client.Id == ClientId);
+    public Client Client => db.Clients.First(client => client.Id == ClientId);
     public List<string>? ResourceIds { get; set; }
     private List<Resource>? _resources;
     public List<Resource>? Resources {
@@ -108,17 +108,17 @@ public class Event
     public override string ToString()
     {
         string resources = "";
-        if (ResourceIds == null)
+        if (Resources == null)
             resources = "None";
-        else if (ResourceIds.Count > 0)
+        else if (Resources.Count > 0)
         {
             resources = "";
-            for (int i = 0; i < ResourceIds.Count() - 1; i++)
+            for (int i = 0; i < Resources.Count() - 1; i++)
             {
-                resources += ResourceIds[i] + ", ";
+                resources += Resources[i].Name + ", ";
             }
 
-            resources += ResourceIds[ResourceIds.Count() - 1];
+            resources += Resources[Resources.Count() - 1].Name;
         }
         string dateString = Date == null ? "" : Date.ToString();
         string print =$"------ {Status} Event ------\n" + 
@@ -149,7 +149,7 @@ public class Event
         throw new ArgumentException($"{status} is not a valid status");
     }
 
-    public virtual double TotalCost(ResourceManager rm)
+    public virtual double TotalCost()
     {
         SetTaskLength();
         double cost = Task.CalculateCost();

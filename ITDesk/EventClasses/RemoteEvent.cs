@@ -14,7 +14,7 @@ public class RemoteEvent : Event
     [Required]
     public MapsApi.RouteResult RouteResult
     {
-        get { return db.RouteResults.First(r => r.RemoteEvent == this); }
+        get { return db.RouteResults.First(r => r.RemoteEventId == this.Id); }
         private set => _routeResult = value;
     }
     
@@ -62,14 +62,16 @@ public class RemoteEvent : Event
         result = await api.GetRouteResults(origin);
         if (result is null || result.Distance == 0)
             throw new Exception("Missing route results");
+        result.RemoteEventId = this.Id;
+        db.RouteResults.Add(result);
         return result;
     }
 
-    public override double TotalCost(ResourceManager rm)
+    public override double TotalCost()
     {
         SetTaskLength();
         double cost = Task.CalculateCost();
-        cost += CostRemote(rm);
+        cost += CostRemote();
         return Math.Round(cost + (cost * 0.15), 2);
     }
     
@@ -81,17 +83,17 @@ public class RemoteEvent : Event
     /// <returns>The fee for the drive</returns>
     /// <exception cref="NullReferenceException">If a location is not provided then we should not be able to calculate for a remote event</exception>
     /// <exception cref="Exception">If the amount of gas we need for the trip exceeds the gas in the car</exception>
-    protected virtual double CostRemote(ResourceManager rm)
+    protected virtual double CostRemote()
     {
         double driveFee = 5; //Because we love to take from others
         //Add way to check resource list and if a car is not present then just break;
-        if (ResourceIds.Count() == 0) return driveFee;
-        foreach (var resource in ResourceIds)
+        
+        if (Resources is null || Resources.Any() == false) return driveFee;
+        foreach (var resource in Resources)
         {
-            var res = rm.GetResource(resource);
-            if (res is not null && res.GetType() == typeof(CarResource))
+            if (resource.GetType() == typeof(CarResource))
             {
-                CarResource car = (CarResource)res;
+                CarResource car = (CarResource)resource;
                 double totalDistance = (RouteResult.Distance * 2) / 1000; //The total distance we have to go in km
                 double fullTank = car.AvailableGas; //The gas before we use it
                 double gasToFill = car.GasConsumption * totalDistance; //Litres the drive will take from the car

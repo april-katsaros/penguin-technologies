@@ -94,12 +94,12 @@ public class EventManager {
 
     /// <summary>
     /// Will gather all the events that a specific employee manages
-    /// <param name="employeeId"> The username of the employee we wish to check</param>
+    /// <param name="userId"> The user id of the user we wish to check</param>
     /// <returns>
     /// The list representing all the events the employee is assigned to
     /// </returns>
     /// </summary>
-    public List<Event> ViewEmployeeEvents(string employeeId) => _context.Events.Where(e => e.EmployeeId == employeeId).ToList();
+    public List<Event> ViewUserEvents(string userId) => _context.Events.Where(e => e.EmployeeId == userId || e.ClientId == userId).ToList();
 
     /// <summary>
     /// Will make the currently logged in employee the new assignee as long as the previous employee forfeited the event

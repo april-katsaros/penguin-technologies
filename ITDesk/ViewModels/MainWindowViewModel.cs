@@ -78,11 +78,13 @@ public partial class MainWindowViewModel : ViewModelBase
             case Client:
             {
                 Items.Add(new ListItemTemplate(typeof(NewEventPageViewModel)));
+                Items.Add(new ListItemTemplate(typeof(ViewMyEventsPageViewModel)));
                 break;
             }
             case Employee:
             {
                 Items.Add(new ListItemTemplate(typeof(ViewEventsPageViewModel)));
+                Items.Add(new ListItemTemplate(typeof(ViewMyEventsPageViewModel)));
                 break;
             }
             case Admin:

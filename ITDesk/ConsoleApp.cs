@@ -688,7 +688,7 @@ public class ConsoleApp {
         consoleDisplay.ClearScreen();
         Console.WriteLine("Enter the id of the employee you want to see the events of:");
         string employeeId = Console.ReadLine();
-        List<Event> employeeEvents = eventManager.ViewEmployeeEvents(employeeId.ToUpper());
+        List<Event> employeeEvents = eventManager.ViewUserEvents(employeeId.ToUpper());
         foreach(Event @event in employeeEvents) {
             Console.WriteLine("\n\n" + @event.ToString());
         }

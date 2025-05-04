@@ -1,0 +1,65 @@
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Text.RegularExpressions;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using ITDesk.EventClasses;
+using ITDesk.Models;
+using ITDesk.UserClasses;
+using Microsoft.EntityFrameworkCore;
+
+namespace ITDesk.ViewModels;
+
+public partial class ViewMyEventsPageViewModel : ViewModelBase
+{
+    public ObservableCollection<EventDataTemplate> EventsDisplay { get; } = new();
+    
+    private bool isClient = App.SessionManager.ActiveUser.GetType() == typeof(Client);
+
+    public string DisplayUserType => isClient ? "Assigned Employee" : "Client";
+    
+    private void LoadEvents()
+    {
+        List<Event> events = App.EventManager.ViewUserEvents(App.SessionManager.ActiveUser.Id);
+        Console.WriteLine($"Events displayed: {events.Count}");
+        if (events.Count > 0)
+        {
+            Console.WriteLine($"First is {events[0].Id}");
+        }
+        EventsDisplay.Clear();
+        foreach (Event item in events)
+        {
+            string day = item.Date == null ? "None" : item.Date.ToString();
+            string employee = item.Employee == null ? "None" : item.Employee.Name;
+            string location = GetLocation(item);
+            string status = Regex.Replace(item.Status.ToString(), "(?<!^)([A-Z])", " $1");
+            EventsDisplay.Add(new EventDataTemplate(item.Id,
+                item.Client.Name,
+                day,
+                item.Task.Name,
+                employee,
+                status,
+                location,
+                item.TotalCost().ToString()));
+        }
+    }
+
+    public ViewMyEventsPageViewModel()
+    {
+        LoadEvents();
+    }
+
+    [RelayCommand]
+    private void Reload()
+    {
+        LoadEvents();
+    }
+
+    private string GetLocation(Event item)
+    {
+        if (item.GetType() == typeof(Event))
+            return "Dawson College";
+        RemoteEvent remoteEvent = (RemoteEvent)item;
+        return remoteEvent.Location;
+    }
+}

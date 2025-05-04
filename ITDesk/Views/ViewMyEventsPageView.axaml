@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             xmlns:vm="clr-namespace:ITDesk.ViewModels"
+             xmlns:models="clr-namespace:ITDesk.Models"
+             d:DataContext="{d:DesignInstance Type=vm:ViewMyEventsPageViewModel, IsDesignTimeCreatable=False}"
+             x:Class="ITDesk.Views.ViewMyEventsPageView"
+             x:DataType="vm:ViewMyEventsPageViewModel">
+    <Grid RowDefinitions="Auto, *">
+        <TextBlock Grid.Row="0"
+                   HorizontalAlignment="Center" 
+                   VerticalAlignment="Top"
+                   FontSize="50"
+                   FontWeight="Bold"
+                   Text="My Events" />
+        <ScrollViewer Grid.Row="1"
+                    VerticalAlignment="Top"
+                    HorizontalAlignment="Center">
+            
+            <DataGrid Margin="10"
+                      ItemsSource="{Binding EventsDisplay}"
+                      IsReadOnly="True"
+                      CanUserResizeColumns="True"
+                      CanUserReorderColumns="True"
+                      GridLinesVisibility="All"
+                      BorderThickness="1"
+                      BorderBrush="DodgerBlue">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Event Id" Binding="{Binding EventId}" />
+                    <DataGridTextColumn Header="Date" Binding="{Binding Date}" />
+                    <DataGridTextColumn Header="Task Type" Binding="{Binding TaskName}" />
+                    <DataGridTextColumn Header="{Binding DisplayUserType}" Binding="{Binding DisplayUserName}" />
+                    <DataGridTextColumn Header="Status" Binding="{Binding Status}" />
+                    <DataGridTextColumn Header="Cost" Binding="{Binding Cost}" />
+                    <DataGridTextColumn Header="Location" Binding="{Binding Location}" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

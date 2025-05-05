@@ -9,47 +9,47 @@
              x:DataType="vm:AuthenticationPageViewModel"
              x:CompileBindings="True">
 
-    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold" Text="{Binding LoginOrRegisterPrompt}" />
-        <Label>Username</Label>
-        <TextBox Name="Username" Text="{Binding Username}" />
-        <Label>Password</Label>
-        <TextBox Name="Password" PasswordChar="*" Text="{Binding Password}" />
-        
-        <StackPanel IsVisible="{Binding IsRegister}" >
-            <Label>First Name</Label>
-            <TextBox Name="FirstName" Text="{Binding FirstName}" />
-            <Label>Last Name</Label>
-            <TextBox Name="LastName" Text="{Binding LastName}" />
-            <Label>Pronouns</Label>
-            <TextBox Name="Pronouns" Text="{Binding Pronouns}" />
-            <Label>Description</Label>
-            <TextBox Name="Description" Text="{Binding Description}" />
-            <Label>Date Of Birth</Label>
-            <CalendarDatePicker SelectedDate="{Binding DateOfBirth}" DisplayDateEnd="{Binding MaxDate}" />
-            <Label>Role</Label>
-            <ComboBox 
-                Name="Role" 
-                SelectedItem="{Binding SelectedRole}"
-                ItemsSource="{Binding AvailableRoles}"/>
-            <TextBlock IsVisible="{Binding EmployeeSelected}">Specialties (Ctrl+Click)</TextBlock>
-            <ScrollViewer IsVisible="{Binding EmployeeSelected}" VerticalScrollBarVisibility="Auto" Height="100">
-                <StackPanel>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold" Text="{Binding LoginOrRegisterPrompt}" />
+            <Label>Username</Label>
+            <TextBox Name="Username" Text="{Binding Username}" />
+            <Label>Password</Label>
+            <TextBox Name="Password" PasswordChar="*" Text="{Binding Password}" />
+            
+            <StackPanel IsVisible="{Binding IsRegister}" >
+                <Label>First Name</Label>
+                <TextBox Name="FirstName" Text="{Binding FirstName}" />
+                <Label>Last Name</Label>
+                <TextBox Name="LastName" Text="{Binding LastName}" />
+                <Label>Pronouns</Label>
+                <TextBox Name="Pronouns" Text="{Binding Pronouns}" />
+                <Label>Description</Label>
+                <TextBox Name="Description" Text="{Binding Description}" />
+                <Label>Date Of Birth</Label>
+                <CalendarDatePicker SelectedDate="{Binding DateOfBirth}" DisplayDateEnd="{Binding MaxDate}" />
+                <Label>Role</Label>
+                <ComboBox 
+                    Name="Role" 
+                    SelectedItem="{Binding SelectedRole}"
+                    ItemsSource="{Binding AvailableRoles}"/>
+                <StackPanel IsVisible="{Binding EmployeeSelected}">
+                    <TextBlock>Specialties (Ctrl+Click)</TextBlock>
                     <ListBox 
                         Name="Specialties"
                         SelectionMode="Multiple"
                         ItemsSource="{Binding AvailableSpecialties}"
                         SelectedItems="{Binding SelectedSpecialties}" />
                 </StackPanel>
-            </ScrollViewer>
-        </StackPanel>
+            </StackPanel>
 
-        <Button Content="{Binding LoginOrRegisterPrompt}" Command="{Binding SubmitFieldsCommand}" Name="LoginButton" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="15" />
-        <Button Content="{Binding ToggleLoginRegisterText}" Command ="{Binding ToggleLoginRegisterCommand}" />
-        <TextBlock Text="{Binding ErrorMessage}" IsVisible="{Binding ErrorMessageExists}" Margin="10" HorizontalAlignment="Center" FontWeight="Bold" TextElement.Foreground="Red"/>
-        <StackPanel.KeyBindings>
-            <KeyBinding Gesture="Enter" Command="{Binding SubmitFieldsCommand}" />
-        </StackPanel.KeyBindings>
-    </StackPanel>
+            <Button Content="{Binding LoginOrRegisterPrompt}" Command="{Binding SubmitFieldsCommand}" Name="LoginButton" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="15" />
+            <Button Content="{Binding ToggleLoginRegisterText}" Command ="{Binding ToggleLoginRegisterCommand}" />
+            <TextBlock Text="{Binding ErrorMessage}" IsVisible="{Binding ErrorMessageExists}" Margin="10" HorizontalAlignment="Center" FontWeight="Bold" TextElement.Foreground="Red"/>
+            <StackPanel.KeyBindings>
+                <KeyBinding Gesture="Enter" Command="{Binding SubmitFieldsCommand}" />
+            </StackPanel.KeyBindings>
+        </StackPanel>
+    </ScrollViewer>
 
 </UserControl>

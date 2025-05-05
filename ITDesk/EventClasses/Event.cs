@@ -25,14 +25,14 @@ public class Event
     [Required, MaxLength(5)]
     public string ClientId { get; set; }
     public Client Client => db.Clients.First(client => client.Id == ClientId);
-    public List<string>? ResourceIds { get; set; } = new();
+    public List<string>? ResourceIds { get; set; }
     private List<Resource>? _resources;
 
     public List<Resource>? Resources
     {
         get
         {
-            return db.Resources.Where(r => r.Events.Contains(this)).ToList();
+            return db.Resources.Where(r => r.Events.Any(e => e.Id == Id)).ToList();
         }
         set
         {

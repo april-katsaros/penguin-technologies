@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel.Design;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using ITDesk.UserClasses;
@@ -6,10 +7,9 @@ using ITDesk.UserClasses;
 namespace ITDesk.ViewModels;
 
 public partial class ProfilePageViewModel : ViewModelBase {
-    private static SessionManager _sessionManager = new SessionManager();
 
-    private User? _activeUser = _sessionManager.ActiveUser;
-
+    private readonly User _activeUser = App.SessionManager.ActiveUser;
+    
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SubmitFieldsCommand))]
     private string? _newPassword = string.Empty;
@@ -39,5 +39,41 @@ public partial class ProfilePageViewModel : ViewModelBase {
         return validDescription;
     }
 
-    
+    /// <summary>
+    /// If CanSubmitPassword is satisfied calls UpdatePassword
+    /// </summary>
+    [RelayCommand (CanExecute = nameof(CanSubmitPassword))]
+    private void SubmitPassword() {
+        UpdatePassword();
+    }
+
+    /// <summary>
+    /// If IsDescription is true, updates description, otherwise updates password
+    /// </summary>
+    [RelayCommand (CanExecute = nameof(CanSubmitPassword))]
+    private void SubmitDescription() {
+        UpdateDescription();
+    }
+
+    /// <summary>
+    /// Updates active user's password
+    /// </summary>
+    [RelayCommand]
+    private void UpdatePassword() {
+        (byte[] hash, byte[] salt) hashedPassword = App.Authenticator.HashPassword(NewPassword);
+        Password password = new Password(_activeUser.Id, hashedPassword.hash, hashedPassword.salt);
+        App.UserManagement.UpdatePassword(_activeUser.Id, password);
+
+        Console.WriteLine("Successfully updated password!");
+    }
+
+    /// <summary>
+    /// Updates active user's description
+    /// </summary>
+    [RelayCommand]
+    private void UpdateDescription() {
+        App.UserManagement.UpdateProperty(_activeUser, "description", NewDescription);
+
+        Console.WriteLine("Successfully updated description!");
+    }
 } 

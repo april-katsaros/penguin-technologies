@@ -63,7 +63,7 @@ public partial class ProfilePageViewModel : ViewModelBase {
         (byte[] hash, byte[] salt) hashedPassword = App.Authenticator.HashPassword(NewPassword);
         Password password = new Password(_activeUser.Id, hashedPassword.hash, hashedPassword.salt);
         App.UserManagement.UpdatePassword(_activeUser.Id, password);
-
+        //also show message to user
         Console.WriteLine("Successfully updated password!");
     }
 
@@ -73,7 +73,7 @@ public partial class ProfilePageViewModel : ViewModelBase {
     [RelayCommand]
     private void UpdateDescription() {
         App.UserManagement.UpdateProperty(_activeUser, "description", NewDescription);
-
+        ///also show message to user
         Console.WriteLine("Successfully updated description!");
     }
 } 

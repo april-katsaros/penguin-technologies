@@ -89,7 +89,7 @@ public class RemoteEvent : Event
 
     public override string ToString()
     {
-        return base.ToString() + $"\n\tAddress: {Location}\n\tDuration: {RouteResult.Duration}\n\tDistance: {RouteResult.Distance}m";
+        return $"\n\tAddress: {Location}\n\tDuration: {RouteResult.Duration}\n\tDistance: {RouteResult.Distance}m";
     }
 
     public static class GetARoute

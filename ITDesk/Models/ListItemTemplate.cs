@@ -23,7 +23,8 @@ public class ListItemTemplate
     public ListItemTemplate(string label, Type type) {
         ModelType = type;
         Label = label;
-        Application.Current!.TryFindResource(label.Replace(" ", string.Empty).ToLower(), out var res);
+        
+        Application.Current!.TryFindResource(Label.Replace(" ", string.Empty).ToLower(), out var res);
         Icon = (StreamGeometry)res;
     }
 }

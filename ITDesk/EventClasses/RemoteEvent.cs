@@ -24,14 +24,12 @@ public class RemoteEvent : Event
     public RemoteEvent(ITDeskContext context, string client, string taskid, string description, string location, string status, string employee, string dateId, List<string> resources) : base(context, client, taskid, description, status, employee, dateId, resources)
     {
         Location = location;
-        RouteResult = GetRoute().GetAwaiter().GetResult();
     }
 
     public RemoteEvent(ITDeskContext context, string client, string taskid, string description, string location, string status) : base(context, client,
         taskid, description, status)
     {
         Location = location;
-        RouteResult = GetRoute().GetAwaiter().GetResult();
     }
     
     public RemoteEvent(ITDeskContext context, string client, string taskid, string description, string location, string status, string employee, string dateId, List<string> resources, MapsApi.RouteResult routeResult) : base(context, client, taskid, description, status, employee, dateId, resources)
@@ -49,23 +47,6 @@ public class RemoteEvent : Event
     
     public RemoteEvent(){}
     
-    /// <summary>
-    /// Gets the RouteResult based on an events location
-    /// </summary>
-    /// <returns>A RouteResult</returns>
-    /// <exception cref="Exception">In case a route is not found</exception>
-    private async Task<MapsApi.RouteResult> GetRoute()
-    {
-        MapsApi.RouteResult? result;
-        MapsApi api = new MapsApi();
-        string origin = Location;
-        result = await api.GetRouteResults(origin);
-        if (result is null || result.Distance == 0)
-            throw new Exception("Missing route results");
-        result.RemoteEventId = this.Id;
-        db.RouteResults.Add(result);
-        return result;
-    }
 
     public override double TotalCost()
     {
@@ -109,5 +90,24 @@ public class RemoteEvent : Event
     public override string ToString()
     {
         return base.ToString() + $"\n\tAddress: {Location}\n\tDuration: {RouteResult.Duration}\n\tDistance: {RouteResult.Distance}m";
+    }
+
+    public static class GetARoute
+    {
+        /// <summary>
+        /// Gets the RouteResult based on an events location
+        /// </summary>
+        /// <returns>A RouteResult</returns>
+        /// <exception cref="Exception">In case a route is not found</exception>
+        public static async Task<MapsApi.RouteResult> GetRoute(string origin, string id)
+        {
+            MapsApi.RouteResult? result;
+            MapsApi api = new MapsApi();
+            result = await api.GetRouteResults(origin);
+            if (result is null || result.Distance == 0)
+                throw new Exception("Missing route results");
+            result.RemoteEventId = id;
+            return result;
+        }
     }
 }

@@ -27,10 +27,6 @@ public partial class ViewMyEventsPageViewModel : ViewModelBase
     {
         List<Event> events = App.EventManager.ViewUserEvents(App.SessionManager.ActiveUser.Id);
         Console.WriteLine($"Events displayed: {events.Count}");
-        if (events.Count > 0)
-        {
-            Console.WriteLine($"First is {events[0].Id}");
-        }
         EventsDisplay.Clear();
         foreach (Event item in events)
         {

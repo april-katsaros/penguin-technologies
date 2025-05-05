@@ -35,6 +35,11 @@ public class EventManager {
         if (eventExists) throw new Exception("You cannot add an event when the event has already been added");
         if (HasOutstandingEvents(client)) throw new Exception("You cannot add an event when the client has outstanding events");
         _context.Events.Add(newevent);
+        if (newevent.GetType() == typeof(RemoteEvent))
+        {
+            RemoteEvent remoteEvent = (RemoteEvent)newevent;
+            _context.RouteResults.Add(RemoteEvent.GetARoute.GetRoute(remoteEvent.Location, remoteEvent.Id).GetAwaiter().GetResult());
+        }
         _context.SaveChanges();
     }
 

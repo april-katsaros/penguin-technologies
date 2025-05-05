@@ -40,7 +40,8 @@
                             <DataTemplate>
                                 <Button Content="View" 
                                         Command="{Binding NavigateCommand, RelativeSource={RelativeSource AncestorType=vm:ViewMyEventsPageViewModel}}" 
-                                        CommandParameter="{Binding EventId}" />
+                                        CommandParameter="{Binding EventId}" 
+                                        HorizontalAlignment="Center"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>

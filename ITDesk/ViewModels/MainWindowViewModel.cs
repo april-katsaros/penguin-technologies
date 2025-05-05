@@ -23,6 +23,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
     [ObservableProperty] private string _navigationPlacement = "Bottom";
     
+
     [ObservableProperty]
     private ViewModelBase _activePage = new HomePageViewModel();
     
@@ -84,6 +85,7 @@ public partial class MainWindowViewModel : ViewModelBase
             case Employee:
             {
                 Items.Add(new ListItemTemplate(typeof(ViewEventsPageViewModel)));
+                Items.Add(new ListItemTemplate(typeof(ManageResourcesPageViewModel)));
                 break;
             }
             case Admin:

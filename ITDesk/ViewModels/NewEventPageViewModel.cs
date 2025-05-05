@@ -8,12 +8,18 @@ namespace ITDesk.ViewModels;
 
 public partial class NewEventPageViewModel : ViewModelBase
 {
-    [ObservableProperty] private string? _description = string.Empty;
-    [ObservableProperty] private string? _selectedTask = "Setup Task";
-    [ObservableProperty] private string? _selectedMaintenanceType = "Apply ThermalPaste";
-    [ObservableProperty] private string? _selectedEventType = "Local";
-    [ObservableProperty] private string? _location = string.Empty;
-    [ObservableProperty] private string? _errorMessage = string.Empty;
+    [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitEventCommand))] 
+        private string? _description = string.Empty;
+    [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitEventCommand))] 
+        private string? _selectedTask = "Setup Task";
+    [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitEventCommand))] 
+        private string? _selectedMaintenanceType = "Apply ThermalPaste";
+    [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitEventCommand))] 
+        private string? _selectedEventType = "Local";
+    [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitEventCommand))] 
+        private string? _location = string.Empty;
+    [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitEventCommand))] 
+        private string? _errorMessage = string.Empty;
 
     public ObservableCollection<string> AvailableTasks { get; } = new()
         { "Setup Task", "Repair Task", "Installation Task", "Maintenance Task" };
@@ -30,13 +36,13 @@ public partial class NewEventPageViewModel : ViewModelBase
 
     private bool CanSubmit()
     {
-        bool validDescription = !string.IsNullOrWhiteSpace(_description);
+        bool validDescription = !string.IsNullOrWhiteSpace(Description);
         if (!RemoteEventSelected) return validDescription;
         bool validLocation = !string.IsNullOrWhiteSpace(_location); //Change to be google api later
         return validLocation && validDescription;
     }
 
-    [RelayCommand(CanExecute = nameof(CanSubmit))]
+    [RelayCommand (CanExecute = nameof(CanSubmit))]
     private void SubmitEvent()
     {
         Task t = CreateTask();
@@ -88,7 +94,6 @@ public partial class NewEventPageViewModel : ViewModelBase
     partial void OnSelectedTaskChanged(string value) => OnPropertyChanged(nameof(MaintenanceTaskSelected));
     partial void OnSelectedEventTypeChanged(string value) => OnPropertyChanged(nameof(RemoteEventSelected));
     partial void OnErrorMessageChanged(string value) => OnPropertyChanged(nameof(HasErrorMessage));
-    partial void OnDescriptionChanged(string value) => OnPropertyChanged(nameof(Description));
     partial void OnLocationChanged(string value) => OnPropertyChanged(nameof(Location));
     
 }

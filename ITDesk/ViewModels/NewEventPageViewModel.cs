@@ -94,6 +94,5 @@ public partial class NewEventPageViewModel : ViewModelBase
     partial void OnSelectedTaskChanged(string value) => OnPropertyChanged(nameof(MaintenanceTaskSelected));
     partial void OnSelectedEventTypeChanged(string value) => OnPropertyChanged(nameof(RemoteEventSelected));
     partial void OnErrorMessageChanged(string value) => OnPropertyChanged(nameof(HasErrorMessage));
-    partial void OnLocationChanged(string value) => OnPropertyChanged(nameof(Location));
     
 }

@@ -3,7 +3,71 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="ITDesk.Views.NewEventPageView">
-    <TextBlock Margin="10">Make a new Event!</TextBlock>
-    
+             xmlns:vm="clr-namespace:ITDesk.ViewModels"
+             d:DataContext="{d:DesignInstance Type=vm:NewEventPageViewModel, IsDesignTimeCreatable=False}"
+             x:Class="ITDesk.Views.NewEventPageView"
+             x:DataType="vm:NewEventPageViewModel">
+    <Grid RowDefinitions="Auto, *"
+          Margin="10">
+        <TextBlock Grid.Row="0" 
+                   HorizontalAlignment="Center" 
+                   VerticalAlignment="Top" 
+                   FontSize="50" 
+                   FontWeight="Bold" 
+                   Text="Create A New Event"/>
+        <StackPanel Grid.Row="1" 
+                    VerticalAlignment="Center" 
+                    HorizontalAlignment="Center">
+            <Label Content="Description" />
+                <TextBox Name="Description" 
+                         TextWrapping="Wrap" 
+                         MaxLength="300" 
+                         Height="100" 
+                         Width="350"
+                         Watermark="Enter a description" 
+                         Text="{Binding Description}"
+                         HorizontalAlignment="Center" 
+                         Margin="0,0,0,5" />
+            <Label Content="Task Type" />
+                <ComboBox Name="TaskType"
+                          SelectedItem="{Binding SelectedTask}"
+                          ItemsSource="{Binding AvailableTasks}"
+                          HorizontalAlignment="Center" 
+                          Margin="0,0,0,5" />
+                <Label IsVisible="{Binding MaintenanceTaskSelected}" 
+                       Content="What type of maintenance?" />
+                    <ComboBox Name="MaintenanceType"
+                        IsVisible="{Binding MaintenanceTaskSelected}"
+                        SelectedItem="{Binding SelectedMaintenanceType}"
+                        ItemsSource="{Binding MaintenanceTypeOptions}" 
+                        HorizontalAlignment="Center" 
+                        Margin="0,0,0,5" />
+            <Label Content="Local or Remote?" />
+                <ComboBox Name="Locality" 
+                          SelectedItem="{Binding SelectedEventType}" 
+                          ItemsSource="{Binding AvailableEventTypes}" 
+                          HorizontalAlignment="Center" 
+                          Margin="0,0,0,5" />
+                <Label Content="Location:"
+                       IsVisible="{Binding RemoteEventSelected}" />
+                    <TextBox Name="Location" 
+                             IsVisible="{Binding RemoteEventSelected}"
+                             Watermark="Enter your Address:"
+                             Text="{Binding Location}" 
+                             HorizontalAlignment="Center" 
+                             MinWidth="300" 
+                             Margin="0,0,0,5"/>
+            <TextBlock 
+                Text="{Binding ErrorMessage}" 
+                IsVisible="{Binding HasErrorMessage}"
+                HorizontalAlignment="Center"
+                FontWeight="Bold"
+                TextElement.Foreground="Red" />
+        </StackPanel>
+        <Button Grid.Row="2" 
+                HorizontalAlignment="Center"
+                VerticalAlignment="Bottom"
+                Content="Submit Event" 
+                Command="{Binding SubmitEventCommand}"/>
+    </Grid>
 </UserControl>

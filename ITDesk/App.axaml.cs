@@ -8,6 +8,7 @@ using ITDesk.UserClasses;
 using ITDesk.ViewModels;
 using ITDesk.Views;
 using ITDesk.DatabaseClasses;
+using ITDesk.EventClasses;
 
 namespace ITDesk;
 
@@ -16,6 +17,7 @@ public partial class App : Application
     public static ITDeskContext Context { get; } = new ITDeskContext();
     public static UserManagement UserManagement { get; } = new UserManagement(Context);
     public static SessionManager SessionManager { get; } = new SessionManager();
+    public static EventManager EventManager { get; } = new EventManager(Context);
     
     public override void Initialize()
     {

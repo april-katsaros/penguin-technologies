@@ -24,7 +24,7 @@ public class EventDataTemplate
         EmployeeName = employeeName;
         Status = status;
         Location = location;
-        Cost = cost + "$";
+        Cost = cost;
         ClientName = clientName;
     }
 }

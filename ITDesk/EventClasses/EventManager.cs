@@ -178,14 +178,15 @@ public class EventManager {
     /// Retrieves a specific event given the id
     /// Should only work for admins and employees
     /// </summary>
-    /// <param name="employeeAdmin">The currently loggedin user</param>
+    /// <param name="user">The currently loggedin user</param>
     /// <param name="eventId">The id of the event</param>
     /// <returns>The corresponding event</returns>
     /// <exception cref="Exception">If you are a client or the event can not be found, this exception is thrown</exception>
-    public Event GetSpecificEvent(User employeeAdmin, string eventId)
+    public Event GetSpecificEvent(User user, string eventId)
     {
-        if (employeeAdmin.GetType() == typeof(Client)) throw new Exception("To view a specific event you must be an admin or employee.");
         Event? e = _context.Events.FirstOrDefault(e => e.Id == eventId);
+        if (user.GetType() == typeof(Client) && e.ClientId != user.Id)
+            throw new Exception("You are not the same client as this event so you may not view it");
         if (e != null) return e;
         throw new Exception("No event with id " + eventId + " was found");
     }

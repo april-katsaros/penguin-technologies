@@ -15,6 +15,11 @@ public partial class ViewMyEventsPageViewModel : ViewModelBase
     public ObservableCollection<EventDataTemplate> EventsDisplay { get; } = new();
     
     private bool isClient = App.SessionManager.ActiveUser.GetType() == typeof(Client);
+    
+    [ObservableProperty]
+    private string _currentEvent = "My Events";
+    
+    public bool IsSpecificEvent => !CurrentEvent.Equals("My Events");
 
     public string DisplayUserType => isClient ? "Assigned Employee" : "Client";
     
@@ -62,4 +67,20 @@ public partial class ViewMyEventsPageViewModel : ViewModelBase
         RemoteEvent remoteEvent = (RemoteEvent)item;
         return remoteEvent.Location;
     }
+
+    [RelayCommand]
+    private void Navigate(string id)
+    {
+        try
+        {
+            Event e = App.EventManager.GetSpecificEvent(App.SessionManager.ActiveUser, id);
+            CurrentEvent = e.Id;
+        }
+        catch (Exception ev)
+        {
+            Console.WriteLine(ev.Message);
+        }
+    }
+    
+    partial void OnCurrentEventChanged(string value) => OnPropertyChanged(nameof(IsSpecificEvent));
 }

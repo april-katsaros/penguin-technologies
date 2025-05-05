@@ -14,11 +14,11 @@
                    VerticalAlignment="Top"
                    FontSize="50"
                    FontWeight="Bold"
-                   Text="My Events" />
+                   Text="{Binding CurrentEvent}" />
         <ScrollViewer Grid.Row="1"
                     VerticalAlignment="Top"
-                    HorizontalAlignment="Center">
-            
+                    HorizontalAlignment="Center"
+                    IsVisible="{Binding !IsSpecificEvent}" >
             <DataGrid Margin="10"
                       ItemsSource="{Binding EventsDisplay}"
                       IsReadOnly="True"
@@ -35,8 +35,23 @@
                     <DataGridTextColumn Header="Status" Binding="{Binding Status}" />
                     <DataGridTextColumn Header="Cost" Binding="{Binding Cost}" />
                     <DataGridTextColumn Header="Location" Binding="{Binding Location}" />
+                    <DataGridTemplateColumn Header="Navigate">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="View" 
+                                        Command="{Binding NavigateCommand, RelativeSource={RelativeSource AncestorType=vm:ViewMyEventsPageViewModel}}" 
+                                        CommandParameter="{Binding EventId}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
                 </DataGrid.Columns>
             </DataGrid>
         </ScrollViewer>
+        <StackPanel Grid.Row="1"
+                    VerticalAlignment="Top"
+                    HorizontalAlignment="Center"
+                    IsVisible="{Binding IsSpecificEvent}" >
+            
+        </StackPanel>
     </Grid>
 </UserControl>

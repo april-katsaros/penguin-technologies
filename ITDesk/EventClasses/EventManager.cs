@@ -198,11 +198,13 @@ public class EventManager {
     /// <returns>True if they have an outstanding event, false otherwise</returns>
     private bool HasOutstandingEvents(User client)
     {
-        Event? @event = _context.Events.FirstOrDefault(e => e.ClientId == client.Id);
-        if (@event == null) return false;
-        if (IsEventToDoOrInProgress(@event)) return true;
-        throw new Exception("Should not be here");
-        
+        List<Event> events = _context.Events.Where(e => e.ClientId == client.Id).ToList();
+        if (!events.Any()) return false;
+        foreach (Event @event in events)
+        {
+            if (IsEventToDoOrInProgress(@event)) return true;
+        }
+        return false;
     }
 
     /// <summary>

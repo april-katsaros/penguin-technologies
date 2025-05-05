@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Text.RegularExpressions;
+using System.Windows.Input;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using ITDesk.EventClasses;
@@ -21,12 +22,11 @@ public partial class ViewMyEventsPageViewModel : ViewModelBase
     
     public bool IsSpecificEvent => !CurrentEvent.Equals("My Events");
 
-    public string DisplayUserType => isClient ? "Assigned Employee" : "Client";
-    
+    public string DisplayUserType => isClient ? "Employee" : "Client";
+
     private void LoadEvents()
     {
         List<Event> events = App.EventManager.ViewUserEvents(App.SessionManager.ActiveUser.Id);
-        Console.WriteLine($"Events displayed: {events.Count}");
         EventsDisplay.Clear();
         foreach (Event item in events)
         {
@@ -34,6 +34,7 @@ public partial class ViewMyEventsPageViewModel : ViewModelBase
             string employee = item.Employee == null ? "None" : item.Employee.Name;
             string location = GetLocation(item);
             string status = Regex.Replace(item.Status.ToString(), "(?<!^)([A-Z])", " $1");
+            string cost = item.EmployeeId == null ? "Calculating..." : item.TotalCost() + "$";
             EventsDisplay.Add(new EventDataTemplate(item.Id,
                 item.Client.Name,
                 day,
@@ -41,7 +42,7 @@ public partial class ViewMyEventsPageViewModel : ViewModelBase
                 employee,
                 status,
                 location,
-                item.TotalCost().ToString()));
+                cost));
         }
     }
 
@@ -67,10 +68,12 @@ public partial class ViewMyEventsPageViewModel : ViewModelBase
     [RelayCommand]
     private void Navigate(string id)
     {
+        Console.WriteLine($"Navigating to {id}");
         try
         {
             Event e = App.EventManager.GetSpecificEvent(App.SessionManager.ActiveUser, id);
             CurrentEvent = e.Id;
+            Console.WriteLine($"Event {e.Id} has been loaded");
         }
         catch (Exception ev)
         {

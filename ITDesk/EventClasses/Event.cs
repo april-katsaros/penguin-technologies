@@ -161,6 +161,7 @@ public class Event
     /// </summary>
     protected void SetTaskLength()
     {
+        if (EmployeeId == null) return;
         Task.Hours = Date.EndTime.Subtract(Date.StartTime).TotalHours;
     }
 }

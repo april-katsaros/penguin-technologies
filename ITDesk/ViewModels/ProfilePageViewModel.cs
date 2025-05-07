@@ -8,8 +8,26 @@ namespace ITDesk.ViewModels;
 
 public partial class ProfilePageViewModel : ViewModelBase {
 
-    private readonly User _activeUser = App.SessionManager.ActiveUser;
+    private static User? _activeUser;
     
+    [ObservableProperty]
+    private string? _username = string.Empty;
+
+    [ObservableProperty]
+    private string? _fullName = string.Empty;
+
+    [ObservableProperty]
+    private string? dateOfBirth = string.Empty;
+
+    [ObservableProperty]
+    private string? _pronouns = string.Empty;
+
+    [ObservableProperty]
+    private DateTimeOffset? _dateOfBirth = null;
+    
+    [ObservableProperty]
+    private string? _description = string.Empty;
+
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SubmitPasswordCommand))]
     private string? _newPassword = string.Empty;
@@ -27,6 +45,14 @@ public partial class ProfilePageViewModel : ViewModelBase {
 
     public bool IsDescription => PasswordOrDescriptionUpdate == "Description";
 
+    public ProfilePageViewModel() {
+        _activeUser = App.SessionManager.ActiveUser;
+        _username = _activeUser.Username;
+        _fullName = _activeUser.FirstName + ' ' + _activeUser.LastName;
+        _pronouns = _activeUser.Pronouns;
+        _dateOfBirth = _activeUser.DateOfBirth;
+        _description = _activeUser.Description;
+    }
 
     private bool CanSubmitPassword() {
         bool validNewPassword = !string.IsNullOrWhiteSpace(NewPassword);

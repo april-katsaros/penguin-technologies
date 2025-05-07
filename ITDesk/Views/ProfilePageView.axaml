@@ -3,7 +3,11 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="ITDesk.Views.ProfilePageView">
+             xmlns:vm="clr-namespace:ITDesk.ViewModels"
+             d:DataContext="{d:DesignInstance Type=vm:ProfilePageViewModel, IsDesignTimeCreatable=False}"
+             x:Class="ITDesk.Views.ProfilePageView"
+             x:DataType="vm:ProfilePageViewModel"
+             x:CompileBindings="True">
     <TextBlock Margin="10">Welcome to your profile!</TextBlock>
     
 </UserControl>

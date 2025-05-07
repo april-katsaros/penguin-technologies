@@ -19,11 +19,11 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
 
     [ObservableProperty]
     private bool _isViewingSpecificResource = false;
+    
+    [ObservableProperty]
+    private string _resourceStr = "";
 
     [RelayCommand]
-    public void SetIsViewingSpecificResource() {
-        IsViewingSpecificResource = true;
-        Console.WriteLine(SelectedResource);
-    }
+    public void StopViewingResource() => IsViewingSpecificResource = false;
 
 }

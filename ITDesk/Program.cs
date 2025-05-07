@@ -1,5 +1,8 @@
 using Avalonia;
 using System;
+using ITDesk.DatabaseClasses;
+using ITDesk.EventClasses;
+using ITDesk.UserClasses;
 
 namespace ITDesk;
 

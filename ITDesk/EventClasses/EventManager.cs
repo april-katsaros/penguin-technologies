@@ -35,6 +35,11 @@ public class EventManager {
         if (eventExists) throw new Exception("You cannot add an event when the event has already been added");
         if (HasOutstandingEvents(client)) throw new Exception("You cannot add an event when the client has outstanding events");
         _context.Events.Add(newevent);
+        if (newevent.GetType() == typeof(RemoteEvent))
+        {
+            RemoteEvent remoteEvent = (RemoteEvent)newevent;
+            _context.RouteResults.Add(RemoteEvent.GetARoute.GetRoute(remoteEvent.Location, remoteEvent.Id).GetAwaiter().GetResult());
+        }
         _context.SaveChanges();
     }
 
@@ -94,12 +99,12 @@ public class EventManager {
 
     /// <summary>
     /// Will gather all the events that a specific employee manages
-    /// <param name="employeeId"> The username of the employee we wish to check</param>
+    /// <param name="userId"> The user id of the user we wish to check</param>
     /// <returns>
     /// The list representing all the events the employee is assigned to
     /// </returns>
     /// </summary>
-    public List<Event> ViewEmployeeEvents(string employeeId) => _context.Events.Where(e => e.EmployeeId == employeeId).ToList();
+    public List<Event> ViewUserEvents(string userId) => _context.Events.Where(e => e.EmployeeId == userId || e.ClientId == userId).ToList();
 
     /// <summary>
     /// Will make the currently logged in employee the new assignee as long as the previous employee forfeited the event
@@ -178,14 +183,15 @@ public class EventManager {
     /// Retrieves a specific event given the id
     /// Should only work for admins and employees
     /// </summary>
-    /// <param name="employeeAdmin">The currently loggedin user</param>
+    /// <param name="user">The currently loggedin user</param>
     /// <param name="eventId">The id of the event</param>
     /// <returns>The corresponding event</returns>
     /// <exception cref="Exception">If you are a client or the event can not be found, this exception is thrown</exception>
-    public Event GetSpecificEvent(User employeeAdmin, string eventId)
+    public Event GetSpecificEvent(User user, string eventId)
     {
-        if (employeeAdmin.GetType() == typeof(Client)) throw new Exception("To view a specific event you must be an admin or employee.");
         Event? e = _context.Events.FirstOrDefault(e => e.Id == eventId);
+        if (user.GetType() == typeof(Client) && e.ClientId != user.Id)
+            throw new Exception("You are not the same client as this event so you may not view it");
         if (e != null) return e;
         throw new Exception("No event with id " + eventId + " was found");
     }
@@ -197,11 +203,13 @@ public class EventManager {
     /// <returns>True if they have an outstanding event, false otherwise</returns>
     private bool HasOutstandingEvents(User client)
     {
-        Event? @event = _context.Events.FirstOrDefault(e => e.ClientId == client.Id);
-        if (@event == null) return false;
-        if (IsEventToDoOrInProgress(@event)) return true;
-        throw new Exception("Should not be here");
-        
+        List<Event> events = _context.Events.Where(e => e.ClientId == client.Id).ToList();
+        if (!events.Any()) return false;
+        foreach (Event @event in events)
+        {
+            if (IsEventToDoOrInProgress(@event)) return true;
+        }
+        return false;
     }
 
     /// <summary>

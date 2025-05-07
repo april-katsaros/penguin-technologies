@@ -1,0 +1,108 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             xmlns:vm="clr-namespace:ITDesk.ViewModels"
+             d:DataContext="{d:DesignInstance Type=vm:ViewMyEventsPageViewModel, IsDesignTimeCreatable=False}"
+             x:Class="ITDesk.Views.ViewMyEventsPageView"
+             x:DataType="vm:ViewMyEventsPageViewModel">
+    <Grid RowDefinitions="Auto, Auto, *">
+        <TextBlock Grid.Row="0"
+                   HorizontalAlignment="Center" 
+                   VerticalAlignment="Top"
+                   FontSize="50"
+                   FontWeight="Bold"
+                   Text="My Events" />
+        <StackPanel Grid.Row="1"
+                    HorizontalAlignment="Center"
+                    Margin="0, 5">
+            <Label Content="Select Specific Event" 
+                   HorizontalAlignment="Center" />
+            <ComboBox Name="Events"
+                      SelectedItem="{Binding CurrentEvent}"
+                      ItemsSource="{Binding Events}" 
+                      HorizontalAlignment="Center" />
+        </StackPanel>
+        <DataGrid Grid.Row="2"
+                  Margin="10"
+                  ItemsSource="{Binding EventsDisplay}"
+                  IsReadOnly="True"
+                  CanUserResizeColumns="True"
+                  CanUserReorderColumns="True"
+                  GridLinesVisibility="All"
+                  BorderThickness="1"
+                  BorderBrush="DodgerBlue"
+                  VerticalAlignment="Top"
+                  HorizontalAlignment="Center"
+                  IsVisible="{Binding !IsSpecificEvent}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Event Id" Binding="{Binding EventId}" />
+                <DataGridTextColumn Header="Date" Binding="{Binding Date}" />
+                <DataGridTextColumn Header="Task Type" Binding="{Binding TaskName}" />
+                <DataGridTextColumn Header="{Binding DisplayUserType}" Binding="{Binding DisplayUserName}" />
+                <DataGridTextColumn Header="Status" Binding="{Binding Status}" />
+                <DataGridTextColumn Header="Cost" Binding="{Binding Cost}" />
+                <DataGridTextColumn Header="Location" Binding="{Binding Location}" />
+            </DataGrid.Columns>
+        </DataGrid>
+        <ScrollViewer Grid.Row="2"
+                      IsVisible="{Binding IsSpecificEvent}">
+               <StackPanel
+                           Margin="0 , 20"
+                           VerticalAlignment="Top"
+                           HorizontalAlignment="Center" >
+                   <Label HorizontalAlignment="Center"
+                          Content="{Binding CurrentEventTemplate.Status, StringFormat='Status: {0}'}"
+                          FontSize="25" 
+                          Margin="0, 0, 0, 5"/>
+                   <TextBlock HorizontalAlignment="Center"
+                          Text="{Binding CurrentEventTemplate.TaskName, StringFormat='Task: {0}'}"
+                          FontSize="25" 
+                          Margin="0, 0, 0, 5"/>
+                   <TextBlock HorizontalAlignment="Center"
+                          Text="{Binding CurrentEventTemplate.ClientName, StringFormat='Client: {0}'}"
+                          FontSize="25" 
+                          Margin="0, 0, 0, 5"/>
+                   <TextBlock HorizontalAlignment="Center"
+                          Text="{Binding CurrentEventTemplate.EmployeeName, StringFormat='Employee: {0}'}"
+                          FontSize="25" 
+                          Margin="0, 0, 0, 5"/>
+                   <Label HorizontalAlignment="Center"
+                          Content="Description:"
+                          FontSize="25" />
+                   <Border Background="#474747"
+                           CornerRadius="10"
+                           Padding="10"
+                           MinWidth="400"
+                           MinHeight="100"
+                           Opacity="75" 
+                           Margin="0, 0, 0, 5">
+                       <TextBlock HorizontalAlignment="Left"
+                                  Text="{Binding CurrentEventTemplate.Description}" />
+                   </Border>
+                   <Label HorizontalAlignment="Center"
+                          Content="{Binding CurrentEventTemplate.Date, StringFormat='Date: {0}'}"
+                          FontSize="25" 
+                          Margin="0, 0, 0, 5" />
+                   <Label HorizontalAlignment="Center"
+                          Content="{Binding CurrentEventTemplate.Location, StringFormat='Location: {0}'}"
+                          FontSize="25" 
+                          Margin="0, 0, 0, 5" />
+                   <StackPanel IsVisible="{Binding CurrentEventTemplate.IsRemote}">
+                       <Label HorizontalAlignment="Center"
+                              Content="{Binding CurrentEventTemplate.RemoteDistance, StringFormat='Distance: {0}'}"
+                              FontSize="25" 
+                              Margin="0, 0, 0, 5" />
+                       <Label HorizontalAlignment="Center"
+                              Content="{Binding CurrentEventTemplate.RemoteDuration, StringFormat='Duration: {0}'}"
+                              FontSize="25" 
+                              Margin="0, 0, 0, 5" />
+                   </StackPanel>
+                   <TextBlock HorizontalAlignment="Center"
+                              Text="{Binding CurrentEventTemplate.Cost, StringFormat='Cost: {0}'}"
+                              FontSize="25" />
+               </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

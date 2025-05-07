@@ -19,12 +19,13 @@
                         <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" />
                     </DataGrid.Columns>
                 </DataGrid>
-                <Button Click="GetSelectedResource" HorizontalAlignment="Center">View Selected Resource</Button>
+                <Button Click="ViewSpecificResource" HorizontalAlignment="Center">View Selected Resource</Button>
                 <Button IsVisible="{Binding IsAdmin}" HorizontalAlignment="Center">Add</Button>
             </StackPanel>
         </ScrollViewer>
         <StackPanel IsVisible="{Binding IsViewingSpecificResource}">
-            <TextBlock>Hi</TextBlock>
+            <TextBox Text="{Binding ResourceStr}" />
+            <Button Command="{Binding StopViewingResourceCommand}">Click</Button>
         </StackPanel>
     </StackPanel>
 

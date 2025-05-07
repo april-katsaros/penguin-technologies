@@ -20,12 +20,13 @@ public partial class ManageResourcesPageView : UserControl
     /// </summary>
     /// <param name="sender"></param>
     /// <param name="e"></param>
-    private void GetSelectedResource(object? sender, RoutedEventArgs e)
+    private void ViewSpecificResource(object? sender, RoutedEventArgs e)
     {
         if (dg.SelectedItems.Count == 0) return;
         Resource selectedResource = (Resource)dg.SelectedItems[0];
         ManageResourcesPageViewModel vm = DataContext as ManageResourcesPageViewModel;
         vm.SelectedResource = selectedResource;
+        vm.ResourceStr = selectedResource.ToString();
         vm.IsViewingSpecificResource = true;
     }   
 }

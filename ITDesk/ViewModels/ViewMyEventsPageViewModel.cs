@@ -14,15 +14,27 @@ namespace ITDesk.ViewModels;
 public partial class ViewMyEventsPageViewModel : ViewModelBase
 {
     public ObservableCollection<EventDataTemplate> EventsDisplay { get; } = new();
+    public ObservableCollection<string> Events { get; } = new();
     
     private bool isClient = App.SessionManager.ActiveUser.GetType() == typeof(Client);
     
     [ObservableProperty]
-    private string _currentEvent = "My Events";
+    private string _currentEvent = "All";
     
-    public bool IsSpecificEvent => !CurrentEvent.Equals("My Events");
+    public bool IsSpecificEvent => !CurrentEvent.Equals("All");
 
     public string DisplayUserType => isClient ? "Employee" : "Client";
+
+    private void EventIds()
+    {
+        Events.Clear();
+        Events.Add("All");
+        List<Event> events = App.EventManager.ViewUserEvents(App.SessionManager.ActiveUser.Id);
+        foreach (Event item in events)
+        {
+            Events.Add(item.Id);
+        }
+    }
 
     private void LoadEvents()
     {
@@ -49,12 +61,14 @@ public partial class ViewMyEventsPageViewModel : ViewModelBase
     public ViewMyEventsPageViewModel()
     {
         LoadEvents();
+        EventIds();
     }
 
     [RelayCommand]
     private void Reload()
     {
         LoadEvents();
+        EventIds();
     }
 
     private string GetLocation(Event item)
@@ -63,22 +77,6 @@ public partial class ViewMyEventsPageViewModel : ViewModelBase
             return "Dawson College";
         RemoteEvent remoteEvent = (RemoteEvent)item;
         return remoteEvent.Location;
-    }
-
-    [RelayCommand]
-    private void Navigate(string id)
-    {
-        Console.WriteLine($"Navigating to {id}");
-        try
-        {
-            Event e = App.EventManager.GetSpecificEvent(App.SessionManager.ActiveUser, id);
-            CurrentEvent = e.Id;
-            Console.WriteLine($"Event {e.Id} has been loaded");
-        }
-        catch (Exception ev)
-        {
-            Console.WriteLine(ev.Message);
-        }
     }
     
     partial void OnCurrentEventChanged(string value) => OnPropertyChanged(nameof(IsSpecificEvent));

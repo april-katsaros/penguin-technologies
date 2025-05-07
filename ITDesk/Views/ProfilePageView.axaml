@@ -8,11 +8,34 @@
              x:Class="ITDesk.Views.ProfilePageView"
              x:DataType="vm:ProfilePageViewModel"
              x:CompileBindings="True">
-    <TextBlock Margin="10">Welcome to your profile!</TextBlock>
-    <StackPanel> 
+    <StackPanel HorizontalAlignment="Center">
         <Label>Username</Label>
-        <Label>Name</Label>
+        <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="5">
+            <TextBlock Text="{Binding Username}" />
+        </Border>
+        <Label>Password</Label>
+        <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="5">
+            <TextBlock Text="{Binding Password}" />
+        </Border>
+        <Label>First Name</Label>
+        <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="5">
+            <TextBlock Text="{Binding FirstName}" />
+        </Border>
+        <Label>Last Name</Label>
+        <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="5">
+            <TextBlock Text="{Binding LastName}" />
+        </Border>
         <Label>Pronouns</Label>
+        <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="5">
+            <TextBlock Text="{Binding Pronouns}" />
+        </Border>
+        <Label>Date of Birth</Label>
+        <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="5">
+            <TextBlock Text="{Binding DateOfBirth}" />
+        </Border>
         <Label>Description</Label>
+        <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="5">
+            <TextBlock Text="{Binding Description}" />
+        </Border>
     </StackPanel>
 </UserControl>

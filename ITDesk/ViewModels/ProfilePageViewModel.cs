@@ -14,13 +14,19 @@ public partial class ProfilePageViewModel : ViewModelBase {
     private string? _username = string.Empty;
 
     [ObservableProperty]
-    private string? _fullName = string.Empty;
+    private string? _password = string.Empty;
 
+    [ObservableProperty]
+    private string? _firstName = string.Empty;
+
+    [ObservableProperty]
+    private string? _lastName = string.Empty;
+    
     [ObservableProperty]
     private string? _pronouns = string.Empty;
 
     [ObservableProperty]
-    private DateTimeOffset? _dateOfBirth = null;
+    private string? _dateOfBirth = null;
     
     [ObservableProperty]
     private string? _description = string.Empty;
@@ -45,9 +51,11 @@ public partial class ProfilePageViewModel : ViewModelBase {
     public ProfilePageViewModel() {
         _activeUser = App.SessionManager.ActiveUser;
         _username = _activeUser.Username;
-        _fullName = _activeUser.FirstName + ' ' + _activeUser.LastName;
+        _password = _activeUser.Username;
+        _firstName = _activeUser.FirstName;
+        _lastName = _activeUser.LastName;
         _pronouns = _activeUser.Pronouns;
-        _dateOfBirth = _activeUser.DateOfBirth;
+        _dateOfBirth = _activeUser.DateOfBirth.ToString();
         _description = _activeUser.Description;
     }
 

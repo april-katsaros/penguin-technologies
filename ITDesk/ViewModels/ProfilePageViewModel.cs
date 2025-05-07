@@ -11,15 +11,15 @@ public partial class ProfilePageViewModel : ViewModelBase {
     private readonly User _activeUser = App.SessionManager.ActiveUser;
     
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(SubmitFieldsCommand))]
+    [NotifyCanExecuteChangedFor(nameof(SubmitPasswordCommand))]
     private string? _newPassword = string.Empty;
 
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(SubmitFieldsCommand))]
+    [NotifyCanExecuteChangedFor(nameof(SubmitPasswordCommand))]
     private string? _confirmedPassword = string.Empty;
 
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(SubmitFieldsCommand))]
+    [NotifyCanExecuteChangedFor(nameof(SubmitDescriptionCommand))]
     private string? _newDescription = string.Empty;
 
     [ObservableProperty]

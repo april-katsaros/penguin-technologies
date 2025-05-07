@@ -7,7 +7,7 @@
              d:DataContext="{d:DesignInstance Type=vm:NewEventPageViewModel, IsDesignTimeCreatable=False}"
              x:Class="ITDesk.Views.NewEventPageView"
              x:DataType="vm:NewEventPageViewModel">
-    <Grid RowDefinitions="Auto, *"
+    <Grid RowDefinitions="Auto, Auto, *"
           Margin="10">
         <TextBlock Grid.Row="0" 
                    HorizontalAlignment="Center" 
@@ -57,6 +57,10 @@
                              HorizontalAlignment="Center" 
                              MinWidth="300" 
                              Margin="0,0,0,5"/>
+                    <ListBox Name="SuggestedAddresses"
+                             ItemsSource="{Binding AddressSuggestions}"
+                             IsVisible="{Binding RemoteEventSelected}"
+                             SelectedItem="{Binding SelectedAddress, Mode=TwoWay}" />
             <TextBlock 
                 Text="{Binding ErrorMessage}" 
                 IsVisible="{Binding HasErrorMessage}"

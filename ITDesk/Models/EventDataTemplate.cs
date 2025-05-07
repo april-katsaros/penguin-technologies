@@ -12,11 +12,15 @@ public class EventDataTemplate
     public string Location { get; set; }
     public string Cost { get; set; }
     public string ClientName { get; set; }
+    public bool IsRemote { get; set; }
+    public string Description { get; set; }
+    public string RemoteDuration { get; set; }
+    public string RemoteDistance { get; set; }
     
     private bool isClient = App.SessionManager.ActiveUser.GetType() == typeof(Client);
     public string DisplayUserName => !isClient ? ClientName : EmployeeName;
 
-    public EventDataTemplate(string eventId, string clientName, string date, string taskName, string employeeName, string status, string location, string cost)
+    public EventDataTemplate(string eventId, string clientName, string date, string taskName, string employeeName, string status, string location, string cost, string description)
     {
         EventId = eventId;
         Date = date;
@@ -26,5 +30,6 @@ public class EventDataTemplate
         Location = location;
         Cost = cost;
         ClientName = clientName;
+        Description = description;
     }
 }

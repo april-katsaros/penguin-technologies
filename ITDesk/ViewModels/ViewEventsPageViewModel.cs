@@ -14,21 +14,24 @@ public partial class ViewEventsPageViewModel : ViewModelBase
     private int _currentPageIndex = 0;
 
     private const int CountPerPage = 10;
-    public ObservableCollection<EventDataTemplate> AllEvents { get; }
-    
-    public ObservableCollection<EventDataTemplate> FilteredEvents { get; set; }
+    public ObservableCollection<EventDataTemplate> AllEvents { get; } = new();
+
+    public ObservableCollection<EventDataTemplate> FilteredEvents { get; set; } = new();
     public ObservableCollection<EventDataTemplate> PagedEvents { get; set; } = new();
     public int CurrentPage => _currentPageIndex + 1;
     
-    public int TotalPages => (int)Math.Ceiling((double)AllEvents.Count / CountPerPage); //Change from AllEvents to FilteredEvents
+    public int TotalPages => (int)Math.Ceiling((double)FilteredEvents.Count / CountPerPage); //Change from AllEvents to FilteredEvents
     
     public ICommand NextPageCommand { get; }
     public ICommand PreviousPageCommand { get; }
     public ViewEventsPageViewModel()
     {
         LoadAllEvents();
-        NextPageCommand = new RelayCommand(() => Navigate(_currentPageIndex + 1), () => CurrentPage < TotalPages - 1);
-        PreviousPageCommand = new RelayCommand(() => Navigate(_currentPageIndex - 1), () => CurrentPage > 0);
+        NextPageCommand = new RelayCommand(() => Navigate(_currentPageIndex + 1), () => CurrentPage + 1 < TotalPages);
+        PreviousPageCommand = new RelayCommand(() => Navigate(_currentPageIndex - 1), () => CurrentPage - 1 > 0);
+        
+        FilteredEvents = new ObservableCollection<EventDataTemplate>(AllEvents); //Remove this later
+        Navigate(0);
     }
 
     private void Navigate(int pageIndex)
@@ -36,7 +39,7 @@ public partial class ViewEventsPageViewModel : ViewModelBase
         _currentPageIndex = pageIndex;
         PagedEvents.Clear();
 
-        foreach (EventDataTemplate template in AllEvents.Skip(pageIndex * CountPerPage).Take(CountPerPage)) //Change to Filtered Result
+        foreach (EventDataTemplate template in FilteredEvents.Skip(pageIndex * CountPerPage).Take(CountPerPage)) //Change to Filtered Result
         {
             PagedEvents.Add(template);
         }
@@ -49,7 +52,8 @@ public partial class ViewEventsPageViewModel : ViewModelBase
 
     private void LoadAllEvents()
     {
-        foreach (Event e in App.Context.Events)
+        List<Event> events = App.Context.Events.ToList();
+        foreach (Event e in events)
         {
             string day = e.Date == null ? "None" : e.Date.ToString();
             string employee = e.Employee == null ? "None" : e.Employee.Name;

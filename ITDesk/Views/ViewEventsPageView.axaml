@@ -12,12 +12,14 @@
                    HorizontalAlignment="Center"
                    VerticalAlignment="Top"
                    FontSize="50"
+                   FontWeight="Bold"
                    Text="All Events" />
         <StackPanel Grid.Row="1"
                     Name="Filters"
                     HorizontalAlignment="Center"
-                    VerticalAlignment="Top">
-            
+                    VerticalAlignment="Top"
+                    Orientation="Horizontal">
+            <!-- Filter options go here -->
         </StackPanel>
         <DataGrid Grid.Row="2"
                   Margin="10"
@@ -46,15 +48,20 @@
         <StackPanel Grid.Row="3"
                     Name="Pages"
                     HorizontalAlignment="Center"
-                    VerticalAlignment="Bottom"
+                    VerticalAlignment="Center"
                     Orientation="Horizontal">
             <Button Content="Back"
-                    Command="{Binding PreviousPageCommand}" />
-            <TextBlock Text="{Binding CurrentPage}" />
-            <TextBlock Text="..." />
-            <TextBlock Text="{Binding TotalPages}" />
+                    Command="{Binding PreviousPageCommand}" 
+                    Margin="5, 0" />
+            <TextBlock Text="{Binding CurrentPage}" 
+                       Margin="5, 0" />
+            <TextBlock Text="of" 
+                       Margin="5, 0" />
+            <TextBlock Text="{Binding TotalPages}" 
+                       Margin="5, 0" />
             <Button Content="Next"
-                    Command="{Binding NextPageCommand} "/>
+                    Command="{Binding NextPageCommand}"
+                    Margin="5, 0" />
         </StackPanel>
     </Grid>
 </UserControl>

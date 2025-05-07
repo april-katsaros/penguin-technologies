@@ -22,6 +22,7 @@ public partial class ManageResourcesPageView : UserControl
     /// <param name="e"></param>
     private void GetSelectedResource(object? sender, RoutedEventArgs e)
     {
+        if (dg.SelectedItems.Count == 0) return;
         this.SelectedResource = (Resource)dg.SelectedItems[0];
         Console.WriteLine(SelectedResource);
     }

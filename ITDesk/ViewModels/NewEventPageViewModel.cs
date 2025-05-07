@@ -1,7 +1,11 @@
 using System.Collections.ObjectModel;
+using System.Globalization;
+using Avalonia.Data.Converters;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using ITDesk.EventClasses;
+using Tmds.DBus.Protocol;
+
 using Task = ITDesk.EventClasses.Task;
 
 namespace ITDesk.ViewModels;
@@ -20,9 +24,17 @@ public partial class NewEventPageViewModel : ViewModelBase
         private string? _location = string.Empty;
     [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitEventCommand))] 
         private string? _errorMessage = string.Empty;
+    [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitEventCommand))]
+        private string? _selectedAddress = "None";
 
     public ObservableCollection<string> AvailableTasks { get; } = new()
         { "Setup Task", "Repair Task", "Installation Task", "Maintenance Task" };
+
+    [ObservableProperty]
+    private ObservableCollection<string> _addressSuggestions = new()
+        { "None" };
+    
+    public bool ProperAddressSelected => SelectedAddress != "None" && !string.IsNullOrWhiteSpace(SelectedAddress);
     
     public bool MaintenanceTaskSelected => SelectedTask == "Maintenance Task";
     public bool RemoteEventSelected => SelectedEventType == "Remote";
@@ -37,9 +49,9 @@ public partial class NewEventPageViewModel : ViewModelBase
     private bool CanSubmit()
     {
         bool validDescription = !string.IsNullOrWhiteSpace(Description);
-        if (!RemoteEventSelected) return validDescription;
-        bool validLocation = !string.IsNullOrWhiteSpace(_location); //Change to be google api later
-        return validLocation && validDescription;
+        if (!RemoteEventSelected) return validDescription; //Change to be google api later
+        Console.WriteLine(ProperAddressSelected);
+        return ProperAddressSelected && validDescription;
     }
 
     [RelayCommand (CanExecute = nameof(CanSubmit))]
@@ -89,10 +101,41 @@ public partial class NewEventPageViewModel : ViewModelBase
         return task;
     }
 
+    private async System.Threading.Tasks.Task UpdateAddressSuggestionsAsync(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            AddressSuggestions.Clear();
+            AddressSuggestions.Insert(0, "None");
+            return;
+        }
+        try
+        {
+            var suggestions = await MapsApi.GetAutocompleteSuggestions(value);
+            var suggestionsList = suggestions
+                .Where(s => !string.IsNullOrWhiteSpace(s))
+                .ToList();
+
+            AddressSuggestions = new ObservableCollection<string>(suggestionsList);
+            AddressSuggestions.Insert(0, "None");
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = "Failed to fetch suggestions.";
+            Console.WriteLine(ex);
+        }
+    }
+
     private MaintainType GetMaintainType() => (MaintainType)Enum.Parse(typeof(MaintainType), SelectedMaintenanceType.Replace(" ", string.Empty));
     
-    partial void OnSelectedTaskChanged(string value) => OnPropertyChanged(nameof(MaintenanceTaskSelected));
-    partial void OnSelectedEventTypeChanged(string value) => OnPropertyChanged(nameof(RemoteEventSelected));
-    partial void OnErrorMessageChanged(string value) => OnPropertyChanged(nameof(HasErrorMessage));
+    partial void OnSelectedTaskChanged(string? value) => OnPropertyChanged(nameof(MaintenanceTaskSelected));
+    partial void OnSelectedEventTypeChanged(string? value) => OnPropertyChanged(nameof(RemoteEventSelected));
+    partial void OnErrorMessageChanged(string? value) => OnPropertyChanged(nameof(HasErrorMessage));
+    partial void OnSelectedAddressChanged(string? value)
+    {
+        OnPropertyChanged(nameof(ProperAddressSelected));
+        Console.WriteLine($"Selected address: {value}");
+    }
     
+    partial void OnLocationChanged(string? value) => _ = UpdateAddressSuggestionsAsync(value);
 }

@@ -9,5 +9,10 @@
              x:DataType="vm:ProfilePageViewModel"
              x:CompileBindings="True">
     <TextBlock Margin="10">Welcome to your profile!</TextBlock>
-    
+    <StackPanel> 
+        <Label>Username</Label>
+        <Label>Name</Label>
+        <Label>Pronouns</Label>
+        <Label>Description</Label>
+    </StackPanel>
 </UserControl>

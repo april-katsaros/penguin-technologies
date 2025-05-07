@@ -14,6 +14,5 @@ public partial class ProfilePageView : UserControl
 
     private void Logout(object sender, RoutedEventArgs e)
     {
-        App.SessionManager.LogoutUser();
     }
 }

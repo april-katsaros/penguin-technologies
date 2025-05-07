@@ -17,11 +17,8 @@ public partial class App : Application
     public static ITDeskContext Context { get; } = new ITDeskContext();
     public static UserManagement UserManagement { get; } = new UserManagement(Context);
     public static SessionManager SessionManager { get; } = new SessionManager();
-<<<<<<< HEAD
     public static Authenticator Authenticator { get; } = new Authenticator();
-=======
     public static EventManager EventManager { get; } = new EventManager(Context);
->>>>>>> cd40afa260dfd5363e2565e54fceba785f18a217
     
     public override void Initialize()
     {

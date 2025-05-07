@@ -32,6 +32,17 @@ public class MapsApi
             return null;
         }
     }
+
+    public static async Task<List<string?>> GetAutocompleteSuggestions(string destination)
+    {
+        string url = $"http://10.172.23.237:5050/autocomplete={destination}";
+        
+        string response = await client.GetStringAsync(url);
+        
+        JsonDocument json = JsonDocument.Parse(response);
+        
+        return json.RootElement.GetProperty("predictions").EnumerateArray().Select(pred => pred.GetProperty("description").GetString()).ToList();
+    }
     
     /// <summary>
     /// This method is used to get the longitude and latitude of the clients address
@@ -41,7 +52,7 @@ public class MapsApi
     /// <exception cref="Exception">If the longitude and latitiude could not be discovered, this exception is thrown</exception>
     private async Task<(double latitude, double longitude)> GetLocation(string address)
     {
-        string url = $"http://10.172.23.237:5050/address/{address}";
+        string url = $"http://10.172.23.237:5050/address={address}";
         
         var response = await client.GetAsync(url);
         response.EnsureSuccessStatusCode();
@@ -72,7 +83,7 @@ public class MapsApi
     private async Task<RouteResult> GetRoute(double destinationLatitude, double destinationLongitude)
     {
         string url =
-            $"http://10.172.23.237:5050/route/{destinationLatitude},{destinationLongitude}";
+            $"http://10.172.23.237:5050/route={destinationLatitude},{destinationLongitude}";
         HttpResponseMessage response = await client.GetAsync(url);
 
         response.EnsureSuccessStatusCode();

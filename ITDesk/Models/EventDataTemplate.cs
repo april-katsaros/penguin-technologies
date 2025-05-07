@@ -14,8 +14,8 @@ public class EventDataTemplate
     public string ClientName { get; set; }
     public bool IsRemote { get; set; }
     public string Description { get; set; }
-    public string RemoteDuration { get; set; }
-    public string RemoteDistance { get; set; }
+    public string RemoteDuration { get; set; } = "N/A";
+    public string RemoteDistance { get; set; } = "N/A";
     
     private bool isClient = App.SessionManager.ActiveUser.GetType() == typeof(Client);
     public string DisplayUserName => !isClient ? ClientName : EmployeeName;
@@ -31,5 +31,6 @@ public class EventDataTemplate
         Cost = cost;
         ClientName = clientName;
         Description = description;
+        IsRemote = false;
     }
 }

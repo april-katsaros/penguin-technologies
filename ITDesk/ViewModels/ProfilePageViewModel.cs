@@ -17,9 +17,6 @@ public partial class ProfilePageViewModel : ViewModelBase {
     private string? _fullName = string.Empty;
 
     [ObservableProperty]
-    private string? dateOfBirth = string.Empty;
-
-    [ObservableProperty]
     private string? _pronouns = string.Empty;
 
     [ObservableProperty]

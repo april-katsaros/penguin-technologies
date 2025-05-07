@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using ITDesk.ResourceClasses;
 using ITDesk.UserClasses;
 
@@ -13,6 +14,7 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
 
     public bool IsAdmin => App.SessionManager.ActiveUser is Admin;
 
-    
+    public Resource? SelectedResource {get; set;}
+
 
 }

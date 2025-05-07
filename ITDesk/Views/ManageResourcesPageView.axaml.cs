@@ -4,12 +4,12 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using ITDesk.ResourceClasses;
+using ITDesk.ViewModels;
 
 namespace ITDesk.Views;
 
 public partial class ManageResourcesPageView : UserControl
 {
-    public Resource? SelectedResource = null;
     public ManageResourcesPageView()
     {
         InitializeComponent();
@@ -23,7 +23,8 @@ public partial class ManageResourcesPageView : UserControl
     private void GetSelectedResource(object? sender, RoutedEventArgs e)
     {
         if (dg.SelectedItems.Count == 0) return;
-        this.SelectedResource = (Resource)dg.SelectedItems[0];
-        Console.WriteLine(SelectedResource);
+        Resource selectedResource = (Resource)dg.SelectedItems[0];
+        ManageResourcesPageViewModel vm = DataContext as ManageResourcesPageViewModel;
+        vm.SelectedResource = selectedResource;
     }
 }

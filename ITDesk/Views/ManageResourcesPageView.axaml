@@ -3,6 +3,26 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="ITDesk.Views.ManageResourcesPageView">
-    <TextBlock Margin="10">Manage all resources</TextBlock>
+             xmlns:vm="clr-namespace:ITDesk.ViewModels"
+             d:DataContext="{d:DesignInstance Type=vm:ManageResourcesPageViewModel, IsDesignTimeCreatable=False}"
+             x:Class="ITDesk.Views.ManageResourcesPageView"
+             x:DataType="vm:ManageResourcesPageViewModel"
+             x:CompileBindings="True">
+
+    <StackPanel>
+        <TextBlock Margin="10">Manage all resources</TextBlock>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <DataGrid ItemsSource="{Binding Resources}" IsReadOnly="True" Name="dg" GridLinesVisibility="All">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Id" Binding="{Binding Id}" Width="*" />
+                        <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                <Button Click="GetSelectedResource">View Selected Resource</Button>
+                <Button IsVisible="{Binding IsAdmin}">Add</Button>
+            </StackPanel>
+        </ScrollViewer>
+    </StackPanel>
+
 </UserControl>

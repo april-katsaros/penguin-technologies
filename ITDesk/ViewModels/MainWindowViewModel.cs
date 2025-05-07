@@ -59,6 +59,7 @@ public partial class MainWindowViewModel : ViewModelBase
         {
             bool matches = e.PropertyName == nameof(App.SessionManager.ActiveUser);
             if (matches) PanelItems();
+            // Goes back to home page when user is logged in
             SelectedPage = Items[0];
         };
     }

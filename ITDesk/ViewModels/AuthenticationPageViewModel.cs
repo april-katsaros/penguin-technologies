@@ -89,8 +89,6 @@ public partial class AuthenticationPageViewModel : ViewModelBase
     [ObservableProperty]
     private DateTime _maxDate = DateTime.Now.AddYears(-18);
 
-    public AuthenticationPageViewModel() {}
-
     /// <summary>
     /// Logs in or registers the user
     /// </summary>

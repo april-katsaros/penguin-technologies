@@ -26,5 +26,6 @@ public partial class ManageResourcesPageView : UserControl
         Resource selectedResource = (Resource)dg.SelectedItems[0];
         ManageResourcesPageViewModel vm = DataContext as ManageResourcesPageViewModel;
         vm.SelectedResource = selectedResource;
-    }
+        vm.IsViewingSpecificResource = true;
+    }   
 }

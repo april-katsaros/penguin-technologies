@@ -11,7 +11,7 @@
 
     <StackPanel>
         <TextBlock Margin="10">Manage all resources</TextBlock>
-        <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" IsVisible="{Binding !IsViewingSpecificResource}">
             <StackPanel>
                 <DataGrid ItemsSource="{Binding Resources}" IsReadOnly="True" Name="dg" GridLinesVisibility="All">
                     <DataGrid.Columns>
@@ -23,6 +23,9 @@
                 <Button IsVisible="{Binding IsAdmin}" HorizontalAlignment="Center">Add</Button>
             </StackPanel>
         </ScrollViewer>
+        <StackPanel IsVisible="{Binding IsViewingSpecificResource}">
+            <TextBlock>Hi</TextBlock>
+        </StackPanel>
     </StackPanel>
 
 </UserControl>

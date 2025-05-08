@@ -8,34 +8,41 @@
              x:Class="ITDesk.Views.ProfilePageView"
              x:DataType="vm:ProfilePageViewModel"
              x:CompileBindings="True">
-    <StackPanel HorizontalAlignment="Center">
-        <Label>Username</Label>
-        <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="5">
-            <TextBlock Text="{Binding Username}" />
-        </Border>
-        <Label>Password</Label>
-        <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="5">
-            <TextBlock Text="{Binding Password}" />
-        </Border>
-        <Label>First Name</Label>
-        <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="5">
-            <TextBlock Text="{Binding FirstName}" />
-        </Border>
-        <Label>Last Name</Label>
-        <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="5">
-            <TextBlock Text="{Binding LastName}" />
-        </Border>
-        <Label>Pronouns</Label>
-        <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="5">
-            <TextBlock Text="{Binding Pronouns}" />
-        </Border>
-        <Label>Date of Birth</Label>
-        <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="5">
-            <TextBlock Text="{Binding DateOfBirth}" />
-        </Border>
-        <Label>Description</Label>
-        <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="5">
-            <TextBlock Text="{Binding Description}" />
-        </Border>
-    </StackPanel>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel HorizontalAlignment="Center">
+            <TextBlock Text="General Information" FontWeight="Bold" FontSize="25"/>
+            <Label>Username</Label>
+            <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="10">
+                <TextBlock Text="{Binding Username}" />
+            </Border>
+            <Label>First Name</Label>
+            <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="10">
+                <TextBlock Text="{Binding FirstName}" />
+            </Border>
+            <Label>Last Name</Label>
+            <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="10">
+                <TextBlock Text="{Binding LastName}" />
+            </Border>
+            <Label>Pronouns</Label>
+            <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="10">
+                <TextBlock Text="{Binding Pronouns}" />
+            </Border>
+            <Label>Date of Birth</Label>
+            <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="10">
+                <TextBlock Text="{Binding DateOfBirth}" />
+            </Border>
+        
+            <TextBlock Text="Extra Information" FontWeight="Bold" FontSize="25"/>
+            <Label>Description</Label>
+            <TextBox Name="Description" Text="{Binding Description}" />
+
+            <TextBlock Text="Password Information" FontWeight="Bold" FontSize="25"/>
+            <Label>Current Password</Label>
+            <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="10">
+                <TextBlock Text="{Binding PasswordPlaceHolder}" />
+            </Border>
+            <Label>New Password</Label>
+            <TextBox Name="Description" Text="{Binding NewPassword}" />
+        </StackPanel>
+    </ScrollViewer>
 </UserControl>

@@ -14,7 +14,7 @@ public partial class ProfilePageViewModel : ViewModelBase {
     private string? _username = string.Empty;
 
     [ObservableProperty]
-    private string? _password = string.Empty;
+    private string? _passwordPlaceHolder = string.Empty;
 
     [ObservableProperty]
     private string? _firstName = string.Empty;
@@ -51,7 +51,7 @@ public partial class ProfilePageViewModel : ViewModelBase {
     public ProfilePageViewModel() {
         _activeUser = App.SessionManager.ActiveUser;
         _username = _activeUser.Username;
-        _password = _activeUser.Username;
+        _passwordPlaceHolder = "***";
         _firstName = _activeUser.FirstName;
         _lastName = _activeUser.LastName;
         _pronouns = _activeUser.Pronouns;

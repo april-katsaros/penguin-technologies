@@ -17,14 +17,6 @@ public partial class ViewMyEventsPageViewModel : ViewModelBase
     public ObservableCollection<string> Events { get; } = new();
     
     private bool _isClient = App.SessionManager.ActiveUser.GetType() == typeof(Client);
-    
-    [ObservableProperty]
-    private string _currentEvent = "All";
-    
-    [ObservableProperty]
-    private EventDataTemplate? _currentEventTemplate;
-    
-    public bool IsSpecificEvent => !CurrentEvent.Equals("All");
 
     public string DisplayUserType => _isClient ? "Employee" : "Client";
 
@@ -90,16 +82,5 @@ public partial class ViewMyEventsPageViewModel : ViewModelBase
             return "Dawson College";
         RemoteEvent remoteEvent = (RemoteEvent)item;
         return remoteEvent.Location;
-    }
-
-    partial void OnCurrentEventChanged(string value)
-    {
-        OnPropertyChanged(nameof(IsSpecificEvent));
-        if (value.Equals("All"))
-        {
-            CurrentEventTemplate = null;
-            return;
-        }
-        CurrentEventTemplate = EventsDisplay.First(e => e.EventId == value);
     }
 }

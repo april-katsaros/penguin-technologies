@@ -3,6 +3,65 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="ITDesk.Views.ViewEventsPageView">
-    <TextBlock Margin="10">View All Events</TextBlock>
+             xmlns:vm="clr-namespace:ITDesk.ViewModels"
+             d:DataContext="{d:DesignInstance Type=vm:ViewEventsPageViewModel, IsDesignTimeCreatable=False}"
+             x:Class="ITDesk.Views.ViewEventsPageView"
+             x:DataType="vm:ViewEventsPageViewModel">
+    <Grid RowDefinitions="10*, 30*, 50*, 10*">
+        <TextBlock Grid.Row="0"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Top"
+                   FontSize="50"
+                   FontWeight="Bold"
+                   Text="All Events" />
+        <StackPanel Grid.Row="1"
+                    Name="Filters"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top"
+                    Orientation="Horizontal">
+            <!-- Filter options go here -->
+        </StackPanel>
+        <DataGrid Grid.Row="2"
+                  Margin="10"
+                  ItemsSource="{Binding PagedEvents}"
+                  IsReadOnly="True"
+                  CanUserResizeColumns="True"
+                  CanUserReorderColumns="True"
+                  GridLinesVisibility="All"
+                  BorderThickness="1"
+                  BorderBrush="DodgerBlue"
+                  VerticalAlignment="Top"
+                  HorizontalAlignment="Center">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Event Id" Binding="{Binding EventId}" />
+                <DataGridTextColumn Header="Date" Binding="{Binding Date}" />
+                <DataGridTextColumn Header="Task Type" Binding="{Binding TaskName}" />
+                <DataGridTextColumn Header="Client" Binding="{Binding ClientName}" />
+                <DataGridTextColumn Header="Employee" Binding="{Binding EmployeeName}" />
+                <DataGridTextColumn Header="Status" Binding="{Binding Status}" />
+                <DataGridTextColumn Header="Cost" Binding="{Binding Cost}" />
+                <DataGridTextColumn Header="Location" Binding="{Binding Location}" />
+                <DataGridTextColumn Header="Distance" Binding="{Binding RemoteDistance}" />
+                <DataGridTextColumn Header="Travel Time" Binding="{Binding RemoteDuration}" />
+            </DataGrid.Columns>
+        </DataGrid>
+        <StackPanel Grid.Row="3"
+                    Name="Pages"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal">
+            <Button Content="Back"
+                    Command="{Binding PreviousPageCommand}" 
+                    Margin="5, 0" />
+            <TextBlock Text="{Binding CurrentPage}" 
+                       Margin="5, 0" />
+            <TextBlock Text="of" 
+                       Margin="5, 0" />
+            <TextBlock Text="{Binding TotalPages}" 
+                       Margin="5, 0" />
+            <Button Content="Next"
+                    Command="{Binding NextPageCommand}"
+                    Margin="5, 0" />
+        </StackPanel>
+    </Grid>
 </UserControl>

@@ -81,7 +81,7 @@ public partial class ProfilePageViewModel : ViewModelBase {
     /// <summary>
     /// If IsDescription is true, updates description, otherwise updates password
     /// </summary>
-    [RelayCommand (CanExecute = nameof(CanSubmitPassword))]
+    [RelayCommand (CanExecute = nameof(CanSubmitDescription))]
     private void SubmitDescription() {
         UpdateDescription();
     }

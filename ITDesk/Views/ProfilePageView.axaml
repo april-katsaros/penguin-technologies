@@ -42,7 +42,7 @@
                 <TextBlock Text="{Binding PasswordPlaceHolder}" />
             </Border>
             <Label>New Password</Label>
-            <TextBox Name="Description" Text="{Binding NewPassword}" />
+            <TextBox Name="NewPassword" Text="{Binding NewPassword}" />
         </StackPanel>
     </ScrollViewer>
 </UserControl>

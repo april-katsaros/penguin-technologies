@@ -49,6 +49,7 @@ public partial class ProfilePageViewModel : ViewModelBase {
     public bool IsDescription => PasswordOrDescriptionUpdate == "Description";
 
     public ProfilePageViewModel() {
+        
         _activeUser = App.SessionManager.ActiveUser;
         _username = _activeUser.Username;
         _passwordPlaceHolder = "***";
@@ -57,6 +58,7 @@ public partial class ProfilePageViewModel : ViewModelBase {
         _pronouns = _activeUser.Pronouns;
         _dateOfBirth = _activeUser.DateOfBirth.ToString();
         _description = _activeUser.Description;
+        _newDescription = _activeUser.Description;
     }
 
     private bool CanSubmitPassword() {
@@ -66,7 +68,7 @@ public partial class ProfilePageViewModel : ViewModelBase {
     }
 
     private bool CanSubmitDescription() {
-        bool validDescription = !string.IsNullOrWhiteSpace(NewDescription);
+        bool validDescription = !string.IsNullOrWhiteSpace(NewDescription) && NewDescription != Description;
         return validDescription;
     }
 
@@ -75,22 +77,6 @@ public partial class ProfilePageViewModel : ViewModelBase {
     /// </summary>
     [RelayCommand (CanExecute = nameof(CanSubmitPassword))]
     private void SubmitPassword() {
-        UpdatePassword();
-    }
-
-    /// <summary>
-    /// If IsDescription is true, updates description, otherwise updates password
-    /// </summary>
-    [RelayCommand (CanExecute = nameof(CanSubmitDescription))]
-    private void SubmitDescription() {
-        UpdateDescription();
-    }
-
-    /// <summary>
-    /// Updates active user's password
-    /// </summary>
-    [RelayCommand]
-    private void UpdatePassword() {
         (byte[] hash, byte[] salt) hashedPassword = App.Authenticator.HashPassword(NewPassword);
         Password password = new Password(_activeUser.Id, hashedPassword.hash, hashedPassword.salt);
         App.UserManagement.UpdatePassword(_activeUser.Id, password);
@@ -99,10 +85,10 @@ public partial class ProfilePageViewModel : ViewModelBase {
     }
 
     /// <summary>
-    /// Updates active user's description
+    /// If IsDescription is true, updates description, otherwise updates password
     /// </summary>
-    [RelayCommand]
-    private void UpdateDescription() {
+    [RelayCommand (CanExecute = nameof(CanSubmitDescription))]
+    private void SubmitDescription() {
         App.UserManagement.UpdateProperty(_activeUser, "description", NewDescription);
         ///also show message to user
         Console.WriteLine("Successfully updated description!");

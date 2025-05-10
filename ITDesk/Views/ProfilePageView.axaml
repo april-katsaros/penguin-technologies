@@ -10,39 +10,41 @@
              x:CompileBindings="True">
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel HorizontalAlignment="Center">
-            <TextBlock Text="General Information" FontWeight="Bold" FontSize="25"/>
+            <TextBlock Text="General Information" FontWeight="Bold" FontSize="25" />
             <Label>Username</Label>
             <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="10">
-                <TextBlock Text="{Binding Username}" />
+                <TextBlock Text="{Binding Username}" MinWidth="50"/>
             </Border>
             <Label>First Name</Label>
             <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="10">
-                <TextBlock Text="{Binding FirstName}" />
+                <TextBlock Text="{Binding FirstName}" MinWidth="50"/>
             </Border>
             <Label>Last Name</Label>
             <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="10">
-                <TextBlock Text="{Binding LastName}" />
+                <TextBlock Text="{Binding LastName}" MinWidth="50"/>
             </Border>
             <Label>Pronouns</Label>
             <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="10">
-                <TextBlock Text="{Binding Pronouns}" />
+                <TextBlock Text="{Binding Pronouns}" MinWidth="50"/>
             </Border>
             <Label>Date of Birth</Label>
             <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="10">
-                <TextBlock Text="{Binding DateOfBirth}" />
+                <TextBlock Text="{Binding DateOfBirth}" MinWidth="50"/>
             </Border>
         
             <TextBlock Text="Extra Information" FontWeight="Bold" FontSize="25"/>
             <Label>Description</Label>
-            <TextBox Name="Description" Text="{Binding Description}" />
-
+            <StackPanel Orientation="Horizontal">
+                <TextBox Name="NewDescription" Text="{Binding NewDescription}" TextWrapping="Wrap" AcceptsReturn="True" MinWidth="250" MaxWidth="250" Height="150"/>
+                <Button Command="{Binding SubmitDescriptionCommand}" Content="Update" Margin="5,0,0,0" HorizontalAlignment="Right"/>
+            </StackPanel>
             <TextBlock Text="Password Information" FontWeight="Bold" FontSize="25"/>
             <Label>Current Password</Label>
             <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="10">
-                <TextBlock Text="{Binding PasswordPlaceHolder}" />
+                <TextBlock Text="{Binding PasswordPlaceHolder}" MinWidth="50"/>
             </Border>
             <Label>New Password</Label>
-            <TextBox Name="NewPassword" Text="{Binding NewPassword}" />
+            <TextBox Name="NewPassword" Text="{Binding NewPassword}" MinWidth="50"/>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

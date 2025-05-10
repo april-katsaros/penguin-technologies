@@ -25,6 +25,9 @@ public class ViewModelNavigator
     public void GoBack()
     {
         if (lastView != null && lastView != _mainView)
+        {
+            lastView.Reload();
             _mainView.ActivePage = lastView;
+        }
     }
 }

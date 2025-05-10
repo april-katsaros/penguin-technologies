@@ -16,14 +16,17 @@ public partial class ViewMyEventsPageViewModel : ViewModelBase
     public ObservableCollection<EventDataTemplate> EventsDisplay { get; } = new();
     public ObservableCollection<string> Events { get; } = new();
     
-    private bool isClient = App.SessionManager.ActiveUser.GetType() == typeof(Client);
+    private bool _isClient = App.SessionManager.ActiveUser.GetType() == typeof(Client);
     
     [ObservableProperty]
     private string _currentEvent = "All";
     
+    [ObservableProperty]
+    private EventDataTemplate? _currentEventTemplate;
+    
     public bool IsSpecificEvent => !CurrentEvent.Equals("All");
 
-    public string DisplayUserType => isClient ? "Employee" : "Client";
+    public string DisplayUserType => _isClient ? "Employee" : "Client";
 
     private void EventIds()
     {
@@ -47,14 +50,24 @@ public partial class ViewMyEventsPageViewModel : ViewModelBase
             string location = GetLocation(item);
             string status = Regex.Replace(item.Status.ToString(), "(?<!^)([A-Z])", " $1");
             string cost = item.EmployeeId == null ? "Calculating..." : item.TotalCost() + "$";
-            EventsDisplay.Add(new EventDataTemplate(item.Id,
+            EventDataTemplate e = new EventDataTemplate(item.Id,
                 item.Client.Name,
                 day,
                 item.Task.Name,
                 employee,
                 status,
                 location,
-                cost));
+                cost,
+                item.Description);
+            if (item.GetType() == typeof(RemoteEvent))
+            {
+                RemoteEvent r = (RemoteEvent)item;
+                e.IsRemote = true;
+                e.RemoteDistance = r.RouteResult.Distance + "m";
+                e.RemoteDuration = r.RouteResult.Duration;
+            }
+            EventsDisplay.Add(e);
+            
         }
     }
 
@@ -78,6 +91,15 @@ public partial class ViewMyEventsPageViewModel : ViewModelBase
         RemoteEvent remoteEvent = (RemoteEvent)item;
         return remoteEvent.Location;
     }
-    
-    partial void OnCurrentEventChanged(string value) => OnPropertyChanged(nameof(IsSpecificEvent));
+
+    partial void OnCurrentEventChanged(string value)
+    {
+        OnPropertyChanged(nameof(IsSpecificEvent));
+        if (value.Equals("All"))
+        {
+            CurrentEventTemplate = null;
+            return;
+        }
+        CurrentEventTemplate = EventsDisplay.First(e => e.EventId == value);
+    }
 }

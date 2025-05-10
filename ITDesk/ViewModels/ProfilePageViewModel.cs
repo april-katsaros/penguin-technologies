@@ -1,8 +1,10 @@
 using System;
 using System.ComponentModel.Design;
+using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using ITDesk.UserClasses;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion.Internal;
 
 namespace ITDesk.ViewModels;
 
@@ -44,12 +46,15 @@ public partial class ProfilePageViewModel : ViewModelBase {
     private string? _newDescription = string.Empty;
 
     [ObservableProperty]
-    private string _passwordOrDescriptionUpdate = "Password";
+    private string? message = string.Empty;
 
-    public bool IsDescription => PasswordOrDescriptionUpdate == "Description";
+    [ObservableProperty]
+    private IBrush colour;
+
+    [ObservableProperty]
+    private bool isVisibleMessage;
 
     public ProfilePageViewModel() {
-        
         _activeUser = App.SessionManager.ActiveUser;
         _username = _activeUser.Username;
         _passwordPlaceHolder = "***";
@@ -89,8 +94,15 @@ public partial class ProfilePageViewModel : ViewModelBase {
     /// </summary>
     [RelayCommand (CanExecute = nameof(CanSubmitDescription))]
     private void SubmitDescription() {
-        App.UserManagement.UpdateProperty(_activeUser, "description", NewDescription);
-        ///also show message to user
-        Console.WriteLine("Successfully updated description!");
+        try {
+            App.UserManagement.UpdateProperty(_activeUser, "description", NewDescription);
+            Message = "Description updated successfully";
+            Colour = Brushes.Green;
+        }
+        catch (Exception e){
+            Message = e.Message;
+            Colour = Brushes.Red;
+        }
+        IsVisibleMessage = true;
     }
 } 

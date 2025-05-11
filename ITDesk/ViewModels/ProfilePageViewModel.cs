@@ -34,6 +34,9 @@ public partial class ProfilePageViewModel : ViewModelBase {
     private string? _description = string.Empty;
 
     [ObservableProperty]
+    private Password? _oldPassword = null;
+
+    [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SubmitPasswordCommand))]
     private string? _newPassword = string.Empty;
 
@@ -46,10 +49,13 @@ public partial class ProfilePageViewModel : ViewModelBase {
     private string? _newDescription = string.Empty;
 
     [ObservableProperty]
-    private string? message = string.Empty;
+    private string? _descriptionMessage = string.Empty;
 
     [ObservableProperty]
-    private IBrush colour;
+    private string? _passwordMessage = string.Empty;
+
+    [ObservableProperty]
+    private IBrush _colour;
 
     [ObservableProperty]
     private bool isVisibleMessage;
@@ -57,6 +63,7 @@ public partial class ProfilePageViewModel : ViewModelBase {
     public ProfilePageViewModel() {
         _activeUser = App.SessionManager.ActiveUser;
         _username = _activeUser.Username;
+        _oldPassword = App.UserManagement.GetPassword(_activeUser.Id);
         _passwordPlaceHolder = "***";
         _firstName = _activeUser.FirstName;
         _lastName = _activeUser.LastName;
@@ -67,9 +74,8 @@ public partial class ProfilePageViewModel : ViewModelBase {
     }
 
     private bool CanSubmitPassword() {
-        bool validNewPassword = !string.IsNullOrWhiteSpace(NewPassword);
-        bool validConfirmedPassword = ConfirmedPassword.Equals(NewPassword);
-        return validNewPassword && validConfirmedPassword;
+        bool validPassword = !string.IsNullOrWhiteSpace(NewPassword) && !App.Authenticator.VerifyPassword(NewPassword, OldPassword);
+        return validPassword;
     }
 
     private bool CanSubmitDescription() {
@@ -82,11 +88,17 @@ public partial class ProfilePageViewModel : ViewModelBase {
     /// </summary>
     [RelayCommand (CanExecute = nameof(CanSubmitPassword))]
     private void SubmitPassword() {
-        (byte[] hash, byte[] salt) hashedPassword = App.Authenticator.HashPassword(NewPassword);
-        Password password = new Password(_activeUser.Id, hashedPassword.hash, hashedPassword.salt);
-        App.UserManagement.UpdatePassword(_activeUser.Id, password);
-        //also show message to user
-        Console.WriteLine("Successfully updated password!");
+        try {
+            (byte[] hash, byte[] salt) hashedPassword = App.Authenticator.HashPassword(NewPassword);
+            Password password = new Password(_activeUser.Id, hashedPassword.hash, hashedPassword.salt);
+            App.UserManagement.UpdatePassword(_activeUser.Id, password);
+            PasswordMessage = "Password updated successfully";
+            Colour = Brushes.Green;
+        }
+        catch (Exception e){
+            PasswordMessage = e.Message;
+            Colour = Brushes.Red;
+        }
     }
 
     /// <summary>
@@ -96,11 +108,11 @@ public partial class ProfilePageViewModel : ViewModelBase {
     private void SubmitDescription() {
         try {
             App.UserManagement.UpdateProperty(_activeUser, "description", NewDescription);
-            Message = "Description updated successfully";
+            DescriptionMessage = "Description updated successfully";
             Colour = Brushes.Green;
         }
         catch (Exception e){
-            Message = e.Message;
+            DescriptionMessage = e.Message;
             Colour = Brushes.Red;
         }
         IsVisibleMessage = true;

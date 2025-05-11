@@ -38,14 +38,18 @@
                 <TextBox Name="NewDescription" Text="{Binding NewDescription}" TextWrapping="Wrap" AcceptsReturn="True" MinWidth="250" MaxWidth="250" Height="150"/>
                 <Button Command="{Binding SubmitDescriptionCommand}" Content="Update" Margin="5,0,0,0" HorizontalAlignment="Right"/>
             </StackPanel>
-            <TextBlock Text="{Binding Message}" IsVisible="{Binding IsVisibleMessage}" Foreground="{Binding Colour}"/>
+            <TextBlock Text="{Binding DescriptionMessage}" IsVisible="{Binding IsVisibleMessage}" Foreground="{Binding Colour}"/>
             <TextBlock Text="Password Information" FontWeight="Bold" FontSize="25"/>
             <Label>Current Password</Label>
             <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="10">
                 <TextBlock Text="{Binding PasswordPlaceHolder}" MinWidth="50"/>
             </Border>
             <Label>New Password</Label>
-            <TextBox Name="NewPassword" Text="{Binding NewPassword}" MinWidth="50"/>
+            <StackPanel Orientation="Horizontal">
+                <TextBox Name="NewPassword" Text="{Binding NewPassword}"  TextWrapping="Wrap" MinWidth="250" MaxWidth="250" />
+                <Button Command="{Binding SubmitPasswordCommand}" Content="Update" Margin="5,0,0,0" HorizontalAlignment="Right"/>
+            </StackPanel>
+            <TextBlock Text="{Binding PasswordMessage}" IsVisible="{Binding IsVisibleMessage}" Foreground="{Binding Colour}"/>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

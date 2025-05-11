@@ -50,8 +50,7 @@ public partial class NewEventPageViewModel : ViewModelBase
     private bool CanSubmit()
     {
         bool validDescription = !string.IsNullOrWhiteSpace(Description);
-        if (!RemoteEventSelected) return validDescription; //Change to be google api later
-        Console.WriteLine(ProperAddressSelected);
+        if (!RemoteEventSelected) return validDescription;
         return ProperAddressSelected && validDescription;
     }
 

@@ -40,7 +40,7 @@ public partial class ViewSpecificEventPageViewModel : ViewModelBase
     {
         if (!EventNotCompleted)
         {
-            MessageColour = new SolidColorBrush(Colors.Green);
+            MessageColour = Brushes.Green;
             MessageBox = "Event is already completed!";
             VisibleMessage = true;
             return;
@@ -48,13 +48,13 @@ public partial class ViewSpecificEventPageViewModel : ViewModelBase
         try
         {
             App.EventManager.MarkEventAsCompleted(App.SessionManager.ActiveUser, CurrentEventTemplate.EventId);
-            MessageColour = new SolidColorBrush(Colors.Green);
+            MessageColour = Brushes.Green;
             MessageBox = "Successfully marked the event as completed. Swap views to see changes.";
             CurrentEventTemplate.Status = Status.Completed.ToString();
         }
         catch (Exception e)
         {
-            MessageColour = new SolidColorBrush(Colors.Red);
+            MessageColour = Brushes.Red;
             MessageBox = e.Message;
         }
         VisibleMessage = true;
@@ -65,7 +65,7 @@ public partial class ViewSpecificEventPageViewModel : ViewModelBase
     {
         if (App.EventManager.GetSpecificEvent(new Admin(), CurrentEventTemplate.EventId).Status == Status.Cancelled)
         {
-            MessageColour = new SolidColorBrush(Colors.Green);
+            MessageColour = Brushes.Green;
             MessageBox = "Event is already cancelled!";
             VisibleMessage = true;
             return;
@@ -73,13 +73,13 @@ public partial class ViewSpecificEventPageViewModel : ViewModelBase
         try
         {
             App.EventManager.MarkEventAsCancelled(App.SessionManager.ActiveUser, CurrentEventTemplate.EventId);
-            MessageColour = new SolidColorBrush(Colors.Green);
+            MessageColour = Brushes.Green;
             MessageBox = "Successfully cancelled the event.";
             CurrentEventTemplate.Status = Status.Cancelled.ToString();
         }
         catch (Exception e)
         {
-            MessageColour = new SolidColorBrush(Colors.Red);
+            MessageColour = Brushes.Red;
             MessageBox = e.Message;
         }
         VisibleMessage = true;
@@ -90,7 +90,7 @@ public partial class ViewSpecificEventPageViewModel : ViewModelBase
     {
         if (App.EventManager.GetSpecificEvent(new Admin(), CurrentEventTemplate.EventId).Employee == null)
         {
-            MessageColour = new SolidColorBrush(Colors.Green);
+            MessageColour = Brushes.Green;
             MessageBox = "Employee already removed!";
             VisibleMessage = true;
             return;
@@ -98,13 +98,13 @@ public partial class ViewSpecificEventPageViewModel : ViewModelBase
         try
         {
             App.EventManager.RemoveCurrentEmployeeFromEvent(App.SessionManager.ActiveUser, CurrentEventTemplate.EventId);
-            MessageColour = new SolidColorBrush(Colors.Green);
+            MessageColour = Brushes.Green;
             CurrentEventTemplate.EmployeeName = string.Empty;
             MessageBox = "Successfully removed the employee from the event.";
         }
         catch (Exception e)
         {
-            MessageColour = new SolidColorBrush(Colors.Red);
+            MessageColour = Brushes.Red;
             MessageBox = e.Message;
         }
         VisibleMessage = true;
@@ -116,13 +116,13 @@ public partial class ViewSpecificEventPageViewModel : ViewModelBase
         try
         {
             App.EventManager.ChangeEventAsignee(App.SessionManager.ActiveUser, CurrentEventTemplate.EventId);
-            MessageColour = new SolidColorBrush(Colors.Green);
+            MessageColour = Brushes.Green;
             CurrentEventTemplate.EmployeeName = App.SessionManager.ActiveUser.Name;
             MessageBox = "Successfully joined the event.";
         }
         catch (Exception e)
         {
-            MessageColour = new SolidColorBrush(Colors.Red);
+            MessageColour = Brushes.Red;
             MessageBox = e.Message;
         }
         VisibleMessage = true;

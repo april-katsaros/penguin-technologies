@@ -1,4 +1,5 @@
 using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
 using ITDesk.DatabaseClasses;
 using ITDesk.ResourceClasses;
 using ITDesk.UserClasses;
@@ -53,32 +54,80 @@ public class EventManager {
     /// </summary>
     public void MarkEventAsActive(User employee, string eventid, List<string> resourceIds, WorkTime date)
     {
+        Event? e = _context.Events.FirstOrDefault(e => e.Id == eventid);
+        if (e is null)
+            throw new Exception($"Event with id {eventid} was not found");
+        if (e.EmployeeId is not null)
+            throw new Exception($"This event already has an employee.");
         if (employee.GetType() != typeof(Employee))
             throw new Exception("You must be an employee to mark an event as active");
         Employee emp = (Employee)employee;
-        if(HasEventsAtSameTime((Employee)employee, date)) throw new Exception($"{employee.Username} has an event at the same time");
-        if (!FitsInSchedule(emp, date)) throw new Exception($"The given time does not fit in the schedule of {employee.Username}, {date}");
+        emp.WorkingHours = _context.WorkTime.Where(w => w.Employees.Contains(emp)).ToList();
+        if(HasEventsAtSameTime((Employee)employee, date))
+            throw new Exception($"{employee.Username} has an event at the same time");
+        if (!FitsInSchedule(emp, date))
+            throw new Exception($"The given time does not fit in the schedule of {employee.Username}, {date}");
         HashSet<string> ids = new HashSet<string>(resourceIds);
         List<Resource> resources = _context.Resources.Where(r => ids.Contains(r.Id)).ToList();
-        Event? e = _context.Events.FirstOrDefault(e => e.Id == eventid);
-        if (e is null) throw new Exception($"Event with id {eventid} was not found");
+        
         foreach (Resource @resource in resources)
         {
-            if (!@resource.CheckAvailability(date))
-                throw new Exception(@resource.Name + " does not fit in the schedule");
+            ResourceValidation(e, date, @resource);
         }
         foreach (Resource @resource in resources)
         {
-            @resource.WorkTimes.Add(date);
-            @resource.Events.Add(e);
+            ResourceAdding(e, date, @resource);
         }
         e.EmployeeId = employee.Id;
         e.Resources = resources;
-        e.ResourceIds = resourceIds;
+        if (resourceIds.Count > 0)
+            e.ResourceIds = resourceIds;
+        _context.WorkTime.Add(date);
+        _context.SaveChanges();
         e.WorkTimeId = date.Id;
         e.Status = Status.InProgress;
-        emp.Events.Add(e);
+        e.Task.Hours = e.Date.EndTime.Subtract(e.Date.StartTime).TotalHours;
         _context.SaveChanges();
+    }
+
+    private void ResourceValidation(Event e, WorkTime date, Resource resource)
+    {
+        if (!resource.CheckAvailability(date))
+            throw new Exception(resource.Name + " does not fit in the schedule");
+        if (resource is CleaningResource)
+        {
+            CleaningResource cr = (CleaningResource)resource;
+            foreach (var info in cr.Products)
+            {
+                if (info.RemainingAmount - 1 < 0)
+                    throw new Exception(
+                        $"The resource {resource.Name} does not contain enough {Regex.Replace(info.Product.ToString(), "(?<!^)([A-Z])", " $1")}");
+            }
+        } else if (resource is CarResource)
+        {
+            CarResource cr = (CarResource)resource;
+            if (e is not RemoteEvent)
+                throw new Exception(resource.Name + " is not needed for a non-remote event");
+            RemoteEvent re = (RemoteEvent)e;
+            double totalDistance = (double)re.RouteResult.Distance * 2 / 1000;
+            double neededGas = cr.GasConsumption * totalDistance;
+            if (neededGas > cr.AvailableGas)
+                throw new Exception($"The resource {resource.Name} does not have enough gas");
+        }
+    }
+
+    private void ResourceAdding(Event e, WorkTime date, Resource resource)
+    {
+        resource.WorkTimes.Add(date);
+        resource.Events.Add(e);
+        if (resource is CleaningResource)
+        {
+            CleaningResource cr = (CleaningResource)resource;
+            foreach (var info in cr.Products)
+            {
+                info.RemainingAmount -= 1;
+            }
+        }
     }
 
     /// <summary>
@@ -150,12 +199,15 @@ public class EventManager {
     /// <summary>
     /// Will display all events requiring a specific type of resource, only works for employees
     /// <param name="employeeAdmin">The currently logged in user</param>
-    /// <param name="resourceId"> The type id of the resource you want to view</param>
+    /// <param name="resourcetype"> The type of resource you want to view</param>
     /// </summary>
-    public List<Event> ViewResourceEvents(User employeeAdmin, string resourceId)
+    public List<Event> ViewResourceEvents(User employeeAdmin, string resourcetype)
     {
         if (employeeAdmin.GetType() == typeof(Client)) throw new Exception("To view all events using a specific resource you must be an employee or admin.");
-        return _context.Events.Where(e=> e.ResourceIds != null && e.ResourceIds.Contains(resourceId) == true).ToList();
+        List<Event> events = _context.Events.ToList();
+        events = events.Where(r => r.Resources is not null &&
+            r.Resources.Any(r => Regex.Replace(r.GetType().Name, "(?<!^)([A-Z])", " $1") == resourcetype)).ToList();
+        return events;
     }
 
     /// <summary>

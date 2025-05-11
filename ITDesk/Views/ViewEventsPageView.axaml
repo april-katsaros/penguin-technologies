@@ -20,6 +20,51 @@
                     VerticalAlignment="Top"
                     Orientation="Horizontal">
             <!-- Filter options go here -->
+            <TextBlock Text="Filters:"
+                       HorizontalAlignment="Center" />
+            <Grid ColumnDefinitions="33*, 33*, 33*"
+                  RowDefinitions="90*, Auto">
+                <StackPanel Grid.Row="0" Grid.Column="0">
+                    <Label Content="Filter by Resource:" 
+                           HorizontalAlignment="Left" />
+                    <Border Background="#474747"
+                            CornerRadius="10"
+                            Padding="10"
+                            MinWidth="125"
+                            MinHeight="125"
+                            Opacity="75" 
+                            Margin="0, 0, 0, 5">
+                        <StackPanel Orientation="Vertical">
+                            <ComboBox ItemsSource="{Binding ResourceFilterOptions}" 
+                                      SelectedItem="{Binding SelectedResourceFilter, Mode=TwoWay}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+                <StackPanel Grid.Row="0" Grid.Column="2">
+                    <Label Content="Filter by day range:" 
+                           HorizontalAlignment="Left" />
+                    <Border Background="#474747"
+                            CornerRadius="10"
+                            Padding="10"
+                            MinWidth="125"
+                            MinHeight="125"
+                            Opacity="75"
+                            Margin="0, 0, 0, 5">
+                        <StackPanel Orientation="Vertical">
+                            <CheckBox Content="Filter by day range?" 
+                                      IsChecked="{Binding FilterByTimeFrame}"/>
+                            <DatePicker DayFormat="ddd dd" 
+                                        SelectedDate="{Binding StartFilter}" />
+                            <DatePicker DayFormat="ddd dd"
+                                        SelectedDate="{Binding EndFilter}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+                <Button Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
+                        HorizontalAlignment="Center"
+                        Content="Filter" 
+                        Command="{Binding SubmitFilterCommand}"/>
+            </Grid>
         </StackPanel>
         <DataGrid Grid.Row="2"
                   Margin="10"
@@ -49,7 +94,8 @@
                             <Button Content="View" 
                                     Click="ViewSpecificEvent" 
                                     Tag="{Binding}" 
-                                    HorizontalAlignment="Center"/>
+                                    HorizontalAlignment="Center"
+                                    Margin="5" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
@@ -58,9 +104,11 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Button Content="Mark" 
+                                    IsEnabled="{Binding CanMark}"
                                     Click="MarkActiveSetup" 
                                     Tag="{Binding}" 
-                                    HorizontalAlignment="Center"/>
+                                    HorizontalAlignment="Center" 
+                                    Margin="5" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>

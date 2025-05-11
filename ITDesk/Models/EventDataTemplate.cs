@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using ITDesk.ResourceClasses;
 using ITDesk.UserClasses;
 
 namespace ITDesk.Models;
@@ -26,12 +27,17 @@ public partial class EventDataTemplate : ObservableObject
     [ObservableProperty]
     private string _description;
     [ObservableProperty]
+    private List<string> _resources;
+    [ObservableProperty]
     private string _remoteDuration = "N/A";
     [ObservableProperty]
     private string _remoteDistance = "N/A";
+    public bool HasResources => Resources.Any();
+    public string ResourcesList => ResourceList();
     
     private bool _isClient = App.SessionManager.ActiveUser.GetType() == typeof(Client);
     public string DisplayUserName => !_isClient ? ClientName : EmployeeName;
+    public bool CanMark => EmployeeName == "";
 
     public EventDataTemplate(string eventId, string clientName, string date, string taskName, string employeeName, string status, string location, string cost, string description)
     {
@@ -45,5 +51,15 @@ public partial class EventDataTemplate : ObservableObject
         ClientName = clientName;
         Description = description;
         IsRemote = false;
+        Resources = new();
+    }
+
+    public string ResourceList()
+    {
+        string list = "";
+        for (int i = 0; i < Resources.Count - 1; i++)
+            list += Resources[i] + ", ";
+        list += Resources[Resources.Count - 1];
+        return list;
     }
 }

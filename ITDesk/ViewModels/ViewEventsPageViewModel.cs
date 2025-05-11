@@ -19,20 +19,31 @@ public partial class ViewEventsPageViewModel : ViewModelBase
     public ObservableCollection<EventDataTemplate> FilteredEvents { get; set; } = new();
     public ObservableCollection<EventDataTemplate> PagedEvents { get; set; } = new();
     public int CurrentPage => _currentPageIndex + 1;
-    
     public bool IsEmployee => App.SessionManager.ActiveUser.GetType() == typeof(Employee);
-    
-    public int TotalPages => (int)Math.Ceiling((double)FilteredEvents.Count / CountPerPage); //Change from AllEvents to FilteredEvents
+    public int TotalPages => (int)Math.Ceiling((double)FilteredEvents.Count / CountPerPage);
+    [ObservableProperty]
+    private bool _filterByTimeFrame = false;
+    [ObservableProperty]
+    private DateTimeOffset _startFilter = DateTimeOffset.Now;
+    [ObservableProperty]
+    private DateTimeOffset _endFilter = DateTimeOffset.Now;
+    [ObservableProperty]
+    private string _selectedResourceFilter = "All";
+
+    public ObservableCollection<string> ResourceFilterOptions { get; } = new()
+    {
+        "All", "Car Resource", "Cleaning Resource", "ToolKit Resource"
+    };
     
     public ICommand NextPageCommand { get; }
     public ICommand PreviousPageCommand { get; }
     public ViewEventsPageViewModel()
     {
         LoadAllEvents();
-        NextPageCommand = new RelayCommand(() => Navigate(_currentPageIndex + 1), () => CurrentPage + 1 < TotalPages);
+        FilteredEvents = new ObservableCollection<EventDataTemplate>(AllEvents);
+        NextPageCommand = new RelayCommand(() => Navigate(_currentPageIndex + 1), () => CurrentPage + 1 <= TotalPages);
         PreviousPageCommand = new RelayCommand(() => Navigate(_currentPageIndex - 1), () => CurrentPage - 1 > 0);
         
-        FilteredEvents = new ObservableCollection<EventDataTemplate>(AllEvents); //Remove this later
         Navigate(0);
     }
 
@@ -55,6 +66,46 @@ public partial class ViewEventsPageViewModel : ViewModelBase
     private void LoadAllEvents()
     {
         List<Event> events = App.Context.Events.ToList();
+        List<EventDataTemplate> templates = GenerateList(events);
+        foreach (var ed in templates)
+        {
+            AllEvents.Add(ed);
+        }
+    }
+
+    [RelayCommand]
+    private void SubmitFilter()
+    {
+        List<Event> resourceEvents = App.Context.Events.ToList();
+        List<Event> timeEvents = resourceEvents; //Might not wrok
+        if (SelectedResourceFilter != "All")
+        {
+            resourceEvents = App.EventManager.ViewResourceEvents(App.SessionManager.ActiveUser, SelectedResourceFilter);
+        }
+
+        if (FilterByTimeFrame)
+        {
+            WorkTime wt = new WorkTime(StartFilter.DateTime, EndFilter.DateTime);
+            timeEvents = App.EventManager.ViewEventsInDateRange(App.SessionManager.ActiveUser, wt);
+        }
+
+        List<Event> filtered = resourceEvents.Join(timeEvents,
+            r => r.Id,
+            t => t.Id,
+            (r, t) => r).ToList();
+        FilteredEvents.Clear();
+        List<EventDataTemplate> templates = GenerateList(filtered);
+        foreach (var f in templates)
+        {
+            FilteredEvents.Add(f);
+        }
+        
+        Navigate(0);
+    }
+
+    private List<EventDataTemplate> GenerateList(List<Event> events)
+    {
+        List<EventDataTemplate> templates = new();
         foreach (Event e in events)
         {
             string day = e.Date == null ? "None" : e.Date.ToString();
@@ -71,7 +122,20 @@ public partial class ViewEventsPageViewModel : ViewModelBase
                 ed.RemoteDistance = remoteEvent.RouteResult.Distance + "m";
                 ed.RemoteDuration = remoteEvent.RouteResult.Duration;
             }
-            AllEvents.Add(ed);
+            if (e.Resources is not null && e.Resources.Count > 0)
+            {
+                foreach (var r in e.Resources)
+                    ed.Resources.Add(r.Name);
+            }
+            templates.Add(ed);
         }
+        return templates;
+    }
+
+    public override void Reload()
+    {
+        LoadAllEvents();
+        SelectedResourceFilter = "All";
+        FilterByTimeFrame = false;
     }
 }

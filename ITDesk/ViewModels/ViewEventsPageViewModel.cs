@@ -58,7 +58,7 @@ public partial class ViewEventsPageViewModel : ViewModelBase
         foreach (Event e in events)
         {
             string day = e.Date == null ? "None" : e.Date.ToString();
-            string employee = e.Employee == null ? "None" : e.Employee.Name;
+            string employee = e.Employee == null ? "" : e.Employee.Name;
             string location = ViewMyEventsPageViewModel.GetLocation(e);
             string status = Regex.Replace(e.Status.ToString(), "(?<!^)([A-Z])", " $1");
             string cost = e.EmployeeId == null ? "Calculating..." : e.TotalCost() + "$";

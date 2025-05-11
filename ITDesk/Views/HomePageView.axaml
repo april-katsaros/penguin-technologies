@@ -3,6 +3,67 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="ITDesk.Views.HomePageView">
-    <TextBlock Margin="10">Welcome to Penguin Technologies!</TextBlock>
+             xmlns:vm="clr-namespace:ITDesk.ViewModels"
+             d:DataContext="{d:DesignInstance Type=vm:HomePageViewModel, IsDesignTimeCreatable=False}"
+             x:Class="ITDesk.Views.HomePageView"
+             x:DataType="vm:HomePageViewModel"
+             x:CompileBindings="True">
+    <Grid RowDefinitions="15*, 25*, 60*" ColumnDefinitions="33*, 33*, 33*">
+            <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3">
+                <TextBlock
+                        HorizontalAlignment="Center" 
+                        VerticalAlignment="Top"
+                        FontSize="50" 
+                        FontWeight="Bold" 
+                        Text="Penguin Technologies"/>
+            </StackPanel>
+            <StackPanel Grid.Row="1" Grid.Column="1">
+                <Label
+                        HorizontalAlignment="Center" 
+                        VerticalAlignment="Center" 
+                        FontSize="25"
+                        Margin="0, 0, 0, 10"
+                        Content="Our goals"/>
+                <TextBlock
+                        HorizontalAlignment="Center" 
+                        VerticalAlignment="Center"
+                        Text="We are looking to improve the world, one IT fix at a time!" />
+            </StackPanel>
+            <StackPanel Grid.Row="2" Grid.Column="0">
+                <Label
+                        HorizontalAlignment="Center" 
+                        VerticalAlignment="Center" 
+                        FontSize="25"
+                        Margin="0, 0, 0, 10"
+                        Content="Khymari"/>
+                <TextBlock
+                        HorizontalAlignment="Center" 
+                        VerticalAlignment="Center"
+                        Text="Worked on Event related features" />
+            </StackPanel>
+            <StackPanel Grid.Row="2" Grid.Column="1">
+                <Label
+                        HorizontalAlignment="Center" 
+                        VerticalAlignment="Center" 
+                        FontSize="25"
+                        Margin="0, 0, 0, 10"
+                        Content="April"/>
+                <TextBlock
+                        HorizontalAlignment="Center" 
+                        VerticalAlignment="Center"
+                        Text="Worked on User related features" />
+            </StackPanel>
+            <StackPanel Grid.Row="2" Grid.Column="2">
+                <Label
+                        HorizontalAlignment="Center" 
+                        VerticalAlignment="Center" 
+                        FontSize="25"
+                        Margin="0, 0, 0, 10"
+                        Content="Tin"/>
+                <TextBlock
+                        HorizontalAlignment="Center" 
+                        VerticalAlignment="Center"
+                        Text="Worked on User related features" />
+            </StackPanel>
+    </Grid>
 </UserControl>

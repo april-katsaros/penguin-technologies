@@ -94,7 +94,8 @@
                             <Button Content="View" 
                                     Click="ViewSpecificEvent" 
                                     Tag="{Binding}" 
-                                    HorizontalAlignment="Center"/>
+                                    HorizontalAlignment="Center"
+                                    Margin="5" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
@@ -103,9 +104,11 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Button Content="Mark" 
+                                    IsEnabled="{Binding CanMark}"
                                     Click="MarkActiveSetup" 
                                     Tag="{Binding}" 
-                                    HorizontalAlignment="Center"/>
+                                    HorizontalAlignment="Center" 
+                                    Margin="5" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>

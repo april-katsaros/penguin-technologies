@@ -59,7 +59,7 @@ public partial class ViewMarkEventAsActivePageViewModel : ViewModelBase
             DateTime end = new DateTime(CURRENT_YEAR, Date.Month, Date.Day, EndTime.Hours, EndTime.Minutes, EndTime.Seconds);
             WorkTime dayOfEvent = new WorkTime(start, end);
             App.EventManager.MarkEventAsActive(App.SessionManager.ActiveUser, CurrentEvent.EventId, _selectedResourceIds, dayOfEvent);
-            // TODO: Change the currentevent values to match
+            // TODO: Change the currentevent values to match the newly edited one
             MessageBox = "Successfully Marked event as active";
             MessageColour = Brushes.Green;
         

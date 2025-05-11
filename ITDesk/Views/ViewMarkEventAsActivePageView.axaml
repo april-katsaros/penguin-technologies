@@ -7,12 +7,12 @@
              d:DataContext="{d:DesignInstance Type=vm:ViewMarkEventAsActivePageViewModel, IsDesignTimeCreatable=False}"
              x:DataType="vm:ViewMarkEventAsActivePageViewModel"
              x:Class="ITDesk.Views.ViewMarkEventAsActivePageView">
-    <Grid RowDefinitions="10*, 10*, 80*">
+    <Grid RowDefinitions="20*, 10*, 70*">
         <StackPanel Grid.Row="0">
             <Button HorizontalAlignment="Left"
                     VerticalAlignment="Top"
                     Click="Back"
-                    Margin="10">
+                    Margin="10, 10, 0, 0">
                 <Button.Content>
                     <StackPanel Orientation="Vertical">
                         <PathIcon Data="{StaticResource back_arrow}" />
@@ -24,7 +24,6 @@
                        VerticalAlignment="Top"
                        FontSize="50"
                        FontWeight="Bold"
-                       Margin="0,5,0,0"
                        Text="Mark Event as Active" />
         </StackPanel>
         <TextBlock Grid.Row="1"
@@ -136,12 +135,13 @@
                                          ItemsSource="{Binding ResourceList}"
                                          SelectedItems="{Binding SelectedResources}" />
                             </Border>
+                            <Button Content="Submit"
+                                    Command="{Binding SubmitMarkEventCommand}"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Margin="5"/>
                         </StackPanel>
-                        <Button Grid.Row="1"
-                                Content="Submit"
-                                Command="{Binding SubmitMarkEventCommand}"
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Center" />
+                        
                         <StackPanel Grid.Row="2"
                                     IsVisible="{Binding VisibleMessage}"
                                     HorizontalAlignment="Center">

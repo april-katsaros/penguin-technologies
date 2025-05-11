@@ -3,6 +3,7 @@ using ITDesk.DatabaseClasses;
 using Newtonsoft.Json;
 using ITDesk.ResourceClasses;
 using ITDesk.UserClasses;
+using Microsoft.EntityFrameworkCore;
 
 namespace ITDesk.EventClasses;
 
@@ -50,7 +51,6 @@ public class RemoteEvent : Event
 
     public override double TotalCost()
     {
-        SetTaskLength();
         double cost = Task.CalculateCost();
         cost += CostRemote();
         return Math.Round(cost + (cost * 0.15), 2);
@@ -75,7 +75,7 @@ public class RemoteEvent : Event
             if (resource.GetType() == typeof(CarResource))
             {
                 CarResource car = (CarResource)resource;
-                double totalDistance = (RouteResult.Distance * 2) / 1000; //The total distance we have to go in km
+                double totalDistance = (double)RouteResult.Distance * 2 / 1000; //The total distance we have to go in km
                 double fullTank = car.AvailableGas; //The gas before we use it
                 double gasToFill = car.GasConsumption * totalDistance; //Litres the drive will take from the car
                 if (gasToFill > fullTank)

@@ -19,6 +19,7 @@ public class EventManager {
     /// </summary>
     public EventManager(ITDeskContext context) {
         _context = context;
+        UpdateEventStatuses();
     }
 
     /// <summary>
@@ -114,15 +115,16 @@ public class EventManager {
     public void ChangeEventAsignee(User employee, string eventId)
     {
         if (employee.GetType() == typeof(Client)) throw new Exception("User must be an employee to edit the assignee of an event");
-        Employee emp = (Employee)employee;
         Event? @event = _context.Events.FirstOrDefault(e => e.Id == eventId);
         if (@event == null) throw new Exception("Can not find event with id: " + eventId);
-        if (@event.Id.Equals(eventId))
+        if (@event.Date is not null)
         {
             if(@event.EmployeeId != null) throw new Exception("An employee is already assigned to this event");
-            @event.EmployeeId = emp.Id;
+            @event.EmployeeId = employee.Id;
             _context.SaveChanges();
+            return;
         }
+        throw new Exception("Event had no previous assignee. Mark the event as active instead.");
     }
 
     /// <summary>
@@ -136,16 +138,13 @@ public class EventManager {
         Event? @event = _context.Events.FirstOrDefault(e => e.Id == eventId);
         if (@event == null) throw new Exception("Can not find event with id: " + eventId);
         if (@event.EmployeeId is null) return;
-        if (employeeAdmin.GetType() == typeof(Admin))
+        if (employeeAdmin.GetType() == typeof(Admin) || @event.EmployeeId == employeeAdmin.Id)
         {
             @event.EmployeeId = null;
             _context.SaveChanges();
             return;
         }
-        if (@event.EmployeeId != employeeAdmin.Id) throw new Exception($"You are not the designated employee of this event {employeeAdmin.Id}.");
-        
-        @event.EmployeeId = null;
-        _context.SaveChanges();
+        throw new Exception($"You are not the designated employee of this event {employeeAdmin.Id}.");
     }
 
     /// <summary>
@@ -283,10 +282,12 @@ public class EventManager {
     /// <exception cref="Exception">In case you are not the same employee or the requirements are not met, this exception is thrown</exception>
     public void MarkEventAsCompleted(User employeeAdmin, string eventId)
     {
-        if (employeeAdmin.GetType() == typeof(Client)) throw new Exception("User must be an employee to Mark an event");
         Event? e = _context.Events.FirstOrDefault(e => e.Id == eventId);
         if (e is null) throw new Exception("No event with id " + eventId + " was found");
-        if ((e.EmployeeId == employeeAdmin.Id && e.Status == Status.InProgress && e.Date.EndTime < DateTimeOffset.UtcNow) || employeeAdmin.GetType() == typeof(Admin))
+        bool sameEmployee = e.EmployeeId == employeeAdmin.Id;
+        bool isInProgress = e.Status == Status.InProgress;
+        bool hasEventPassed = e.Date.EndTime < DateTimeOffset.UtcNow;
+        if ((sameEmployee && isInProgress && hasEventPassed) || employeeAdmin is Admin)
         {
             e.Status = Status.Completed;
             _context.SaveChanges();
@@ -295,4 +296,24 @@ public class EventManager {
         throw new Exception("You must be the same employee as the event, an admin to change its status, or the event must be in progress.");
     }
 
+    /// <summary>
+    /// Will mark an event as cancelled by the client
+    /// </summary>
+    /// <param name="client">The currently logged in client</param>
+    /// <param name="eventId">The event to modify</param>
+    /// <exception cref="Exception">In case the event could not be found</exception>
+    /// <exception cref="Exception">In case you are not the same client</exception>
+    public void MarkEventAsCancelled(User client, string eventId)
+    {
+        Event? e = _context.Events.FirstOrDefault(e => e.Id == eventId);
+        if (e is null) throw new Exception("No event with id " + eventId + " was found");
+        bool sameClient = client.Id == e.ClientId;
+        if (sameClient || client is Admin)
+        {
+            e.Status = Status.Cancelled;
+            _context.SaveChanges();
+            return;
+        }
+        throw new Exception("You are not the same client as this event.");
+    }
 }

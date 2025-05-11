@@ -84,7 +84,7 @@ public partial class ViewMyEventsPageViewModel : ViewModelBase
         EventIds();
     }
 
-    private string GetLocation(Event item)
+    public static string GetLocation(Event item)
     {
         if (item.GetType() == typeof(Event))
             return "Dawson College";

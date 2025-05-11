@@ -131,4 +131,11 @@ public partial class ViewEventsPageViewModel : ViewModelBase
         }
         return templates;
     }
+
+    public override void Reload()
+    {
+        LoadAllEvents();
+        SelectedResourceFilter = "All";
+        FilterByTimeFrame = false;
+    }
 }

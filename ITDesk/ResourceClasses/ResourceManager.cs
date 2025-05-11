@@ -80,6 +80,22 @@ public class ResourceManager {
     /// Returns a list of all the resources being managed by the resource manager
     /// </summary>
     /// <returns>The list of all the resources</returns>
-    public List<Resource> GetResources() => _context.Resources.ToList();
+    public List<Resource> GetResources() {
+        List<Resource> resources = _context.Resources.ToList();
+        SetProductInfosForCleaningResources(resources);
+        return resources;
+    }
+
+    /// <summary>
+    /// Sets the product infos for cleaning resources
+    /// </summary>
+    /// <param name="resources">List of overall resources</param>
+    private void SetProductInfosForCleaningResources(List<Resource> resources) {
+        foreach(Resource resource in resources) {
+            if(resource is CleaningResource cleaningResource) {
+                cleaningResource.Products = _context.ProductInfos.Where(p => p.CleaningResourceId == resource.Id).ToList();
+            }
+        }
+    }
 
 }

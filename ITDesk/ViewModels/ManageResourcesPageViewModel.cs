@@ -20,7 +20,7 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     private Resource? selectedResource = null;
     
     [ObservableProperty]
-    private ResourceType selectedResourceType = new();
+    private ResourceDataTemplate selectedResourceData = new();
 
     [ObservableProperty]
     private bool _isViewingSpecificResource = false;
@@ -30,12 +30,12 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     public void StopViewingResource() => IsViewingSpecificResource = false;
 
     /// <summary>
-    /// Sets the selected resource type based on the selected resource.
+    /// Sets the selected resource data based on the selected resource.
     /// This method is called when a resource is selected from the data grid.
     /// </summary>
-    public void SetSelectedResourceType() {
+    public void SetSelectedResourceData() {
         if (SelectedResource == null) return;
-        SelectedResourceType.SetResourceType(SelectedResource);
+        SelectedResourceData.SetResourceDataTemplate(SelectedResource);
     }
 
 }

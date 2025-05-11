@@ -12,22 +12,17 @@ public partial class ViewEventsPageView : UserControl
     public ViewEventsPageView()
     {
         InitializeComponent();
-        DataContext = new ViewEventsPageViewModel();
     }
     
     private void ViewSpecificEvent(object sender, RoutedEventArgs e)
     {
         if (sender is Button btn && btn.Tag is EventDataTemplate template)
-        {
-            Console.WriteLine($"Clicked: {template.EventId}");
             ViewModelNavigator.Instance.NavigateTo(new ViewSpecificEventPageViewModel(template));
-        }
     }
 
     private void MarkActiveSetup(object sender, RoutedEventArgs e)
     {
         if (sender is Button btn && btn.Tag is EventDataTemplate template)
-            Console.WriteLine($"Clicked: {template.EventId}");
-            //ViewModelNavigator.Instance.NavigateTo(new ViewMarkEventAsActivePageViewModel(template));
+            ViewModelNavigator.Instance.NavigateTo(new ViewMarkEventAsActivePageViewModel(template));
     }
 }

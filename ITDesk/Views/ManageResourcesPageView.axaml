@@ -23,10 +23,14 @@
                 <Button IsVisible="{Binding IsAdmin}" HorizontalAlignment="Center">Add</Button>
             </StackPanel>
         </ScrollViewer>
-        <StackPanel IsVisible="{Binding IsViewingSpecificResource}">
-            <TextBox Text="{Binding ResourceStr}" />
-            <Button Command="{Binding StopViewingResourceCommand}">Click</Button>
-        </StackPanel>
+        
+        <ScrollViewer VerticalScrollBarVisibility="Auto" IsVisible="{Binding IsViewingSpecificResource}">
+            <StackPanel>
+                <TextBlock Text="{Binding SelectedResource.Id}" />
+                <TextBlock Text="{Binding SelectedResource.Name}" />
+                <Button Command="{Binding StopViewingResourceCommand}">Go Back</Button>
+            </StackPanel>
+        </ScrollViewer>
     </StackPanel>
 
 </UserControl>

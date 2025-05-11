@@ -14,30 +14,10 @@ namespace ITDesk.ViewModels;
 public partial class ViewMyEventsPageViewModel : ViewModelBase
 {
     public ObservableCollection<EventDataTemplate> EventsDisplay { get; } = new();
-    public ObservableCollection<string> Events { get; } = new();
     
     private bool _isClient = App.SessionManager.ActiveUser.GetType() == typeof(Client);
-    
-    [ObservableProperty]
-    private string _currentEvent = "All";
-    
-    [ObservableProperty]
-    private EventDataTemplate? _currentEventTemplate;
-    
-    public bool IsSpecificEvent => !CurrentEvent.Equals("All");
 
     public string DisplayUserType => _isClient ? "Employee" : "Client";
-
-    private void EventIds()
-    {
-        Events.Clear();
-        Events.Add("All");
-        List<Event> events = App.EventManager.ViewUserEvents(App.SessionManager.ActiveUser.Id);
-        foreach (Event item in events)
-        {
-            Events.Add(item.Id);
-        }
-    }
 
     private void LoadEvents()
     {
@@ -46,7 +26,7 @@ public partial class ViewMyEventsPageViewModel : ViewModelBase
         foreach (Event item in events)
         {
             string day = item.Date == null ? "None" : item.Date.ToString();
-            string employee = item.Employee == null ? "None" : item.Employee.Name;
+            string employee = item.Employee == null ? "" : item.Employee.Name;
             string location = GetLocation(item);
             string status = Regex.Replace(item.Status.ToString(), "(?<!^)([A-Z])", " $1");
             string cost = item.EmployeeId == null ? "Calculating..." : item.TotalCost() + "$";
@@ -74,32 +54,18 @@ public partial class ViewMyEventsPageViewModel : ViewModelBase
     public ViewMyEventsPageViewModel()
     {
         LoadEvents();
-        EventIds();
     }
-
-    [RelayCommand]
-    private void Reload()
+    
+    public override void Reload()
     {
         LoadEvents();
-        EventIds();
     }
 
-    private string GetLocation(Event item)
+    public static string GetLocation(Event item)
     {
         if (item.GetType() == typeof(Event))
             return "Dawson College";
         RemoteEvent remoteEvent = (RemoteEvent)item;
         return remoteEvent.Location;
-    }
-
-    partial void OnCurrentEventChanged(string value)
-    {
-        OnPropertyChanged(nameof(IsSpecificEvent));
-        if (value.Equals("All"))
-        {
-            CurrentEventTemplate = null;
-            return;
-        }
-        CurrentEventTemplate = EventsDisplay.First(e => e.EventId == value);
     }
 }

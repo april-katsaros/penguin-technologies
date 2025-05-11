@@ -43,6 +43,27 @@
                 <DataGridTextColumn Header="Location" Binding="{Binding Location}" />
                 <DataGridTextColumn Header="Distance" Binding="{Binding RemoteDistance}" />
                 <DataGridTextColumn Header="Travel Time" Binding="{Binding RemoteDuration}" />
+                <DataGridTemplateColumn Header="View">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="View" 
+                                    Click="ViewSpecificEvent" 
+                                    Tag="{Binding}" 
+                                    HorizontalAlignment="Center"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="Mark As Active"
+                                        IsVisible="{Binding IsEmployee}">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="Mark" 
+                                    Click="MarkActiveSetup" 
+                                    Tag="{Binding}" 
+                                    HorizontalAlignment="Center"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
             </DataGrid.Columns>
         </DataGrid>
         <StackPanel Grid.Row="3"

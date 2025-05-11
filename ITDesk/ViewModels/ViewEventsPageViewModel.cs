@@ -20,6 +20,8 @@ public partial class ViewEventsPageViewModel : ViewModelBase
     public ObservableCollection<EventDataTemplate> PagedEvents { get; set; } = new();
     public int CurrentPage => _currentPageIndex + 1;
     
+    public bool IsEmployee => App.SessionManager.ActiveUser.GetType() == typeof(Employee);
+    
     public int TotalPages => (int)Math.Ceiling((double)FilteredEvents.Count / CountPerPage); //Change from AllEvents to FilteredEvents
     
     public ICommand NextPageCommand { get; }

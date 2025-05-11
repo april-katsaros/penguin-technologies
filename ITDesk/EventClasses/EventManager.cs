@@ -54,16 +54,22 @@ public class EventManager {
     /// </summary>
     public void MarkEventAsActive(User employee, string eventid, List<string> resourceIds, WorkTime date)
     {
+        Event? e = _context.Events.FirstOrDefault(e => e.Id == eventid);
+        if (e is null)
+            throw new Exception($"Event with id {eventid} was not found");
+        if (e.EmployeeId is not null)
+            throw new Exception($"This event already has an employee.");
         if (employee.GetType() != typeof(Employee))
             throw new Exception("You must be an employee to mark an event as active");
         Employee emp = (Employee)employee;
         emp.WorkingHours = _context.WorkTime.Where(w => w.Employees.Contains(emp)).ToList();
-        if(HasEventsAtSameTime((Employee)employee, date)) throw new Exception($"{employee.Username} has an event at the same time");
-        if (!FitsInSchedule(emp, date)) throw new Exception($"The given time does not fit in the schedule of {employee.Username}, {date}");
+        if(HasEventsAtSameTime((Employee)employee, date))
+            throw new Exception($"{employee.Username} has an event at the same time");
+        if (!FitsInSchedule(emp, date))
+            throw new Exception($"The given time does not fit in the schedule of {employee.Username}, {date}");
         HashSet<string> ids = new HashSet<string>(resourceIds);
         List<Resource> resources = _context.Resources.Where(r => ids.Contains(r.Id)).ToList();
-        Event? e = _context.Events.FirstOrDefault(e => e.Id == eventid);
-        if (e is null) throw new Exception($"Event with id {eventid} was not found");
+        
         foreach (Resource @resource in resources)
         {
             ResourceValidation(e, date, @resource);

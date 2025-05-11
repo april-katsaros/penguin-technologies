@@ -9,7 +9,6 @@ namespace ITDesk.ViewModels;
 
 public partial class AuthenticationPageViewModel : ViewModelBase
 {
-    private Authenticator _authenticator = new Authenticator();
     
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SubmitFieldsCommand))]
@@ -116,7 +115,7 @@ public partial class AuthenticationPageViewModel : ViewModelBase
             return;
         }
         Password passwordCheck = App.UserManagement.GetPassword(user.Id);
-        bool successfulLogin = _authenticator.VerifyPassword(Password, passwordCheck);
+        bool successfulLogin = App.Authenticator.VerifyPassword(Password, passwordCheck);
         if (!successfulLogin) {
             ErrorMessage = "Invalid username or password.";
             Console.WriteLine(ErrorMessage);
@@ -133,7 +132,7 @@ public partial class AuthenticationPageViewModel : ViewModelBase
     private void RegisterUser() {
         User newUser = GetNewUser();
         App.UserManagement.AddNewUser(newUser);
-        (byte[] hash, byte[] salt) hashedPassword = _authenticator.HashPassword(Password);
+        (byte[] hash, byte[] salt) hashedPassword = App.Authenticator.HashPassword(Password);
         Password password = new Password(newUser.Id, hashedPassword.hash, hashedPassword.salt);
         App.UserManagement.AddNewPassword(password);
         App.SessionManager.ActiveUser = newUser;

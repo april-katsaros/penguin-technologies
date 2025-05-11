@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using ITDesk.Models;
 using ITDesk.ResourceClasses;
+using Tmds.DBus.Protocol;
 
 namespace ITDesk.ViewModels;
 
@@ -54,15 +55,22 @@ public partial class ViewMarkEventAsActivePageViewModel : ViewModelBase
     private void SubmitMarkEvent()
     {
         SetSelectedResourceIds();
-
-            DateTime start = new DateTime(CURRENT_YEAR, Date.Month, Date.Day, StartTime.Hours, StartTime.Minutes, StartTime.Seconds);
-            DateTime end = new DateTime(CURRENT_YEAR, Date.Month, Date.Day, EndTime.Hours, EndTime.Minutes, EndTime.Seconds);
+        try
+        {
+            DateTime start = new DateTime(CURRENT_YEAR, Date.Month, Date.Day, StartTime.Hours, StartTime.Minutes,
+                StartTime.Seconds);
+            DateTime end = new DateTime(CURRENT_YEAR, Date.Month, Date.Day, EndTime.Hours, EndTime.Minutes,
+                EndTime.Seconds);
             WorkTime dayOfEvent = new WorkTime(start, end);
-            App.EventManager.MarkEventAsActive(App.SessionManager.ActiveUser, CurrentEvent.EventId, _selectedResourceIds, dayOfEvent);
-            // TODO: Change the currentevent values to match the newly edited one
-            MessageBox = "Successfully Marked event as active";
-            MessageColour = Brushes.Green;
-        
+            App.EventManager.MarkEventAsActive(App.SessionManager.ActiveUser, CurrentEvent.EventId,
+                _selectedResourceIds, dayOfEvent);
+            ViewModelNavigator.Instance.NavigateTo(new ViewEventsPageViewModel());
+        }
+        catch (Exception ex)
+        {
+            MessageBox = ex.Message;
+            MessageColour = Brushes.Red;
+        }
         VisibleMessage = true;
     }
 

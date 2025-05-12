@@ -1,0 +1,56 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:ITDesk.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="ITDesk.Views.ViewSpecificReviewPageView"
+             d:DataContext="{d:DesignInstance Type=vm:ViewSpecificReviewPageViewModel, IsDesignTimeCreatable=False}"
+             x:DataType="vm:ViewSpecificReviewPageViewModel">
+    <Grid RowDefinitions="Auto, *">
+        <StackPanel Grid.Row="0">
+            <StackPanel Margin="10">
+                <Button HorizontalAlignment="Left" 
+                        VerticalAlignment="Top"
+                        Click="Back">
+                    <Button.Content>
+                        <StackPanel Orientation="Vertical">
+                            <PathIcon Data="{StaticResource back_arrow}"/>
+                            <TextBlock Text="Back" />
+                        </StackPanel>
+                    </Button.Content>
+                </Button>
+            </StackPanel>
+        </StackPanel>
+        <StackPanel Grid.Row="1"
+                    VerticalAlignment="Center"
+                    Margin="0, 20"
+                    HorizontalAlignment="Center">
+            <TextBlock HorizontalAlignment="Center"
+                       Text="{Binding CurrentReview.Rating, StringFormat='Rating: {0}'}"
+                       FontSize="25"
+                       Margin="0, 0, 0, 5" />
+            <TextBlock HorizontalAlignment="Center"
+                       Text="{Binding CurrentReview.ClientName, StringFormat='Client: {0}'}"
+                       FontSize="25"
+                       Margin="0, 0, 0, 5" />
+            <TextBlock HorizontalAlignment="Center"
+                       Text="{Binding CurrentReview.EmployeeName, StringFormat='Employee: {0}'}"
+                       FontSize="25"
+                       Margin="0, 0, 0, 5" />
+            <Label HorizontalAlignment="Center"
+                   Content="Description:"
+                   FontSize="25" />
+            <Border Background="#474747"
+                    CornerRadius="10"
+                    Padding="10"
+                    MinWidth="400"
+                    MinHeight="100"
+                    Opacity="75" 
+                    Margin="0, 0, 0, 5">
+                <TextBlock HorizontalAlignment="Left"
+                           Text="{Binding CurrentReview.Description}" />
+            </Border>
+        </StackPanel>
+    </Grid>
+</UserControl>

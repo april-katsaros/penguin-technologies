@@ -77,7 +77,7 @@ public partial class ViewEventsPageViewModel : ViewModelBase
     private void SubmitFilter()
     {
         List<Event> resourceEvents = App.Context.Events.ToList();
-        List<Event> timeEvents = resourceEvents; //Might not wrok
+        List<Event> timeEvents = resourceEvents;
         if (SelectedResourceFilter != "All")
         {
             resourceEvents = App.EventManager.ViewResourceEvents(App.SessionManager.ActiveUser, SelectedResourceFilter);

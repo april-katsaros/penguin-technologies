@@ -18,6 +18,11 @@ public partial class ReviewsPageViewModel : ViewModelBase
     public int TotalPages => (int)Math.Ceiling((double)AllReviews.Count / CountPerPage);
     [ObservableProperty]
     private string _selectedEmployeeFilter = "All";
+
+    [ObservableProperty]
+    private bool _hasFilter;
+    [ObservableProperty]
+    private string _employeeRating;
     
     public ObservableCollection<string> EmployeeFilterOptions { get; set; } = new();
     
@@ -38,11 +43,15 @@ public partial class ReviewsPageViewModel : ViewModelBase
     [RelayCommand]
     private void SubmitFilter()
     {
+        HasFilter = false;
         List<Review> filtered = App.Context.Reviews.ToList();
         if (SelectedEmployeeFilter != "All")
         {
-            string id = App.UserManagement.GetUserByUsername(SelectedEmployeeFilter).Id;
-            filtered = filtered.Where(r => r.EmployeeId == id).ToList();
+            Employee u = App.UserManagement.GetUserByUsername(SelectedEmployeeFilter) as Employee;
+            filtered = filtered.Where(r => r.EmployeeId == u.Id).ToList();
+            u.Reviews = filtered;
+            EmployeeRating = u.StarRating.ToString() is "NaN" ? $"{u.Username} has no reviews" : $"{u.Username}'s rating is: {u.StarRating} stars";
+            HasFilter = true;
         }
 
         List<ReviewDataTemplate> templates = GenerateList(filtered);

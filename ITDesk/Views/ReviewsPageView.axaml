@@ -34,7 +34,8 @@
                             Margin="0, 0, 0, 5">
                         <StackPanel Orientation="Vertical">
                             <ComboBox ItemsSource="{Binding EmployeeFilterOptions}" 
-                                      SelectedItem="{Binding SelectedEmployeeFilter, Mode=TwoWay}" />
+                                      SelectedItem="{Binding SelectedEmployeeFilter, Mode=TwoWay}" 
+                                      HorizontalAlignment="Center"/>
                         </StackPanel>
                     </Border>
                 </StackPanel>
@@ -44,34 +45,40 @@
                         Command="{Binding SubmitFilterCommand}" />
             </Grid>
         </StackPanel>
-        <DataGrid Grid.Row="2"
-                  Margin="10"
-                  ItemsSource="{Binding PagedReviews}"
-                  IsReadOnly="True"
-                  CanUserResizeColumns="True"
-                  CanUserReorderColumns="True"
-                  GridLinesVisibility="All"
-                  BorderThickness="1"
-                  BorderBrush="DodgerBlue"
-                  VerticalAlignment="Top"
-                  HorizontalAlignment="Center">
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="Client" Binding="{Binding ClientName}" />
-                <DataGridTextColumn Header="Employee" Binding="{Binding EmployeeName}" />
-                <DataGridTextColumn Header="Rating" Binding="{Binding Rating}" />
-                <DataGridTemplateColumn Header="View">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <Button Content="View"
-                                    Click="ViewSpecificReview"
-                                    Tag="{Binding}"
-                                    HorizontalAlignment="Center"
-                                    Margin="5" />
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
-            </DataGrid.Columns>
-        </DataGrid>
+        <StackPanel Grid.Row="2">
+            <StackPanel IsVisible="{Binding HasFilter}">
+                <TextBlock HorizontalAlignment="Center"
+                           FontSize="25"
+                           Text="{Binding EmployeeRating}" />
+            </StackPanel>
+            <DataGrid Margin="5"
+                      ItemsSource="{Binding PagedReviews}"
+                      IsReadOnly="True"
+                      CanUserResizeColumns="True"
+                      CanUserReorderColumns="True"
+                      GridLinesVisibility="All"
+                      BorderThickness="1"
+                      BorderBrush="DodgerBlue"
+                      VerticalAlignment="Top"
+                      HorizontalAlignment="Center">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Client" Binding="{Binding ClientName}" />
+                    <DataGridTextColumn Header="Employee" Binding="{Binding EmployeeName}" />
+                    <DataGridTextColumn Header="Rating" Binding="{Binding Rating}" />
+                    <DataGridTemplateColumn Header="View">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="View"
+                                        Click="ViewSpecificReview"
+                                        Tag="{Binding}"
+                                        HorizontalAlignment="Center"
+                                        Margin="5" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </StackPanel>
         <StackPanel Grid.Row="3"
                     Name="Pages"
                     HorizontalAlignment="Center"

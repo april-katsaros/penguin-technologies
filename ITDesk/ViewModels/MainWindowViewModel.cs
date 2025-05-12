@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
@@ -87,6 +87,7 @@ public partial class MainWindowViewModel : ViewModelBase
             case Employee:
             {
                 Items.Add(new ListItemTemplate(typeof(ViewEventsPageViewModel)));
+                Items.Add(new ListItemTemplate(typeof(ViewMyEventsPageViewModel)));
                 Items.Add(new ListItemTemplate(typeof(ManageResourcesPageViewModel)));
                 break;
             }

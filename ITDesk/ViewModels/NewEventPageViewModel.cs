@@ -77,7 +77,7 @@ public partial class NewEventPageViewModel : ViewModelBase
 
     private void SubmitRemoteEvent(Task t)
     {
-        RemoteEvent e = new RemoteEvent(App.Context, App.SessionManager.ActiveUser.Id, t.Id, Description, Location, "ToDo");
+        RemoteEvent e = new RemoteEvent(App.Context, App.SessionManager.ActiveUser.Id, t.Id, Description, SelectedAddress, "ToDo");
         try
         {
             App.EventManager.AddEvent(App.SessionManager.ActiveUser, e);

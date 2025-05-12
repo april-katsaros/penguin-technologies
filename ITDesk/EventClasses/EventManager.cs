@@ -40,7 +40,11 @@ public class EventManager {
         if (newevent.GetType() == typeof(RemoteEvent))
         {
             RemoteEvent remoteEvent = (RemoteEvent)newevent;
-            _context.RouteResults.Add(RemoteEvent.GetARoute.GetRoute(remoteEvent.Location, remoteEvent.Id).GetAwaiter().GetResult());
+            _context.SaveChanges();
+            MapsApi.RouteResult r = RemoteEvent.GetARoute.GetRoute(remoteEvent.Location, remoteEvent.Id).GetAwaiter()
+                .GetResult();
+            Console.WriteLine(r);
+            _context.RouteResults.Add(r);
         }
         _context.SaveChanges();
     }

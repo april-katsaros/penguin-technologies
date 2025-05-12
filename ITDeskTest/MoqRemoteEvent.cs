@@ -16,7 +16,7 @@ public class MoqRemoteEvent : RemoteEvent
     /// </summary>
     /// <param name="rm">The resource manager</param>
     /// <returns>A double representing the additional cost</returns>
-    protected override double CostRemote(ResourceManager rm)
+    protected override double CostRemote()
     {
         double totalDistance = (RouteResult.Distance * 2) / 1000;
         return totalDistance + 5;

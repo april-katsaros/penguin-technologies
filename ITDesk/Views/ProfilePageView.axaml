@@ -3,53 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             xmlns:vm="clr-namespace:ITDesk.ViewModels"
-             d:DataContext="{d:DesignInstance Type=vm:ProfilePageViewModel, IsDesignTimeCreatable=False}"
-             x:Class="ITDesk.Views.ProfilePageView"
-             x:DataType="vm:ProfilePageViewModel"
-             x:CompileBindings="True">
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel HorizontalAlignment="Center">
-            <TextBlock Text="General Information" FontWeight="Bold" FontSize="25" Margin='0, 25, 0, 0'/>
-            <Label Margin='0, 10, 0, 0'>Username</Label>
-            <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="10">
-                <TextBlock Text="{Binding Username}" MinWidth="50"/>
-            </Border>
-            <Label Margin='0, 10, 0, 0'>First Name</Label>
-            <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="10">
-                <TextBlock Text="{Binding FirstName}" MinWidth="50"/>
-            </Border>
-            <Label Margin='0, 10, 0, 0'>Last Name</Label>
-            <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="10">
-                <TextBlock Text="{Binding LastName}" MinWidth="50"/>
-            </Border>
-            <Label Margin='0, 10, 0, 0'>Pronouns</Label>
-            <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="10">
-                <TextBlock Text="{Binding Pronouns}" MinWidth="50"/>
-            </Border>
-            <Label Margin='0, 10, 0, 0'>Date of Birth</Label>
-            <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="10">
-                <TextBlock Text="{Binding DateOfBirth}" MinWidth="50"/>
-            </Border>
-        
-            <TextBlock Text="Extra Information" FontWeight="Bold" FontSize="25" Margin='0, 25, 0, 0'/>
-            <Label Margin='0, 10, 0, 0'>Description</Label>
-            <StackPanel Orientation="Horizontal">
-                <TextBox Name="NewDescription" Text="{Binding NewDescription}" TextWrapping="Wrap" AcceptsReturn="True" MinWidth="250" MaxWidth="250" Height="150"/>
-                <Button Command="{Binding SubmitDescriptionCommand}" Content="Update" Margin="5,0,0,0" HorizontalAlignment="Right"/>
-            </StackPanel>
-            <TextBlock Text="{Binding DescriptionMessage}" IsVisible="{Binding IsVisibleMessage}" Foreground="{Binding Colour}"/>
-            <TextBlock Text="Password Information" FontWeight="Bold" FontSize="25" Margin='0, 25, 0, 0'/>
-            <Label Margin='0, 10, 0, 0'>Current Password</Label>
-            <Border BorderBrush="White" BorderThickness="1" CornerRadius="2" Padding="10">
-                <TextBlock Text="{Binding PasswordPlaceHolder}" MinWidth="50"/>
-            </Border>
-            <Label Margin='0, 10, 0, 0'>New Password</Label>
-            <StackPanel Orientation="Horizontal" Margin='0, 0, 0, 25'>
-                <TextBox Name="NewPassword" Text="{Binding NewPassword}"  TextWrapping="Wrap" MinWidth="250" MaxWidth="250" />
-                <Button Command="{Binding SubmitPasswordCommand}" Content="Update" Margin="5,0,0,0" HorizontalAlignment="Right"/>
-            </StackPanel>
-            <TextBlock Text="{Binding PasswordMessage}" IsVisible="{Binding IsVisibleMessage}" Foreground="{Binding Colour}"/>
-        </StackPanel>
-    </ScrollViewer>
+             x:Class="ITDesk.Views.ProfilePageView">
+    <Button Content="Log Out" Click="Logout" />
+    
 </UserControl>

@@ -12,7 +12,8 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
 {
     private ResourceManager _resourceManager = new ResourceManager(App.Context);
 
-    public ObservableCollection<Resource> Resources => new ObservableCollection<Resource>(_resourceManager.GetResources());
+    [ObservableProperty]
+    private ObservableCollection<Resource> resources = new();
 
     public bool IsAdmin => App.SessionManager.ActiveUser is Admin;
 
@@ -54,6 +55,10 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     public bool CleaningResourceTypeSelected => SelectedResourceType == ResourceTypes[1];
     public bool CarResourceTypeSelected => SelectedResourceType == ResourceTypes[2];
 
+    public ManageResourcesPageViewModel() {
+        Resources = new ObservableCollection<Resource>(_resourceManager.GetResources());
+    }
+
     [RelayCommand]
     public void StopViewingResource() => IsViewingSpecificResource = false;
 
@@ -73,38 +78,42 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     public void SetIsAddingResource() => IsAddingResource = true;
 
     /// <summary>
-    /// Inserts a resource using the resource manager
+    /// Inserts a resource using the resource manager and updates the resource list
     /// </summary>
     [RelayCommand]
     public void AddResource() {
         if(SelectedResourceType == string.Empty) return;
 
+        Resource? newResource = null;
         if(SelectedResourceType == ResourceTypes[0]) {
-            InsertToolKitResource();
+            newResource = InsertToolKitResource();
         } 
         else if(SelectedResourceType == ResourceTypes[1]) {
-            InsertCleaningResource();
+            newResource = InsertCleaningResource();
         } 
         else if(SelectedResourceType == ResourceTypes[2]) {
-            InsertCarResource();
+            newResource = InsertCarResource();
         }
-
+        Resources.Add(newResource);
         IsAddingResource = false;
     }
 
     /// <summary>
     /// Inserts a tool kit resource using the resource manager
     /// </summary>
-    private void InsertToolKitResource() {
+    /// <returns>The tool kit resource</returns>
+    private Resource InsertToolKitResource() {
         List<Tool> tools = new() { Tool.Hammer, Tool.PhillipsHeadScrewDriver, Tool.PowerDrill, Tool.ZipTies };
         ToolKitResource toolKitResource = new ToolKitResource("ToolKit", tools);
         _resourceManager.InsertResource(App.SessionManager.ActiveUser, toolKitResource);
+        return toolKitResource;
     }
 
     /// <summary>
     /// Inserts a cleaning resource using the resource manager
     /// </summary>
-    private void InsertCleaningResource() {
+    /// <returns>The cleaning resource</returns>
+    private Resource InsertCleaningResource() {
         List<ProductInfo> productInfos = new() {
             new ProductInfo(Product.CompressedAir, CompressedAirAmt),
             new ProductInfo(Product.IsopropylAlcohol, AlcoholAmt),
@@ -113,14 +122,17 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
         };
         CleaningResource cleaningResource = new CleaningResource("Cleaning", productInfos);
         _resourceManager.InsertResource(App.SessionManager.ActiveUser, cleaningResource);
+        return cleaningResource;
     }
 
     /// <summary>
     /// Inserts a car resource using the resource manager
     /// </summary>
-    private void InsertCarResource() {
+    /// <returns>The car resource</returns>
+    private Resource InsertCarResource() {
         CarResource carResource = new CarResource("Car", GasAmt, GasCons);
         _resourceManager.InsertResource(App.SessionManager.ActiveUser, carResource);
+        return carResource;
     }
 
     /// <summary>
@@ -130,6 +142,7 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     partial void OnIsAddingResourceChanged(bool value) {
         OnPropertyChanged(nameof(IsViewingListOfResources));
         OnPropertyChanged(nameof(IsViewingResourceDetails));
+        ResetAddingResourceFields();
     }
 
     /// <summary>
@@ -148,6 +161,19 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     partial void OnSelectedResourceTypeChanged(string value) {
         OnPropertyChanged(nameof(CleaningResourceTypeSelected));
         OnPropertyChanged(nameof(CarResourceTypeSelected));
+    }
+
+    /// <summary>
+    /// Resets values to default
+    /// </summary>
+    private void ResetAddingResourceFields() {
+        SelectedResourceType = string.Empty;
+        CompressedAirAmt = 1;
+        AlcoholAmt = 1;
+        MicrofiberAmt = 1;
+        PasteAmt = 1;
+        GasAmt = 38;
+        GasCons = 0.5;
     }
 
 }

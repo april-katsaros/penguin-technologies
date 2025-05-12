@@ -26,7 +26,7 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     private bool _isViewingSpecificResource = false;
     
     public ObservableCollection<string> ResourceTypes {get;} = new() {
-        "ToolKit Resource", "Cleaning  Resource", "Car Resource"
+        "ToolKit Resource", "Cleaning Resource", "Car Resource"
     };
 
     [ObservableProperty]
@@ -35,9 +35,24 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     [ObservableProperty]
     private bool _isAddingResource = false;
 
-    public bool IsViewingListOfResources => !IsViewingSpecificResource && !IsAddingResource;
+    [ObservableProperty]
+    private int _compressedAirAmt = 1;
+    [ObservableProperty]
+    private int _alcoholAmt = 1;
+    [ObservableProperty]
+    private int _microfiberAmt = 1;
+    [ObservableProperty]
+    private int _pasteAmt = 1;
 
+    [ObservableProperty]
+    private double _gasAmt = 38;
+    [ObservableProperty]
+    private double _gasCons = 0.5;
+
+    public bool IsViewingListOfResources => !IsViewingSpecificResource && !IsAddingResource;
     public bool IsViewingResourceDetails => IsViewingSpecificResource && !IsAddingResource;
+    public bool CleaningResourceTypeSelected => SelectedResourceType == ResourceTypes[1];
+    public bool CarResourceTypeSelected => SelectedResourceType == ResourceTypes[2];
 
     [RelayCommand]
     public void StopViewingResource() => IsViewingSpecificResource = false;
@@ -54,14 +69,27 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     [RelayCommand]
     public void SetIsAddingResource() => IsAddingResource = true;
 
+    /// <summary>
+    /// Called when the is adding resource changed
+    /// </summary>
+    /// <param name="value"></param>
     partial void OnIsAddingResourceChanged(bool value) {
         OnPropertyChanged(nameof(IsViewingListOfResources));
         OnPropertyChanged(nameof(IsViewingResourceDetails));
     }
 
+    /// <summary>
+    /// Called when the is viewing specific resource changed
+    /// </summary>
+    /// <param name="value"></param>
     partial void OnIsViewingSpecificResourceChanged(bool value) {
         OnPropertyChanged(nameof(IsViewingListOfResources));
         OnPropertyChanged(nameof(IsViewingResourceDetails));
+    }
+
+    partial void OnSelectedResourceTypeChanged(string value) {
+        OnPropertyChanged(nameof(CleaningResourceTypeSelected));
+        OnPropertyChanged(nameof(CarResourceTypeSelected));
     }
 
 }

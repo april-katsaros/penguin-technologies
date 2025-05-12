@@ -23,6 +23,7 @@
                 <Button Command="{Binding SetIsAddingResourceCommand}" HorizontalAlignment="Center">Add Resource</Button>
             </StackPanel>
         </ScrollViewer>
+
         <ScrollViewer IsVisible="{Binding IsAddingResource}">
             <StackPanel>
                 <TextBlock Margin="10">Add new resource</TextBlock>
@@ -31,6 +32,22 @@
                     Name="ResourceType" 
                     SelectedItem="{Binding SelectedResourceType}"
                     ItemsSource="{Binding ResourceTypes}"/>
+                <StackPanel IsVisible="{Binding CleaningResourceTypeSelected}">
+                    <Label>Initial Amount of Compressed Air Canisters (1-10): </Label>
+                    <NumericUpDown Name="CompressedAirAmt" Value="{Binding CompressedAirAmt}" Minimum="1" Maximum="10" FormatString="0"/>
+                    <Label>Initial Amount of Isopropyl Alcohol Wipes (1-200): </Label>
+                    <NumericUpDown Name="AlcoholAmt" Value="{Binding AlcoholAmt}" Minimum="1" Maximum="200" FormatString="0"/>
+                    <Label>Initial Amount of Microfiber Cloths (1-50): </Label>
+                    <NumericUpDown Name="MicrofiberAmt" Value="{Binding MicrofiberAmt}" Minimum="1" Maximum="50" FormatString="0"/>
+                    <Label>Initial Amount of Thermal Paste Tubes (1-50): </Label>
+                    <NumericUpDown Name="PasteAmt" Value="{Binding PasteAmt}" Minimum="1" Maximum="50" FormatString="0"/>
+                </StackPanel>
+                <StackPanel IsVisible="{Binding CarResourceTypeSelected}">
+                    <Label>Initial Available Gas in litres (38-150):</Label>
+                    <NumericUpDown Name="GasAmt" Value="{Binding GasAmt}" Minimum="38" Maximum="150" FormatString="0.00" Increment="0.5"/>
+                    <Label>Gas Consumption in litres/km (0.5-2):</Label>
+                    <NumericUpDown Name="GasCons" Value="{Binding GasCons}" Minimum="0.5" Maximum="2" FormatString="0.00" Increment="0.05"/>
+                </StackPanel>
             </StackPanel>
         </ScrollViewer>
         

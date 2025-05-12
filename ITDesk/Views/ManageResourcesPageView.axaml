@@ -14,7 +14,13 @@
     mc:Ignorable="d">
 
     <StackPanel>
-        <TextBlock Margin="10">Manage all resources</TextBlock>
+        <TextBlock
+            Margin="10"
+            HorizontalAlignment="Center"
+            FontSize="50"
+            FontWeight="Bold">
+            Manage all resources
+        </TextBlock>
         <ScrollViewer IsVisible="{Binding IsViewingListOfResources}">
             <StackPanel>
                 <DataGrid

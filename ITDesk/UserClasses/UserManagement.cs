@@ -77,7 +77,11 @@ public class UserManagement {
     /// Adds a new user to the database
     /// </summary>
     /// <param name="user">user object</param>
+    /// <exception cref="ArgumentException">Thrown if the username is in use</exception>
     public void AddNewUser(User user) {
+        if(GetUserByUsername(user.Username) != null) {
+            throw new ArgumentException("A user with that username already exists.");
+        }
         _context.Users.Add(user);
         _context.SaveChanges();
     }

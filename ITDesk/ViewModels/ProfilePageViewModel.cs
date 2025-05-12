@@ -3,6 +3,7 @@ using System.ComponentModel.Design;
 using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using ITDesk.Models;
 using ITDesk.UserClasses;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion.Internal;
 
@@ -116,5 +117,11 @@ public partial class ProfilePageViewModel : ViewModelBase {
             Colour = Brushes.Red;
         }
         IsVisibleMessage = true;
+    }
+
+    [RelayCommand]
+    private void LogoutUser() {
+        App.SessionManager.LogoutUser();
+        ViewModelNavigator.Instance.NavigateTo(new HomePageViewModel());
     }
 } 

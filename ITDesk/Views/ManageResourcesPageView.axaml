@@ -15,13 +15,14 @@
 
     <StackPanel>
         <TextBlock Margin="10">Manage all resources</TextBlock>
-        <ScrollViewer IsVisible="{Binding IsViewingListOfResources}" VerticalScrollBarVisibility="Auto">
+        <ScrollViewer IsVisible="{Binding IsViewingListOfResources}" >
             <StackPanel>
                 <DataGrid
                     Name="dg"
                     GridLinesVisibility="All"
                     IsReadOnly="True"
-                    ItemsSource="{Binding Resources}">
+                    ItemsSource="{Binding PagedResources}"
+                    HorizontalScrollBarVisibility="Auto" HorizontalAlignment="Center" VerticalAlignment="Top">
                     <DataGrid.Columns>
                         <DataGridTextColumn
                             Width="*"
@@ -33,15 +34,33 @@
                             Header="Name" />
                     </DataGrid.Columns>
                 </DataGrid>
-                <Button HorizontalAlignment="Center" Click="ViewSpecificResource">View Selected Resource</Button>
-                <Button HorizontalAlignment="Center" Command="{Binding SetIsAddingResourceCommand}">Add Resource</Button>
+                <StackPanel Grid.Row="3"
+                    Name="Pages"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal">
+                    <Button Content="Back"
+                            Command="{Binding PreviousPageCommand}" 
+                            Margin="5, 0" />
+                    <TextBlock Text="{Binding CurrentPage}" 
+                            Margin="5, 0" />
+                    <TextBlock Text="of" 
+                            Margin="5, 0" />
+                    <TextBlock Text="{Binding TotalPages}" 
+                            Margin="5, 0" />
+                    <Button Content="Next"
+                            Command="{Binding NextPageCommand}"
+                            Margin="5, 0" />
+                </StackPanel>
+                <Button HorizontalAlignment="Center" Click="ViewSpecificResource" Margin="5">View Selected Resource</Button>
+                <Button HorizontalAlignment="Center" Command="{Binding SetIsAddingResourceCommand}" Margin="5">Add Resource</Button>
             </StackPanel>
         </ScrollViewer>
 
         <ScrollViewer IsVisible="{Binding IsAddingResource}">
             <StackPanel>
                 <Button Command="{Binding StopAddingResourceCommand}">Go Back</Button>
-                <TextBlock Margin="10">Add new resource</TextBlock>
+                <TextBlock Margin="10" FontWeight="Bold">Add new resource</TextBlock>
                 <Label>Resource Type</Label>
                 <ComboBox
                     Name="ResourceType"
@@ -102,8 +121,8 @@
         <ScrollViewer IsVisible="{Binding IsViewingSpecificResource}" VerticalScrollBarVisibility="Auto">
             <StackPanel>
                 <Button Command="{Binding StopViewingResourceCommand}">Go Back</Button>
+                <TextBlock Text="{Binding SelectedResource.Id}" FontWeight="Bold"/>
                 <TextBlock Text="{Binding SelectedResource.Name}" />
-                <TextBlock Text="{Binding SelectedResource.Id}" />
                 
                 <StackPanel IsVisible="{Binding SelectedResourceData.IsToolKitResource}">
                     <TextBlock Margin="0,10,0,0" TextDecorations="Underline">Tools</TextBlock>
@@ -114,6 +133,7 @@
                     <ItemsControl ItemsSource="{Binding SelectedResourceData.Products}" />
                 
                     <StackPanel>
+                        <TextBlock Margin="0 10" FontWeight="Bold">Edit resource</TextBlock>
                         <Label>New Amount of Compressed Air Canisters (1-10):</Label>
                         <NumericUpDown
                             Name="EditCompressedAirAmt"
@@ -142,7 +162,7 @@
                             Maximum="50"
                             Minimum="1"
                             Value="{Binding NewPasteAmt}" />
-                        <Button Command="{Binding EditCleaningResourceDetailsCommand}">Save Changes</Button>
+                        <Button Command="{Binding EditCleaningResourceDetailsCommand}" Margin="10">Save Changes</Button>
                     </StackPanel>
                 
                 </StackPanel>
@@ -153,7 +173,7 @@
                     <TextBlock Text="{Binding SelectedResourceData.GasConsumption}" />
 
                     <StackPanel>
-                        <TextBlock Margin="10">Edit resource</TextBlock>
+                        <TextBlock Margin="0 10" FontWeight="Bold">Edit resource</TextBlock>
                         <Label>Set Available Gas in litres (38-150):</Label>
                         <NumericUpDown
                             Name="EditGasAmt"
@@ -170,7 +190,7 @@
                             Maximum="2"
                             Minimum="0.5"
                             Value="{Binding NewGasCons}" />
-                        <Button Command="{Binding EditCarResourceDetailsCommand}">Save Changes</Button>
+                        <Button Command="{Binding EditCarResourceDetailsCommand}" Margin="10">Save Changes</Button>
                     </StackPanel>
                 </StackPanel>
 

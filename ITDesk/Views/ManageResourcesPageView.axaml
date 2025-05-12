@@ -112,6 +112,39 @@
                 <StackPanel IsVisible="{Binding SelectedResourceData.IsCleaningResource}">
                     <TextBlock Margin="0,10,0,0" TextDecorations="Underline">Products</TextBlock>
                     <ItemsControl ItemsSource="{Binding SelectedResourceData.Products}" />
+                
+                    <StackPanel>
+                        <Label>New Amount of Compressed Air Canisters (1-10):</Label>
+                        <NumericUpDown
+                            Name="EditCompressedAirAmt"
+                            FormatString="0"
+                            Maximum="10"
+                            Minimum="1"
+                            Value="{Binding NewCompressedAirAmt}" />
+                        <Label>New Amount of Isopropyl Alcohol Wipes (1-200):</Label>
+                        <NumericUpDown
+                            Name="EditAlcoholAmt"
+                            FormatString="0"
+                            Maximum="200"
+                            Minimum="1"
+                            Value="{Binding NewAlcoholAmt}" />
+                        <Label>New Amount of Microfiber Cloths (1-50):</Label>
+                        <NumericUpDown
+                            Name="EditMicrofiberAmt"
+                            FormatString="0"
+                            Maximum="50"
+                            Minimum="1"
+                            Value="{Binding NewMicrofiberAmt}" />
+                        <Label>New Amount of Thermal Paste Tubes (1-50):</Label>
+                        <NumericUpDown
+                            Name="EditPasteAmt"
+                            FormatString="0"
+                            Maximum="50"
+                            Minimum="1"
+                            Value="{Binding NewPasteAmt}" />
+                        <Button Command="{Binding EditCleaningResourceDetails}">Save Changes</Button>
+                    </StackPanel>
+                
                 </StackPanel>
                 <StackPanel IsVisible="{Binding SelectedResourceData.IsCarResource}">
                     <TextBlock Margin="0,10,0,0" TextDecorations="Underline">Available Gas</TextBlock>

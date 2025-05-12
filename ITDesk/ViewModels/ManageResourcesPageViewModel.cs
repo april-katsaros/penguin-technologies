@@ -55,6 +55,15 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     [ObservableProperty]
     private double _newGasCons = 0;
 
+    [ObservableProperty]
+    private int _newCompressedAirAmt = 0;
+    [ObservableProperty]
+    private int _newAlcoholAmt = 0;
+    [ObservableProperty]
+    private int _newMicrofiberAmt = 0;
+    [ObservableProperty]
+    private int _newPasteAmt = 0;
+
     public bool IsViewingListOfResources => !IsViewingSpecificResource && !IsAddingResource;
     public bool IsViewingResourceDetails => IsViewingSpecificResource && !IsAddingResource;
     public bool CleaningResourceTypeSelected => SelectedResourceType == ResourceTypes[1];
@@ -74,9 +83,28 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     public void SetSelectedResourceData() {
         if (SelectedResource == null) return;
         SelectedResourceData.SetResourceDataTemplate(SelectedResource);
+        SetSpecificResourceData();
+    }
+
+    /// <summary>
+    /// Sets the specific resource data based on the type of resource
+    /// </summary>
+    private void SetSpecificResourceData() {
         if(SelectedResourceData.IsCarResource) {
             NewAvailableGas = SelectedResourceData.AvailableGas;
             NewGasCons = SelectedResourceData.GasConsumption;
+        }
+        else if(SelectedResourceData.IsCleaningResource) {
+            foreach(ProductInfo p in SelectedResourceData.Products) {
+                if(p.Product == Product.CompressedAir) 
+                    NewCompressedAirAmt = p.RemainingAmount;
+                else if(p.Product == Product.IsopropylAlcohol) 
+                    NewAlcoholAmt = p.RemainingAmount;
+                else if(p.Product == Product.MicroFiberCloth) 
+                    NewMicrofiberAmt = p.RemainingAmount;
+                else if(p.Product == Product.ThermalPaste) 
+                    NewPasteAmt = p.RemainingAmount;
+            }
         }
     }
 
@@ -107,6 +135,9 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
         IsAddingResource = false;
     }
 
+    /// <summary>
+    /// Updates the details of the selected car resource
+    /// </summary>
     [RelayCommand]
     public void EditCarResourceDetails() {
         CarResource carResource = (CarResource)SelectedResource;
@@ -114,6 +145,38 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
         carResource.GasConsumption = NewGasCons;
         _resourceManager.UpdateResource(App.SessionManager.ActiveUser, carResource);
         SetSelectedResourceData();
+    }
+
+    /// <summary>
+    /// Updates the details of the selected cleaning resource
+    /// </summary>
+    [RelayCommand]
+    public void EditCleaningResourceDetails() {
+        CleaningResource cleaningResource = (CleaningResource)SelectedResource;
+        UpdateCleaningResourceProductDetails(cleaningResource);
+        _resourceManager.UpdateResource(App.SessionManager.ActiveUser, cleaningResource);
+        SetSelectedResourceData();
+    }
+
+    /// <summary>
+    /// Updates the product infos of the selected cleaning resource
+    /// </summary>
+    /// <param name="cleaningResource">The selected cleaning resource</param>
+    private void UpdateCleaningResourceProductDetails(CleaningResource cleaningResource) {
+        foreach(ProductInfo info in cleaningResource.Products) {
+            if(info.Product == Product.CompressedAir) {
+                info.RemainingAmount = NewCompressedAirAmt;
+            }
+            else if(info.Product == Product.IsopropylAlcohol) {
+                info.RemainingAmount = NewAlcoholAmt;
+            }
+            else if(info.Product == Product.MicroFiberCloth) {
+                info.RemainingAmount = NewMicrofiberAmt;
+            } 
+            else if(info.Product == Product.ThermalPaste) {
+                info.RemainingAmount = NewPasteAmt;
+            }
+        }
     }
 
     /// <summary>

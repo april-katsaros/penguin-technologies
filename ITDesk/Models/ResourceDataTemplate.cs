@@ -1,5 +1,6 @@
 using ITDesk.ResourceClasses;
 
+using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace ITDesk.Models;
@@ -15,12 +16,12 @@ public partial class ResourceDataTemplate : ObservableObject{
     [ObservableProperty]
     private bool isToolKitResource = false;
     [ObservableProperty]
-    private List<Tool> tools = new(); 
+    private ObservableCollection<Tool> tools = new(); 
     
     [ObservableProperty]
     private bool isCleaningResource = false;
     [ObservableProperty]
-    private List<ProductInfo> products = new();
+    private ObservableCollection<ProductInfo> products = new();
     
     [ObservableProperty]
     private bool isCarResource = false;
@@ -51,11 +52,11 @@ public partial class ResourceDataTemplate : ObservableObject{
     private void SetSpecificResourceData(Resource r) {
         if (IsToolKitResource) {
             ToolKitResource toolKit = (ToolKitResource)r;
-            Tools = toolKit.Tools;
+            Tools = new ObservableCollection<Tool>(toolKit.Tools);
         }
         else if (IsCleaningResource) {
             CleaningResource cleaning = (CleaningResource)r;
-            Products = cleaning.Products;
+            Products = new ObservableCollection<ProductInfo>(cleaning.Products);
         }
         else if (IsCarResource) {
             CarResource car = (CarResource)r;

@@ -80,6 +80,7 @@ public partial class MainWindowViewModel : ViewModelBase
             {
                 Items.Add(new ListItemTemplate(typeof(NewEventPageViewModel)));
                 Items.Add(new ListItemTemplate(typeof(ViewMyEventsPageViewModel)));
+                Items.Add(new ListItemTemplate(typeof(NewReviewPageViewModel)));
                 break;
             }
             case Employee:
@@ -95,7 +96,8 @@ public partial class MainWindowViewModel : ViewModelBase
                 //Add more when ready
                 break;
             }
-        };
+        }
+        Items.Add(new ListItemTemplate(typeof(ReviewsPageViewModel)));
         DefaultItems.Insert(0, new ListItemTemplate(typeof(ProfilePageViewModel)));
     }
 

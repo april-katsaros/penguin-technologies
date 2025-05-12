@@ -19,9 +19,6 @@
                     HorizontalAlignment="Center"
                     VerticalAlignment="Top"
                     Orientation="Horizontal">
-            <!-- Filter options go here -->
-            <TextBlock Text="Filters:"
-                       HorizontalAlignment="Center" />
             <Grid ColumnDefinitions="33*, 33*, 33*"
                   RowDefinitions="90*, Auto">
                 <StackPanel Grid.Row="0" Grid.Column="0">

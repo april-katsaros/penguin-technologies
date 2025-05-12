@@ -1,0 +1,48 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:ITDesk.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             d:DataContext="{d:DesignInstance Type=vm:NewReviewPageViewModel, IsDesignTimeCreatable=False}"
+             x:Class="ITDesk.Views.NewReviewPageView"
+             x:DataType="vm:NewReviewPageViewModel">
+    <Grid RowDefinitions="10*, Auto, 10*"
+          Margin="10">
+        <TextBlock Grid.Row="0"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Top"
+                   FontSize="50"
+                   FontWeight="Bold"
+                   Text="Write a Review" />
+        <StackPanel Grid.Row="1"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center">
+            <Label Content="Employee:" />
+            <ComboBox Name="Employees"
+                      SelectedItem="{Binding SelectedEmployee}"
+                      ItemsSource="{Binding EmployeeNames}"
+                      HorizontalAlignment="Center"
+                      Margin="0, 0, 0, 5" />
+            <TextBox Name="Description"
+                     Watermark="Type your review"
+                     Text="{Binding Description}"
+                     HorizontalAlignment="Center"
+                     MinWidth="250"
+                     MaxWidth="250"
+                     Height="100"
+                     Margin="0, 0, 0, 5" 
+                     TextWrapping="Wrap"/>
+            <Label Content="Rating:"
+                   HorizontalAlignment="Left" />
+            <NumericUpDown Value="{Binding Rating}"
+                           Increment="0.5"
+                           Minimum="0.5"
+                           Maximum="5.0" />
+        </StackPanel>
+        <Button Grid.Row="2"
+                Content="Submit"
+                HorizontalAlignment="Center"
+                Command="{Binding SubmitReviewCommand}" />
+    </Grid>
+</UserControl>

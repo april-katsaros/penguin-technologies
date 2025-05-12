@@ -1,26 +1,40 @@
-<UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             xmlns:vm="clr-namespace:ITDesk.ViewModels"
-             d:DataContext="{d:DesignInstance Type=vm:ManageResourcesPageViewModel, IsDesignTimeCreatable=False}"
-             x:Class="ITDesk.Views.ManageResourcesPageView"
-             x:DataType="vm:ManageResourcesPageViewModel"
-             x:CompileBindings="True">
+<UserControl
+    x:Class="ITDesk.Views.ManageResourcesPageView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="clr-namespace:ITDesk.ViewModels"
+    d:DataContext="{d:DesignInstance Type=vm:ManageResourcesPageViewModel,
+                                     IsDesignTimeCreatable=False}"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    x:CompileBindings="True"
+    x:DataType="vm:ManageResourcesPageViewModel"
+    mc:Ignorable="d">
 
     <StackPanel>
         <TextBlock Margin="10">Manage all resources</TextBlock>
-        <ScrollViewer VerticalScrollBarVisibility="Auto" IsVisible="{Binding IsViewingListOfResources}">
+        <ScrollViewer IsVisible="{Binding IsViewingListOfResources}" VerticalScrollBarVisibility="Auto">
             <StackPanel>
-                <DataGrid ItemsSource="{Binding Resources}" IsReadOnly="True" Name="dg" GridLinesVisibility="All">
+                <DataGrid
+                    Name="dg"
+                    GridLinesVisibility="All"
+                    IsReadOnly="True"
+                    ItemsSource="{Binding Resources}">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Id" Binding="{Binding Id}" Width="*" />
-                        <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" />
+                        <DataGridTextColumn
+                            Width="*"
+                            Binding="{Binding Id}"
+                            Header="Id" />
+                        <DataGridTextColumn
+                            Width="*"
+                            Binding="{Binding Name}"
+                            Header="Name" />
                     </DataGrid.Columns>
                 </DataGrid>
-                <Button Click="ViewSpecificResource" HorizontalAlignment="Center">View Selected Resource</Button>
-                <Button Command="{Binding SetIsAddingResourceCommand}" HorizontalAlignment="Center">Add Resource</Button>
+                <Button HorizontalAlignment="Center" Click="ViewSpecificResource">View Selected Resource</Button>
+                <Button HorizontalAlignment="Center" Command="{Binding SetIsAddingResourceCommand}">Add Resource</Button>
             </StackPanel>
         </ScrollViewer>
 
@@ -29,49 +43,104 @@
                 <Button Command="{Binding StopAddingResourceCommand}">Go Back</Button>
                 <TextBlock Margin="10">Add new resource</TextBlock>
                 <Label>Resource Type</Label>
-                <ComboBox 
-                    Name="ResourceType" 
-                    SelectedItem="{Binding SelectedResourceType}"
-                    ItemsSource="{Binding ResourceTypes}"/>
+                <ComboBox
+                    Name="ResourceType"
+                    ItemsSource="{Binding ResourceTypes}"
+                    SelectedItem="{Binding SelectedResourceType}" />
                 <StackPanel IsVisible="{Binding CleaningResourceTypeSelected}">
-                    <Label>Initial Amount of Compressed Air Canisters (1-10): </Label>
-                    <NumericUpDown Name="CompressedAirAmt" Value="{Binding CompressedAirAmt}" Minimum="1" Maximum="10" FormatString="0"/>
-                    <Label>Initial Amount of Isopropyl Alcohol Wipes (1-200): </Label>
-                    <NumericUpDown Name="AlcoholAmt" Value="{Binding AlcoholAmt}" Minimum="1" Maximum="200" FormatString="0"/>
-                    <Label>Initial Amount of Microfiber Cloths (1-50): </Label>
-                    <NumericUpDown Name="MicrofiberAmt" Value="{Binding MicrofiberAmt}" Minimum="1" Maximum="50" FormatString="0"/>
-                    <Label>Initial Amount of Thermal Paste Tubes (1-50): </Label>
-                    <NumericUpDown Name="PasteAmt" Value="{Binding PasteAmt}" Minimum="1" Maximum="50" FormatString="0"/>
+                    <Label>Initial Amount of Compressed Air Canisters (1-10):</Label>
+                    <NumericUpDown
+                        Name="CompressedAirAmt"
+                        FormatString="0"
+                        Maximum="10"
+                        Minimum="1"
+                        Value="{Binding CompressedAirAmt}" />
+                    <Label>Initial Amount of Isopropyl Alcohol Wipes (1-200):</Label>
+                    <NumericUpDown
+                        Name="AlcoholAmt"
+                        FormatString="0"
+                        Maximum="200"
+                        Minimum="1"
+                        Value="{Binding AlcoholAmt}" />
+                    <Label>Initial Amount of Microfiber Cloths (1-50):</Label>
+                    <NumericUpDown
+                        Name="MicrofiberAmt"
+                        FormatString="0"
+                        Maximum="50"
+                        Minimum="1"
+                        Value="{Binding MicrofiberAmt}" />
+                    <Label>Initial Amount of Thermal Paste Tubes (1-50):</Label>
+                    <NumericUpDown
+                        Name="PasteAmt"
+                        FormatString="0"
+                        Maximum="50"
+                        Minimum="1"
+                        Value="{Binding PasteAmt}" />
                 </StackPanel>
                 <StackPanel IsVisible="{Binding CarResourceTypeSelected}">
                     <Label>Initial Available Gas in litres (38-150):</Label>
-                    <NumericUpDown Name="GasAmt" Value="{Binding GasAmt}" Minimum="38" Maximum="150" FormatString="0.00" Increment="0.5"/>
+                    <NumericUpDown
+                        Name="GasAmt"
+                        FormatString="0.00"
+                        Increment="0.5"
+                        Maximum="150"
+                        Minimum="38"
+                        Value="{Binding GasAmt}" />
                     <Label>Gas Consumption in litres/km (0.5-2):</Label>
-                    <NumericUpDown Name="GasCons" Value="{Binding GasCons}" Minimum="0.5" Maximum="2" FormatString="0.00" Increment="0.05"/>
+                    <NumericUpDown
+                        Name="GasCons"
+                        FormatString="0.00"
+                        Increment="0.05"
+                        Maximum="2"
+                        Minimum="0.5"
+                        Value="{Binding GasCons}" />
                 </StackPanel>
                 <Button Command="{Binding AddResourceCommand}">Add Resource</Button>
             </StackPanel>
         </ScrollViewer>
-        
-        <ScrollViewer VerticalScrollBarVisibility="Auto" IsVisible="{Binding IsViewingSpecificResource}">
+
+        <ScrollViewer IsVisible="{Binding IsViewingSpecificResource}" VerticalScrollBarVisibility="Auto">
             <StackPanel>
+                <Button Command="{Binding StopViewingResourceCommand}">Go Back</Button>
                 <TextBlock Text="{Binding SelectedResource.Name}" />
                 <TextBlock Text="{Binding SelectedResource.Id}" />
+                
                 <StackPanel IsVisible="{Binding SelectedResourceData.IsToolKitResource}">
-                    <TextBlock Margin="0 10 0 0" TextDecorations="Underline">Tools</TextBlock>
+                    <TextBlock Margin="0,10,0,0" TextDecorations="Underline">Tools</TextBlock>
                     <ItemsControl ItemsSource="{Binding SelectedResourceData.Tools}" />
                 </StackPanel>
                 <StackPanel IsVisible="{Binding SelectedResourceData.IsCleaningResource}">
-                    <TextBlock Margin="0 10 0 0" TextDecorations="Underline">Products</TextBlock>
+                    <TextBlock Margin="0,10,0,0" TextDecorations="Underline">Products</TextBlock>
                     <ItemsControl ItemsSource="{Binding SelectedResourceData.Products}" />
                 </StackPanel>
                 <StackPanel IsVisible="{Binding SelectedResourceData.IsCarResource}">
-                    <TextBlock Margin="0 10 0 0" TextDecorations="Underline">Available Gas</TextBlock>
+                    <TextBlock Margin="0,10,0,0" TextDecorations="Underline">Available Gas</TextBlock>
                     <TextBlock Text="{Binding SelectedResourceData.AvailableGas}" />
-                    <TextBlock Margin="0 10 0 0" TextDecorations="Underline">Gas Consumption</TextBlock>
+                    <TextBlock Margin="0,10,0,0" TextDecorations="Underline">Gas Consumption</TextBlock>
                     <TextBlock Text="{Binding SelectedResourceData.GasConsumption}" />
+
+                    <StackPanel>
+                        <TextBlock Margin="10">Edit resource</TextBlock>
+                        <Label>Set Available Gas in litres (38-150):</Label>
+                        <NumericUpDown
+                            Name="EditGasAmt"
+                            FormatString="0.00"
+                            Increment="0.5"
+                            Maximum="150"
+                            Minimum="38"
+                            Value="{Binding NewAvailableGas}" />
+                        <Label>Set Gas Consumption in litres/km (0.5-2):</Label>
+                        <NumericUpDown
+                            Name="EditGasCons"
+                            FormatString="0.00"
+                            Increment="0.05"
+                            Maximum="2"
+                            Minimum="0.5"
+                            Value="{Binding NewGasCons}" />
+                        <Button Command="{Binding EditCarResourceDetails}">Save Changes</Button>
+                    </StackPanel>
                 </StackPanel>
-                <Button Command="{Binding StopViewingResourceCommand}">Go Back</Button>
+
             </StackPanel>
         </ScrollViewer>
     </StackPanel>

@@ -50,6 +50,11 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     [ObservableProperty]
     private double _gasCons = 0.5;
 
+    [ObservableProperty]
+    private double _newAvailableGas = 0;
+    [ObservableProperty]
+    private double _newGasCons = 0;
+
     public bool IsViewingListOfResources => !IsViewingSpecificResource && !IsAddingResource;
     public bool IsViewingResourceDetails => IsViewingSpecificResource && !IsAddingResource;
     public bool CleaningResourceTypeSelected => SelectedResourceType == ResourceTypes[1];
@@ -69,6 +74,10 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     public void SetSelectedResourceData() {
         if (SelectedResource == null) return;
         SelectedResourceData.SetResourceDataTemplate(SelectedResource);
+        if(SelectedResourceData.IsCarResource) {
+            NewAvailableGas = SelectedResourceData.AvailableGas;
+            NewGasCons = SelectedResourceData.GasConsumption;
+        }
     }
 
     [RelayCommand]
@@ -96,6 +105,15 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
         }
         Resources.Add(newResource);
         IsAddingResource = false;
+    }
+
+    [RelayCommand]
+    public void EditCarResourceDetails() {
+        CarResource carResource = (CarResource)SelectedResource;
+        carResource.AvailableGas = NewAvailableGas;
+        carResource.GasConsumption = NewGasCons;
+        _resourceManager.UpdateResource(App.SessionManager.ActiveUser, carResource);
+        SetSelectedResourceData();
     }
 
     /// <summary>
@@ -152,6 +170,7 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     partial void OnIsViewingSpecificResourceChanged(bool value) {
         OnPropertyChanged(nameof(IsViewingListOfResources));
         OnPropertyChanged(nameof(IsViewingResourceDetails));
+        ResetAddingResourceFields();
     }
 
     /// <summary>

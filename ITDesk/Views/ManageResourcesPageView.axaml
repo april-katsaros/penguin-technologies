@@ -1,8 +1,241 @@
-<UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="ITDesk.Views.ManageResourcesPageView">
-    <TextBlock Margin="10">Manage all resources</TextBlock>
+<UserControl
+    x:Class="ITDesk.Views.ManageResourcesPageView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="clr-namespace:ITDesk.ViewModels"
+    d:DataContext="{d:DesignInstance Type=vm:ManageResourcesPageViewModel,
+                                     IsDesignTimeCreatable=False}"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    x:CompileBindings="True"
+    x:DataType="vm:ManageResourcesPageViewModel"
+    mc:Ignorable="d">
+
+    <StackPanel>
+        <TextBlock Margin="10">Manage all resources</TextBlock>
+        <ScrollViewer IsVisible="{Binding IsViewingListOfResources}">
+            <StackPanel>
+                <DataGrid
+                    Name="dg"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top"
+                    GridLinesVisibility="All"
+                    HorizontalScrollBarVisibility="Auto"
+                    IsReadOnly="True"
+                    ItemsSource="{Binding PagedResources}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn
+                            Width="*"
+                            Binding="{Binding Id}"
+                            Header="Id" />
+                        <DataGridTextColumn
+                            Width="*"
+                            Binding="{Binding Name}"
+                            Header="Name" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                <StackPanel
+                    Name="Pages"
+                    Margin="10"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal">
+                    <Button
+                        Margin="5,0"
+                        Command="{Binding PreviousPageCommand}"
+                        Content="Back" />
+                    <TextBlock Margin="5,0" Text="{Binding CurrentPage}" />
+                    <TextBlock Margin="5,0" Text="of" />
+                    <TextBlock Margin="5,0" Text="{Binding TotalPages}" />
+                    <Button
+                        Margin="5,0"
+                        Command="{Binding NextPageCommand}"
+                        Content="Next" />
+                </StackPanel>
+                <Button
+                    Margin="5"
+                    HorizontalAlignment="Center"
+                    Click="ViewSpecificResource">
+                    View Selected Resource
+                </Button>
+                <Button
+                    Margin="5"
+                    HorizontalAlignment="Center"
+                    Command="{Binding SetIsAddingResourceCommand}">
+                    Add Resource
+                </Button>
+            </StackPanel>
+        </ScrollViewer>
+
+        <ScrollViewer IsVisible="{Binding IsAddingResource}" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Button Margin="10" Command="{Binding StopAddingResourceCommand}">Go Back</Button>
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock
+                        Margin="10"
+                        HorizontalAlignment="Left"
+                        FontWeight="Bold">
+                        Add new resource
+                    </TextBlock>
+                    <Label HorizontalAlignment="Center">Resource Type</Label>
+                    <ComboBox
+                        Name="ResourceType"
+                        HorizontalAlignment="Center"
+                        ItemsSource="{Binding ResourceTypes}"
+                        SelectedItem="{Binding SelectedResourceType}" />
+                    <StackPanel IsVisible="{Binding CleaningResourceTypeSelected}">
+                        <Label>Initial Amount of Compressed Air Canisters (1-10):</Label>
+                        <NumericUpDown
+                            Name="CompressedAirAmt"
+                            FormatString="0"
+                            Maximum="10"
+                            Minimum="1"
+                            Value="{Binding CompressedAirAmt}" />
+                        <Label>Initial Amount of Isopropyl Alcohol Wipes (1-200):</Label>
+                        <NumericUpDown
+                            Name="AlcoholAmt"
+                            FormatString="0"
+                            Maximum="200"
+                            Minimum="1"
+                            Value="{Binding AlcoholAmt}" />
+                        <Label>Initial Amount of Microfiber Cloths (1-50):</Label>
+                        <NumericUpDown
+                            Name="MicrofiberAmt"
+                            FormatString="0"
+                            Maximum="50"
+                            Minimum="1"
+                            Value="{Binding MicrofiberAmt}" />
+                        <Label>Initial Amount of Thermal Paste Tubes (1-50):</Label>
+                        <NumericUpDown
+                            Name="PasteAmt"
+                            FormatString="0"
+                            Maximum="50"
+                            Minimum="1"
+                            Value="{Binding PasteAmt}" />
+                    </StackPanel>
+                    <StackPanel IsVisible="{Binding CarResourceTypeSelected}">
+                        <Label Margin="5">Initial Available Gas in litres (38-150):</Label>
+                        <NumericUpDown
+                            Name="GasAmt"
+                            FormatString="0.00"
+                            Increment="0.5"
+                            Maximum="150"
+                            Minimum="38"
+                            Value="{Binding GasAmt}" />
+                        <Label Margin="5">Gas Consumption in litres/km (0.5-2):</Label>
+                        <NumericUpDown
+                            Name="GasCons"
+                            FormatString="0.00"
+                            Increment="0.05"
+                            Maximum="2"
+                            Minimum="0.5"
+                            Value="{Binding GasCons}" />
+                    </StackPanel>
+                    <Button
+                        Margin="20"
+                        HorizontalAlignment="Center"
+                        Command="{Binding AddResourceCommand}">
+                        Add Resource
+                    </Button>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+
+        <ScrollViewer IsVisible="{Binding IsViewingSpecificResource}" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Button Margin="10" Command="{Binding StopViewingResourceCommand}">Go Back</Button>
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock FontWeight="Bold" Text="{Binding SelectedResource.Id}" />
+                    <TextBlock Text="{Binding SelectedResource.Name}" />
+
+                    <StackPanel IsVisible="{Binding SelectedResourceData.IsToolKitResource}">
+                        <TextBlock Margin="0,10,0,0" TextDecorations="Underline">Tools</TextBlock>
+                        <ItemsControl ItemsSource="{Binding SelectedResourceData.Tools}" />
+                    </StackPanel>
+                    <StackPanel IsVisible="{Binding SelectedResourceData.IsCleaningResource}">
+                        <TextBlock Margin="0,10,0,0" TextDecorations="Underline">Products</TextBlock>
+                        <ItemsControl ItemsSource="{Binding SelectedResourceData.Products}" />
+
+                        <StackPanel>
+                            <TextBlock Margin="0,10" FontWeight="Bold">Edit resource</TextBlock>
+                            <Label>New Amount of Compressed Air Canisters (1-10):</Label>
+                            <NumericUpDown
+                                Name="EditCompressedAirAmt"
+                                FormatString="0"
+                                Maximum="10"
+                                Minimum="1"
+                                Value="{Binding NewCompressedAirAmt}" />
+                            <Label>New Amount of Isopropyl Alcohol Wipes (1-200):</Label>
+                            <NumericUpDown
+                                Name="EditAlcoholAmt"
+                                FormatString="0"
+                                Maximum="200"
+                                Minimum="1"
+                                Value="{Binding NewAlcoholAmt}" />
+                            <Label>New Amount of Microfiber Cloths (1-50):</Label>
+                            <NumericUpDown
+                                Name="EditMicrofiberAmt"
+                                FormatString="0"
+                                Maximum="50"
+                                Minimum="1"
+                                Value="{Binding NewMicrofiberAmt}" />
+                            <Label>New Amount of Thermal Paste Tubes (1-50):</Label>
+                            <NumericUpDown
+                                Name="EditPasteAmt"
+                                FormatString="0"
+                                Maximum="50"
+                                Minimum="1"
+                                Value="{Binding NewPasteAmt}" />
+                            <Button
+                                Margin="20"
+                                HorizontalAlignment="Center"
+                                Command="{Binding EditCleaningResourceDetailsCommand}">
+                                Save Changes
+                            </Button>
+                        </StackPanel>
+
+                    </StackPanel>
+                    <StackPanel IsVisible="{Binding SelectedResourceData.IsCarResource}">
+                        <TextBlock Margin="0,10,0,0" TextDecorations="Underline">Available Gas</TextBlock>
+                        <TextBlock Text="{Binding SelectedResourceData.AvailableGas}" />
+                        <TextBlock Margin="0,10,0,0" TextDecorations="Underline">Gas Consumption</TextBlock>
+                        <TextBlock Text="{Binding SelectedResourceData.GasConsumption}" />
+
+                        <StackPanel>
+                            <TextBlock Margin="0,10" FontWeight="Bold">Edit resource</TextBlock>
+                            <Label>Set Available Gas in litres (38-150):</Label>
+                            <NumericUpDown
+                                Name="EditGasAmt"
+                                FormatString="0.00"
+                                Increment="0.5"
+                                Maximum="150"
+                                Minimum="38"
+                                Value="{Binding NewAvailableGas}" />
+                            <Label>Set Gas Consumption in litres/km (0.5-2):</Label>
+                            <NumericUpDown
+                                Name="EditGasCons"
+                                FormatString="0.00"
+                                Increment="0.05"
+                                Maximum="2"
+                                Minimum="0.5"
+                                Value="{Binding NewGasCons}" />
+                            <Button
+                                Margin="20"
+                                HorizontalAlignment="Center"
+                                Command="{Binding EditCarResourceDetailsCommand}">
+                                Save Changes
+                            </Button>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+
+            </StackPanel>
+        </ScrollViewer>
+        <StackPanel.KeyBindings>
+            <KeyBinding Command="{Binding SubmitWithEnterKeyCommand}" Gesture="Enter" />
+        </StackPanel.KeyBindings>
+    </StackPanel>
+
 </UserControl>

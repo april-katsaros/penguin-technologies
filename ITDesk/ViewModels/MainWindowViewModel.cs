@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
@@ -59,6 +59,7 @@ public partial class MainWindowViewModel : ViewModelBase
         {
             bool matches = e.PropertyName == nameof(App.SessionManager.ActiveUser);
             if (matches) PanelItems();
+            // Goes back to home page when user is logged in
             SelectedPage = Items[0];
         };
     }
@@ -87,6 +88,7 @@ public partial class MainWindowViewModel : ViewModelBase
             {
                 Items.Add(new ListItemTemplate(typeof(ViewEventsPageViewModel)));
                 Items.Add(new ListItemTemplate(typeof(ViewMyEventsPageViewModel)));
+                Items.Add(new ListItemTemplate(typeof(ManageResourcesPageViewModel)));
                 break;
             }
             case Admin:

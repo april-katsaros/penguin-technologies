@@ -52,6 +52,24 @@ public class ResourceManager {
     }
 
     /// <summary>
+    /// Updates a resource in the resource list
+    /// Only works for admins and employees
+    /// </summary>
+    /// <param name="user">The user updating the resource</param>
+    /// <param name="resource">Resource that will be updated</param>
+    /// <exception cref="ArgumentException">
+    /// Thrown when the user is not an admin or employee or if the resource is not found
+    /// </exception>
+    public void UpdateResource(User user, Resource resource) {
+        ValidateUserIsNotClient(user);
+        var existing = _context.Resources.Find(resource.Id);
+        if (existing == null)
+            throw new ArgumentException("Resource not found.");
+        _context.Resources.Update(resource);
+        _context.SaveChanges();
+    }
+
+    /// <summary>
     /// Deletes a resource from the resource list
     /// Only works for admins and employees
     /// </summary>
@@ -80,6 +98,22 @@ public class ResourceManager {
     /// Returns a list of all the resources being managed by the resource manager
     /// </summary>
     /// <returns>The list of all the resources</returns>
-    public List<Resource> GetResources() => _context.Resources.ToList();
+    public List<Resource> GetResources() {
+        List<Resource> resources = _context.Resources.ToList();
+        SetProductInfosForCleaningResources(resources);
+        return resources;
+    }
+
+    /// <summary>
+    /// Sets the product infos for cleaning resources
+    /// </summary>
+    /// <param name="resources">List of overall resources</param>
+    private void SetProductInfosForCleaningResources(List<Resource> resources) {
+        foreach(Resource resource in resources) {
+            if(resource is CleaningResource cleaningResource) {
+                cleaningResource.Products = _context.ProductInfos.Where(p => p.CleaningResourceId == resource.Id).ToList();
+            }
+        }
+    }
 
 }

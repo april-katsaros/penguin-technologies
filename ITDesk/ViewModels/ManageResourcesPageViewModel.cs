@@ -67,10 +67,64 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     }
 
     [RelayCommand]
+    public void StopAddingResource() => IsAddingResource = false;
+
+    [RelayCommand]
     public void SetIsAddingResource() => IsAddingResource = true;
 
     /// <summary>
-    /// Called when the is adding resource changed
+    /// Inserts a resource using the resource manager
+    /// </summary>
+    [RelayCommand]
+    public void AddResource() {
+        if(SelectedResourceType == string.Empty) return;
+
+        if(SelectedResourceType == ResourceTypes[0]) {
+            InsertToolKitResource();
+        } 
+        else if(SelectedResourceType == ResourceTypes[1]) {
+            InsertCleaningResource();
+        } 
+        else if(SelectedResourceType == ResourceTypes[2]) {
+            InsertCarResource();
+        }
+
+        IsAddingResource = false;
+    }
+
+    /// <summary>
+    /// Inserts a tool kit resource using the resource manager
+    /// </summary>
+    private void InsertToolKitResource() {
+        List<Tool> tools = new() { Tool.Hammer, Tool.PhillipsHeadScrewDriver, Tool.PowerDrill, Tool.ZipTies };
+        ToolKitResource toolKitResource = new ToolKitResource("ToolKit", tools);
+        _resourceManager.InsertResource(App.SessionManager.ActiveUser, toolKitResource);
+    }
+
+    /// <summary>
+    /// Inserts a cleaning resource using the resource manager
+    /// </summary>
+    private void InsertCleaningResource() {
+        List<ProductInfo> productInfos = new() {
+            new ProductInfo(Product.CompressedAir, CompressedAirAmt),
+            new ProductInfo(Product.IsopropylAlcohol, AlcoholAmt),
+            new ProductInfo(Product.MicroFiberCloth, MicrofiberAmt),
+            new ProductInfo(Product.ThermalPaste, PasteAmt)
+        };
+        CleaningResource cleaningResource = new CleaningResource("Cleaning", productInfos);
+        _resourceManager.InsertResource(App.SessionManager.ActiveUser, cleaningResource);
+    }
+
+    /// <summary>
+    /// Inserts a car resource using the resource manager
+    /// </summary>
+    private void InsertCarResource() {
+        CarResource carResource = new CarResource("Car", GasAmt, GasCons);
+        _resourceManager.InsertResource(App.SessionManager.ActiveUser, carResource);
+    }
+
+    /// <summary>
+    /// Called when the isAddingResource bool is changed
     /// </summary>
     /// <param name="value"></param>
     partial void OnIsAddingResourceChanged(bool value) {
@@ -79,7 +133,7 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Called when the is viewing specific resource changed
+    /// Called when the isViewingResource bool is changed
     /// </summary>
     /// <param name="value"></param>
     partial void OnIsViewingSpecificResourceChanged(bool value) {
@@ -87,6 +141,10 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
         OnPropertyChanged(nameof(IsViewingResourceDetails));
     }
 
+    /// <summary>
+    /// Called when the selected resource type is changed
+    /// </summary>
+    /// <param name="value"></param>
     partial void OnSelectedResourceTypeChanged(string value) {
         OnPropertyChanged(nameof(CleaningResourceTypeSelected));
         OnPropertyChanged(nameof(CarResourceTypeSelected));

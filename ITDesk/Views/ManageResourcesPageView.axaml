@@ -26,6 +26,7 @@
 
         <ScrollViewer IsVisible="{Binding IsAddingResource}">
             <StackPanel>
+                <Button Command="{Binding StopAddingResourceCommand}">Go Back</Button>
                 <TextBlock Margin="10">Add new resource</TextBlock>
                 <Label>Resource Type</Label>
                 <ComboBox 
@@ -48,6 +49,7 @@
                     <Label>Gas Consumption in litres/km (0.5-2):</Label>
                     <NumericUpDown Name="GasCons" Value="{Binding GasCons}" Minimum="0.5" Maximum="2" FormatString="0.00" Increment="0.05"/>
                 </StackPanel>
+                <Button Command="{Binding AddResourceCommand}">Add Resource</Button>
             </StackPanel>
         </ScrollViewer>
         

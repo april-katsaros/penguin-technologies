@@ -17,14 +17,27 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     public bool IsAdmin => App.SessionManager.ActiveUser is Admin;
 
     [ObservableProperty]
-    private Resource? selectedResource = null;
+    private Resource? _selectedResource = null;
     
     [ObservableProperty]
-    private ResourceDataTemplate selectedResourceData = new();
+    private ResourceDataTemplate _selectedResourceData = new();
 
     [ObservableProperty]
     private bool _isViewingSpecificResource = false;
     
+    public ObservableCollection<string> ResourceTypes {get;} = new() {
+        "ToolKit Resource", "Cleaning  Resource", "Car Resource"
+    };
+
+    [ObservableProperty]
+    private string _selectedResourceType = string.Empty;
+
+    [ObservableProperty]
+    private bool _isAddingResource = false;
+
+    public bool IsViewingListOfResources => !IsViewingSpecificResource && !IsAddingResource;
+
+    public bool IsViewingResourceDetails => IsViewingSpecificResource && !IsAddingResource;
 
     [RelayCommand]
     public void StopViewingResource() => IsViewingSpecificResource = false;
@@ -36,6 +49,19 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     public void SetSelectedResourceData() {
         if (SelectedResource == null) return;
         SelectedResourceData.SetResourceDataTemplate(SelectedResource);
+    }
+
+    [RelayCommand]
+    public void SetIsAddingResource() => IsAddingResource = true;
+
+    partial void OnIsAddingResourceChanged(bool value) {
+        OnPropertyChanged(nameof(IsViewingListOfResources));
+        OnPropertyChanged(nameof(IsViewingResourceDetails));
+    }
+
+    partial void OnIsViewingSpecificResourceChanged(bool value) {
+        OnPropertyChanged(nameof(IsViewingListOfResources));
+        OnPropertyChanged(nameof(IsViewingResourceDetails));
     }
 
 }

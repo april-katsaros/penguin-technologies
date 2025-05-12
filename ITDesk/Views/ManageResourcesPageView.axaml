@@ -11,7 +11,7 @@
 
     <StackPanel>
         <TextBlock Margin="10">Manage all resources</TextBlock>
-        <ScrollViewer VerticalScrollBarVisibility="Auto" IsVisible="{Binding !IsViewingSpecificResource}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" IsVisible="{Binding IsViewingListOfResources}">
             <StackPanel>
                 <DataGrid ItemsSource="{Binding Resources}" IsReadOnly="True" Name="dg" GridLinesVisibility="All">
                     <DataGrid.Columns>
@@ -20,7 +20,17 @@
                     </DataGrid.Columns>
                 </DataGrid>
                 <Button Click="ViewSpecificResource" HorizontalAlignment="Center">View Selected Resource</Button>
-                <Button IsVisible="{Binding IsAdmin}" HorizontalAlignment="Center">Add</Button>
+                <Button Command="{Binding SetIsAddingResourceCommand}" HorizontalAlignment="Center">Add Resource</Button>
+            </StackPanel>
+        </ScrollViewer>
+        <ScrollViewer IsVisible="{Binding IsAddingResource}">
+            <StackPanel>
+                <TextBlock Margin="10">Add new resource</TextBlock>
+                <Label>Resource Type</Label>
+                <ComboBox 
+                    Name="ResourceType" 
+                    SelectedItem="{Binding SelectedResourceType}"
+                    ItemsSource="{Binding ResourceTypes}"/>
             </StackPanel>
         </ScrollViewer>
         

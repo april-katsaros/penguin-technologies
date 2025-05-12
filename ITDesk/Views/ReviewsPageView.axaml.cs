@@ -17,7 +17,6 @@ public partial class ReviewsPageView : UserControl
     private void ViewSpecificReview(object sender, RoutedEventArgs e)
     {
         if (sender is Button btn && btn.Tag is ReviewDataTemplate template)
-            Console.WriteLine(template.Description);
-            //ViewModelNavigator.Instance.NavigateTo(new ViewSpecificReviewPageViewModel());
+            ViewModelNavigator.Instance.NavigateTo(new ViewSpecificReviewPageViewModel(template));
     }
 }

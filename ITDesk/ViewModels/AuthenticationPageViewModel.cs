@@ -93,10 +93,15 @@ public partial class AuthenticationPageViewModel : ViewModelBase
     /// </summary>
     [RelayCommand (CanExecute = nameof(_canSubmit))]
     private void SubmitFields() {
-        if (IsRegister) {
-            RegisterUser();
-        } else {
-            LoginUser();
+        try {
+            if (IsRegister) {
+                RegisterUser();
+            } else {
+                LoginUser();
+            }
+        }
+        catch(ArgumentException e) {
+            ErrorMessage = e.Message;
         }
     }
 
@@ -126,6 +131,7 @@ public partial class AuthenticationPageViewModel : ViewModelBase
     /// <summary>
     /// Registers a new user
     /// </summary>
+    /// <exception cref="ArgumentException">Thrown if the username is in use</exception>
     [RelayCommand]
     private void RegisterUser() {
         User newUser = GetNewUser();

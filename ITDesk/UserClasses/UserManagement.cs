@@ -107,15 +107,16 @@ public class UserManagement {
     /// <param name="property">property to be updated</param>
     /// <param name="value">value to update property to</param>
     public void UpdateProperty(User user, string property, string value) {
+        User u = App.Context.Users.First(u => u.Id == user.Id);
         switch (property.ToLower()) {
             case "firstname":
-                user.FirstName = value;
+                u.FirstName = value;
                 break;
             case "pronouns":
-                user.Pronouns = value;
+                u.Pronouns = value;
                 break;
             case "description":
-                user.Description = value;
+                u.Description = value;
                 break;
             default:
                 throw new ArgumentException($"Property {property} not found");

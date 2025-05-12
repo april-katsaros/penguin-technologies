@@ -17,6 +17,7 @@ public partial class App : Application
     public static ITDeskContext Context { get; } = new ITDeskContext();
     public static UserManagement UserManagement { get; } = new UserManagement(Context);
     public static SessionManager SessionManager { get; } = new SessionManager();
+    public static Authenticator Authenticator { get; } = new Authenticator();
     public static EventManager EventManager { get; } = new EventManager(Context);
     
     public override void Initialize()
@@ -32,10 +33,7 @@ public partial class App : Application
             // Avoid duplicate validations from both Avalonia and the CommunityToolkit. 
             // More info: https://docs.avaloniaui.net/docs/guides/development-guides/data-validation#manage-validationplugins
             DisableAvaloniaDataAnnotationValidation();
-            desktop.MainWindow = new MainWindow
-            {
-                DataContext = new MainWindowViewModel(),
-            };
+            desktop.MainWindow = new MainWindow();
         }
 
         base.OnFrameworkInitializationCompleted();

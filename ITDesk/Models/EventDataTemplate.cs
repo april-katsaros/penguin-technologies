@@ -1,24 +1,43 @@
+using CommunityToolkit.Mvvm.ComponentModel;
+using ITDesk.ResourceClasses;
 using ITDesk.UserClasses;
 
 namespace ITDesk.Models;
 
-public class EventDataTemplate
+public partial class EventDataTemplate : ObservableObject
 {
-    public string EventId { get; set; }
-    public string Date { get; set; }
-    public string TaskName { get; set; }
-    public string EmployeeName { get; set; }
-    public string Status { get; set; }
-    public string Location { get; set; }
-    public string Cost { get; set; }
-    public string ClientName { get; set; }
-    public bool IsRemote { get; set; }
-    public string Description { get; set; }
-    public string RemoteDuration { get; set; }
-    public string RemoteDistance { get; set; }
+    [ObservableProperty]
+    private string _eventId;
+    [ObservableProperty] 
+    private string _date;
+    [ObservableProperty]
+    private string _taskName;
+    [ObservableProperty]
+    private string _employeeName;
+    [ObservableProperty]
+    private string _status;
+    [ObservableProperty]
+    private string _location;
+    [ObservableProperty]
+    private string _cost;
+    [ObservableProperty]
+    private string _clientName;
+    [ObservableProperty]
+    private bool _isRemote;
+    [ObservableProperty]
+    private string _description;
+    [ObservableProperty]
+    private List<string> _resources;
+    [ObservableProperty]
+    private string _remoteDuration = "N/A";
+    [ObservableProperty]
+    private string _remoteDistance = "N/A";
+    public bool HasResources => Resources.Any();
+    public string ResourcesList => ResourceList();
     
-    private bool isClient = App.SessionManager.ActiveUser.GetType() == typeof(Client);
-    public string DisplayUserName => !isClient ? ClientName : EmployeeName;
+    private bool _isClient = App.SessionManager.ActiveUser.GetType() == typeof(Client);
+    public string DisplayUserName => !_isClient ? ClientName : EmployeeName;
+    public bool CanMark => EmployeeName == "";
 
     public EventDataTemplate(string eventId, string clientName, string date, string taskName, string employeeName, string status, string location, string cost, string description)
     {
@@ -31,5 +50,16 @@ public class EventDataTemplate
         Cost = cost;
         ClientName = clientName;
         Description = description;
+        IsRemote = false;
+        Resources = new();
+    }
+
+    public string ResourceList()
+    {
+        string list = "";
+        for (int i = 0; i < Resources.Count - 1; i++)
+            list += Resources[i] + ", ";
+        list += Resources[Resources.Count - 1];
+        return list;
     }
 }

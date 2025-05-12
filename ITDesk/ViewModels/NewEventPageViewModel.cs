@@ -4,6 +4,7 @@ using Avalonia.Data.Converters;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using ITDesk.EventClasses;
+using ITDesk.Models;
 using Tmds.DBus.Protocol;
 
 using Task = ITDesk.EventClasses.Task;
@@ -49,8 +50,7 @@ public partial class NewEventPageViewModel : ViewModelBase
     private bool CanSubmit()
     {
         bool validDescription = !string.IsNullOrWhiteSpace(Description);
-        if (!RemoteEventSelected) return validDescription; //Change to be google api later
-        Console.WriteLine(ProperAddressSelected);
+        if (!RemoteEventSelected) return validDescription;
         return ProperAddressSelected && validDescription;
     }
 
@@ -72,6 +72,7 @@ public partial class NewEventPageViewModel : ViewModelBase
                 ErrorMessage = ev.Message;
             }
         }
+        ViewModelNavigator.Instance.NavigateTo(new ViewMyEventsPageViewModel());
     }
 
     private void SubmitRemoteEvent(Task t)

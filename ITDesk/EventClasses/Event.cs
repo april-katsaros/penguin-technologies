@@ -155,17 +155,7 @@ public class Event
 
     public virtual double TotalCost()
     {
-        SetTaskLength();
         double cost = Task.CalculateCost();
         return Math.Round(cost + (cost * 0.15), 2);
-    }
-
-    /// <summary>
-    /// Sets the length of the task in accordance with the length of the date
-    /// </summary>
-    protected void SetTaskLength()
-    {
-        if (EmployeeId == null) return;
-        Task.Hours = Date.EndTime.Subtract(Date.StartTime).TotalHours;
     }
 }

@@ -258,4 +258,14 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
         GasCons = 0.5;
     }
 
+    [RelayCommand]
+    public void SubmitWithEnterKey() {
+        if(IsAddingResource)
+            AddResource();
+        if(IsViewingSpecificResource && SelectedResourceData.IsCleaningResource)
+            EditCleaningResourceDetails();
+        if(IsViewingSpecificResource && SelectedResourceData.IsCarResource)
+            EditCarResourceDetails();
+    }
+
 }

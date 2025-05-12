@@ -142,7 +142,7 @@
                             Maximum="50"
                             Minimum="1"
                             Value="{Binding NewPasteAmt}" />
-                        <Button Command="{Binding EditCleaningResourceDetails}">Save Changes</Button>
+                        <Button Command="{Binding EditCleaningResourceDetailsCommand}">Save Changes</Button>
                     </StackPanel>
                 
                 </StackPanel>
@@ -170,12 +170,15 @@
                             Maximum="2"
                             Minimum="0.5"
                             Value="{Binding NewGasCons}" />
-                        <Button Command="{Binding EditCarResourceDetails}">Save Changes</Button>
+                        <Button Command="{Binding EditCarResourceDetailsCommand}">Save Changes</Button>
                     </StackPanel>
                 </StackPanel>
 
             </StackPanel>
         </ScrollViewer>
+        <StackPanel.KeyBindings>
+            <KeyBinding Gesture="Enter" Command="{Binding SubmitWithEnterKeyCommand}" />
+        </StackPanel.KeyBindings>
     </StackPanel>
 
 </UserControl>

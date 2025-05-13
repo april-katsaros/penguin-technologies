@@ -23,7 +23,7 @@ public class MapsApi
         try
         {
             var (destLat, destLon) = await GetLocation(destination);
-
+            Console.WriteLine((destLat, destLon));
             return await GetRoute(destLat, destLon);
         }
         catch (Exception e)
@@ -35,7 +35,7 @@ public class MapsApi
 
     public static async Task<List<string?>> GetAutocompleteSuggestions(string destination)
     {
-        string url = $"http://10.172.23.237:5050/autocomplete={destination}";
+        string url = $"http://10.172.23.237:5888/autocomplete={destination}";
         
         string response = await client.GetStringAsync(url);
         
@@ -52,7 +52,7 @@ public class MapsApi
     /// <exception cref="Exception">If the longitude and latitiude could not be discovered, this exception is thrown</exception>
     private async Task<(double latitude, double longitude)> GetLocation(string address)
     {
-        string url = $"http://10.172.23.237:5050/address={address}";
+        string url = $"http://10.172.23.237:5888/address={address}";
         
         var response = await client.GetAsync(url);
         response.EnsureSuccessStatusCode();
@@ -83,7 +83,7 @@ public class MapsApi
     private async Task<RouteResult> GetRoute(double destinationLatitude, double destinationLongitude)
     {
         string url =
-            $"http://10.172.23.237:5050/route={destinationLatitude},{destinationLongitude}";
+            $"http://10.172.23.237:5888/route={destinationLatitude},{destinationLongitude}";
         HttpResponseMessage response = await client.GetAsync(url);
 
         response.EnsureSuccessStatusCode();

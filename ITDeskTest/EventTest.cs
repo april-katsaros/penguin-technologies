@@ -86,7 +86,7 @@ public class EventTest
         );
 
         // Act: Calculate the total cost
-        double totalCost = @event.TotalCost(rm);
+        double totalCost = @event.TotalCost();
 
         // Assert: Verify that the total cost matches the expected value
         Assert.AreEqual(172.5, totalCost);
@@ -184,7 +184,7 @@ public class EventTest
         
         Assert.AreEqual(1, mockContext.Object.RouteResults.ToList().Count);
         // Act: Calculate the total cost
-        double totalCost = @event.TotalCost(rm);
+        double totalCost = @event.TotalCost();
 
         // Assert: Verify that the total cost matches the expected value
         Assert.AreEqual(188.6, totalCost);

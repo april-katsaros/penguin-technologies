@@ -56,6 +56,8 @@ public partial class EventDataTemplate : ObservableObject
 
     public string ResourceList()
     {
+        if (!HasResources)
+            return string.Empty;
         string list = "";
         for (int i = 0; i < Resources.Count - 1; i++)
             list += Resources[i] + ", ";

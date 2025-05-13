@@ -60,6 +60,7 @@ public partial class NewEventPageViewModel : ViewModelBase
         Task t = CreateTask();
         if (RemoteEventSelected)
             SubmitRemoteEvent(t);
+
         else if (!RemoteEventSelected)
         {
             Event e = new Event(App.Context, App.SessionManager.ActiveUser.Id, t.Id, Description, "ToDo");
@@ -71,8 +72,9 @@ public partial class NewEventPageViewModel : ViewModelBase
             {
                 ErrorMessage = ev.Message;
             }
+
+            ViewModelNavigator.Instance.NavigateTo(new ViewMyEventsPageViewModel());
         }
-        ViewModelNavigator.Instance.NavigateTo(new ViewMyEventsPageViewModel());
     }
 
     private void SubmitRemoteEvent(Task t)
@@ -86,6 +88,7 @@ public partial class NewEventPageViewModel : ViewModelBase
         {
             ErrorMessage = ev.Message;
         }
+        ViewModelNavigator.Instance.NavigateTo(new ViewMyEventsPageViewModel());
     }
 
     private Task CreateTask()

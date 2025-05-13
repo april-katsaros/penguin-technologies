@@ -7,43 +7,55 @@
              d:DataContext="{d:DesignInstance Type=vm:ViewMyEventsPageViewModel, IsDesignTimeCreatable=False}"
              x:Class="ITDesk.Views.ViewMyEventsPageView"
              x:DataType="vm:ViewMyEventsPageViewModel">
-    <Grid RowDefinitions="Auto, *">
+    <Grid RowDefinitions="10*, 80*, 15*">
         <TextBlock Grid.Row="0"
                    HorizontalAlignment="Center" 
                    VerticalAlignment="Top"
                    FontSize="50"
                    FontWeight="Bold"
                    Text="My Events" />
-        <DataGrid Grid.Row="1"
-                  Margin="10"
-                  ItemsSource="{Binding EventsDisplay}"
-                  IsReadOnly="True"
-                  CanUserResizeColumns="True"
-                  CanUserReorderColumns="True"
-                  GridLinesVisibility="All"
-                  BorderThickness="1"
-                  BorderBrush="DodgerBlue"
-                  VerticalAlignment="Top"
-                  HorizontalAlignment="Center">
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="Event Id" Binding="{Binding EventId}" />
-                <DataGridTextColumn Header="Date" Binding="{Binding Date}" />
-                <DataGridTextColumn Header="Task Type" Binding="{Binding TaskName}" />
-                <DataGridTextColumn Header="{Binding DisplayUserType}" Binding="{Binding DisplayUserName}" />
-                <DataGridTextColumn Header="Status" Binding="{Binding Status}" />
-                <DataGridTextColumn Header="Cost" Binding="{Binding Cost}" />
-                <DataGridTextColumn Header="Location" Binding="{Binding Location}" />
-                <DataGridTemplateColumn Header="View">
-                       <DataGridTemplateColumn.CellTemplate>
-                              <DataTemplate>
-                                     <Button Content="View" 
-                                             Click="ViewSpecificEvent" 
-                                             Tag="{Binding}" 
-                                             HorizontalAlignment="Center"/>
-                              </DataTemplate>
-                       </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
-            </DataGrid.Columns>
-        </DataGrid>
+        <StackPanel Grid.Row="1"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center">
+            <Label Content="Not seeing an event of yours? Try refreshing"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Bottom"/>
+            <DataGrid Margin="10"
+                      ItemsSource="{Binding EventsDisplay}"
+                      IsReadOnly="True"
+                      CanUserResizeColumns="True"
+                      CanUserReorderColumns="True"
+                      GridLinesVisibility="All"
+                      BorderThickness="1"
+                      BorderBrush="DodgerBlue"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Center">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Event Id" Binding="{Binding EventId}" />
+                    <DataGridTextColumn Header="Date" Binding="{Binding Date}" />
+                    <DataGridTextColumn Header="Task Type" Binding="{Binding TaskName}" />
+                    <DataGridTextColumn Header="{Binding DisplayUserType}" Binding="{Binding DisplayUserName}" />
+                    <DataGridTextColumn Header="Status" Binding="{Binding Status}" />
+                    <DataGridTextColumn Header="Cost" Binding="{Binding Cost}" />
+                    <DataGridTextColumn Header="Location" Binding="{Binding Location}" />
+                    <DataGridTemplateColumn Header="View">
+                           <DataGridTemplateColumn.CellTemplate>
+                                  <DataTemplate>
+                                         <Button Content="View" 
+                                                 Click="ViewSpecificEvent" 
+                                                 Tag="{Binding}" 
+                                                 HorizontalAlignment="Center"/>
+                                  </DataTemplate>
+                           </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </StackPanel>
+        <Button Grid.Row="2"
+                Content="Refresh"
+                Click="Refresh" 
+                HorizontalAlignment="Center"
+                VerticalAlignment="Bottom"
+                Margin="20"/>
     </Grid>
 </UserControl>

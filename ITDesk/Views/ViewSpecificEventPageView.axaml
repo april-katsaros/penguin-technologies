@@ -54,7 +54,7 @@
                                  <Label HorizontalAlignment="Center"
                                         Content="Description:"
                                         FontSize="25" />
-                                 <Border Background="#474747"
+                                 <Border Background="{Binding BorderColour}"
                                          CornerRadius="10"
                                          Padding="10"
                                          MinWidth="400"
@@ -68,7 +68,7 @@
                                      <Label HorizontalAlignment="Center"
                                             Content="Resources:"
                                             FontSize="25" />
-                                     <Border Background="#474747"
+                                     <Border Background="{Binding BorderColour}"
                                              CornerRadius="10"
                                              Padding="10"
                                              MinWidth="400"

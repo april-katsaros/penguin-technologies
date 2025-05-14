@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.Windows.Input;
+using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using ITDesk.Models;
@@ -11,6 +12,9 @@ public partial class ReviewsPageViewModel : ViewModelBase
 {
     private int _currentPageIndex = 0;
     private const int CountPerPage = 10;
+    
+    [ObservableProperty]
+    private IBrush _borderColour;
     public ObservableCollection<ReviewDataTemplate> AllReviews { get; } = new();
     public ObservableCollection<ReviewDataTemplate> FilteredReviews { get; set; } = new();
     public ObservableCollection<ReviewDataTemplate> PagedReviews { get; set; } = new();
@@ -31,6 +35,7 @@ public partial class ReviewsPageViewModel : ViewModelBase
 
     public ReviewsPageViewModel()
     {
+        BorderColour = ViewModelNavigator.Instance.GetDarkened("Content");
         LoadAllReviews();
         GetAllEmployees();
         FilteredReviews = new ObservableCollection<ReviewDataTemplate>(AllReviews);

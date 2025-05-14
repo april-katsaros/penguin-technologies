@@ -31,6 +31,15 @@ public partial class MainWindowViewModel : ViewModelBase
 
     public ObservableCollection<ListItemTemplate> Items { get; } = new();
     public ObservableCollection<ListItemTemplate> DefaultItems { get; } = new() { };
+    
+    [ObservableProperty]
+    private IBrush _navColour = SolidColorBrush.Parse("#1e1e1e");
+    
+    [ObservableProperty]
+    private IBrush _topColour = SolidColorBrush.Parse("#1e1e1e");
+    
+    [ObservableProperty]
+    private IBrush _contentColour = SolidColorBrush.Parse("#2d2d2d");
 
     [RelayCommand]
     private void ToggleSidePane()

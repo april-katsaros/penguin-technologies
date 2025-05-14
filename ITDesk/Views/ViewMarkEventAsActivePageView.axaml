@@ -61,7 +61,7 @@
                         <Label HorizontalAlignment="Center"
                                Content="Description:"
                                FontSize="15" />
-                        <Border Background="#474747"
+                        <Border Background="{Binding BorderColour}"
                                 CornerRadius="10"
                                 Padding="10"
                                 MinWidth="400"
@@ -125,7 +125,7 @@
                             </StackPanel>
                             <Label HorizontalAlignment="Left"
                                    Content="Resources (Ctrl+Click)" />
-                            <Border Background="#474747"
+                            <Border Background="{Binding BorderColour}"
                                     CornerRadius="10"
                                     Padding="10">
                                 <ListBox Name="Resources"

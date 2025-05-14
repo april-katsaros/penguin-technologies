@@ -15,6 +15,8 @@ public partial class ViewMarkEventAsActivePageViewModel : ViewModelBase
     
     private static readonly int CURRENT_YEAR = DateTimeOffset.Now.Year;
     
+    public IBrush BorderColour => ViewModelNavigator.Instance.GetDarkened("Content");
+    
     [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitMarkEventCommand))]
     private DateTimeOffset _date = DateTimeOffset.Now;
 

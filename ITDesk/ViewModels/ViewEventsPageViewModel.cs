@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.Text.RegularExpressions;
 using System.Windows.Input;
+using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using ITDesk.EventClasses;
@@ -15,6 +16,7 @@ public partial class ViewEventsPageViewModel : ViewModelBase
 
     private const int CountPerPage = 10;
     public ObservableCollection<EventDataTemplate> AllEvents { get; } = new();
+    public IBrush BorderColour => ViewModelNavigator.Instance.GetDarkened("Content");    
 
     public ObservableCollection<EventDataTemplate> FilteredEvents { get; set; } = new();
     public ObservableCollection<EventDataTemplate> PagedEvents { get; set; } = new();

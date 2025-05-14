@@ -10,6 +10,8 @@ namespace ITDesk.ViewModels;
 public partial class ViewSpecificEventPageViewModel : ViewModelBase
 {
     [ObservableProperty] private EventDataTemplate _currentEventTemplate;
+    
+    public IBrush BorderColour => ViewModelNavigator.Instance.GetDarkened("Content");
 
     public ViewSpecificEventPageViewModel(EventDataTemplate currentEventTemplate)
     {

@@ -24,7 +24,7 @@
                 <StackPanel Grid.Row="0" Grid.Column="0">
                     <Label Content="Filter by Resource:" 
                            HorizontalAlignment="Left" />
-                    <Border Background="#474747"
+                    <Border Background="{Binding BorderColour}"
                             CornerRadius="10"
                             Padding="10"
                             MinWidth="125"
@@ -40,7 +40,7 @@
                 <StackPanel Grid.Row="0" Grid.Column="2">
                     <Label Content="Filter by day range:" 
                            HorizontalAlignment="Left" />
-                    <Border Background="#474747"
+                    <Border Background="{Binding BorderColour}"
                             CornerRadius="10"
                             Padding="10"
                             MinWidth="125"

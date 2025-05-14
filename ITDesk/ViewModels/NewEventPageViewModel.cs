@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.Globalization;
 using Avalonia.Data.Converters;
+using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using ITDesk.EventClasses;
@@ -28,6 +29,7 @@ public partial class NewEventPageViewModel : ViewModelBase
     [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitEventCommand))]
         private string? _selectedAddress = "None";
 
+    [ObservableProperty] private SolidColorBrush _themeTextColour;
     public ObservableCollection<string> AvailableTasks { get; } = new()
         { "Setup Task", "Repair Task", "Installation Task", "Maintenance Task" };
 
@@ -47,6 +49,10 @@ public partial class NewEventPageViewModel : ViewModelBase
     
     public ObservableCollection<string> AvailableEventTypes { get; } = new() { "Local", "Remote" };
 
+    public NewEventPageViewModel()
+    {
+        _themeTextColour = ViewModelNavigator.Instance.GetTextColour();
+    }
     private bool CanSubmit()
     {
         bool validDescription = !string.IsNullOrWhiteSpace(Description);

@@ -31,6 +31,8 @@ public partial class ViewEventsPageViewModel : ViewModelBase
     private DateTimeOffset _endFilter = DateTimeOffset.Now;
     [ObservableProperty]
     private string _selectedResourceFilter = "All";
+    
+    [ObservableProperty] private SolidColorBrush _themeTextColour;
 
     public ObservableCollection<string> ResourceFilterOptions { get; } = new()
     {
@@ -45,6 +47,7 @@ public partial class ViewEventsPageViewModel : ViewModelBase
         FilteredEvents = new ObservableCollection<EventDataTemplate>(AllEvents);
         NextPageCommand = new RelayCommand(() => Navigate(_currentPageIndex + 1), () => CurrentPage + 1 <= TotalPages);
         PreviousPageCommand = new RelayCommand(() => Navigate(_currentPageIndex - 1), () => CurrentPage - 1 > 0);
+        _themeTextColour = ViewModelNavigator.Instance.GetTextColour();
         
         Navigate(0);
     }
@@ -116,7 +119,7 @@ public partial class ViewEventsPageViewModel : ViewModelBase
             string status = Regex.Replace(e.Status.ToString(), "(?<!^)([A-Z])", " $1");
             string cost = e.EmployeeId == null ? "Calculating..." : e.TotalCost() + "$";
             EventDataTemplate ed = new(e.Id, e.Client.Name, day, e.Task.Name, employee, status, location, cost,
-                e.Description);
+                e.Description, ThemeTextColour);
             if (e.GetType() == typeof(RemoteEvent))
             {
                 RemoteEvent remoteEvent = (RemoteEvent)e;

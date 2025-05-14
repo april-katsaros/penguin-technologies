@@ -1,3 +1,4 @@
+using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using ITDesk.ResourceClasses;
 using ITDesk.UserClasses;
@@ -32,6 +33,9 @@ public partial class EventDataTemplate : ObservableObject
     private string _remoteDuration = "N/A";
     [ObservableProperty]
     private string _remoteDistance = "N/A";
+
+    [ObservableProperty] 
+    public SolidColorBrush _themeTextColour;
     public bool HasResources => Resources.Any();
     public string ResourcesList => ResourceList();
     
@@ -39,7 +43,7 @@ public partial class EventDataTemplate : ObservableObject
     public string DisplayUserName => !_isClient ? ClientName : EmployeeName;
     public bool CanMark => EmployeeName == "";
 
-    public EventDataTemplate(string eventId, string clientName, string date, string taskName, string employeeName, string status, string location, string cost, string description)
+    public EventDataTemplate(string eventId, string clientName, string date, string taskName, string employeeName, string status, string location, string cost, string description, SolidColorBrush themeTextColour)
     {
         EventId = eventId;
         Date = date;
@@ -52,6 +56,7 @@ public partial class EventDataTemplate : ObservableObject
         Description = description;
         IsRemote = false;
         Resources = new();
+        _themeTextColour = themeTextColour;
     }
 
     public string ResourceList()

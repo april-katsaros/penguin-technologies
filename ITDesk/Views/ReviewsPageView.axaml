@@ -13,7 +13,8 @@
                    VerticalAlignment="Top"
                    FontSize="50"
                    FontWeight="Bold"
-                   Text="All Reviews" />
+                   Text="All Reviews" 
+                   Foreground="{Binding ThemeTextColour}"/>
         <StackPanel Grid.Row="1"
                     Name="Filters"
                     HorizontalAlignment="Center"
@@ -24,7 +25,8 @@
                   RowDefinitions="90*, Auto">
                 <StackPanel Grid.Column="1" Grid.Row="0">
                     <Label Content="Filter by Employee:"
-                           HorizontalAlignment="Left" />
+                           HorizontalAlignment="Left" 
+                           Foreground="{Binding ThemeTextColour}"/>
                     <Border Background="{Binding BorderColour}"
                             CornerRadius="10"
                             Padding="10"
@@ -35,21 +37,24 @@
                         <StackPanel Orientation="Vertical">
                             <ComboBox ItemsSource="{Binding EmployeeFilterOptions}" 
                                       SelectedItem="{Binding SelectedEmployeeFilter, Mode=TwoWay}" 
-                                      HorizontalAlignment="Center"/>
+                                      HorizontalAlignment="Center"
+                                      Foreground="{Binding ThemeTextColour}"/>
                         </StackPanel>
                     </Border>
                 </StackPanel>
                 <Button Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
                         HorizontalAlignment="Center"
                         Content="Filter"
-                        Command="{Binding SubmitFilterCommand}" />
+                        Command="{Binding SubmitFilterCommand}" 
+                        Foreground="{Binding ThemeTextColour}"/>
             </Grid>
         </StackPanel>
         <StackPanel Grid.Row="2">
             <StackPanel IsVisible="{Binding HasFilter}">
                 <TextBlock HorizontalAlignment="Center"
                            FontSize="25"
-                           Text="{Binding EmployeeRating}" />
+                           Text="{Binding EmployeeRating}" 
+                           Foreground="{Binding ThemeTextColour}"/>
             </StackPanel>
             <DataGrid Margin="5"
                       ItemsSource="{Binding PagedReviews}"
@@ -62,9 +67,9 @@
                       VerticalAlignment="Top"
                       HorizontalAlignment="Center">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="Client" Binding="{Binding ClientName}" />
-                    <DataGridTextColumn Header="Employee" Binding="{Binding EmployeeName}" />
-                    <DataGridTextColumn Header="Rating" Binding="{Binding Rating}" />
+                    <DataGridTextColumn Header="Client" Binding="{Binding ClientName}" Foreground="{Binding ThemeTextColour}"/>
+                    <DataGridTextColumn Header="Employee" Binding="{Binding EmployeeName}" Foreground="{Binding ThemeTextColour}"/>
+                    <DataGridTextColumn Header="Rating" Binding="{Binding Rating}" Foreground="{Binding ThemeTextColour}"/>
                     <DataGridTemplateColumn Header="View">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
@@ -86,16 +91,16 @@
                     Orientation="Horizontal">
             <Button Content="Back"
                     Command="{Binding PreviousPageCommand}"
-                    Margin="5, 0" />
+                    Margin="5, 0" Foreground="{Binding ThemeTextColour}"/>
             <TextBlock Text="{Binding CurrentPage}" 
-                       Margin="5, 0" />
+                       Margin="5, 0" Foreground="{Binding ThemeTextColour}"/>
             <TextBlock Text="of" 
-                       Margin="5, 0" />
+                       Margin="5, 0" Foreground="{Binding ThemeTextColour}"/>
             <TextBlock Text="{Binding TotalPages}" 
-                       Margin="5, 0" />
+                       Margin="5, 0" Foreground="{Binding ThemeTextColour}"/>
             <Button Content="Next"
                     Command="{Binding NextPageCommand}"
-                    Margin="5, 0" />
+                    Margin="5, 0" Foreground="{Binding ThemeTextColour}"/>
         </StackPanel>
     </Grid>
 </UserControl>

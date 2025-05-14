@@ -42,7 +42,8 @@
                             Width="32"
                             Height="32"
                             HorizontalAlignment="Left"
-                            Margin="2 10">
+                            Margin="2 10"
+                            Foreground="{Binding ThemeTextColour}">
                             <PathIcon Data="{Binding SidePanelIcon}"></PathIcon>
                         </Button>
                         <ListBox Margin="-10 0 -100 0" ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedPage}">
@@ -50,7 +51,8 @@
                                 <DataTemplate DataType="{x:Type models:ListItemTemplate}">
                                     <StackPanel Spacing="15" Orientation="Horizontal">
                                         <PathIcon Data="{Binding Icon}"></PathIcon>
-                                        <TextBlock VerticalAlignment="Center" Text="{Binding Label}"></TextBlock>
+                                        <TextBlock VerticalAlignment="Center" Text="{Binding Label}"
+                                                   Foreground="{Binding ThemeTextColour}" />
                                     </StackPanel>
                                 </DataTemplate>
                             </ListBox.ItemTemplate>
@@ -62,7 +64,8 @@
                                 <DataTemplate DataType="{x:Type models:ListItemTemplate}">
                                     <StackPanel Spacing="15" Orientation="Horizontal">
                                         <PathIcon Data="{Binding Icon}"></PathIcon>
-                                        <TextBlock VerticalAlignment="Center" Text="{Binding Label}"></TextBlock>
+                                        <TextBlock VerticalAlignment="Center" Text="{Binding Label}" 
+                                                   Foreground="{Binding ThemeTextColour}"/>
                                     </StackPanel>
                                 </DataTemplate>
                             </ListBox.ItemTemplate>

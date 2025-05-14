@@ -28,6 +28,8 @@ public partial class ReviewsPageViewModel : ViewModelBase
     [ObservableProperty]
     private string _employeeRating;
     
+    [ObservableProperty] private SolidColorBrush _themeTextColour;
+    
     public ObservableCollection<string> EmployeeFilterOptions { get; set; } = new();
     
     public ICommand NextPageCommand { get; }
@@ -41,7 +43,7 @@ public partial class ReviewsPageViewModel : ViewModelBase
         FilteredReviews = new ObservableCollection<ReviewDataTemplate>(AllReviews);
         NextPageCommand = new RelayCommand(() => Navigate(_currentPageIndex + 1), () => CurrentPage + 1 <= TotalPages);
         PreviousPageCommand = new RelayCommand(() => Navigate(_currentPageIndex - 1), () => CurrentPage - 1 > 0);
-
+        _themeTextColour = ViewModelNavigator.Instance.GetTextColour();
         Navigate(0);
     }
 
@@ -99,7 +101,7 @@ public partial class ReviewsPageViewModel : ViewModelBase
             string employee = App.UserManagement.GetUserById(r.EmployeeId).Username;
             string desc = r.Text is null ? "" : r.Text;
             double rating = r.StarRating;
-            templates.Add(new ReviewDataTemplate(client, employee, rating, desc));
+            templates.Add(new ReviewDataTemplate(client, employee, rating, desc, ThemeTextColour));
         }
         return templates;
     }

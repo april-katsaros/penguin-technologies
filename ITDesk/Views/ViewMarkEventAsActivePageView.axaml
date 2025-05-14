@@ -16,7 +16,7 @@
                 <Button.Content>
                     <StackPanel Orientation="Vertical">
                         <PathIcon Data="{StaticResource back_arrow}" />
-                        <TextBlock Text="Back" />
+                        <TextBlock Text="Back" Foreground="{Binding ThemeTextColour}"/>
                     </StackPanel>
                 </Button.Content>
             </Button>
@@ -24,14 +24,15 @@
                        VerticalAlignment="Top"
                        FontSize="50"
                        FontWeight="Bold"
-                       Text="Mark Event as Active" />
+                       Text="Mark Event as Active" Foreground="{Binding ThemeTextColour}"/>
         </StackPanel>
         <TextBlock Grid.Row="1"
                    HorizontalAlignment="Center"
                    VerticalAlignment="Top"
                    FontSize="35"
                    FontWeight="Bold"
-                   Text="{Binding CurrentEvent.EventId}" />
+                   Text="{Binding CurrentEvent.EventId}" 
+                   Foreground="{Binding ThemeTextColour}"/>
         <StackPanel Grid.Row="2"
                     Orientation="Vertical"
                     VerticalAlignment="Center">
@@ -45,22 +46,22 @@
                         <TextBlock HorizontalAlignment="Center"
                                    Text="{Binding CurrentEvent.Status, StringFormat='Status: {0}'}" 
                                    FontSize="15"
-                                   Margin="0, 2.5" />
+                                   Margin="0, 2.5" Foreground="{Binding ThemeTextColour}"/>
                         <TextBlock HorizontalAlignment="Center"
                                    Text="{Binding CurrentEvent.TaskName, StringFormat='Task: {0}'}"
                                     FontSize="15"
-                                   Margin="0, 2.5" />
+                                   Margin="0, 2.5" Foreground="{Binding ThemeTextColour}"/>
                         <TextBlock HorizontalAlignment="Center"
                                    Text="{Binding CurrentEvent.ClientName, StringFormat='Client: {0}'}"
                                    FontSize="15" 
-                                   Margin="0, 2.5"/>
+                                   Margin="0, 2.5" Foreground="{Binding ThemeTextColour}"/>
                         <TextBlock HorizontalAlignment="Center"
                                    Text="{Binding CurrentEvent.EmployeeName, StringFormat='Employee: {0}'}"
                                    FontSize="15" 
-                                   Margin="0, 2.5"/>
+                                   Margin="0, 2.5" Foreground="{Binding ThemeTextColour}"/>
                         <Label HorizontalAlignment="Center"
                                Content="Description:"
-                               FontSize="15" />
+                               FontSize="15" Foreground="{Binding ThemeTextColour}"/>
                         <Border Background="{Binding BorderColour}"
                                 CornerRadius="10"
                                 Padding="10"
@@ -69,29 +70,35 @@
                                 Opacity="75" 
                                 Margin="0, 2.5">
                             <TextBlock HorizontalAlignment="Left"
-                                       Text="{Binding CurrentEvent.Description}" />
+                                       Text="{Binding CurrentEvent.Description}" 
+                                       Foreground="{Binding ThemeTextColour}"/>
                         </Border>
                         <TextBlock HorizontalAlignment="Center"
                                    Text="{Binding CurrentEvent.Date, StringFormat='Date: {0}'}"
                                    FontSize="15" 
-                                   Margin="0, 2.5" />
+                                   Margin="0, 2.5" 
+                                   Foreground="{Binding ThemeTextColour}"/>
                         <TextBlock HorizontalAlignment="Center"
                                    Text="{Binding CurrentEvent.Location, StringFormat='Location: {0}'}"
                                    FontSize="15" 
-                                   Margin="0, 2.5" />
+                                   Margin="0, 2.5" 
+                                   Foreground="{Binding ThemeTextColour}"/>
                         <StackPanel IsVisible="{Binding CurrentEvent.IsRemote}">
                             <TextBlock HorizontalAlignment="Center"
                                        Text="{Binding CurrentEvent.RemoteDistance, StringFormat='Distance: {0}'}"
                                        FontSize="15" 
-                                       Margin="0, 2.5" />
+                                       Margin="0, 2.5" 
+                                       Foreground="{Binding ThemeTextColour}"/>
                             <TextBlock HorizontalAlignment="Center"
                                        Text="{Binding CurrentEvent.RemoteDuration, StringFormat='Duration: {0}'}"
                                        FontSize="15" 
-                                       Margin="0, 2.5" />
+                                       Margin="0, 2.5" 
+                                       Foreground="{Binding ThemeTextColour}"/>
                         </StackPanel>
                         <TextBlock HorizontalAlignment="Center"
                                    Text="{Binding CurrentEvent.Cost, StringFormat='Cost: {0}'}"
-                                   FontSize="15" />
+                                   FontSize="15" 
+                                   Foreground="{Binding ThemeTextColour}"/>
                     </StackPanel>
                 </ScrollViewer>
                 <ScrollViewer Grid.Column="2"
@@ -107,24 +114,27 @@
                                         Name="DateTime">
                             <DatePicker YearVisible="False" 
                                         DayFormat="ddd dd" 
-                                        SelectedDate="{Binding Date}"/>
+                                        SelectedDate="{Binding Date}"
+                                        Foreground="{Binding ThemeTextColour}"/>
                             <StackPanel>
                                 <Label Content="Start Time" 
-                                       HorizontalAlignment="Left"/>
+                                       HorizontalAlignment="Left" Foreground="{Binding ThemeTextColour}"/>
                                 <TimePicker ClockIdentifier="24HourClock"
                                             MinuteIncrement="1"
-                                            SelectedTime="{Binding StartTime}"/>
+                                            SelectedTime="{Binding StartTime}"
+                                            Foreground="{Binding ThemeTextColour}"/>
                             </StackPanel>
                             <StackPanel>
                                 <Label Content="End Time" 
-                                       HorizontalAlignment="Left" />
+                                       HorizontalAlignment="Left" Foreground="{Binding ThemeTextColour}"/>
                                 <TimePicker ClockIdentifier="24HourClock"
                                             MinuteIncrement="1"
-                                            SelectedTime="{Binding EndTime}"/>
+                                            SelectedTime="{Binding EndTime}"
+                                            Foreground="{Binding ThemeTextColour}"/>
                             </StackPanel>
                             </StackPanel>
                             <Label HorizontalAlignment="Left"
-                                   Content="Resources (Ctrl+Click)" />
+                                   Content="Resources (Ctrl+Click)" Foreground="{Binding ThemeTextColour}"/>
                             <Border Background="{Binding BorderColour}"
                                     CornerRadius="10"
                                     Padding="10">
@@ -133,13 +143,14 @@
                                          Width="400"
                                          SelectionMode="Multiple"
                                          ItemsSource="{Binding ResourceList}"
-                                         SelectedItems="{Binding SelectedResources}" />
+                                         SelectedItems="{Binding SelectedResources}" 
+                                         Foreground="{Binding ThemeTextColour}"/>
                             </Border>
                             <Button Content="Submit"
                                     Command="{Binding SubmitMarkEventCommand}"
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
-                                    Margin="5"/>
+                                    Margin="5" Foreground="{Binding ThemeTextColour}"/>
                         </StackPanel>
                         
                         <StackPanel Grid.Row="2"

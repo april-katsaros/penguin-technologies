@@ -35,6 +35,8 @@ public partial class ViewMarkEventAsActivePageViewModel : ViewModelBase
     [ObservableProperty] private string _messageBox;
     [ObservableProperty] private IBrush _messageColour;
     
+    [ObservableProperty] private SolidColorBrush _themeTextColour;
+    
     [ObservableProperty]
     private bool _visibleMessage = false;
     
@@ -42,6 +44,7 @@ public partial class ViewMarkEventAsActivePageViewModel : ViewModelBase
     {
         CurrentEvent = currentEvent;
         GetResources();
+        _themeTextColour = ViewModelNavigator.Instance.GetTextColour();
     }
     
     private bool CanSubmit()

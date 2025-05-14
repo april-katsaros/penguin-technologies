@@ -60,30 +60,21 @@ public class EventManager {
     /// </summary>
     public void MarkEventAsActive(User employee, string eventid, List<string> resourceIds, WorkTime date)
     {
+        if (date.StartTime < DateTimeOffset.Now)
+            throw new Exception("The date is in the past");
         Event? e = _context.Events.FirstOrDefault(e => e.Id == eventid);
         if (e is null)
             throw new Exception($"Event with id {eventid} was not found");
         if (e.EmployeeId is not null)
-            throw new Exception($"This event already has an employee.");
+            throw new Exception("This event already has an employee.");
         if (employee.GetType() != typeof(Employee))
             throw new Exception("You must be an employee to mark an event as active");
         Employee emp = (Employee)employee;
-        emp.WorkingHours = _context.WorkTime.Where(w => w.Employees.Contains(emp)).ToList();
-        if(HasEventsAtSameTime((Employee)employee, date))
-            throw new Exception($"{employee.Username} has an event at the same time");
-        if (!FitsInSchedule(emp, date))
-            throw new Exception($"The given time does not fit in the schedule of {employee.Username}, {date}");
+        EmployeeChecks(e, emp, date);
         HashSet<string> ids = new HashSet<string>(resourceIds);
         List<Resource> resources = _context.Resources.Where(r => ids.Contains(r.Id)).ToList();
         
-        foreach (Resource @resource in resources)
-        {
-            ResourceValidation(e, date, @resource);
-        }
-        foreach (Resource @resource in resources)
-        {
-            ResourceAdding(e, date, @resource);
-        }
+        ResourceHandling(e, date, resources);
         e.EmployeeId = employee.Id;
         e.Resources = resources;
         if (resourceIds.Count > 0)
@@ -94,6 +85,28 @@ public class EventManager {
         e.Status = Status.InProgress;
         e.Task.Hours = e.Date.EndTime.Subtract(e.Date.StartTime).TotalHours;
         _context.SaveChanges();
+    }
+
+    private void EmployeeChecks(Event e, Employee emp, WorkTime date)
+    {
+        emp.WorkingHours = _context.WorkTime.Where(w => w.Employees.Contains(emp)).ToList();
+        if(HasEventsAtSameTime(emp, date))
+            throw new Exception($"{emp.Username} has an event at the same time");
+        if (!FitsInSchedule(emp, date))
+            throw new Exception($"The given time does not fit in the schedule of {emp.Username}, {date}");
+        List<Task> empSpecialties = _context.Tasks.Where(t => t.Employees.Any(e => e.Id == emp.Id)).ToList();
+        foreach (Task task in empSpecialties)
+            if (task.GetType() == e.Task.GetType())
+                return;
+        throw new Exception("This task is not under your jurisdiction");
+    }
+
+    private void ResourceHandling(Event e, WorkTime date, List<Resource> resources)
+    {
+        foreach (Resource @resource in resources)
+            ResourceValidation(e, date, @resource);
+        foreach (Resource @resource in resources)
+            ResourceAdding(e, date, @resource);
     }
 
     private void ResourceValidation(Event e, WorkTime date, Resource resource)

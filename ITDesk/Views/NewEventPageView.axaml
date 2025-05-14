@@ -49,6 +49,12 @@
                               ItemsSource="{Binding AvailableEventTypes}" 
                               HorizontalAlignment="Center" 
                               Margin="0,0,0,5" />
+                    <Label Content="Note: Using our remote feature comes with a remote fee of 5$ and travel fees"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Bottom"
+                           Margin="5"
+                           Foreground="Red"
+                           IsVisible="{Binding RemoteEventSelected}" />
                     <Label Content="Location:"
                            IsVisible="{Binding RemoteEventSelected}" />
                         <TextBox Name="Location" 

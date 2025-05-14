@@ -748,7 +748,7 @@ public class EventManagerTest
         mockContext.Setup(x => x.Users).Returns(mockSetUser.Object);
         mockContext.Setup(x => x.Resources).Returns(mockSetResource.Object);
         mockContext.Setup(x => x.WorkTime).Returns(mockSetWorkTime.Object);
-        List<Event> newEvents = em.ViewEmployeeEvents("Employee4");
+        List<Event> newEvents = em.ViewUserEvents("Employee4");
         string result = "";
         string idA = events[3].Id;
         string idB = events[4].Id;

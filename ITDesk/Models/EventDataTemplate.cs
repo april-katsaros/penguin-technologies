@@ -41,7 +41,7 @@ public partial class EventDataTemplate : ObservableObject
     
     private bool _isClient = App.SessionManager.ActiveUser.GetType() == typeof(Client);
     public string DisplayUserName => !_isClient ? ClientName : EmployeeName;
-    public bool CanMark => EmployeeName == "";
+    public bool CanMark => EmployeeName == "" && Status == "To Do";
 
     public EventDataTemplate(string eventId, string clientName, string date, string taskName, string employeeName, string status, string location, string cost, string description, SolidColorBrush themeTextColour)
     {

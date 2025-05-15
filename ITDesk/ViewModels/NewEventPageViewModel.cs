@@ -22,12 +22,14 @@ public partial class NewEventPageViewModel : ViewModelBase
         private string? _selectedMaintenanceType = "Apply ThermalPaste";
     [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitEventCommand))] 
         private string? _selectedEventType = "Local";
-    [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitEventCommand))] 
+    [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitEventCommand)), NotifyCanExecuteChangedFor(nameof(UpdateAddressSuggestionsCommand))] 
         private string? _location = string.Empty;
     [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitEventCommand))] 
         private string? _errorMessage = string.Empty;
     [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitEventCommand))]
         private string? _selectedAddress = "None";
+
+    private string? _lastSearch;
 
     [ObservableProperty] private SolidColorBrush _themeTextColour;
     public ObservableCollection<string> AvailableTasks { get; } = new()
@@ -70,32 +72,41 @@ public partial class NewEventPageViewModel : ViewModelBase
         else if (!RemoteEventSelected)
         {
             Event e = new Event(App.Context, App.SessionManager.ActiveUser.Id, t.Id, Description, "ToDo");
-            try
+            System.Threading.Tasks.Task.Run(async () =>
             {
-                App.EventManager.AddEvent(App.SessionManager.ActiveUser, e);
-            }
-            catch (Exception ev)
-            {
-                ErrorMessage = ev.Message;
-            }
-
-            ViewModelNavigator.Instance.NavigateTo(new ViewMyEventsPageViewModel());
+                try
+                {
+                    await App.EventManager.AddEvent(App.SessionManager.ActiveUser, e);
+                    ViewModelNavigator.Instance.NavigateTo(new ViewMyEventsPageViewModel());
+                    
+                }
+                catch (Exception ev)
+                {
+                    App.Context.Tasks.Remove(t);
+                    App.Context.SaveChanges();
+                    ErrorMessage = ev.Message;
+                }
+            });
         }
     }
 
     private void SubmitRemoteEvent(Task t)
     {
         RemoteEvent e = new RemoteEvent(App.Context, App.SessionManager.ActiveUser.Id, t.Id, Description, SelectedAddress, "ToDo");
-        try
+        System.Threading.Tasks.Task.Run(async () =>
         {
-            App.EventManager.AddEvent(App.SessionManager.ActiveUser, e);
-        }
-        catch (Exception ev)
-        {
-            ErrorMessage = ev.Message;
-            return;
-        }
-        ViewModelNavigator.Instance.NavigateTo(new ViewMyEventsPageViewModel());
+            try
+            {
+                await App.EventManager.AddEvent(App.SessionManager.ActiveUser, e);
+                ViewModelNavigator.Instance.NavigateTo(new ViewMyEventsPageViewModel());
+            }
+            catch (Exception ev)
+            {
+                App.Context.Tasks.Remove(t);
+                App.Context.SaveChanges();
+                ErrorMessage = ev.Message;
+            }
+        });
     }
 
     private Task CreateTask()
@@ -112,17 +123,18 @@ public partial class NewEventPageViewModel : ViewModelBase
         return task;
     }
 
-    private async System.Threading.Tasks.Task UpdateAddressSuggestionsAsync(string? value)
+    private bool ValidLocationLength()
     {
-        if (string.IsNullOrWhiteSpace(value))
-        {
-            AddressSuggestions.Clear();
-            AddressSuggestions.Insert(0, "None");
-            return;
-        }
+        return !string.IsNullOrWhiteSpace(Location) && Location.Length > 8 && _lastSearch != Location;
+    }
+    
+    [RelayCommand (CanExecute = nameof(ValidLocationLength))]
+    private async System.Threading.Tasks.Task UpdateAddressSuggestionsAsync()
+    {
+        _lastSearch = Location;
         try
         {
-            var suggestions = await MapsApi.GetAutocompleteSuggestions(value);
+            var suggestions = await MapsApi.GetAutocompleteSuggestions(Location);
             var suggestionsList = suggestions
                 .Where(s => !string.IsNullOrWhiteSpace(s))
                 .ToList();
@@ -147,6 +159,4 @@ public partial class NewEventPageViewModel : ViewModelBase
         OnPropertyChanged(nameof(ProperAddressSelected));
         Console.WriteLine($"Selected address: {value}");
     }
-    
-    partial void OnLocationChanged(string? value) => _ = UpdateAddressSuggestionsAsync(value);
 }

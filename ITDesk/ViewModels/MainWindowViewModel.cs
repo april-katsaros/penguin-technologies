@@ -28,9 +28,24 @@ public partial class MainWindowViewModel : ViewModelBase
     
     [ObservableProperty]
     private ListItemTemplate? _selectedPage;
+    
+    [ObservableProperty]
+    private SolidColorBrush _themeTextColour = new(Colors.White);
+    
+    [ObservableProperty]
+    private SolidColorBrush _themeNavColour = new(Colors.White);
 
     public ObservableCollection<ListItemTemplate> Items { get; } = new();
     public ObservableCollection<ListItemTemplate> DefaultItems { get; } = new() { };
+    
+    [ObservableProperty]
+    private IBrush _navColour = SolidColorBrush.Parse("#1e1e1e");
+    
+    [ObservableProperty]
+    private IBrush _topColour = SolidColorBrush.Parse("#1e1e1e");
+    
+    [ObservableProperty]
+    private IBrush _contentColour = SolidColorBrush.Parse("#2d2d2d");
 
     [RelayCommand]
     private void ToggleSidePane()
@@ -68,39 +83,39 @@ public partial class MainWindowViewModel : ViewModelBase
     {
         DefaultItems.Clear();
         Items.Clear();
-        Items.Add(new ListItemTemplate(typeof(HomePageViewModel)));
-        DefaultItems.Add(new ListItemTemplate(typeof(SettingsPageViewModel)));
+        Items.Add(new ListItemTemplate(typeof(HomePageViewModel), ThemeNavColour));
+        DefaultItems.Add(new ListItemTemplate(typeof(SettingsPageViewModel), ThemeNavColour));
         switch (App.SessionManager.ActiveUser)
         {
             case null:
             {
-                DefaultItems.Insert(0, new ListItemTemplate("Login Or Register", typeof(AuthenticationPageViewModel)));
+                DefaultItems.Insert(0, new ListItemTemplate("Login Or Register", typeof(AuthenticationPageViewModel), ThemeNavColour));
                 return;
             }
             case Client:
             {
-                Items.Add(new ListItemTemplate(typeof(NewEventPageViewModel)));
-                Items.Add(new ListItemTemplate(typeof(ViewMyEventsPageViewModel)));
-                Items.Add(new ListItemTemplate(typeof(NewReviewPageViewModel)));
+                Items.Add(new ListItemTemplate(typeof(NewEventPageViewModel), ThemeNavColour));
+                Items.Add(new ListItemTemplate(typeof(ViewMyEventsPageViewModel), ThemeNavColour));
+                Items.Add(new ListItemTemplate(typeof(NewReviewPageViewModel), ThemeNavColour));
                 break;
             }
             case Employee:
             {
-                Items.Add(new ListItemTemplate(typeof(ViewEventsPageViewModel)));
-                Items.Add(new ListItemTemplate(typeof(ViewMyEventsPageViewModel)));
-                Items.Add(new ListItemTemplate(typeof(ManageResourcesPageViewModel)));
+                Items.Add(new ListItemTemplate(typeof(ViewEventsPageViewModel), ThemeNavColour));
+                Items.Add(new ListItemTemplate(typeof(ViewMyEventsPageViewModel), ThemeNavColour));
+                Items.Add(new ListItemTemplate(typeof(ManageResourcesPageViewModel), ThemeNavColour));
                 break;
             }
             case Admin:
             {
-                Items.Add(new ListItemTemplate(typeof(ViewEventsPageViewModel)));
-                Items.Add(new ListItemTemplate(typeof(ManageResourcesPageViewModel)));
+                Items.Add(new ListItemTemplate(typeof(ViewEventsPageViewModel), ThemeNavColour));
+                Items.Add(new ListItemTemplate(typeof(ManageResourcesPageViewModel), ThemeNavColour));
                 //Add more when ready
                 break;
             }
         }
-        Items.Add(new ListItemTemplate(typeof(ReviewsPageViewModel)));
-        DefaultItems.Insert(0, new ListItemTemplate(typeof(ProfilePageViewModel)));
+        Items.Add(new ListItemTemplate(typeof(ReviewsPageViewModel), ThemeNavColour));
+        DefaultItems.Insert(0, new ListItemTemplate(typeof(ProfilePageViewModel), ThemeNavColour));
     }
 
     partial void OnSelectedPageChanged(ListItemTemplate? value)

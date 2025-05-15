@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.Windows.Input;
+using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using ITDesk.Models;
@@ -11,6 +12,9 @@ public partial class ReviewsPageViewModel : ViewModelBase
 {
     private int _currentPageIndex = 0;
     private const int CountPerPage = 10;
+    
+    [ObservableProperty]
+    private IBrush _borderColour;
     public ObservableCollection<ReviewDataTemplate> AllReviews { get; } = new();
     public ObservableCollection<ReviewDataTemplate> FilteredReviews { get; set; } = new();
     public ObservableCollection<ReviewDataTemplate> PagedReviews { get; set; } = new();
@@ -24,6 +28,8 @@ public partial class ReviewsPageViewModel : ViewModelBase
     [ObservableProperty]
     private string _employeeRating;
     
+    [ObservableProperty] private SolidColorBrush _themeTextColour;
+    
     public ObservableCollection<string> EmployeeFilterOptions { get; set; } = new();
     
     public ICommand NextPageCommand { get; }
@@ -31,12 +37,13 @@ public partial class ReviewsPageViewModel : ViewModelBase
 
     public ReviewsPageViewModel()
     {
+        BorderColour = ViewModelNavigator.Instance.GetDarkened("Content");
         LoadAllReviews();
         GetAllEmployees();
         FilteredReviews = new ObservableCollection<ReviewDataTemplate>(AllReviews);
         NextPageCommand = new RelayCommand(() => Navigate(_currentPageIndex + 1), () => CurrentPage + 1 <= TotalPages);
         PreviousPageCommand = new RelayCommand(() => Navigate(_currentPageIndex - 1), () => CurrentPage - 1 > 0);
-
+        _themeTextColour = ViewModelNavigator.Instance.GetTextColour();
         Navigate(0);
     }
 
@@ -94,7 +101,7 @@ public partial class ReviewsPageViewModel : ViewModelBase
             string employee = App.UserManagement.GetUserById(r.EmployeeId).Username;
             string desc = r.Text is null ? "" : r.Text;
             double rating = r.StarRating;
-            templates.Add(new ReviewDataTemplate(client, employee, rating, desc));
+            templates.Add(new ReviewDataTemplate(client, employee, rating, desc, ThemeTextColour));
         }
         return templates;
     }

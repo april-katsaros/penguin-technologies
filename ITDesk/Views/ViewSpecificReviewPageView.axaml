@@ -16,7 +16,7 @@
                     <Button.Content>
                         <StackPanel Orientation="Vertical">
                             <PathIcon Data="{StaticResource back_arrow}"/>
-                            <TextBlock Text="Back" />
+                            <TextBlock Text="Back" Foreground="{Binding ThemeTextColour}"/>
                         </StackPanel>
                     </Button.Content>
                 </Button>
@@ -29,19 +29,22 @@
             <TextBlock HorizontalAlignment="Center"
                        Text="{Binding CurrentReview.Rating, StringFormat='Rating: {0}'}"
                        FontSize="25"
-                       Margin="0, 0, 0, 5" />
+                       Margin="0, 0, 0, 5" 
+                       Foreground="{Binding ThemeTextColour}"/>
             <TextBlock HorizontalAlignment="Center"
                        Text="{Binding CurrentReview.ClientName, StringFormat='Client: {0}'}"
                        FontSize="25"
-                       Margin="0, 0, 0, 5" />
+                       Margin="0, 0, 0, 5" 
+                       Foreground="{Binding ThemeTextColour}"/>
             <TextBlock HorizontalAlignment="Center"
                        Text="{Binding CurrentReview.EmployeeName, StringFormat='Employee: {0}'}"
                        FontSize="25"
-                       Margin="0, 0, 0, 5" />
+                       Margin="0, 0, 0, 5" 
+                       Foreground="{Binding ThemeTextColour}"/>
             <Label HorizontalAlignment="Center"
                    Content="Description:"
-                   FontSize="25" />
-            <Border Background="#474747"
+                   FontSize="25" Foreground="{Binding ThemeTextColour}"/>
+            <Border Background="{Binding BorderColour}"
                     CornerRadius="10"
                     Padding="10"
                     MinWidth="400"
@@ -49,7 +52,8 @@
                     Opacity="75" 
                     Margin="0, 0, 0, 5">
                 <TextBlock HorizontalAlignment="Left"
-                           Text="{Binding CurrentReview.Description}" />
+                           Text="{Binding CurrentReview.Description}" 
+                           Foreground="{Binding ThemeTextColour}"/>
             </Border>
         </StackPanel>
     </Grid>

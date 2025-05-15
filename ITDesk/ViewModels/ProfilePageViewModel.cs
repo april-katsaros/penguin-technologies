@@ -60,6 +60,8 @@ public partial class ProfilePageViewModel : ViewModelBase {
 
     [ObservableProperty]
     private bool isVisibleMessage;
+    
+    [ObservableProperty] private SolidColorBrush _themeTextColour;
 
     public ProfilePageViewModel() {
         _activeUser = App.SessionManager.ActiveUser;
@@ -72,6 +74,7 @@ public partial class ProfilePageViewModel : ViewModelBase {
         _dateOfBirth = _activeUser.DateOfBirth.ToString();
         _description = _activeUser.Description;
         _newDescription = _activeUser.Description;
+        _themeTextColour = ViewModelNavigator.Instance.GetTextColour();
     }
 
     private bool CanSubmitPassword() {

@@ -10,10 +10,13 @@ namespace ITDesk.ViewModels;
 public partial class ViewSpecificEventPageViewModel : ViewModelBase
 {
     [ObservableProperty] private EventDataTemplate _currentEventTemplate;
+    
+    public IBrush BorderColour => ViewModelNavigator.Instance.GetDarkened("Content");
 
     public ViewSpecificEventPageViewModel(EventDataTemplate currentEventTemplate)
     {
         _currentEventTemplate = currentEventTemplate;
+        _themeTextColour = ViewModelNavigator.Instance.GetTextColour();
     }
     public bool IsClientForCancel => App.SessionManager.ActiveUser.GetType() == typeof(Client) && EventNotCompleted;
     public bool IsEmployeeOrAdmin => App.SessionManager.ActiveUser.GetType() == typeof(Employee) ||
@@ -34,6 +37,8 @@ public partial class ViewSpecificEventPageViewModel : ViewModelBase
 
     [ObservableProperty]
     private bool _visibleMessage = false;
+        
+    [ObservableProperty] private SolidColorBrush _themeTextColour;
 
     [RelayCommand]
     private void CompleteEvent()

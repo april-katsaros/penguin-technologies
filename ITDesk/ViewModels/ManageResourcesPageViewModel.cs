@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.Windows.Input;
+using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using ITDesk.Models;
@@ -73,6 +74,8 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     private int _newMicrofiberAmt = 0;
     [ObservableProperty]
     private int _newPasteAmt = 0;
+    
+    [ObservableProperty] private SolidColorBrush _themeTextColour;
 
     public bool IsViewingListOfResources => !IsViewingSpecificResource && !IsAddingResource;
     public bool IsViewingResourceDetails => IsViewingSpecificResource && !IsAddingResource;
@@ -83,6 +86,7 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
         Resources = new ObservableCollection<Resource>(_resourceManager.GetResources());
         NextPageCommand = new RelayCommand(() => Navigate(_currentPageIndex + 1), () => CurrentPage + 1 <= TotalPages);
         PreviousPageCommand = new RelayCommand(() => Navigate(_currentPageIndex - 1), () => CurrentPage - 1 > 0);
+        _themeTextColour = ViewModelNavigator.Instance.GetTextColour();
         Navigate(0);
     }
 

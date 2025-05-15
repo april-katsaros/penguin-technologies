@@ -93,6 +93,7 @@ public partial class NewEventPageViewModel : ViewModelBase
         catch (Exception ev)
         {
             ErrorMessage = ev.Message;
+            return;
         }
         ViewModelNavigator.Instance.NavigateTo(new ViewMyEventsPageViewModel());
     }

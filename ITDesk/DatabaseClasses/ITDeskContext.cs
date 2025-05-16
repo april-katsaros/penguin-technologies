@@ -35,14 +35,25 @@ public class ITDeskContext : DbContext {
     private readonly string DbUsername = Environment.GetEnvironmentVariable("DB_USER");
     private readonly string DbPassword = Environment.GetEnvironmentVariable("DB_PASSWORD");
     
-    
+    /// <summary>
+    /// Constructor for the ITDeskContext
+    /// </summary>
     public ITDeskContext() {
     }
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder) 
+    /// <summary>
+    /// Sets up the connection to the database
+    /// </summary>
+    /// <param name="optionsBuilder"></param>
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         => optionsBuilder.UseNpgsql($"Host={DbHost};Port={DbPort};Database={DbDatabase};Username={DbUsername};Password={DbPassword};");
 
-    protected override void OnModelCreating(ModelBuilder modelBuilder) {
+    /// <summary>
+    /// Sets up the database
+    /// </summary>
+    /// <param name="modelBuilder"></param>
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
         modelBuilder.Entity<MaintenanceTask>()
             .Property(c => c.MaintainType)
             .HasConversion<string>();

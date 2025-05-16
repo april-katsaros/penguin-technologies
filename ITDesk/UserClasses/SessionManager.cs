@@ -19,7 +19,11 @@ public class SessionManager : INotifyPropertyChanged {
         }
     }
 
-    public SessionManager() {
+    /// <summary>
+    /// Constructor for SessionManager class that sets the active user to null
+    /// </summary>
+    public SessionManager()
+    {
         ActiveUser = null;
     }
 
@@ -44,6 +48,10 @@ public class SessionManager : INotifyPropertyChanged {
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
+    /// <summary>
+    /// Raises the PropertyChanged event when a property is changed
+    /// </summary>
+    /// <param name="propertyName">The name of the property that has changed</param>
     private void OnPropertyChanged([CallerMemberName] string propertyName = null!)
     {
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));

@@ -33,7 +33,10 @@ public class Password {
         this.Salt = salt;
     }
 
-    public Password() {}
+    /// <summary>
+    /// Default constructor needed for EF
+    /// </summary>
+    public Password() { }
 
     /// <summary>
     /// Returns the string representation of the password object

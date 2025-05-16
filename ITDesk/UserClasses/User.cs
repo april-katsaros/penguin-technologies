@@ -96,13 +96,19 @@ public abstract class User {
     }
 
     /// <summary>
-    /// Empty constructor that should only be used for jsonConversion
+    /// Empty constructor that is used for EF
     /// </summary>
     public User(){}
 
-    public override string ToString() {
+    /// <summary>
+    /// Returns the string representation of the user
+    /// </summary>
+    /// <returns>The string representation of the user</returns>
+    public override string ToString()
+    {
         string userString = $"{Username}, {Name} ({Pronouns})";
-        if (Description?.Length > 0) {
+        if (Description?.Length > 0)
+        {
             userString += $" - {Description}";
         }
         return userString;

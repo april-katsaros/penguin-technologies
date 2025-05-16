@@ -83,7 +83,7 @@
             </StackPanel>
             <TextBlock
                 Foreground="{Binding Colour}"
-                IsVisible="{Binding IsVisibleMessage}"
+                IsVisible="{Binding IsVisibleDescriptionMessage}"
                 Text="{Binding DescriptionMessage}" />
             <TextBlock
                 Margin="0,25,0,0"
@@ -115,7 +115,7 @@
             </StackPanel>
             <TextBlock
                 Foreground="{Binding Colour}"
-                IsVisible="{Binding IsVisibleMessage}"
+                IsVisible="{Binding IsVisiblePasswordMessage}"
                 Text="{Binding PasswordMessage}" />
             <StackPanel>
                 <Button Command="{Binding LogoutUserCommand}" Content="Logout" HorizontalAlignment="Center" />

@@ -15,11 +15,12 @@
                        VerticalAlignment="Top" 
                        FontSize="50" 
                        FontWeight="Bold" 
-                       Text="Create A New Event"/>
+                       Text="Create A New Event"
+                       Foreground="{Binding ThemeTextColour}"/>
             <StackPanel Grid.Row="1" 
                         VerticalAlignment="Center" 
                         HorizontalAlignment="Center">
-                <Label Content="Description" />
+                <Label Content="Description" Foreground="{Binding ThemeTextColour}"/>
                     <TextBox Name="Description" 
                              TextWrapping="Wrap" 
                              MaxLength="300" 
@@ -28,27 +29,32 @@
                              Watermark="Enter a description" 
                              Text="{Binding Description}"
                              HorizontalAlignment="Center" 
-                             Margin="0,0,0,5" />
-                <Label Content="Task Type" />
+                             Margin="0,0,0,5" 
+                             Foreground="{Binding ThemeTextColour}"/>
+                <Label Content="Task Type" Foreground="{Binding ThemeTextColour}"/>
                     <ComboBox Name="TaskType"
                               SelectedItem="{Binding SelectedTask}"
                               ItemsSource="{Binding AvailableTasks}"
                               HorizontalAlignment="Center" 
-                              Margin="0,0,0,5" />
+                              Margin="0,0,0,5" 
+                              Foreground="{Binding ThemeTextColour}"/>
                     <Label IsVisible="{Binding MaintenanceTaskSelected}" 
-                           Content="What type of maintenance?" />
+                           Content="What type of maintenance?" 
+                           Foreground="{Binding ThemeTextColour}"/>
                         <ComboBox Name="MaintenanceType"
                             IsVisible="{Binding MaintenanceTaskSelected}"
                             SelectedItem="{Binding SelectedMaintenanceType}"
                             ItemsSource="{Binding MaintenanceTypeOptions}" 
                             HorizontalAlignment="Center" 
-                            Margin="0,0,0,5" />
-                <Label Content="Local or Remote?" />
+                            Margin="0,0,0,5" 
+                            Foreground="{Binding ThemeTextColour}"/>
+                <Label Content="Local or Remote?" Foreground="{Binding ThemeTextColour}"/>
                     <ComboBox Name="Locality" 
                               SelectedItem="{Binding SelectedEventType}" 
                               ItemsSource="{Binding AvailableEventTypes}" 
                               HorizontalAlignment="Center" 
-                              Margin="0,0,0,5" />
+                              Margin="0,0,0,5" 
+                              Foreground="{Binding ThemeTextColour}"/>
                     <Label Content="Note: Using our remote feature comes with a remote fee of 5$ and travel fees"
                            HorizontalAlignment="Center"
                            VerticalAlignment="Bottom"
@@ -56,18 +62,28 @@
                            Foreground="Red"
                            IsVisible="{Binding RemoteEventSelected}" />
                     <Label Content="Location:"
-                           IsVisible="{Binding RemoteEventSelected}" />
-                        <TextBox Name="Location" 
-                                 IsVisible="{Binding RemoteEventSelected}"
-                                 Watermark="Enter your Address:"
-                                 Text="{Binding Location}" 
-                                 HorizontalAlignment="Center" 
-                                 MinWidth="300" 
-                                 Margin="0,0,0,5"/>
+                           IsVisible="{Binding RemoteEventSelected}"
+                           Foreground="{Binding ThemeTextColour}"/>
+                        <StackPanel Orientation="Horizontal"
+                                    IsVisible="{Binding RemoteEventSelected}"
+                                    HorizontalAlignment="Center">
+                            <TextBox Name="Location" 
+                                     Watermark="Enter your Address:"
+                                     Text="{Binding Location}" 
+                                     HorizontalAlignment="Center" 
+                                     MinWidth="300" 
+                                     Margin="0,0,0,5"
+                                     Foreground="{Binding ThemeTextColour}"/>
+                            <Button Content="Search"
+                                    Margin="5"
+                                    Foreground="{Binding ThemeTextColour}"
+                                    Command="{Binding UpdateAddressSuggestionsCommand}" />
+                        </StackPanel>
                         <ListBox Name="SuggestedAddresses"
                                  ItemsSource="{Binding AddressSuggestions}"
                                  IsVisible="{Binding RemoteEventSelected}"
-                                 SelectedItem="{Binding SelectedAddress, Mode=TwoWay}" />
+                                 SelectedItem="{Binding SelectedAddress, Mode=TwoWay}" 
+                                 Foreground="{Binding ThemeTextColour}"/>
                 <TextBlock 
                     Text="{Binding ErrorMessage}" 
                     IsVisible="{Binding HasErrorMessage}"
@@ -79,7 +95,8 @@
                     HorizontalAlignment="Center"
                     VerticalAlignment="Bottom"
                     Content="Submit Event" 
-                    Command="{Binding SubmitEventCommand}"/>
+                    Command="{Binding SubmitEventCommand}"
+                    Foreground="{Binding ThemeTextColour}"/>
         </Grid>
     </ScrollViewer>
 </UserControl>

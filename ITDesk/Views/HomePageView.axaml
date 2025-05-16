@@ -15,7 +15,8 @@
                         VerticalAlignment="Top"
                         FontSize="50" 
                         FontWeight="Bold" 
-                        Text="Penguin Technologies"/>
+                        Text="Penguin Technologies"
+                        Foreground="{Binding ThemeTextColour}"/>
             </StackPanel>
             <StackPanel Grid.Row="1" Grid.Column="1">
                 <Label
@@ -23,11 +24,13 @@
                         VerticalAlignment="Center" 
                         FontSize="25"
                         Margin="0, 0, 0, 10"
-                        Content="Our goals"/>
+                        Content="Our goals"
+                        Foreground="{Binding ThemeTextColour}"/>
                 <TextBlock
                         HorizontalAlignment="Center" 
                         VerticalAlignment="Center"
-                        Text="We are looking to improve the world, one IT fix at a time!" />
+                        Text="We are looking to improve the world, one IT fix at a time!" 
+                        Foreground="{Binding ThemeTextColour}"/>
             </StackPanel>
             <StackPanel Grid.Row="2" Grid.Column="0">
                 <Label
@@ -35,11 +38,13 @@
                         VerticalAlignment="Center" 
                         FontSize="25"
                         Margin="0, 0, 0, 10"
-                        Content="Khymari"/>
+                        Content="Khymari"
+                        Foreground="{Binding ThemeTextColour}"/>
                 <TextBlock
                         HorizontalAlignment="Center" 
                         VerticalAlignment="Center"
-                        Text="Worked on Event related features" />
+                        Text="Worked on Event related features" 
+                        Foreground="{Binding ThemeTextColour}"/>
             </StackPanel>
             <StackPanel Grid.Row="2" Grid.Column="1">
                 <Label
@@ -47,11 +52,13 @@
                         VerticalAlignment="Center" 
                         FontSize="25"
                         Margin="0, 0, 0, 10"
-                        Content="April"/>
+                        Content="April"
+                        Foreground="{Binding ThemeTextColour}"/>
                 <TextBlock
                         HorizontalAlignment="Center" 
                         VerticalAlignment="Center"
-                        Text="Worked on User related features" />
+                        Text="Worked on User related features" 
+                        Foreground="{Binding ThemeTextColour}"/>
             </StackPanel>
             <StackPanel Grid.Row="2" Grid.Column="2">
                 <Label
@@ -59,11 +66,13 @@
                         VerticalAlignment="Center" 
                         FontSize="25"
                         Margin="0, 0, 0, 10"
-                        Content="Tin"/>
+                        Content="Tin"
+                        Foreground="{Binding ThemeTextColour}"/>
                 <TextBlock
                         HorizontalAlignment="Center" 
                         VerticalAlignment="Center"
-                        Text="Worked on Resource related features" />
+                        Text="Worked on Resource related features"
+                        Foreground="{Binding ThemeTextColour}"/>
             </StackPanel>
     </Grid>
 </UserControl>

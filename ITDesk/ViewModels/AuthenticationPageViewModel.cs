@@ -1,8 +1,10 @@
 using System.Collections.ObjectModel;
+using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using ITDesk.UserClasses;
 using ITDesk.EventClasses;
+using ITDesk.Models;
 using Task = ITDesk.EventClasses.Task;
 
 namespace ITDesk.ViewModels;
@@ -46,6 +48,8 @@ public partial class AuthenticationPageViewModel : ViewModelBase
     [ObservableProperty]
     private string? _selectedRole = "Client";
 
+    [ObservableProperty] private SolidColorBrush _themeTextColour;
+
     public ObservableCollection<string> AvailableRoles { get; } = new() {
         "Client", "Employee", "Admin"
     };
@@ -65,6 +69,11 @@ public partial class AuthenticationPageViewModel : ViewModelBase
 
     public bool IsRegister => LoginOrRegisterPrompt == "Register";
     public bool EmployeeSelected => SelectedRole == "Employee";
+
+    public AuthenticationPageViewModel()
+    {
+        ThemeTextColour = ViewModelNavigator.Instance.GetTextColour();
+    }
 
     /// <summary>
     /// Checks if the inputs for the login or register is valid

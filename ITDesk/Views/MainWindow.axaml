@@ -16,7 +16,8 @@
         <vm:MainWindowViewModel/>
     </Design.DataContext>
     <Grid RowDefinitions="Auto, *">
-        <Border Grid.Row="0" Height="32">
+        <Border Grid.Row="0" Height="32"
+                Background="{Binding TopColour}">
             <TextBlock Text="{Binding Title, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}" VerticalAlignment="Center" Margin="10 0"/>
         </Border>
         <SplitView Grid.Row="1" 
@@ -26,8 +27,8 @@
                    CompactPaneLength="46" 
                    OpenPaneLength="200" 
                    DisplayMode="CompactInline" 
-                   Background="#1e1e1e" 
-                   PaneBackground="#1e1e1e">
+                   Background="{Binding NavColour}" 
+                   PaneBackground="{Binding NavColour}">
             <SplitView.Pane>
                 <DockPanel>
                     <StackPanel 
@@ -41,7 +42,8 @@
                             Width="32"
                             Height="32"
                             HorizontalAlignment="Left"
-                            Margin="2 10">
+                            Margin="2 10"
+                            Foreground="{Binding ThemeTextColour}">
                             <PathIcon Data="{Binding SidePanelIcon}"></PathIcon>
                         </Button>
                         <ListBox Margin="-10 0 -100 0" ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedPage}">
@@ -49,7 +51,8 @@
                                 <DataTemplate DataType="{x:Type models:ListItemTemplate}">
                                     <StackPanel Spacing="15" Orientation="Horizontal">
                                         <PathIcon Data="{Binding Icon}"></PathIcon>
-                                        <TextBlock VerticalAlignment="Center" Text="{Binding Label}"></TextBlock>
+                                        <TextBlock VerticalAlignment="Center" Text="{Binding Label}"
+                                                   Foreground="{Binding ThemeTextColour}" />
                                     </StackPanel>
                                 </DataTemplate>
                             </ListBox.ItemTemplate>
@@ -61,7 +64,8 @@
                                 <DataTemplate DataType="{x:Type models:ListItemTemplate}">
                                     <StackPanel Spacing="15" Orientation="Horizontal">
                                         <PathIcon Data="{Binding Icon}"></PathIcon>
-                                        <TextBlock VerticalAlignment="Center" Text="{Binding Label}"></TextBlock>
+                                        <TextBlock VerticalAlignment="Center" Text="{Binding Label}" 
+                                                   Foreground="{Binding ThemeTextColour}"/>
                                     </StackPanel>
                                 </DataTemplate>
                             </ListBox.ItemTemplate>
@@ -70,7 +74,7 @@
                 </DockPanel>
             </SplitView.Pane>
             <SplitView.Content>
-                <Border CornerRadius="12 0 0 0" Background="#2d2d2d">
+                <Border CornerRadius="12 0 0 0" Background="{Binding ContentColour}">
                     <TransitioningContentControl Content="{Binding ActivePage}"></TransitioningContentControl>
                 </Border>
             </SplitView.Content>

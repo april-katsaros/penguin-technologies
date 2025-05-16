@@ -61,17 +61,14 @@ public class EventTest
             new SetupTask { Id = "Task1" }
         };
 
+        tasks[0].Hours = workTimes[0].EndTime.Subtract(workTimes[0].StartTime).TotalHours;
+
         // Mock DbSet<Task> for Tasks in the DbContext
         var mockTaskSet = new Mock<DbSet<ITDesk.EventClasses.Task>>();
         mockTaskSet.As<IQueryable<ITDesk.EventClasses.Task>>().Setup(m => m.Provider).Returns(tasks.AsQueryable().Provider);
         mockTaskSet.As<IQueryable<ITDesk.EventClasses.Task>>().Setup(m => m.Expression).Returns(tasks.AsQueryable().Expression);
         mockTaskSet.As<IQueryable<ITDesk.EventClasses.Task>>().Setup(m => m.ElementType).Returns(tasks.AsQueryable().ElementType);
         mockTaskSet.As<IQueryable<ITDesk.EventClasses.Task>>().Setup(m => m.GetEnumerator()).Returns(tasks.GetEnumerator());
-
-        mockContext.Setup(c => c.Tasks).Returns(mockTaskSet.Object);
-
-        // Create ResourceManager with the mock context
-        ResourceManager rm = new ResourceManager(mockContext.Object);
 
         // Create Event with WorkTimeId instead of WorkTime
         Event @event = new Event(
@@ -84,6 +81,7 @@ public class EventTest
             "1",  // Use the WorkTimeId instead of the WorkTime object
             new List<string> { resources[0].Id }  // Use the resource ID
         );
+        mockContext.Setup(c => c.Tasks).Returns(mockTaskSet.Object);
 
         // Act: Calculate the total cost
         double totalCost = @event.TotalCost();
@@ -123,6 +121,8 @@ public class EventTest
         {
             new SetupTask { Id = "Task1" }
         };
+
+        tasks[0].Hours = workTimes[0].EndTime.Subtract(workTimes[0].StartTime).TotalHours;
 
         // Mock DbSet<Task> for Tasks in the DbContext
         var mockTaskSet = new Mock<DbSet<ITDesk.EventClasses.Task>>();
@@ -167,10 +167,9 @@ public class EventTest
             "Completed", 
             "Employee", 
             "1",  // Use the WorkTimeId instead of the WorkTime object
-            new List<string> { resources[0].Id },  // Use the resource ID
-            rR
+            new List<string> { resources[0].Id } // Use the resource ID
         );
-        rR.RemoteEvent = (MoqRemoteEvent)@event;
+        rR.RemoteEventId = @event.Id;
         var routeresults = new List<MapsApi.RouteResult>
         {
             rR
@@ -216,6 +215,17 @@ public class EventTest
         {
             new ToolKitResource("Kit", new List<Tool> { Tool.Hammer, Tool.PowerDrill })
         };
+        Event @event = new Event(
+            mockContext.Object,
+            "clientId1", 
+            "Task1", 
+            "Test description", 
+            "Completed", 
+            "empId1", 
+            "1",  // Use the WorkTimeId instead of the WorkTime object
+            new List<string> { resources[0].Id }  // Use the resource ID
+        );
+        resources[0].Events.Add(@event);
 
         // Mock DbSet<Resource> for Resources in the DbContext
         var mockResourceSet = new Mock<DbSet<Resource>>();
@@ -271,18 +281,6 @@ public class EventTest
 
         mockContext.Setup(m => m.Clients).Returns(mockClientSet.Object);
         mockContext.Setup(m => m.Employees).Returns(mockEmployeeSet.Object);
-
-        // Create Event with WorkTimeId instead of WorkTime
-        Event @event = new Event(
-            mockContext.Object,
-            "clientId1", 
-            "Task1", 
-            "Test description", 
-            "Completed", 
-            "empId1", 
-            "1",  // Use the WorkTimeId instead of the WorkTime object
-            new List<string> { resources[0].Id }  // Use the resource ID
-        );
 
         string expectedOutput = "------ Completed Event ------\n" +
                         "\tId: " + @event.Id + "\n" +

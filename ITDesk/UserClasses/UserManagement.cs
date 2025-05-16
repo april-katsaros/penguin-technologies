@@ -47,7 +47,6 @@ public class UserManagement {
     /// </summary>
     /// <param name="user">The employee</param>
     public void GetEmployeeFields(User user) {
-        // TODO: MAKE THIS BE DONE IN THE APP AND ONLY GET IT WHEN YOU NEED IT
         Employee employee = (Employee)user;
         employee.WorkingHours = _context.WorkTime.Where(w => w.Employees.Contains(employee)).ToList();
         employee.Specialties = _context.Tasks.Where(t => t.Employees.Contains(employee)).ToList();

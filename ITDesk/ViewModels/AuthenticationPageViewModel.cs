@@ -120,7 +120,6 @@ public partial class AuthenticationPageViewModel : ViewModelBase
     [RelayCommand]
     private void LoginUser() {
         User? user = App.UserManagement.GetUserByUsername(Username.Trim());
-        // TODO: FLASH MESSAGE IF NOT WORK
         if(user == null) {
             ErrorMessage = "User not found.";
             Console.WriteLine(ErrorMessage);

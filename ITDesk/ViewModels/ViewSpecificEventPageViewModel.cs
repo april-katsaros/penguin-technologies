@@ -7,12 +7,21 @@ using ITDesk.UserClasses;
 
 namespace ITDesk.ViewModels;
 
+/// <summary>
+/// Author: Khymari Sandy
+/// This class is used to handle the information on the view specific event page
+/// </summary>
 public partial class ViewSpecificEventPageViewModel : ViewModelBase
 {
     [ObservableProperty] private EventDataTemplate _currentEventTemplate;
-    
+
     public IBrush BorderColour => ViewModelNavigator.Instance.GetDarkened("Content");
 
+    /// <summary>
+    /// Constructor for the view specific event page view model
+    /// Initializes the theme text colour and sets the current event
+    /// </summary>
+    /// <param name="currentEventTemplate">The current event</param>
     public ViewSpecificEventPageViewModel(EventDataTemplate currentEventTemplate)
     {
         _currentEventTemplate = currentEventTemplate;
@@ -21,25 +30,28 @@ public partial class ViewSpecificEventPageViewModel : ViewModelBase
     public bool IsClientForCancel => App.SessionManager.ActiveUser.GetType() == typeof(Client) && EventNotCompleted;
     public bool IsEmployeeOrAdmin => App.SessionManager.ActiveUser.GetType() == typeof(Employee) ||
                                      App.SessionManager.ActiveUser.GetType() == typeof(Admin);
-    
+
     public bool HasEmployee => CurrentEventTemplate.EmployeeName != string.Empty && IsEmployeeOrAdmin;
 
     public bool EventNotCompleted =>
         App.EventManager.GetSpecificEvent(new Admin(), CurrentEventTemplate.EventId).Status != Status.Completed;
-    
+
     public bool IsEmployee => App.SessionManager.ActiveUser is Employee;
 
     [ObservableProperty]
     private string _messageBox;
 
-    [ObservableProperty] 
+    [ObservableProperty]
     private IBrush _messageColour;
 
     [ObservableProperty]
     private bool _visibleMessage = false;
-        
+
     [ObservableProperty] private SolidColorBrush _themeTextColour;
 
+    /// <summary>
+    /// Method to mark an event as completed
+    /// </summary>
     [RelayCommand]
     private void CompleteEvent()
     {
@@ -65,6 +77,9 @@ public partial class ViewSpecificEventPageViewModel : ViewModelBase
         VisibleMessage = true;
     }
 
+    /// <summary>
+    /// Method to mark an event as cancelled
+    /// </summary>
     [RelayCommand]
     private void CancelEvent()
     {
@@ -90,6 +105,9 @@ public partial class ViewSpecificEventPageViewModel : ViewModelBase
         VisibleMessage = true;
     }
 
+    /// <summary>
+    /// Method to remove an employee from an event
+    /// </summary>
     [RelayCommand]
     private void RemoveEmployee()
     {
@@ -115,6 +133,9 @@ public partial class ViewSpecificEventPageViewModel : ViewModelBase
         VisibleMessage = true;
     }
 
+    /// <summary>
+    /// Method that allows for an employee to join an event
+    /// </summary>
     [RelayCommand]
     private void JoinEvent()
     {

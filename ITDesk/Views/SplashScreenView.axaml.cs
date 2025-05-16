@@ -1,17 +1,26 @@
-using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Markup.Xaml;
 using Avalonia.Threading;
 
 namespace ITDesk.Views;
 
+/// <summary>
+/// Author: Khymari Sandy
+/// Class that handles the code behind the splash screen view
+/// </summary>
 public partial class SplashScreenView : UserControl
 {
+    /// <summary>
+    /// Constructor that initializes the splash screen view
+    /// </summary>
     public SplashScreenView()
     {
         InitializeComponent();
     }
-    
+
+    /// <summary>
+    /// Method that runs during the initialization of the app
+    /// </summary>
+    /// <returns>Task</returns>
     public async Task InitApp()
     {
         var start = DateTime.Now.Ticks;
@@ -45,9 +54,9 @@ public partial class SplashScreenView : UserControl
             Dispatcher.UIThread.Post(() => AppLoadingProgressBar.Value = progressValue);
             await Task.Delay(10);
         }
-        
+
         Dispatcher.UIThread.Post(() => AppLoadingTextBlock.Text = "The penguins are satisfied!");
-        
+
         while (progressValue < 100)
         {
             progressValue += 1;

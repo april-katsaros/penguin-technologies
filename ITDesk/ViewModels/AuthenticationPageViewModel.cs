@@ -9,9 +9,13 @@ using Task = ITDesk.EventClasses.Task;
 
 namespace ITDesk.ViewModels;
 
+/// <summary>
+/// Author: Tin Tran
+/// Viewmodel that controls the authentication view used for logging in and signing up
+/// </summary>
 public partial class AuthenticationPageViewModel : ViewModelBase
 {
-    
+
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SubmitFieldsCommand))]
     private string? _username = string.Empty;
@@ -23,7 +27,7 @@ public partial class AuthenticationPageViewModel : ViewModelBase
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SubmitFieldsCommand))]
     private string? _errorMessage = string.Empty;
-    
+
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SubmitFieldsCommand))]
     private string? _firstName = string.Empty;
@@ -63,13 +67,16 @@ public partial class AuthenticationPageViewModel : ViewModelBase
 
     [ObservableProperty]
     private string _loginOrRegisterPrompt = "Login";
-    
+
     [ObservableProperty]
     private string _toggleLoginRegisterText = "Don't have an account? Register here.";
 
     public bool IsRegister => LoginOrRegisterPrompt == "Register";
     public bool EmployeeSelected => SelectedRole == "Employee";
 
+    /// <summary>
+    /// Default constructor that sets the theme text colour
+    /// </summary>
     public AuthenticationPageViewModel()
     {
         ThemeTextColour = ViewModelNavigator.Instance.GetTextColour();
@@ -79,18 +86,19 @@ public partial class AuthenticationPageViewModel : ViewModelBase
     /// Checks if the inputs for the login or register is valid
     /// </summary>
     /// <returns>True if the inputs are valid</returns>
-    private bool _canSubmit() {
+    private bool _canSubmit()
+    {
         bool validUsernameAndPassword = !string.IsNullOrWhiteSpace(Username) && !string.IsNullOrWhiteSpace(Password);
-        if(!IsRegister) return validUsernameAndPassword;
+        if (!IsRegister) return validUsernameAndPassword;
         bool validFirstAndLastName = !string.IsNullOrWhiteSpace(FirstName) && !string.IsNullOrWhiteSpace(LastName);
         bool validPronouns = !string.IsNullOrWhiteSpace(Pronouns);
         bool validDateOfBirth = DateOfBirth < DateTime.Now;
         bool validDescription = !string.IsNullOrWhiteSpace(Description);
         return validUsernameAndPassword && validFirstAndLastName && validPronouns && validDateOfBirth && validDescription;
     }
-    
+
     public bool ErrorMessageExists => !string.IsNullOrWhiteSpace(ErrorMessage);
-    
+
     /// <summary>
     /// The maximum date that can be selected
     /// </summary>
@@ -100,16 +108,22 @@ public partial class AuthenticationPageViewModel : ViewModelBase
     /// <summary>
     /// Logs in or registers the user
     /// </summary>
-    [RelayCommand (CanExecute = nameof(_canSubmit))]
-    private void SubmitFields() {
-        try {
-            if (IsRegister) {
+    [RelayCommand(CanExecute = nameof(_canSubmit))]
+    private void SubmitFields()
+    {
+        try
+        {
+            if (IsRegister)
+            {
                 RegisterUser();
-            } else {
+            }
+            else
+            {
                 LoginUser();
             }
         }
-        catch(ArgumentException e) {
+        catch (ArgumentException e)
+        {
             ErrorMessage = e.Message;
         }
     }
@@ -118,7 +132,8 @@ public partial class AuthenticationPageViewModel : ViewModelBase
     /// Login the user.
     /// </summary>
     [RelayCommand]
-    private void LoginUser() {
+    private void LoginUser()
+    {
         User? user = App.UserManagement.GetUserByUsername(Username.Trim());
         if(user == null) {
             ErrorMessage = "User not found.";
@@ -127,7 +142,8 @@ public partial class AuthenticationPageViewModel : ViewModelBase
         }
         Password passwordCheck = App.UserManagement.GetPassword(user.Id);
         bool successfulLogin = App.Authenticator.VerifyPassword(Password, passwordCheck);
-        if (!successfulLogin) {
+        if (!successfulLogin)
+        {
             ErrorMessage = "Invalid username or password.";
             Console.WriteLine(ErrorMessage);
             return;
@@ -141,7 +157,8 @@ public partial class AuthenticationPageViewModel : ViewModelBase
     /// </summary>
     /// <exception cref="ArgumentException">Thrown if the username is in use</exception>
     [RelayCommand]
-    private void RegisterUser() {
+    private void RegisterUser()
+    {
         User newUser = GetNewUser();
         App.UserManagement.AddNewUser(newUser);
         (byte[] hash, byte[] salt) hashedPassword = App.Authenticator.HashPassword(Password);
@@ -157,9 +174,11 @@ public partial class AuthenticationPageViewModel : ViewModelBase
     /// </summary>
     /// <returns>Newly created user</returns>
     /// <exception cref="ArgumentException">Thrown if the role is not found</exception>
-    private User GetNewUser() {
+    private User GetNewUser()
+    {
         User newUser = null!;
-        switch (SelectedRole) {
+        switch (SelectedRole)
+        {
             case "Client":
                 newUser = new Client(
                     App.UserManagement.FindNextUserId("Client"), Username, FirstName, LastName, Pronouns, DateOfBirth, Description
@@ -168,7 +187,7 @@ public partial class AuthenticationPageViewModel : ViewModelBase
             case "Employee":
                 List<Task> specialties = parseSelectedSpecialties();
                 newUser = new Employee(
-                    App.UserManagement.FindNextUserId("Employee"), Username, FirstName, LastName, Pronouns, DateOfBirth, Description, specialties, DateTimeListGenerator.GenerateWorkTimes(9, 0, 17, 0, DateTime.UtcNow.Year+5), new List<Review>()
+                    App.UserManagement.FindNextUserId("Employee"), Username, FirstName, LastName, Pronouns, DateOfBirth, Description, specialties, DateTimeListGenerator.GenerateWorkTimes(9, 0, 17, 0, DateTime.UtcNow.Year + 5), new List<Review>()
                     );
                 break;
             case "Admin":
@@ -186,10 +205,13 @@ public partial class AuthenticationPageViewModel : ViewModelBase
     /// Parses the selected specialties into a list of tasks
     /// </summary>
     /// <returns>List of the parsed tasks</returns>
-    private List<Task> parseSelectedSpecialties() {
+    private List<Task> parseSelectedSpecialties()
+    {
         List<Task> specialties = new List<Task>();
-        foreach(string specialty in SelectedSpecialties) {
-            switch(specialty) {
+        foreach (string specialty in SelectedSpecialties)
+        {
+            switch (specialty)
+            {
                 case "Setup":
                     specialties.Add(new SetupTask());
                     break;
@@ -212,11 +234,15 @@ public partial class AuthenticationPageViewModel : ViewModelBase
     /// Toggles between login and register status
     /// </summary>
     [RelayCommand]
-    private void ToggleLoginRegister() {
-        if (LoginOrRegisterPrompt == "Login") {
+    private void ToggleLoginRegister()
+    {
+        if (LoginOrRegisterPrompt == "Login")
+        {
             LoginOrRegisterPrompt = "Register";
             ToggleLoginRegisterText = "Already have an account? Login here.";
-        } else {
+        }
+        else
+        {
             LoginOrRegisterPrompt = "Login";
             ToggleLoginRegisterText = "Don't have an account? Register here.";
         }
@@ -227,7 +253,8 @@ public partial class AuthenticationPageViewModel : ViewModelBase
     /// Called when the error message changed.
     /// </summary>
     /// <param name="value">The new value</param>
-    partial void OnErrorMessageChanged(string value) {
+    partial void OnErrorMessageChanged(string value)
+    {
         OnPropertyChanged(nameof(ErrorMessageExists));
     }
 
@@ -235,7 +262,8 @@ public partial class AuthenticationPageViewModel : ViewModelBase
     /// Called when the login or register prompt changed
     /// </summary>
     /// <param name="value">The new value</param>
-    partial void OnLoginOrRegisterPromptChanged(string value) {
+    partial void OnLoginOrRegisterPromptChanged(string value)
+    {
         OnPropertyChanged(nameof(IsRegister));
     }
 
@@ -244,7 +272,8 @@ public partial class AuthenticationPageViewModel : ViewModelBase
     /// and updates the employee selected
     /// </summary>
     /// <param name="value">The new value</param>
-    partial void OnSelectedRoleChanged(string value) {
+    partial void OnSelectedRoleChanged(string value)
+    {
         OnPropertyChanged(nameof(EmployeeSelected));
     }
 

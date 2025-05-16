@@ -59,9 +59,13 @@ public partial class ProfilePageViewModel : ViewModelBase {
     private IBrush _colour;
 
     [ObservableProperty]
-    private bool isVisibleMessage;
-    
-    [ObservableProperty] private SolidColorBrush _themeTextColour;
+    private SolidColorBrush _themeTextColour;
+
+    [ObservableProperty]
+    private bool _isVisibleDescriptionMessage;
+
+    [ObservableProperty]
+    private bool _isVisiblePasswordMessage;
 
     public ProfilePageViewModel() {
         _activeUser = App.SessionManager.ActiveUser;
@@ -78,7 +82,7 @@ public partial class ProfilePageViewModel : ViewModelBase {
     }
 
     private bool CanSubmitPassword() {
-        bool validPassword = !string.IsNullOrWhiteSpace(NewPassword) && !App.Authenticator.VerifyPassword(NewPassword, OldPassword);
+        bool validPassword = !string.IsNullOrWhiteSpace(NewPassword);
         return validPassword;
     }
 
@@ -90,19 +94,32 @@ public partial class ProfilePageViewModel : ViewModelBase {
     /// <summary>
     /// If CanSubmitPassword is satisfied calls UpdatePassword
     /// </summary>
-    [RelayCommand (CanExecute = nameof(CanSubmitPassword))]
-    private void SubmitPassword() {
-        try {
-            (byte[] hash, byte[] salt) hashedPassword = App.Authenticator.HashPassword(NewPassword);
-            Password password = new Password(_activeUser.Id, hashedPassword.hash, hashedPassword.salt);
-            App.UserManagement.UpdatePassword(_activeUser.Id, password);
-            PasswordMessage = "Password updated successfully";
-            Colour = Brushes.Green;
+    [RelayCommand(CanExecute = nameof(CanSubmitPassword))]
+    private void SubmitPassword()
+    {
+        if (!App.Authenticator.VerifyPassword(NewPassword, OldPassword))
+        {
+            try
+            {
+                (byte[] hash, byte[] salt) hashedPassword = App.Authenticator.HashPassword(NewPassword);
+                Password password = new Password(_activeUser.Id, hashedPassword.hash, hashedPassword.salt);
+                App.UserManagement.UpdatePassword(_activeUser.Id, password);
+                PasswordMessage = "Password updated successfully";
+                Colour = Brushes.Green;
+            }
+            catch (Exception e)
+            {
+                PasswordMessage = e.Message;
+                Colour = Brushes.Red;
+            }
+
         }
-        catch (Exception e){
-            PasswordMessage = e.Message;
+        else
+        {
+            PasswordMessage = "New password cannot be the same as your current one";
             Colour = Brushes.Red;
         }
+        IsVisiblePasswordMessage = true;
     }
 
     /// <summary>
@@ -119,7 +136,7 @@ public partial class ProfilePageViewModel : ViewModelBase {
             DescriptionMessage = e.Message;
             Colour = Brushes.Red;
         }
-        IsVisibleMessage = true;
+        IsVisibleDescriptionMessage = true;
     }
 
     [RelayCommand]

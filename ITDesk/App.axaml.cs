@@ -12,6 +12,10 @@ using ITDesk.EventClasses;
 
 namespace ITDesk;
 
+/// <summary>
+/// Author: Khymari Sandy
+/// Class that handles the initialization and properties for the main application
+/// </summary>
 public partial class App : Application
 {
     public static ITDeskContext Context { get; } = new ITDeskContext();
@@ -19,12 +23,19 @@ public partial class App : Application
     public static SessionManager SessionManager { get; } = new SessionManager();
     public static Authenticator Authenticator { get; } = new Authenticator();
     public static EventManager EventManager { get; } = new EventManager(Context);
-    
+
+    /// <summary>
+    /// Initializes the application
+    /// </summary>
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
     }
 
+    /// <summary>
+    /// Disables Avalonia data annotation validation and sets the main window
+    /// When the application is initialized this method is called
+    /// </summary>
     public override void OnFrameworkInitializationCompleted()
     {
         //End of testing
@@ -39,6 +50,9 @@ public partial class App : Application
         base.OnFrameworkInitializationCompleted();
     }
 
+    /// <summary>
+    /// Disables Avalonia data annotation validation
+    /// </summary>
     private void DisableAvaloniaDataAnnotationValidation()
     {
         // Get an array of plugins to remove

@@ -1,12 +1,19 @@
-using System;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
 using ITDesk.ViewModels;
 
 namespace ITDesk;
 
+/// <summary>
+/// Combines the viewmodel with the view
+/// </summary>
 public class ViewLocator : IDataTemplate
 {
+    /// <summary>
+    /// Builds the view
+    /// </summary>
+    /// <param name="param">Param</param>
+    /// <returns>Control</returns>
     public Control? Build(object? param)
     {
         if (param is null)
@@ -23,6 +30,11 @@ public class ViewLocator : IDataTemplate
         return new TextBlock { Text = "Not Found: " + name };
     }
 
+    /// <summary>
+    /// Checks if the data is a viewmodel
+    /// </summary>
+    /// <param name="data">Data</param>
+    /// <returns>True if the data is a viewmodel</returns>
     public bool Match(object? data)
     {
         return data is ViewModelBase;

@@ -39,6 +39,10 @@ public partial class ReviewsPageViewModel : ViewModelBase
     public ICommand NextPageCommand { get; }
     public ICommand PreviousPageCommand { get; }
 
+    /// <summary>
+    /// Constructor for the reviews page view that initializes: 
+    /// all reviews, employees, pagination, and theme
+    /// </summary>
     public ReviewsPageViewModel()
     {
         BorderColour = ViewModelNavigator.Instance.GetDarkened("Content");
@@ -51,6 +55,9 @@ public partial class ReviewsPageViewModel : ViewModelBase
         Navigate(0);
     }
 
+    /// <summary>
+    /// Method to submit the filter and update the filtered reviews
+    /// </summary>
     [RelayCommand]
     private void SubmitFilter()
     {
@@ -74,6 +81,10 @@ public partial class ReviewsPageViewModel : ViewModelBase
         Navigate(0);
     }
 
+    /// <summary>
+    /// Navigates to the specified review page index
+    /// </summary>
+    /// <param name="pageIndex">The index of the page</param>
     private void Navigate(int pageIndex)
     {
         _currentPageIndex = pageIndex;
@@ -88,6 +99,9 @@ public partial class ReviewsPageViewModel : ViewModelBase
         (PreviousPageCommand as RelayCommand)?.NotifyCanExecuteChanged();
     }
 
+    /// <summary>
+    /// Method to load all the reviews and create a list of review data templates
+    /// </summary>
     private void LoadAllReviews()
     {
         List<Review> reviews = App.Context.Reviews.ToList();
@@ -96,6 +110,11 @@ public partial class ReviewsPageViewModel : ViewModelBase
             AllReviews.Add(re);
     }
 
+    /// <summary>
+    /// Method to generate a list of review data templates
+    /// </summary>
+    /// <param name="reviews">The list of reviews</param>
+    /// <returns>A list of review data templates</returns>
     private List<ReviewDataTemplate> GenerateList(List<Review> reviews)
     {
         List<ReviewDataTemplate> templates = new();
@@ -110,6 +129,9 @@ public partial class ReviewsPageViewModel : ViewModelBase
         return templates;
     }
 
+    /// <summary>
+    /// Method to get all the employees
+    /// </summary>
     private void GetAllEmployees()
     {
         List<Employee> employees = App.Context.Employees.ToList();
@@ -120,6 +142,9 @@ public partial class ReviewsPageViewModel : ViewModelBase
                 EmployeeFilterOptions.Add(e.Username);
     }
 
+    /// <summary>
+    /// Method to reload the page
+    /// </summary>
     public override void Reload()
     {
         LoadAllReviews();

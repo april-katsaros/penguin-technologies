@@ -1,11 +1,15 @@
-using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Markup.Xaml;
 
 namespace ITDesk.Views;
 
+/// <summary>
+/// Class that handles the code behind the settings page view
+/// </summary>
 public partial class SettingsPageView : UserControl
 {
+    /// <summary>
+    /// Constructor that initializes the settings page view
+    /// </summary>
     public SettingsPageView()
     {
         InitializeComponent();

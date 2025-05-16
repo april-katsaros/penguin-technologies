@@ -5,8 +5,16 @@ using ITDesk.ViewModels;
 
 namespace ITDesk.Views;
 
+/// <summary>
+/// Author: Khymari Sandy
+/// Class that handles the code behind the main window view
+/// </summary>
 public partial class MainWindow : AppWindow
 {
+    /// <summary>
+    /// Constructor that initializes the main window
+    /// Initializes the complex splash screen as well
+    /// </summary>
     public MainWindow()
     {
         InitializeComponent();

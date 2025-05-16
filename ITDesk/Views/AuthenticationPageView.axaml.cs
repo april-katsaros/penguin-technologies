@@ -1,14 +1,15 @@
-using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Interactivity;
-using Avalonia.Markup.Xaml;
-using CommunityToolkit.Mvvm.Input;
-using ITDesk.UserClasses;
 
 namespace ITDesk.Views;
 
+/// <summary>
+/// Class that handles the code behind the authentication page view
+/// </summary>
 public partial class AuthenticationPageView : UserControl
 {
+    /// <summary>
+    /// Constructor that initializes the authentication page view
+    /// </summary>
     public AuthenticationPageView()
     {
         InitializeComponent();

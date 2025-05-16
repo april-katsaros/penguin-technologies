@@ -8,11 +8,15 @@ using ITDesk.UserClasses;
 
 namespace ITDesk.ViewModels;
 
+/// <summary>
+/// Author: Khymari Sandy
+/// This class is used to handle the information on the reviews page view
+/// </summary>
 public partial class ReviewsPageViewModel : ViewModelBase
 {
     private int _currentPageIndex = 0;
     private const int CountPerPage = 10;
-    
+
     [ObservableProperty]
     private IBrush _borderColour;
     public ObservableCollection<ReviewDataTemplate> AllReviews { get; } = new();
@@ -27,11 +31,11 @@ public partial class ReviewsPageViewModel : ViewModelBase
     private bool _hasFilter;
     [ObservableProperty]
     private string _employeeRating;
-    
+
     [ObservableProperty] private SolidColorBrush _themeTextColour;
-    
+
     public ObservableCollection<string> EmployeeFilterOptions { get; set; } = new();
-    
+
     public ICommand NextPageCommand { get; }
     public ICommand PreviousPageCommand { get; }
 
@@ -77,7 +81,7 @@ public partial class ReviewsPageViewModel : ViewModelBase
 
         foreach (ReviewDataTemplate template in FilteredReviews.Skip(pageIndex * CountPerPage).Take(CountPerPage))
             PagedReviews.Add(template);
-        
+
         OnPropertyChanged(nameof(CurrentPage));
         OnPropertyChanged(nameof(TotalPages));
         (NextPageCommand as RelayCommand)?.NotifyCanExecuteChanged();

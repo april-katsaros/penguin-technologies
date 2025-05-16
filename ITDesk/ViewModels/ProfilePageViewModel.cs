@@ -59,6 +59,9 @@ public partial class ProfilePageViewModel : ViewModelBase {
     private IBrush _colour;
 
     [ObservableProperty]
+    private SolidColorBrush _themeTextColour;
+
+    [ObservableProperty]
     private bool _isVisibleDescriptionMessage;
 
     [ObservableProperty]

@@ -135,8 +135,7 @@ public partial class AuthenticationPageViewModel : ViewModelBase
     private void LoginUser()
     {
         User? user = App.UserManagement.GetUserByUsername(Username.Trim());
-        if (user == null)
-        {
+        if(user == null) {
             ErrorMessage = "User not found.";
             Console.WriteLine(ErrorMessage);
             return;

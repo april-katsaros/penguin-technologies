@@ -128,10 +128,10 @@ public class Event
             resources = "";
             for (int i = 0; i < Resources.Count() - 1; i++)
             {
-                resources += Resources[i].Name + ", ";
+                resources += Resources[i].Id + ", ";
             }
 
-            resources += Resources[Resources.Count() - 1].Name;
+            resources += Resources[Resources.Count() - 1].Id;
         }
         string dateString = Date == null ? "" : Date.ToString();
         string print =$"------ {Status} Event ------\n" + 
@@ -163,9 +163,9 @@ public class Event
     }
 
     /// <summary>
-    /// Calculates the total cost of the event
+    /// Calculates the total cost of the event depending on the task
     /// </summary>
-    /// <returns>Returns the total cost</returns>
+    /// <returns>The total cost of the event</returns>
     public virtual double TotalCost()
     {
         double cost = Task.CalculateCost();

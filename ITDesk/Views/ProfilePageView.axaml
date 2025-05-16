@@ -124,11 +124,7 @@
                 IsVisible="{Binding IsVisiblePasswordMessage}"
                 Text="{Binding PasswordMessage}" />
             <StackPanel>
-<<<<<<< HEAD
-                <Button Command="{Binding LogoutUserCommand}" Content="Logout" HorizontalAlignment="Center" Margin="0, 0, 0, 25"/>
-=======
-                <Button Command="{Binding LogoutUserCommand}" Content="Logout" HorizontalAlignment="Center" Foreground="{Binding ThemeTextColour}"/>
->>>>>>> 8249ab73c2e2856fcd03cf420626cdc5058d3123
+                <Button Command="{Binding LogoutUserCommand}" Content="Logout" HorizontalAlignment="Center" Margin="0, 0, 0, 25" Foreground="{Binding ThemeTextColour}"/>
             </StackPanel>
 
         </StackPanel>

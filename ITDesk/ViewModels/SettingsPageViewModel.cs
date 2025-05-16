@@ -11,7 +11,7 @@ public partial class SettingsPageViewModel : ViewModelBase
     [ObservableProperty] private SolidColorBrush _themeTextColour;
     
     [RelayCommand]
-    private void ChangeTheme(string theme) => ViewModelNavigator.Instance.NavColourChanger(theme);
+    private void ChangeTheme(string theme) => ViewModelNavigator.Instance.ThemeSwitcher(theme);
     
     public SettingsPageViewModel() => _themeTextColour = ViewModelNavigator.Instance.GetTextColour();
 }

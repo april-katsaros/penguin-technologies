@@ -15,6 +15,8 @@ public partial class ViewMarkEventAsActivePageViewModel : ViewModelBase
     
     private static readonly int CURRENT_YEAR = DateTimeOffset.Now.Year;
     
+    public IBrush BorderColour => ViewModelNavigator.Instance.GetDarkened("Content");
+    
     [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitMarkEventCommand))]
     private DateTimeOffset _date = DateTimeOffset.Now;
 
@@ -33,6 +35,8 @@ public partial class ViewMarkEventAsActivePageViewModel : ViewModelBase
     [ObservableProperty] private string _messageBox;
     [ObservableProperty] private IBrush _messageColour;
     
+    [ObservableProperty] private SolidColorBrush _themeTextColour;
+    
     [ObservableProperty]
     private bool _visibleMessage = false;
     
@@ -40,6 +44,7 @@ public partial class ViewMarkEventAsActivePageViewModel : ViewModelBase
     {
         CurrentEvent = currentEvent;
         GetResources();
+        _themeTextColour = ViewModelNavigator.Instance.GetTextColour();
     }
     
     private bool CanSubmit()

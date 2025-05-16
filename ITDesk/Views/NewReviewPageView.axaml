@@ -14,16 +14,18 @@
                    VerticalAlignment="Top"
                    FontSize="50"
                    FontWeight="Bold"
-                   Text="Write a Review" />
+                   Text="Write a Review" 
+                   Foreground="{Binding ThemeTextColour}"/>
         <StackPanel Grid.Row="1"
                     VerticalAlignment="Center"
                     HorizontalAlignment="Center">
-            <Label Content="Employee:" />
+            <Label Content="Employee:" Foreground="{Binding ThemeTextColour}"/>
             <ComboBox Name="Employees"
                       SelectedItem="{Binding SelectedEmployee}"
                       ItemsSource="{Binding EmployeeNames}"
                       HorizontalAlignment="Center"
-                      Margin="0, 0, 0, 5" />
+                      Margin="0, 0, 0, 5" 
+                      Foreground="{Binding ThemeTextColour}"/>
             <TextBox Name="Description"
                      Watermark="Type your review"
                      Text="{Binding Description}"
@@ -32,17 +34,18 @@
                      MaxWidth="250"
                      Height="100"
                      Margin="0, 0, 0, 5" 
-                     TextWrapping="Wrap"/>
+                     TextWrapping="Wrap"
+                     Foreground="{Binding ThemeTextColour}"/>
             <Label Content="Rating:"
-                   HorizontalAlignment="Left" />
+                   HorizontalAlignment="Left" Foreground="{Binding ThemeTextColour}"/>
             <NumericUpDown Value="{Binding Rating}"
                            Increment="0.5"
                            Minimum="0.5"
-                           Maximum="5.0" />
+                           Maximum="5.0" Foreground="{Binding ThemeTextColour}"/>
         </StackPanel>
         <Button Grid.Row="2"
                 Content="Submit"
                 HorizontalAlignment="Center"
-                Command="{Binding SubmitReviewCommand}" />
+                Command="{Binding SubmitReviewCommand}" Foreground="{Binding ThemeTextColour}" />
     </Grid>
 </UserControl>

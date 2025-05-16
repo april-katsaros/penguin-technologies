@@ -19,53 +19,55 @@
                 FontSize="25"
                 FontWeight="Bold"
                 Text="General Information" />
-            <Label Margin="0,10,0,0">Username</Label>
+            <Label Margin="0,10,0,0" Foreground="{Binding ThemeTextColour}">Username</Label>
             <Border
                 Padding="10"
                 BorderBrush="White"
                 BorderThickness="1"
                 CornerRadius="2">
-                <TextBlock MinWidth="50" Text="{Binding Username}" />
+                <TextBlock MinWidth="50" Text="{Binding Username}" Foreground="{Binding ThemeTextColour}"/>
             </Border>
-            <Label Margin="0,10,0,0">First Name</Label>
+            <Label Margin="0,10,0,0" Foreground="{Binding ThemeTextColour}">First Name</Label>
             <Border
                 Padding="10"
                 BorderBrush="White"
                 BorderThickness="1"
                 CornerRadius="2">
-                <TextBlock MinWidth="50" Text="{Binding FirstName}" />
+                <TextBlock MinWidth="50" Text="{Binding FirstName}" Foreground="{Binding ThemeTextColour}"/>
             </Border>
-            <Label Margin="0,10,0,0">Last Name</Label>
+            <Label Margin="0,10,0,0" Foreground="{Binding ThemeTextColour}">Last Name</Label>
             <Border
                 Padding="10"
                 BorderBrush="White"
                 BorderThickness="1"
                 CornerRadius="2">
-                <TextBlock MinWidth="50" Text="{Binding LastName}" />
+                <TextBlock MinWidth="50" Text="{Binding LastName}"
+                           Foreground="{Binding ThemeTextColour}"/>
             </Border>
-            <Label Margin="0,10,0,0">Pronouns</Label>
+            <Label Margin="0,10,0,0" Foreground="{Binding ThemeTextColour}">Pronouns</Label>
             <Border
                 Padding="10"
                 BorderBrush="White"
                 BorderThickness="1"
                 CornerRadius="2">
-                <TextBlock MinWidth="50" Text="{Binding Pronouns}" />
+                <TextBlock MinWidth="50" Text="{Binding Pronouns}" Foreground="{Binding ThemeTextColour}"/>
             </Border>
-            <Label Margin="0,10,0,0">Date of Birth</Label>
+            <Label Margin="0,10,0,0" Foreground="{Binding ThemeTextColour}">Date of Birth</Label>
             <Border
                 Padding="10"
                 BorderBrush="White"
                 BorderThickness="1"
                 CornerRadius="2">
-                <TextBlock MinWidth="50" Text="{Binding DateOfBirth}" />
+                <TextBlock MinWidth="50" Text="{Binding DateOfBirth}" Foreground="{Binding ThemeTextColour}"/>
             </Border>
 
             <TextBlock
                 Margin="0,25,0,0"
                 FontSize="25"
                 FontWeight="Bold"
-                Text="Extra Information" />
-            <Label Margin="0,10,0,0">Description</Label>
+                Text="Extra Information" 
+                Foreground="{Binding ThemeTextColour}"/>
+            <Label Margin="0,10,0,0" Foreground="{Binding ThemeTextColour}">Description</Label>
             <StackPanel Orientation="Horizontal">
                 <TextBox
                     Name="NewDescription"
@@ -74,12 +76,14 @@
                     MaxWidth="250"
                     AcceptsReturn="True"
                     Text="{Binding NewDescription}"
-                    TextWrapping="Wrap" />
+                    TextWrapping="Wrap" 
+                    Foreground="{Binding ThemeTextColour}"/>
                 <Button
                     Margin="5,0,0,0"
                     HorizontalAlignment="Right"
                     Command="{Binding SubmitDescriptionCommand}"
-                    Content="Update" />
+                    Content="Update" 
+                    Foreground="{Binding ThemeTextColour}"/>
             </StackPanel>
             <TextBlock
                 Foreground="{Binding Colour}"
@@ -89,16 +93,17 @@
                 Margin="0,25,0,0"
                 FontSize="25"
                 FontWeight="Bold"
-                Text="Password Information" />
-            <Label Margin="0,10,0,0">Current Password</Label>
+                Text="Password Information" 
+                Foreground="{Binding ThemeTextColour}"/>
+            <Label Margin="0,10,0,0" Foreground="{Binding ThemeTextColour}">Current Password</Label>
             <Border
                 Padding="10"
                 BorderBrush="White"
                 BorderThickness="1"
                 CornerRadius="2">
-                <TextBlock MinWidth="50" Text="{Binding PasswordPlaceHolder}" />
+                <TextBlock MinWidth="50" Text="{Binding PasswordPlaceHolder}" Foreground="{Binding ThemeTextColour}"/>
             </Border>
-            <Label Margin="0,10,0,0">New Password</Label>
+            <Label Margin="0,10,0,0" Foreground="{Binding ThemeTextColour}">New Password</Label>
             <StackPanel Margin="0,0,0,25" Orientation="Horizontal">
                 <TextBox
                     Name="NewPassword"
@@ -106,7 +111,8 @@
                     MaxWidth="250"
                     PasswordChar="*"
                     Text="{Binding NewPassword}"
-                    TextWrapping="Wrap" />
+                    TextWrapping="Wrap" 
+                    Foreground="{Binding ThemeTextColour}"/>
                 <Button
                     Margin="5,0,0,0"
                     HorizontalAlignment="Right"
@@ -118,7 +124,11 @@
                 IsVisible="{Binding IsVisiblePasswordMessage}"
                 Text="{Binding PasswordMessage}" />
             <StackPanel>
+<<<<<<< HEAD
                 <Button Command="{Binding LogoutUserCommand}" Content="Logout" HorizontalAlignment="Center" Margin="0, 0, 0, 25"/>
+=======
+                <Button Command="{Binding LogoutUserCommand}" Content="Logout" HorizontalAlignment="Center" Foreground="{Binding ThemeTextColour}"/>
+>>>>>>> 8249ab73c2e2856fcd03cf420626cdc5058d3123
             </StackPanel>
 
         </StackPanel>

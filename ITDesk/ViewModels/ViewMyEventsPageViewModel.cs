@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Text.RegularExpressions;
 using System.Windows.Input;
+using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using ITDesk.EventClasses;
@@ -14,6 +15,8 @@ namespace ITDesk.ViewModels;
 public partial class ViewMyEventsPageViewModel : ViewModelBase
 {
     public ObservableCollection<EventDataTemplate> EventsDisplay { get; } = new();
+    
+    [ObservableProperty] private SolidColorBrush _themeTextColour;
     
     private bool _isClient = App.SessionManager.ActiveUser.GetType() == typeof(Client);
 
@@ -38,7 +41,8 @@ public partial class ViewMyEventsPageViewModel : ViewModelBase
                 status,
                 location,
                 cost,
-                item.Description);
+                item.Description, 
+                ThemeTextColour);
             if (item.GetType() == typeof(RemoteEvent))
             {
                 RemoteEvent r = (RemoteEvent)item;
@@ -54,6 +58,7 @@ public partial class ViewMyEventsPageViewModel : ViewModelBase
     public ViewMyEventsPageViewModel()
     {
         LoadEvents();
+        _themeTextColour = ViewModelNavigator.Instance.GetTextColour();
     }
     
     public override void Reload()

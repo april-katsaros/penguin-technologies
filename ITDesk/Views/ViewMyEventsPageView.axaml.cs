@@ -21,4 +21,10 @@ public partial class ViewMyEventsPageView : UserControl
             ViewModelNavigator.Instance.NavigateTo(new ViewSpecificEventPageViewModel(template));
         }
     }
+
+    private void Refresh(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button btn)
+            ViewModelNavigator.Instance.NavigateTo(new ViewMyEventsPageViewModel());
+    }
 }

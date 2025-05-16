@@ -75,6 +75,7 @@ public partial class ProfilePageViewModel : ViewModelBase {
         _dateOfBirth = _activeUser.DateOfBirth.ToString();
         _description = _activeUser.Description;
         _newDescription = _activeUser.Description;
+        _themeTextColour = ViewModelNavigator.Instance.GetTextColour();
     }
 
     private bool CanSubmitPassword() {

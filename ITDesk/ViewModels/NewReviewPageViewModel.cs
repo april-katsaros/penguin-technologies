@@ -18,6 +18,7 @@ public partial class NewReviewPageViewModel : ViewModelBase
     [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitReviewCommand))]
     private string description = string.Empty;
 
+    [ObservableProperty] private SolidColorBrush _themeTextColour;
     public ObservableCollection<string> EmployeeNames { get; set; } = new();
 
     [ObservableProperty]
@@ -32,6 +33,7 @@ public partial class NewReviewPageViewModel : ViewModelBase
     public NewReviewPageViewModel()
     {
         GetEmployeeNames();
+        _themeTextColour = ViewModelNavigator.Instance.GetTextColour();
     }
     
     private bool CanSubmit()

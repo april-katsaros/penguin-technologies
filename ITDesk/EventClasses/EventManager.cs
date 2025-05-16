@@ -25,11 +25,12 @@ public class EventManager {
 
     /// <summary>
     /// Checks if the user has any outstanding events in the list, if there exists one the client will not be allowed to add it, otherwise we will add the event to the list
+    /// Needs to be async to accomodate for Remote events
     /// <param name="client"> The currently loggedin user</param>
     /// <param name="newevent"> The new event to be added to the list</param>
     /// <exception cref="Exception">In case an event can not be added for any of many reasons, this exception is thrown</exception>
     /// </summary>
-    public void AddEvent(User client, Event newevent)
+    public async Task<string> AddEvent(User client, Event newevent)
     {
         if (client.GetType() != typeof(Client)) throw new Exception("You must be a client to add an event");
         if (!client.Id.Equals(newevent.ClientId)) throw new Exception("You are not the same client as the event");
@@ -40,9 +41,14 @@ public class EventManager {
         if (newevent.GetType() == typeof(RemoteEvent))
         {
             RemoteEvent remoteEvent = (RemoteEvent)newevent;
-            _context.RouteResults.Add(RemoteEvent.GetARoute.GetRoute(remoteEvent.Location, remoteEvent.Id).GetAwaiter().GetResult());
+            MapsApi.RouteResult r = await RemoteEvent.GetARoute.GetRoute(remoteEvent.Location, remoteEvent.Id);
+            Console.WriteLine(r);
+            _context.RouteResults.Add(r);
+            await _context.SaveChangesAsync();
+            return "";
         }
         _context.SaveChanges();
+        return "";
     }
 
     /// <summary>
@@ -54,30 +60,21 @@ public class EventManager {
     /// </summary>
     public void MarkEventAsActive(User employee, string eventid, List<string> resourceIds, WorkTime date)
     {
+        if (date.StartTime < DateTimeOffset.Now)
+            throw new Exception("The date is in the past");
         Event? e = _context.Events.FirstOrDefault(e => e.Id == eventid);
         if (e is null)
             throw new Exception($"Event with id {eventid} was not found");
         if (e.EmployeeId is not null)
-            throw new Exception($"This event already has an employee.");
+            throw new Exception("This event already has an employee.");
         if (employee.GetType() != typeof(Employee))
             throw new Exception("You must be an employee to mark an event as active");
         Employee emp = (Employee)employee;
-        emp.WorkingHours = _context.WorkTime.Where(w => w.Employees.Contains(emp)).ToList();
-        if(HasEventsAtSameTime((Employee)employee, date))
-            throw new Exception($"{employee.Username} has an event at the same time");
-        if (!FitsInSchedule(emp, date))
-            throw new Exception($"The given time does not fit in the schedule of {employee.Username}, {date}");
+        EmployeeChecks(e, emp, date);
         HashSet<string> ids = new HashSet<string>(resourceIds);
         List<Resource> resources = _context.Resources.Where(r => ids.Contains(r.Id)).ToList();
         
-        foreach (Resource @resource in resources)
-        {
-            ResourceValidation(e, date, @resource);
-        }
-        foreach (Resource @resource in resources)
-        {
-            ResourceAdding(e, date, @resource);
-        }
+        ResourceHandling(e, date, resources);
         e.EmployeeId = employee.Id;
         e.Resources = resources;
         if (resourceIds.Count > 0)
@@ -88,6 +85,28 @@ public class EventManager {
         e.Status = Status.InProgress;
         e.Task.Hours = e.Date.EndTime.Subtract(e.Date.StartTime).TotalHours;
         _context.SaveChanges();
+    }
+
+    private void EmployeeChecks(Event e, Employee emp, WorkTime date)
+    {
+        emp.WorkingHours = _context.WorkTime.Where(w => w.Employees.Contains(emp)).ToList();
+        if(HasEventsAtSameTime(emp, date))
+            throw new Exception($"{emp.Username} has an event at the same time");
+        if (!FitsInSchedule(emp, date))
+            throw new Exception($"The given time does not fit in the schedule of {emp.Username}, {date}");
+        List<Task> empSpecialties = _context.Tasks.Where(t => t.Employees.Any(e => e.Id == emp.Id)).ToList();
+        foreach (Task task in empSpecialties)
+            if (task.GetType() == e.Task.GetType())
+                return;
+        throw new Exception("This task is not under your jurisdiction");
+    }
+
+    private void ResourceHandling(Event e, WorkTime date, List<Resource> resources)
+    {
+        foreach (Resource @resource in resources)
+            ResourceValidation(e, date, @resource);
+        foreach (Resource @resource in resources)
+            ResourceAdding(e, date, @resource);
     }
 
     private void ResourceValidation(Event e, WorkTime date, Resource resource)

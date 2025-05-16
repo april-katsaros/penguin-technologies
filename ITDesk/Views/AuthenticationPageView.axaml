@@ -19,38 +19,48 @@
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center"
                 FontWeight="Bold"
+                Foreground="{Binding ThemeTextColour}"
                 Text="{Binding LoginOrRegisterPrompt}" />
-            <Label>Username</Label>
-            <TextBox Name="Username" Text="{Binding Username}" />
-            <Label>Password</Label>
+            <Label Foreground="{Binding ThemeTextColour}">Username</Label>
+            <TextBox Name="Username" Text="{Binding Username}" 
+                     Foreground="{Binding ThemeTextColour}"/>
+            <Label Foreground="{Binding ThemeTextColour}">Password</Label>
             <TextBox
                 Name="Password"
                 PasswordChar="*"
-                Text="{Binding Password}" />
+                Text="{Binding Password}" 
+                Foreground="{Binding ThemeTextColour}"/>
 
             <StackPanel IsVisible="{Binding IsRegister}">
-                <Label>First Name</Label>
-                <TextBox Name="FirstName" Text="{Binding FirstName}" />
-                <Label>Last Name</Label>
-                <TextBox Name="LastName" Text="{Binding LastName}" />
-                <Label>Pronouns</Label>
-                <TextBox Name="Pronouns" Text="{Binding Pronouns}" />
-                <Label>Description</Label>
-                <TextBox Name="Description" Text="{Binding Description}" />
-                <Label>Date Of Birth</Label>
-                <CalendarDatePicker DisplayDateEnd="{Binding MaxDate}" SelectedDate="{Binding DateOfBirth}" />
-                <Label>Role</Label>
+                <Label Foreground="{Binding ThemeTextColour}">First Name</Label>
+                <TextBox Name="FirstName" Text="{Binding FirstName}" 
+                         Foreground="{Binding ThemeTextColour}"/>
+                <Label Foreground="{Binding ThemeTextColour}">Last Name</Label>
+                <TextBox Name="LastName" Text="{Binding LastName}" 
+                         Foreground="{Binding ThemeTextColour}"/>
+                <Label Foreground="{Binding ThemeTextColour}">Pronouns</Label>
+                <TextBox Name="Pronouns" Text="{Binding Pronouns}" 
+                         Foreground="{Binding ThemeTextColour}"/>
+                <Label Foreground="{Binding ThemeTextColour}">Description</Label>
+                <TextBox Name="Description" Text="{Binding Description}" 
+                         Foreground="{Binding ThemeTextColour}"/>
+                <Label Foreground="{Binding ThemeTextColour}">Date Of Birth</Label>
+                <CalendarDatePicker DisplayDateEnd="{Binding MaxDate}" SelectedDate="{Binding DateOfBirth}" 
+                                    Foreground="{Binding ThemeTextColour}"/>
+                <Label Foreground="{Binding ThemeTextColour}">Role</Label>
                 <ComboBox
                     Name="Role"
                     ItemsSource="{Binding AvailableRoles}"
-                    SelectedItem="{Binding SelectedRole}" />
+                    SelectedItem="{Binding SelectedRole}" 
+                    Foreground="{Binding ThemeTextColour}"/>
                 <StackPanel IsVisible="{Binding EmployeeSelected}">
-                    <TextBlock>Specialties (Ctrl+Click)</TextBlock>
+                    <TextBlock Foreground="{Binding ThemeTextColour}">Specialties (Ctrl+Click)</TextBlock>
                     <ListBox
                         Name="Specialties"
                         ItemsSource="{Binding AvailableSpecialties}"
                         SelectedItems="{Binding SelectedSpecialties}"
-                        SelectionMode="Multiple" />
+                        SelectionMode="Multiple" 
+                        Foreground="{Binding ThemeTextColour}"/>
                 </StackPanel>
             </StackPanel>
 
@@ -60,8 +70,10 @@
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center"
                 Command="{Binding SubmitFieldsCommand}"
-                Content="{Binding LoginOrRegisterPrompt}" />
-            <Button Command="{Binding ToggleLoginRegisterCommand}" Content="{Binding ToggleLoginRegisterText}" />
+                Content="{Binding LoginOrRegisterPrompt}" 
+                Foreground="{Binding ThemeTextColour}"/>
+            <Button Command="{Binding ToggleLoginRegisterCommand}" Content="{Binding ToggleLoginRegisterText}" 
+                    Foreground="{Binding ThemeTextColour}"/>
             <TextBlock
                 Margin="10"
                 HorizontalAlignment="Center"

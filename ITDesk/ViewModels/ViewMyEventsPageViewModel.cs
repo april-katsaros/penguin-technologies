@@ -12,16 +12,23 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ITDesk.ViewModels;
 
+/// <summary>
+/// Author: Khymari Sandy
+/// This class is used to handle the information on the view my events page
+/// </summary>
 public partial class ViewMyEventsPageViewModel : ViewModelBase
 {
     public ObservableCollection<EventDataTemplate> EventsDisplay { get; } = new();
-    
+
     [ObservableProperty] private SolidColorBrush _themeTextColour;
-    
+
     private bool _isClient = App.SessionManager.ActiveUser.GetType() == typeof(Client);
 
     public string DisplayUserType => _isClient ? "Employee" : "Client";
 
+    /// <summary>
+    /// Loads all the events belonging to the active user
+    /// </summary>
     private void LoadEvents()
     {
         List<Event> events = App.EventManager.ViewUserEvents(App.SessionManager.ActiveUser.Id);
@@ -41,7 +48,7 @@ public partial class ViewMyEventsPageViewModel : ViewModelBase
                 status,
                 location,
                 cost,
-                item.Description, 
+                item.Description,
                 ThemeTextColour);
             if (item.GetType() == typeof(RemoteEvent))
             {
@@ -51,21 +58,33 @@ public partial class ViewMyEventsPageViewModel : ViewModelBase
                 e.RemoteDuration = r.RouteResult.Duration;
             }
             EventsDisplay.Add(e);
-            
+
         }
     }
 
+    /// <summary>
+    /// Constructor for the view my events page view model
+    /// Initializes the theme text colour and loads the events
+    /// </summary>
     public ViewMyEventsPageViewModel()
     {
         LoadEvents();
         _themeTextColour = ViewModelNavigator.Instance.GetTextColour();
     }
-    
+
+    /// <summary>
+    /// Reloads the events
+    /// </summary>
     public override void Reload()
     {
         LoadEvents();
     }
 
+    /// <summary>
+    /// Returns the location of the event
+    /// </summary>
+    /// <param name="item">The event</param>
+    /// <returns>The location depending on the event</returns>
     public static string GetLocation(Event item)
     {
         if (item.GetType() == typeof(Event))

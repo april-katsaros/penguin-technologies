@@ -2,7 +2,6 @@ using System.ComponentModel.DataAnnotations;
 using ITDesk.DatabaseClasses;
 using ITDesk.ResourceClasses;
 using ITDesk.UserClasses;
-using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
 
 namespace ITDesk.EventClasses;
@@ -52,7 +51,7 @@ public class Event
 
     
     /// <summary>
-    /// Creates a new Event with the basic needed info for a local event
+    /// Creates a new Event with the basic needed info for an event
     /// </summary>
     /// <param name="id">The id of the event</param>
     /// <param name="clientId">The client that is currently logged-in</param>
@@ -68,6 +67,17 @@ public class Event
         Status = SetStatus(status);
     }
 
+    /// <summary>
+    /// Creates a new Event with the basic needed info for an event
+    /// </summary>
+    /// <param name="context">The context of the database</param>
+    /// <param name="clientId">The client that requests the event</param>
+    /// <param name="taskid">The id of the task that is required</param>
+    /// <param name="description">The description of the event</param>
+    /// <param name="status">The status of the event</param>
+    /// <param name="employeeId">The employee that is assigned to the event</param>
+    /// <param name="dateId">The date of the event</param>
+    /// <param name="resources">The resources needed for the event</param>
     public Event(ITDeskContext context, string clientId, string taskid, string description, string status, string employeeId, string dateId, List<string>? resources)
     {
         db = context;
@@ -82,9 +92,8 @@ public class Event
     }
 
     /// <summary>
-    /// This is only used to allow the jsonconverter to work and avoid a stack overflow
+    /// Empty constructor needed for itdesk context
     /// </summary>
-    [JsonConstructor]
     public Event()
     {
         

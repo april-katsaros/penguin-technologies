@@ -15,8 +15,8 @@ public class EventManager {
     ITDeskContext _context;
 
     /// <summary>
-    /// Initializes the _event variable to be that of the values from the database or another source
-    /// <param name="loader">The loader that will be used to fill the needed data into _events</param>
+    /// Sets the database context needed to interact with the database
+    /// <param name="conext"> The database context</param>
     /// </summary>
     public EventManager(ITDeskContext context) {
         _context = context;
@@ -87,10 +87,17 @@ public class EventManager {
         _context.SaveChanges();
     }
 
+    /// <summary>
+    /// Checks if the employee can be assigned to the event given a worktime
+    /// </summary>
+    /// <param name="e">The event</param>
+    /// <param name="emp">The employee</param>
+    /// <param name="date">The date of the event</param>
+    /// <exception cref="Exception">Thrown when the employee can not be assigned</exception>
     private void EmployeeChecks(Event e, Employee emp, WorkTime date)
     {
         emp.WorkingHours = _context.WorkTime.Where(w => w.Employees.Contains(emp)).ToList();
-        if(HasEventsAtSameTime(emp, date))
+        if (HasEventsAtSameTime(emp, date))
             throw new Exception($"{emp.Username} has an event at the same time");
         if (!FitsInSchedule(emp, date))
             throw new Exception($"The given time does not fit in the schedule of {emp.Username}, {date}");
@@ -101,6 +108,12 @@ public class EventManager {
         throw new Exception("This task is not under your jurisdiction");
     }
 
+    /// <summary>
+    /// Validates the resources in a list and adds the event to the resources
+    /// </summary>
+    /// <param name="e">The event</param>
+    /// <param name="date">The date that will be used to validate</param>
+    /// <param name="resources">The resources to be validated and added</param>
     private void ResourceHandling(Event e, WorkTime date, List<Resource> resources)
     {
         foreach (Resource @resource in resources)
@@ -109,6 +122,13 @@ public class EventManager {
             ResourceAdding(e, date, @resource);
     }
 
+    /// <summary>
+    /// Validates that a resource could be safely used for an event
+    /// </summary>
+    /// <param name="e">The event</param>
+    /// <param name="date">The date that the event will take place</param>
+    /// <param name="resource">The resource being validated</param>
+    /// <exception cref="Exception">Thrown when the resource can not be used</exception>
     private void ResourceValidation(Event e, WorkTime date, Resource resource)
     {
         if (!resource.CheckAvailability(date))
@@ -122,7 +142,8 @@ public class EventManager {
                     throw new Exception(
                         $"The resource {resource.Name} does not contain enough {Regex.Replace(info.Product.ToString(), "(?<!^)([A-Z])", " $1")}");
             }
-        } else if (resource is CarResource)
+        }
+        else if (resource is CarResource)
         {
             CarResource cr = (CarResource)resource;
             if (e is not RemoteEvent)
@@ -135,6 +156,12 @@ public class EventManager {
         }
     }
 
+    /// <summary>
+    /// Adds the event to the resource
+    /// </summary>
+    /// <param name="e">The event that will be associated with the resource</param>
+    /// <param name="date">The date that the event will take place</param>
+    /// <param name="resource">The resource that will be updated</param>
     private void ResourceAdding(Event e, WorkTime date, Resource resource)
     {
         resource.WorkTimes.Add(date);

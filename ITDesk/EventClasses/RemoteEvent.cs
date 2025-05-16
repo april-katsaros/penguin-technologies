@@ -22,23 +22,67 @@ public class RemoteEvent : Event
     [Required]
     public string Location { get; set; } = null!;
     
+    /// <summary>
+    /// Constructor used to create a remote event with all of the fields filled
+    /// </summary>
+    /// <param name="context">The database context</param>
+    /// <param name="client">The id of the client that is currently logged in</param>
+    /// <param name="taskid">The id of the task that will be associated with this event</param>
+    /// <param name="description">The description of the event</param>
+    /// <param name="location">The location of the event</param>
+    /// <param name="status">The status of the event</param>
+    /// <param name="employee">The id of the employee that will be assigned to the event</param>
+    /// <param name="dateId">The id of the work time associated with the event</param>
+    /// <param name="resources">The list of resources that will be associated with the event</param>
     public RemoteEvent(ITDeskContext context, string client, string taskid, string description, string location, string status, string employee, string dateId, List<string> resources) : base(context, client, taskid, description, status, employee, dateId, resources)
     {
         Location = location;
     }
 
+    /// <summary>
+    /// Constructor used to create a remote event with some of the fields filled
+    /// </summary>
+    /// <param name="context">The database context</param>
+    /// <param name="client">The id of the client that is currently logged in</param>
+    /// <param name="taskid">The id of the task that will be associated with this event</param>
+    /// <param name="description">The description of the event</param>
+    /// <param name="location">The location of the event</param>
+    /// <param name="status">The status of the event</param>
     public RemoteEvent(ITDeskContext context, string client, string taskid, string description, string location, string status) : base(context, client,
         taskid, description, status)
     {
         Location = location;
     }
     
+    /// <summary>
+    /// Constructor that has all the fields used to create a remote event taking in a route result
+    /// </summary>
+    /// <param name="context">The database context</param>
+    /// <param name="client">The id of the client that is currently logged in</param>
+    /// <param name="taskid">The id of the task that will be associated with this event</param>
+    /// <param name="description">The description of the event</param>
+    /// <param name="location">The location of the event</param>
+    /// <param name="status">The status of the event</param>
+    /// <param name="employee">The id of the employee that will be assigned to the event</param>
+    /// <param name="dateId">The id of the work time associated with the event</param>
+    /// <param name="resources">The list of resources that will be associated with the event</param>
+    /// <param name="routeResult">The route result of the event</param>
     public RemoteEvent(ITDeskContext context, string client, string taskid, string description, string location, string status, string employee, string dateId, List<string> resources, MapsApi.RouteResult routeResult) : base(context, client, taskid, description, status, employee, dateId, resources)
     {
         Location = location;
         RouteResult = routeResult;
     }
 
+    /// <summary>
+    /// Constructor that has some of the fields used to create a remote event taking in a route result
+    /// </summary>
+    /// <param name="context">The database context</param>
+    /// <param name="client">The id of the client that is currently logged in</param>
+    /// <param name="taskid">The id of the task that will be associated with this event</param>
+    /// <param name="description">The description of the event</param>
+    /// <param name="location">The location of the event</param>
+    /// <param name="status">The status of the event</param>
+    /// <param name="routeResult">The route result of the event</param>
     public RemoteEvent(ITDeskContext context, string client, string taskid, string description, string location, string status, MapsApi.RouteResult routeResult) : base(context, client,
         taskid, description, status)
     {
@@ -46,9 +90,15 @@ public class RemoteEvent : Event
         RouteResult = routeResult;
     }
     
-    public RemoteEvent(){}
+    /// <summary>
+    /// Default constructor needed for EF
+    /// </summary>
+    public RemoteEvent() { }
     
-
+    /// <summary>
+    /// Calculates the total cost of the event
+    /// </summary>
+    /// <returns>The total cost of the event</returns>
     public override double TotalCost()
     {
         double cost = Task.CalculateCost();
@@ -87,11 +137,18 @@ public class RemoteEvent : Event
         return driveFee;
     }
 
+    /// <summary>
+    /// Returns a string representation that is specific to a remote event
+    /// </summary>
+    /// <returns>String representation that is specific to a remote event</returns>
     public override string ToString()
     {
         return $"\n\tAddress: {Location}\n\tDuration: {RouteResult.Duration}\n\tDistance: {RouteResult.Distance}m";
     }
 
+    /// <summary>
+    /// This class is used to get a route result
+    /// </summary>
     public static class GetARoute
     {
         /// <summary>

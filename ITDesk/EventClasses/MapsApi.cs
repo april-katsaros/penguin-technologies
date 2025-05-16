@@ -33,14 +33,19 @@ public class MapsApi
         }
     }
 
+    /// <summary>
+    /// This method is used to get suggestions for an address in real time
+    /// </summary>
+    /// <param name="destination">The destination of the address that is being searched</param>
+    /// <returns>Suggestions within a 60 kilometer radius</returns>
     public static async Task<List<string?>> GetAutocompleteSuggestions(string destination)
     {
         string url = $"http://10.172.23.237:5888/autocomplete={destination}";
-        
+
         string response = await client.GetStringAsync(url);
-        
+
         JsonDocument json = JsonDocument.Parse(response);
-        
+
         return json.RootElement.GetProperty("predictions").EnumerateArray().Select(pred => pred.GetProperty("description").GetString()).ToList();
     }
     

@@ -7,6 +7,10 @@ using ITDesk.UserClasses;
 
 namespace ITDesk.ViewModels;
 
+/// <summary>
+/// Author: Khymari Sandy
+/// This class is used to handle the information on the new review page view
+/// </summary>
 public partial class NewReviewPageViewModel : ViewModelBase
 {
     [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitReviewCommand))]
@@ -14,7 +18,7 @@ public partial class NewReviewPageViewModel : ViewModelBase
 
     [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitReviewCommand))]
     private double rating = 0.5;
-    
+
     [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitReviewCommand))]
     private string description = string.Empty;
 
@@ -30,12 +34,19 @@ public partial class NewReviewPageViewModel : ViewModelBase
     [ObservableProperty]
     private bool _visibleMessage;
 
+    /// <summary>
+    /// Constructor for the new review page view model that gets the employee names and initializes the theme text colour
+    /// </summary>
     public NewReviewPageViewModel()
     {
         GetEmployeeNames();
         _themeTextColour = ViewModelNavigator.Instance.GetTextColour();
     }
-    
+
+    /// <summary>
+    /// Checks if the review can be submitted
+    /// </summary>
+    /// <returns>True if the review can be submitted</returns>
     private bool CanSubmit()
     {
         bool validEmployee = SelectedEmployee != "None";
@@ -43,6 +54,9 @@ public partial class NewReviewPageViewModel : ViewModelBase
         return validEmployee && validRating;
     }
 
+    /// <summary>
+    /// Creates a review and submits it
+    /// </summary>
     [RelayCommand(CanExecute = nameof(CanSubmit))]
     private void SubmitReview()
     {
@@ -65,6 +79,9 @@ public partial class NewReviewPageViewModel : ViewModelBase
         VisibleMessage = true;
     }
 
+    /// <summary>
+    /// Gets the employee names
+    /// </summary>
     private void GetEmployeeNames()
     {
         EmployeeNames.Clear();

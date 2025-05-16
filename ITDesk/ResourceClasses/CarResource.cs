@@ -39,7 +39,7 @@ public class CarResource : Resource {
     }
     
     /// <summary>
-    /// Empty constructor that should only be used for jsonConversion
+    /// Empty constructor that is used for EF
     /// </summary>
     public CarResource(){}
 

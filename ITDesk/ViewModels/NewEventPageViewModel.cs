@@ -6,28 +6,31 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using ITDesk.EventClasses;
 using ITDesk.Models;
-using Tmds.DBus.Protocol;
 
 using Task = ITDesk.EventClasses.Task;
 
 namespace ITDesk.ViewModels;
 
+/// <summary>
+/// Author: Khymari Sandy
+/// This class is used to handle the information on the new event page view
+/// </summary>
 public partial class NewEventPageViewModel : ViewModelBase
 {
-    [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitEventCommand))] 
-        private string? _description = string.Empty;
-    [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitEventCommand))] 
-        private string? _selectedTask = "Setup Task";
-    [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitEventCommand))] 
-        private string? _selectedMaintenanceType = "Apply ThermalPaste";
-    [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitEventCommand))] 
-        private string? _selectedEventType = "Local";
-    [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitEventCommand)), NotifyCanExecuteChangedFor(nameof(UpdateAddressSuggestionsCommand))] 
-        private string? _location = string.Empty;
-    [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitEventCommand))] 
-        private string? _errorMessage = string.Empty;
     [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitEventCommand))]
-        private string? _selectedAddress = "None";
+    private string? _description = string.Empty;
+    [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitEventCommand))]
+    private string? _selectedTask = "Setup Task";
+    [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitEventCommand))]
+    private string? _selectedMaintenanceType = "Apply ThermalPaste";
+    [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitEventCommand))]
+    private string? _selectedEventType = "Local";
+    [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitEventCommand)), NotifyCanExecuteChangedFor(nameof(UpdateAddressSuggestionsCommand))]
+    private string? _location = string.Empty;
+    [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitEventCommand))]
+    private string? _errorMessage = string.Empty;
+    [ObservableProperty, NotifyCanExecuteChangedFor(nameof(SubmitEventCommand))]
+    private string? _selectedAddress = "None";
 
     private string? _lastSearch;
 
@@ -38,9 +41,9 @@ public partial class NewEventPageViewModel : ViewModelBase
     [ObservableProperty]
     private ObservableCollection<string> _addressSuggestions = new()
         { "None" };
-    
+
     public bool ProperAddressSelected => SelectedAddress != "None" && !string.IsNullOrWhiteSpace(SelectedAddress);
-    
+
     public bool MaintenanceTaskSelected => SelectedTask == "Maintenance Task";
     public bool RemoteEventSelected => SelectedEventType == "Remote";
 
@@ -48,13 +51,21 @@ public partial class NewEventPageViewModel : ViewModelBase
 
     public ObservableCollection<string> MaintenanceTypeOptions { get; } = new()
         { "Apply ThermalPaste", "Deep Clean" };
-    
+
     public ObservableCollection<string> AvailableEventTypes { get; } = new() { "Local", "Remote" };
 
+    /// <summary>
+    /// Constructor for the new event page view model that initializes the theme text colour
+    /// </summary>
     public NewEventPageViewModel()
     {
         _themeTextColour = ViewModelNavigator.Instance.GetTextColour();
     }
+
+    /// <summary>
+    /// Checks if the submit event command can be executed
+    /// </summary>
+    /// <returns>True if the submit event command can be executed</returns>
     private bool CanSubmit()
     {
         bool validDescription = !string.IsNullOrWhiteSpace(Description);
@@ -62,7 +73,10 @@ public partial class NewEventPageViewModel : ViewModelBase
         return ProperAddressSelected && validDescription;
     }
 
-    [RelayCommand (CanExecute = nameof(CanSubmit))]
+    /// <summary>
+    /// Creates the event and submits it
+    /// </summary>
+    [RelayCommand(CanExecute = nameof(CanSubmit))]
     private void SubmitEvent()
     {
         Task t = CreateTask();
@@ -78,7 +92,7 @@ public partial class NewEventPageViewModel : ViewModelBase
                 {
                     await App.EventManager.AddEvent(App.SessionManager.ActiveUser, e);
                     ViewModelNavigator.Instance.NavigateTo(new ViewMyEventsPageViewModel());
-                    
+
                 }
                 catch (Exception ev)
                 {
@@ -90,6 +104,10 @@ public partial class NewEventPageViewModel : ViewModelBase
         }
     }
 
+    /// <summary>
+    /// Submits the remote event and adds it to the database
+    /// </summary>
+    /// <param name="t">The task that will be associated with the event</param>
     private void SubmitRemoteEvent(Task t)
     {
         RemoteEvent e = new RemoteEvent(App.Context, App.SessionManager.ActiveUser.Id, t.Id, Description, SelectedAddress, "ToDo");
@@ -109,6 +127,10 @@ public partial class NewEventPageViewModel : ViewModelBase
         });
     }
 
+    /// <summary>
+    /// Creates the task that will be associated with the event
+    /// </summary>
+    /// <returns>The created task</returns>
     private Task CreateTask()
     {
         Task task = SelectedTask switch
@@ -123,12 +145,20 @@ public partial class NewEventPageViewModel : ViewModelBase
         return task;
     }
 
+    /// <summary>
+    /// Checks if the length of the location string is valid
+    /// </summary>
+    /// <returns>True if the length is valid</returns>
     private bool ValidLocationLength()
     {
         return !string.IsNullOrWhiteSpace(Location) && Location.Length > 8 && _lastSearch != Location;
     }
-    
-    [RelayCommand (CanExecute = nameof(ValidLocationLength))]
+
+    /// <summary>
+    /// Updates the address suggestions in real time
+    /// </summary>
+    /// <returns>Async task</returns>
+    [RelayCommand(CanExecute = nameof(ValidLocationLength))]
     private async System.Threading.Tasks.Task UpdateAddressSuggestionsAsync()
     {
         _lastSearch = Location;
@@ -149,8 +179,14 @@ public partial class NewEventPageViewModel : ViewModelBase
         }
     }
 
+    /// <summary>
+    /// Gets the maintain type needed to create a maintenance task
+    /// </summary>
+    /// <returns>The maintain type</returns>
     private MaintainType GetMaintainType() => (MaintainType)Enum.Parse(typeof(MaintainType), SelectedMaintenanceType.Replace(" ", string.Empty));
-    
+
+    // ***Partial methods that are called when a property changes***
+
     partial void OnSelectedTaskChanged(string? value) => OnPropertyChanged(nameof(MaintenanceTaskSelected));
     partial void OnSelectedEventTypeChanged(string? value) => OnPropertyChanged(nameof(RemoteEventSelected));
     partial void OnErrorMessageChanged(string? value) => OnPropertyChanged(nameof(HasErrorMessage));

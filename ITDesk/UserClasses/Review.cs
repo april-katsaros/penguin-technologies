@@ -58,7 +58,10 @@ public class Review {
         EmployeeId = employeeId;
     }
     
-    public Review(){}
+    /// <summary>
+    /// Default constructor for EF
+    /// </summary>
+    public Review() { }
 
     /// <summary>
     /// Converts StarRating double into a representative string

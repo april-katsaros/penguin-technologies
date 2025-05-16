@@ -6,10 +6,13 @@ using CommunityToolkit.Mvvm.Input;
 using ITDesk.Models;
 using ITDesk.ResourceClasses;
 using ITDesk.UserClasses;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
 namespace ITDesk.ViewModels;
 
+/// <summary>
+/// Author: Tin Tran
+/// This class is used to handle the information on the manage resources page view
+/// </summary>
 public partial class ManageResourcesPageViewModel : ViewModelBase
 {
     private int _currentPageIndex = 0;
@@ -30,14 +33,14 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
 
     [ObservableProperty]
     private Resource? _selectedResource = null;
-    
+
     [ObservableProperty]
     private ResourceDataTemplate _selectedResourceData = new();
 
     [ObservableProperty]
     private bool _isViewingSpecificResource = false;
-    
-    public ObservableCollection<string> ResourceTypes {get;} = new() {
+
+    public ObservableCollection<string> ResourceTypes { get; } = new() {
         "ToolKit Resource", "Cleaning Resource", "Car Resource"
     };
 
@@ -74,7 +77,7 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     private int _newMicrofiberAmt = 0;
     [ObservableProperty]
     private int _newPasteAmt = 0;
-    
+
     [ObservableProperty] private SolidColorBrush _themeTextColour;
 
     public bool IsViewingListOfResources => !IsViewingSpecificResource && !IsAddingResource;
@@ -82,7 +85,12 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     public bool CleaningResourceTypeSelected => SelectedResourceType == ResourceTypes[1];
     public bool CarResourceTypeSelected => SelectedResourceType == ResourceTypes[2];
 
-    public ManageResourcesPageViewModel() {
+    /// <summary>
+    /// Constructor for the manage resources page view that initializes:
+    /// resources, pagination, and theme
+    /// </summary>
+    public ManageResourcesPageViewModel()
+    {
         Resources = new ObservableCollection<Resource>(_resourceManager.GetResources());
         NextPageCommand = new RelayCommand(() => Navigate(_currentPageIndex + 1), () => CurrentPage + 1 <= TotalPages);
         PreviousPageCommand = new RelayCommand(() => Navigate(_currentPageIndex - 1), () => CurrentPage - 1 > 0);
@@ -101,10 +109,11 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
         PagedResources.Clear();
 
         // Skips to the page index and takes the count per page
-        foreach(Resource resource in Resources.Skip(pageIndex * CountPerPage).Take(CountPerPage)) {
+        foreach (Resource resource in Resources.Skip(pageIndex * CountPerPage).Take(CountPerPage))
+        {
             PagedResources.Add(resource);
         }
-        
+
         OnPropertyChanged(nameof(CurrentPage));
         OnPropertyChanged(nameof(TotalPages));
         (NextPageCommand as RelayCommand)?.NotifyCanExecuteChanged();
@@ -118,7 +127,8 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     /// Sets the selected resource data based on the selected resource.
     /// This method is called when a resource is selected from the data grid.
     /// </summary>
-    public void SetSelectedResourceData() {
+    public void SetSelectedResourceData()
+    {
         if (SelectedResource == null) return;
         SelectedResourceData.SetResourceDataTemplate(SelectedResource);
         SetSpecificResourceData();
@@ -127,20 +137,24 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     /// <summary>
     /// Sets the specific resource data based on the type of resource
     /// </summary>
-    private void SetSpecificResourceData() {
-        if(SelectedResourceData.IsCarResource) {
+    private void SetSpecificResourceData()
+    {
+        if (SelectedResourceData.IsCarResource)
+        {
             NewAvailableGas = SelectedResourceData.AvailableGas;
             NewGasCons = SelectedResourceData.GasConsumption;
         }
-        else if(SelectedResourceData.IsCleaningResource) {
-            foreach(ProductInfo p in SelectedResourceData.Products) {
-                if(p.Product == Product.CompressedAir) 
+        else if (SelectedResourceData.IsCleaningResource)
+        {
+            foreach (ProductInfo p in SelectedResourceData.Products)
+            {
+                if (p.Product == Product.CompressedAir)
                     NewCompressedAirAmt = p.RemainingAmount;
-                else if(p.Product == Product.IsopropylAlcohol) 
+                else if (p.Product == Product.IsopropylAlcohol)
                     NewAlcoholAmt = p.RemainingAmount;
-                else if(p.Product == Product.MicroFiberCloth) 
+                else if (p.Product == Product.MicroFiberCloth)
                     NewMicrofiberAmt = p.RemainingAmount;
-                else if(p.Product == Product.ThermalPaste) 
+                else if (p.Product == Product.ThermalPaste)
                     NewPasteAmt = p.RemainingAmount;
             }
         }
@@ -156,17 +170,21 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     /// Inserts a resource using the resource manager and updates the resource list
     /// </summary>
     [RelayCommand]
-    public void AddResource() {
-        if(SelectedResourceType == string.Empty) return;
+    public void AddResource()
+    {
+        if (SelectedResourceType == string.Empty) return;
 
         Resource? newResource = null;
-        if(SelectedResourceType == ResourceTypes[0]) {
+        if (SelectedResourceType == ResourceTypes[0])
+        {
             newResource = InsertToolKitResource();
-        } 
-        else if(SelectedResourceType == ResourceTypes[1]) {
+        }
+        else if (SelectedResourceType == ResourceTypes[1])
+        {
             newResource = InsertCleaningResource();
-        } 
-        else if(SelectedResourceType == ResourceTypes[2]) {
+        }
+        else if (SelectedResourceType == ResourceTypes[2])
+        {
             newResource = InsertCarResource();
         }
         Resources.Add(newResource);
@@ -178,7 +196,8 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     /// Updates the details of the selected car resource
     /// </summary>
     [RelayCommand]
-    public void EditCarResourceDetails() {
+    public void EditCarResourceDetails()
+    {
         CarResource carResource = (CarResource)SelectedResource;
         carResource.AvailableGas = NewAvailableGas;
         carResource.GasConsumption = NewGasCons;
@@ -190,7 +209,8 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     /// Updates the details of the selected cleaning resource
     /// </summary>
     [RelayCommand]
-    public void EditCleaningResourceDetails() {
+    public void EditCleaningResourceDetails()
+    {
         CleaningResource cleaningResource = (CleaningResource)SelectedResource;
         UpdateCleaningResourceProductDetails(cleaningResource);
         _resourceManager.UpdateResource(App.SessionManager.ActiveUser, cleaningResource);
@@ -201,18 +221,24 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     /// Updates the product infos of the selected cleaning resource
     /// </summary>
     /// <param name="cleaningResource">The selected cleaning resource</param>
-    private void UpdateCleaningResourceProductDetails(CleaningResource cleaningResource) {
-        foreach(ProductInfo info in cleaningResource.Products) {
-            if(info.Product == Product.CompressedAir) {
+    private void UpdateCleaningResourceProductDetails(CleaningResource cleaningResource)
+    {
+        foreach (ProductInfo info in cleaningResource.Products)
+        {
+            if (info.Product == Product.CompressedAir)
+            {
                 info.RemainingAmount = NewCompressedAirAmt;
             }
-            else if(info.Product == Product.IsopropylAlcohol) {
+            else if (info.Product == Product.IsopropylAlcohol)
+            {
                 info.RemainingAmount = NewAlcoholAmt;
             }
-            else if(info.Product == Product.MicroFiberCloth) {
+            else if (info.Product == Product.MicroFiberCloth)
+            {
                 info.RemainingAmount = NewMicrofiberAmt;
-            } 
-            else if(info.Product == Product.ThermalPaste) {
+            }
+            else if (info.Product == Product.ThermalPaste)
+            {
                 info.RemainingAmount = NewPasteAmt;
             }
         }
@@ -222,7 +248,8 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     /// Inserts a tool kit resource using the resource manager
     /// </summary>
     /// <returns>The tool kit resource</returns>
-    private Resource InsertToolKitResource() {
+    private Resource InsertToolKitResource()
+    {
         List<Tool> tools = new() { Tool.Hammer, Tool.PhillipsHeadScrewDriver, Tool.PowerDrill, Tool.ZipTies };
         ToolKitResource toolKitResource = new ToolKitResource("ToolKit", tools);
         _resourceManager.InsertResource(App.SessionManager.ActiveUser, toolKitResource);
@@ -233,7 +260,8 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     /// Inserts a cleaning resource using the resource manager
     /// </summary>
     /// <returns>The cleaning resource</returns>
-    private Resource InsertCleaningResource() {
+    private Resource InsertCleaningResource()
+    {
         List<ProductInfo> productInfos = new() {
             new ProductInfo(Product.CompressedAir, CompressedAirAmt),
             new ProductInfo(Product.IsopropylAlcohol, AlcoholAmt),
@@ -249,7 +277,8 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     /// Inserts a car resource using the resource manager
     /// </summary>
     /// <returns>The car resource</returns>
-    private Resource InsertCarResource() {
+    private Resource InsertCarResource()
+    {
         CarResource carResource = new CarResource("Car", GasAmt, GasCons);
         _resourceManager.InsertResource(App.SessionManager.ActiveUser, carResource);
         return carResource;
@@ -259,7 +288,8 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     /// Called when the isAddingResource bool is changed
     /// </summary>
     /// <param name="value"></param>
-    partial void OnIsAddingResourceChanged(bool value) {
+    partial void OnIsAddingResourceChanged(bool value)
+    {
         OnPropertyChanged(nameof(IsViewingListOfResources));
         OnPropertyChanged(nameof(IsViewingResourceDetails));
         ResetAddingResourceFields();
@@ -269,7 +299,8 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     /// Called when the isViewingResource bool is changed
     /// </summary>
     /// <param name="value"></param>
-    partial void OnIsViewingSpecificResourceChanged(bool value) {
+    partial void OnIsViewingSpecificResourceChanged(bool value)
+    {
         OnPropertyChanged(nameof(IsViewingListOfResources));
         OnPropertyChanged(nameof(IsViewingResourceDetails));
         ResetAddingResourceFields();
@@ -279,7 +310,8 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     /// Called when the selected resource type is changed
     /// </summary>
     /// <param name="value"></param>
-    partial void OnSelectedResourceTypeChanged(string value) {
+    partial void OnSelectedResourceTypeChanged(string value)
+    {
         OnPropertyChanged(nameof(CleaningResourceTypeSelected));
         OnPropertyChanged(nameof(CarResourceTypeSelected));
     }
@@ -287,7 +319,8 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     /// <summary>
     /// Resets values to default
     /// </summary>
-    private void ResetAddingResourceFields() {
+    private void ResetAddingResourceFields()
+    {
         SelectedResourceType = string.Empty;
         CompressedAirAmt = 1;
         AlcoholAmt = 1;
@@ -297,13 +330,17 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
         GasCons = 0.5;
     }
 
+    /// <summary>
+    /// Handles the enter key press functionality
+    /// </summary>
     [RelayCommand]
-    public void SubmitWithEnterKey() {
-        if(IsAddingResource)
+    public void SubmitWithEnterKey()
+    {
+        if (IsAddingResource)
             AddResource();
-        if(IsViewingSpecificResource && SelectedResourceData.IsCleaningResource)
+        if (IsViewingSpecificResource && SelectedResourceData.IsCleaningResource)
             EditCleaningResourceDetails();
-        if(IsViewingSpecificResource && SelectedResourceData.IsCarResource)
+        if (IsViewingSpecificResource && SelectedResourceData.IsCarResource)
             EditCarResourceDetails();
     }
 

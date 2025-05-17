@@ -22,7 +22,6 @@ public partial class AddResourcePageViewModel : ViewModelBase
     public ICommand PreviousPageCommand { get; }
     public int CurrentPage => _currentPageIndex + 1;
     public int TotalPages => (int)Math.Ceiling((double)_resources.Count / CountPerPage);
-    private ResourceManager _resourceManager = new ResourceManager(App.Context);
 
     [ObservableProperty]
     private ObservableCollection<Resource> _resources = new();
@@ -92,7 +91,7 @@ public partial class AddResourcePageViewModel : ViewModelBase
     public AddResourcePageViewModel()
     {
         Console.WriteLine("AddResourcePageViewModel");
-        Resources = new ObservableCollection<Resource>(_resourceManager.GetResources());
+        Resources = new ObservableCollection<Resource>(App.ResourceManager.GetResources());
         NextPageCommand = new RelayCommand(() => Navigate(_currentPageIndex + 1), () => CurrentPage + 1 <= TotalPages);
         PreviousPageCommand = new RelayCommand(() => Navigate(_currentPageIndex - 1), () => CurrentPage - 1 > 0);
         _themeTextColour = ViewModelNavigator.Instance.GetTextColour();
@@ -202,7 +201,7 @@ public partial class AddResourcePageViewModel : ViewModelBase
         CarResource carResource = (CarResource)SelectedResource;
         carResource.AvailableGas = NewAvailableGas;
         carResource.GasConsumption = NewGasCons;
-        _resourceManager.UpdateResource(App.SessionManager.ActiveUser, carResource);
+        App.ResourceManager.UpdateResource(App.SessionManager.ActiveUser, carResource);
         SetSelectedResourceData();
     }
 
@@ -214,7 +213,7 @@ public partial class AddResourcePageViewModel : ViewModelBase
     {
         CleaningResource cleaningResource = (CleaningResource)SelectedResource;
         UpdateCleaningResourceProductDetails(cleaningResource);
-        _resourceManager.UpdateResource(App.SessionManager.ActiveUser, cleaningResource);
+        App.ResourceManager.UpdateResource(App.SessionManager.ActiveUser, cleaningResource);
         SetSelectedResourceData();
     }
 
@@ -253,7 +252,7 @@ public partial class AddResourcePageViewModel : ViewModelBase
     {
         List<Tool> tools = new() { Tool.Hammer, Tool.PhillipsHeadScrewDriver, Tool.PowerDrill, Tool.ZipTies };
         ToolKitResource toolKitResource = new ToolKitResource("ToolKit", tools);
-        _resourceManager.InsertResource(App.SessionManager.ActiveUser, toolKitResource);
+        App.ResourceManager.InsertResource(App.SessionManager.ActiveUser, toolKitResource);
         return toolKitResource;
     }
 
@@ -270,7 +269,7 @@ public partial class AddResourcePageViewModel : ViewModelBase
             new ProductInfo(Product.ThermalPaste, PasteAmt)
         };
         CleaningResource cleaningResource = new CleaningResource("Cleaning", productInfos);
-        _resourceManager.InsertResource(App.SessionManager.ActiveUser, cleaningResource);
+        App.ResourceManager.InsertResource(App.SessionManager.ActiveUser, cleaningResource);
         return cleaningResource;
     }
 
@@ -281,7 +280,7 @@ public partial class AddResourcePageViewModel : ViewModelBase
     private Resource InsertCarResource()
     {
         CarResource carResource = new CarResource("Car", GasAmt, GasCons);
-        _resourceManager.InsertResource(App.SessionManager.ActiveUser, carResource);
+        App.ResourceManager.InsertResource(App.SessionManager.ActiveUser, carResource);
         return carResource;
     }
 

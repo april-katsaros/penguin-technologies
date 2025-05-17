@@ -19,13 +19,12 @@
             HorizontalAlignment="Center"
             FontSize="50"
             FontWeight="Bold"
-            Foreground="{Binding ThemeTextColour}">
-            Manage all resources
-        </TextBlock>
+            Foreground="{Binding ThemeTextColour}"
+            Text="{Binding Title}"/>
 
         <ScrollViewer VerticalScrollBarVisibility="Auto">
             <StackPanel>
-                <Button Margin="10" Command="{Binding StopViewingResourceCommand}" Foreground="{Binding ThemeTextColour}">Go Back</Button>
+                <Button Margin="10" Click="GoBack" Foreground="{Binding ThemeTextColour}">Go Back</Button>
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                     <TextBlock FontWeight="Bold" Text="{Binding SelectedResource.Id}" Foreground="{Binding ThemeTextColour}"/>
                     <TextBlock Text="{Binding SelectedResource.Name}" Foreground="{Binding ThemeTextColour}"/>

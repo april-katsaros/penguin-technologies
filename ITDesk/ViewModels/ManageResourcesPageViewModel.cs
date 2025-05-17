@@ -22,7 +22,6 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     public ICommand PreviousPageCommand { get; }
     public int CurrentPage => _currentPageIndex + 1;
     public int TotalPages => (int)Math.Ceiling((double)_resources.Count / CountPerPage);
-    private ResourceManager _resourceManager = new ResourceManager(App.Context);
 
     [ObservableProperty]
     private ObservableCollection<Resource> _resources = new();
@@ -34,12 +33,11 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     [ObservableProperty] private SolidColorBrush _themeTextColour;
 
     /// <summary>
-    /// Constructor for the manage resources page view that initializes:
-    /// resources, pagination, and theme
+    /// Constructor for the manage resources page view
     /// </summary>
     public ManageResourcesPageViewModel()
     {
-        Resources = new ObservableCollection<Resource>(_resourceManager.GetResources());
+        Resources = new ObservableCollection<Resource>(App.ResourceManager.GetResources());
         NextPageCommand = new RelayCommand(() => Navigate(_currentPageIndex + 1), () => CurrentPage + 1 <= TotalPages);
         PreviousPageCommand = new RelayCommand(() => Navigate(_currentPageIndex - 1), () => CurrentPage - 1 > 0);
         _themeTextColour = ViewModelNavigator.Instance.GetTextColour();

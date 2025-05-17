@@ -5,12 +5,12 @@ namespace ITDesk.Views;
 /// <summary>
 /// Class that handles the code behind the authentication page view
 /// </summary>
-public partial class AuthenticationPageView : UserControl
+public partial class RegisterPageView : UserControl
 {
     /// <summary>
     /// Constructor that initializes the authentication page view
     /// </summary>
-    public AuthenticationPageView()
+    public RegisterPageView()
     {
         InitializeComponent();
     }

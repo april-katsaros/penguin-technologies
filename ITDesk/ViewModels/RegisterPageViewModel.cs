@@ -11,9 +11,9 @@ namespace ITDesk.ViewModels;
 
 /// <summary>
 /// Author: Tin Tran
-/// Viewmodel that controls the authentication view used for logging in and signing up
+/// Viewmodel that controls the register view used for signing up
 /// </summary>
-public partial class AuthenticationPageViewModel : ViewModelBase
+public partial class RegisterPageViewModel : ViewModelBase
 {
 
     [ObservableProperty]
@@ -77,7 +77,7 @@ public partial class AuthenticationPageViewModel : ViewModelBase
     /// <summary>
     /// Default constructor that sets the theme text colour
     /// </summary>
-    public AuthenticationPageViewModel()
+    public RegisterPageViewModel()
     {
         ThemeTextColour = ViewModelNavigator.Instance.GetTextColour();
     }

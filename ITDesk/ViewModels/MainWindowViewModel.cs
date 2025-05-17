@@ -102,7 +102,7 @@ public partial class MainWindowViewModel : ViewModelBase
         {
             case null:
                 {
-                    DefaultItems.Insert(0, new ListItemTemplate("Login Or Register", typeof(AuthenticationPageViewModel), ThemeNavColour));
+                    DefaultItems.Insert(0, new ListItemTemplate("Login Or Register", typeof(LoginPageViewModel), ThemeNavColour));
                     return;
                 }
             case Client:

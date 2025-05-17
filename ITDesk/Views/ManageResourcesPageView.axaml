@@ -22,7 +22,7 @@
             Foreground="{Binding ThemeTextColour}">
             Manage all resources
         </TextBlock>
-        <ScrollViewer IsVisible="{Binding IsViewingListOfResources}">
+        <ScrollViewer>
             <StackPanel>
                 <DataGrid
                     Name="dg"
@@ -68,6 +68,7 @@
                         Foreground="{Binding ThemeTextColour}"/>
                 </StackPanel>
                 <Button
+                    Name="ViewResourceBtn"
                     Margin="5"
                     HorizontalAlignment="Center"
                     Click="ViewSpecificResource"
@@ -75,199 +76,15 @@
                     View Selected Resource
                 </Button>
                 <Button
+                    Name="AddResourceBtn"
                     Margin="5"
                     HorizontalAlignment="Center"
-                    Command="{Binding SetIsAddingResourceCommand}"
+                    Click="AddResource"
                     Foreground="{Binding ThemeTextColour}">
                     Add Resource
                 </Button>
             </StackPanel>
         </ScrollViewer>
-
-        <ScrollViewer IsVisible="{Binding IsAddingResource}" VerticalScrollBarVisibility="Auto">
-            <StackPanel>
-                <Button Margin="10" Command="{Binding StopAddingResourceCommand}" Foreground="{Binding ThemeTextColour}">Go Back</Button>
-                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <TextBlock
-                        Margin="10"
-                        HorizontalAlignment="Left"
-                        FontWeight="Bold"
-                        Foreground="{Binding ThemeTextColour}">
-                        Add new resource
-                    </TextBlock>
-                    <Label HorizontalAlignment="Center" Foreground="{Binding ThemeTextColour}">Resource Type</Label>
-                    <ComboBox
-                        Name="ResourceType"
-                        HorizontalAlignment="Center"
-                        ItemsSource="{Binding ResourceTypes}"
-                        SelectedItem="{Binding SelectedResourceType}" 
-                        Foreground="{Binding ThemeTextColour}"/>
-                    <StackPanel IsVisible="{Binding CleaningResourceTypeSelected}">
-                        <Label Foreground="{Binding ThemeTextColour}">Initial Amount of Compressed Air Canisters (1-10):</Label>
-                        <NumericUpDown
-                            Name="CompressedAirAmt"
-                            FormatString="0"
-                            Maximum="10"
-                            Minimum="1"
-                            Value="{Binding CompressedAirAmt}" 
-                            Foreground="{Binding ThemeTextColour}"/>
-                        <Label Foreground="{Binding ThemeTextColour}">Initial Amount of Isopropyl Alcohol Wipes (1-200):</Label>
-                        <NumericUpDown
-                            Name="AlcoholAmt"
-                            FormatString="0"
-                            Maximum="200"
-                            Minimum="1"
-                            Value="{Binding AlcoholAmt}" 
-                            Foreground="{Binding ThemeTextColour}"/>
-                        <Label Foreground="{Binding ThemeTextColour}">Initial Amount of Microfiber Cloths (1-50):</Label>
-                        <NumericUpDown
-                            Name="MicrofiberAmt"
-                            FormatString="0"
-                            Maximum="50"
-                            Minimum="1"
-                            Value="{Binding MicrofiberAmt}" 
-                            Foreground="{Binding ThemeTextColour}"/>
-                        <Label Foreground="{Binding ThemeTextColour}">Initial Amount of Thermal Paste Tubes (1-50):</Label>
-                        <NumericUpDown
-                            Name="PasteAmt"
-                            FormatString="0"
-                            Maximum="50"
-                            Minimum="1"
-                            Value="{Binding PasteAmt}" 
-                            Foreground="{Binding ThemeTextColour}"/>
-                    </StackPanel>
-                    <StackPanel IsVisible="{Binding CarResourceTypeSelected}">
-                        <Label Margin="5" Foreground="{Binding ThemeTextColour}">Initial Available Gas in litres (38-150):</Label>
-                        <NumericUpDown
-                            Name="GasAmt"
-                            FormatString="0.00"
-                            Increment="0.5"
-                            Maximum="150"
-                            Minimum="38"
-                            Value="{Binding GasAmt}"
-                            Foreground="{Binding ThemeTextColour}"/>
-                        <Label Margin="5" Foreground="{Binding ThemeTextColour}">Gas Consumption in litres/km (0.5-2):</Label>
-                        <NumericUpDown
-                            Name="GasCons"
-                            FormatString="0.00"
-                            Increment="0.05"
-                            Maximum="2"
-                            Minimum="0.5"
-                            Value="{Binding GasCons}" 
-                            Foreground="{Binding ThemeTextColour}"/>
-                    </StackPanel>
-                    <Button
-                        Margin="20"
-                        HorizontalAlignment="Center"
-                        Command="{Binding AddResourceCommand}"
-                        Foreground="{Binding ThemeTextColour}">
-                        Add Resource
-                    </Button>
-                </StackPanel>
-            </StackPanel>
-        </ScrollViewer>
-
-        <ScrollViewer IsVisible="{Binding IsViewingSpecificResource}" VerticalScrollBarVisibility="Auto">
-            <StackPanel>
-                <Button Margin="10" Command="{Binding StopViewingResourceCommand}" Foreground="{Binding ThemeTextColour}">Go Back</Button>
-                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <TextBlock FontWeight="Bold" Text="{Binding SelectedResource.Id}" Foreground="{Binding ThemeTextColour}"/>
-                    <TextBlock Text="{Binding SelectedResource.Name}" Foreground="{Binding ThemeTextColour}"/>
-
-                    <StackPanel IsVisible="{Binding SelectedResourceData.IsToolKitResource}">
-                        <TextBlock Margin="0,10,0,0" TextDecorations="Underline" Foreground="{Binding ThemeTextColour}">Tools</TextBlock>
-                        <ItemsControl ItemsSource="{Binding SelectedResourceData.Tools}" Foreground="{Binding ThemeTextColour}"/>
-                    </StackPanel>
-                    <StackPanel IsVisible="{Binding SelectedResourceData.IsCleaningResource}">
-                        <TextBlock Margin="0,10,0,0" TextDecorations="Underline" Foreground="{Binding ThemeTextColour}">Products</TextBlock>
-                        <ItemsControl ItemsSource="{Binding SelectedResourceData.Products}" Foreground="{Binding ThemeTextColour}"/>
-
-                        <StackPanel>
-                            <TextBlock Margin="0,10" FontWeight="Bold" Foreground="{Binding ThemeTextColour}">Edit resource</TextBlock>
-                            <Label Foreground="{Binding ThemeTextColour}">New Amount of Compressed Air Canisters (1-10):</Label>
-                            <NumericUpDown
-                                Name="EditCompressedAirAmt"
-                                FormatString="0"
-                                Maximum="10"
-                                Minimum="1"
-                                Value="{Binding NewCompressedAirAmt}" 
-                                Foreground="{Binding ThemeTextColour}"/>
-                            <Label Foreground="{Binding ThemeTextColour}">New Amount of Isopropyl Alcohol Wipes (1-200):</Label>
-                            <NumericUpDown
-                                Name="EditAlcoholAmt"
-                                FormatString="0"
-                                Maximum="200"
-                                Minimum="1"
-                                Value="{Binding NewAlcoholAmt}" 
-                                Foreground="{Binding ThemeTextColour}"/>
-                            <Label Foreground="{Binding ThemeTextColour}">New Amount of Microfiber Cloths (1-50):</Label>
-                            <NumericUpDown
-                                Name="EditMicrofiberAmt"
-                                FormatString="0"
-                                Maximum="50"
-                                Minimum="1"
-                                Value="{Binding NewMicrofiberAmt}" 
-                                Foreground="{Binding ThemeTextColour}"/>
-                            <Label Foreground="{Binding ThemeTextColour}">New Amount of Thermal Paste Tubes (1-50):</Label>
-                            <NumericUpDown
-                                Name="EditPasteAmt"
-                                FormatString="0"
-                                Maximum="50"
-                                Minimum="1"
-                                Value="{Binding NewPasteAmt}"
-                                Foreground="{Binding ThemeTextColour}"/>
-                            <Button
-                                Margin="20"
-                                HorizontalAlignment="Center"
-                                Command="{Binding EditCleaningResourceDetailsCommand}"
-                                Foreground="{Binding ThemeTextColour}">
-                                Save Changes
-                            </Button>
-                        </StackPanel>
-
-                    </StackPanel>
-                    <StackPanel IsVisible="{Binding SelectedResourceData.IsCarResource}">
-                        <TextBlock Margin="0,10,0,0" TextDecorations="Underline" Foreground="{Binding ThemeTextColour}">Available Gas</TextBlock>
-                        <TextBlock Text="{Binding SelectedResourceData.AvailableGas}" Foreground="{Binding ThemeTextColour}"/>
-                        <TextBlock Margin="0,10,0,0" TextDecorations="Underline" Foreground="{Binding ThemeTextColour}">Gas Consumption</TextBlock>
-                        <TextBlock Text="{Binding SelectedResourceData.GasConsumption}" Foreground="{Binding ThemeTextColour}"/>
-
-                        <StackPanel>
-                            <TextBlock Margin="0,10" FontWeight="Bold" Foreground="{Binding ThemeTextColour}">Edit resource</TextBlock>
-                            <Label Foreground="{Binding ThemeTextColour}">Set Available Gas in litres (38-150):</Label>
-                            <NumericUpDown
-                                Name="EditGasAmt"
-                                FormatString="0.00"
-                                Increment="0.5"
-                                Maximum="150"
-                                Minimum="38"
-                                Value="{Binding NewAvailableGas}" 
-                                Foreground="{Binding ThemeTextColour}"/>
-                            <Label Foreground="{Binding ThemeTextColour}">Set Gas Consumption in litres/km (0.5-2):</Label>
-                            <NumericUpDown
-                                Name="EditGasCons"
-                                FormatString="0.00"
-                                Increment="0.05"
-                                Maximum="2"
-                                Minimum="0.5"
-                                Value="{Binding NewGasCons}" 
-                                Foreground="{Binding ThemeTextColour}"/>
-                            <Button
-                                Margin="20"
-                                HorizontalAlignment="Center"
-                                Command="{Binding EditCarResourceDetailsCommand}"
-                                Foreground="{Binding ThemeTextColour}">
-                                Save Changes
-                            </Button>
-                        </StackPanel>
-                    </StackPanel>
-                </StackPanel>
-
-            </StackPanel>
-        </ScrollViewer>
-        <StackPanel.KeyBindings>
-            <KeyBinding Command="{Binding SubmitWithEnterKeyCommand}" Gesture="Enter" />
-        </StackPanel.KeyBindings>
     </StackPanel>
 
 </UserControl>

@@ -8,6 +8,7 @@ using ITDesk.UserClasses;
 using ITDesk.ViewModels;
 using ITDesk.Views;
 using ITDesk.DatabaseClasses;
+using ITDesk.ResourceClasses;
 using ITDesk.EventClasses;
 
 namespace ITDesk;
@@ -23,6 +24,7 @@ public partial class App : Application
     public static SessionManager SessionManager { get; } = new SessionManager();
     public static Authenticator Authenticator { get; } = new Authenticator();
     public static EventManager EventManager { get; } = new EventManager(Context);
+    public static ResourceManager ResourceManager { get; } = new ResourceManager(Context);
 
     /// <summary>
     /// Initializes the application

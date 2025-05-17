@@ -2,6 +2,7 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using ITDesk.ResourceClasses;
 using ITDesk.ViewModels;
+using ITDesk.Models;
 
 namespace ITDesk.Views;
 
@@ -20,7 +21,7 @@ public partial class ManageResourcesPageView : UserControl
     }
 
     /// <summary>
-    /// Gets the selected resource from the data grid
+    /// Gets the selected resource from the data grid and navigates to the view specific resource page
     /// </summary>
     /// <param name="sender"></param>
     /// <param name="e"></param>
@@ -28,10 +29,19 @@ public partial class ManageResourcesPageView : UserControl
     {
         if (dg.SelectedItems.Count == 0) return;
         Resource selectedResource = (Resource)dg.SelectedItems[0];
-        ManageResourcesPageViewModel vm = DataContext as ManageResourcesPageViewModel;
-        vm.SelectedResource = selectedResource;
-        vm.SetSelectedResourceData();
-        vm.IsViewingSpecificResource = true;
+        if (sender is Button btn && btn.Name == "ViewResourceBtn")
+            ViewModelNavigator.Instance.NavigateTo(new ViewSpecificResourcePageViewModel(selectedResource));
+    }
+    
+    /// <summary>
+    /// Navigates to the add resource page
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    private void AddResource(object? sender, RoutedEventArgs e)
+    {
+        if (sender is Button btn && btn.Name == "AddResourceBtn")
+            ViewModelNavigator.Instance.NavigateTo(new AddResourcePageViewModel());
     }
 
 }

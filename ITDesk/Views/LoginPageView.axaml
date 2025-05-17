@@ -22,14 +22,16 @@
                 Foreground="{Binding ThemeTextColour}"
                 Text="Log In" />
             <Label Foreground="{Binding ThemeTextColour}">Username</Label>
-            <TextBox Name="Username" Text="{Binding Username}" 
-                     Foreground="{Binding ThemeTextColour}"/>
+            <TextBox
+                Name="Username"
+                Foreground="{Binding ThemeTextColour}"
+                Text="{Binding Username}" />
             <Label Foreground="{Binding ThemeTextColour}">Password</Label>
             <TextBox
                 Name="Password"
+                Foreground="{Binding ThemeTextColour}"
                 PasswordChar="*"
-                Text="{Binding Password}" 
-                Foreground="{Binding ThemeTextColour}"/>
+                Text="{Binding Password}" />
 
             <Button
                 Name="LoginButton"
@@ -37,10 +39,12 @@
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center"
                 Command="{Binding LoginUserCommand}"
-                Content="Log In" 
-                Foreground="{Binding ThemeTextColour}"/>
-            <Button Click="RegisterUser" Content="Don't have an account? Register here." 
-                    Foreground="{Binding ThemeTextColour}"/>
+                Content="Log In"
+                Foreground="{Binding ThemeTextColour}" />
+            <Button
+                Click="RegisterUser"
+                Content="Don't have an account? Register here."
+                Foreground="{Binding ThemeTextColour}" />
             <TextBlock
                 Margin="10"
                 HorizontalAlignment="Center"

@@ -17,42 +17,42 @@ public partial class RegisterPageViewModel : ViewModelBase
 {
 
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(SubmitFieldsCommand))]
+    [NotifyCanExecuteChangedFor(nameof(RegisterUserCommand))]
     private string? _username = string.Empty;
 
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(SubmitFieldsCommand))]
+    [NotifyCanExecuteChangedFor(nameof(RegisterUserCommand))]
     private string? _password = string.Empty;
 
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(SubmitFieldsCommand))]
+    [NotifyCanExecuteChangedFor(nameof(RegisterUserCommand))]
     private string? _errorMessage = string.Empty;
 
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(SubmitFieldsCommand))]
+    [NotifyCanExecuteChangedFor(nameof(RegisterUserCommand))]
     private string? _firstName = string.Empty;
 
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(SubmitFieldsCommand))]
+    [NotifyCanExecuteChangedFor(nameof(RegisterUserCommand))]
     private string? _lastName = string.Empty;
 
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(SubmitFieldsCommand))]
+    [NotifyCanExecuteChangedFor(nameof(RegisterUserCommand))]
     private string? _pronouns = string.Empty;
 
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(SubmitFieldsCommand))]
-    // Start off with invalid date of birth to force the user to select a date
+    [NotifyCanExecuteChangedFor(nameof(RegisterUserCommand))]
     private DateTime _dateOfBirth = DateTime.SpecifyKind(DateTime.Now.AddYears(-18), DateTimeKind.Utc);
 
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(SubmitFieldsCommand))]
+    [NotifyCanExecuteChangedFor(nameof(RegisterUserCommand))]
     private string? _description = string.Empty;
 
     [ObservableProperty]
     private string? _selectedRole = "Client";
 
-    [ObservableProperty] private SolidColorBrush _themeTextColour;
+    [ObservableProperty]
+    private SolidColorBrush _themeTextColour;
 
     public ObservableCollection<string> AvailableRoles { get; } = new() {
         "Client", "Employee", "Admin"
@@ -65,13 +65,6 @@ public partial class RegisterPageViewModel : ViewModelBase
     [ObservableProperty]
     private ObservableCollection<string> _selectedSpecialties = new();
 
-    [ObservableProperty]
-    private string _loginOrRegisterPrompt = "Login";
-
-    [ObservableProperty]
-    private string _toggleLoginRegisterText = "Don't have an account? Register here.";
-
-    public bool IsRegister => LoginOrRegisterPrompt == "Register";
     public bool EmployeeSelected => SelectedRole == "Employee";
 
     /// <summary>
@@ -83,18 +76,24 @@ public partial class RegisterPageViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Checks if the inputs for the login or register is valid
+    /// Checks if the inputs for the register are valid
     /// </summary>
     /// <returns>True if the inputs are valid</returns>
     private bool _canSubmit()
     {
-        bool validUsernameAndPassword = !string.IsNullOrWhiteSpace(Username) && !string.IsNullOrWhiteSpace(Password);
-        if (!IsRegister) return validUsernameAndPassword;
-        bool validFirstAndLastName = !string.IsNullOrWhiteSpace(FirstName) && !string.IsNullOrWhiteSpace(LastName);
+        bool validUsernameAndPassword = !string.IsNullOrWhiteSpace(Username)
+        && !string.IsNullOrWhiteSpace(Password);
+        bool validFirstAndLastName = !string.IsNullOrWhiteSpace(FirstName)
+        && !string.IsNullOrWhiteSpace(LastName);
         bool validPronouns = !string.IsNullOrWhiteSpace(Pronouns);
         bool validDateOfBirth = DateOfBirth < DateTime.Now;
         bool validDescription = !string.IsNullOrWhiteSpace(Description);
-        return validUsernameAndPassword && validFirstAndLastName && validPronouns && validDateOfBirth && validDescription;
+        return
+        validUsernameAndPassword &&
+        validFirstAndLastName &&
+        validPronouns &&
+        validDateOfBirth &&
+        validDescription;
     }
 
     public bool ErrorMessageExists => !string.IsNullOrWhiteSpace(ErrorMessage);
@@ -106,67 +105,24 @@ public partial class RegisterPageViewModel : ViewModelBase
     private DateTime _maxDate = DateTime.Now.AddYears(-18);
 
     /// <summary>
-    /// Logs in or registers the user
+    /// Registers a new user
     /// </summary>
     [RelayCommand(CanExecute = nameof(_canSubmit))]
-    private void SubmitFields()
+    private void RegisterUser()
     {
         try
         {
-            if (IsRegister)
-            {
-                RegisterUser();
-            }
-            else
-            {
-                LoginUser();
-            }
+            User newUser = GetNewUser();
+            App.UserManagement.AddNewUser(newUser);
+            (byte[] hash, byte[] salt) hashedPassword = App.Authenticator.HashPassword(Password);
+            Password password = new Password(newUser.Id, hashedPassword.hash, hashedPassword.salt);
+            App.UserManagement.AddNewPassword(password);
+            App.SessionManager.ActiveUser = newUser;
         }
         catch (ArgumentException e)
         {
             ErrorMessage = e.Message;
         }
-    }
-
-    /// <summary>
-    /// Login the user.
-    /// </summary>
-    [RelayCommand]
-    private void LoginUser()
-    {
-        User? user = App.UserManagement.GetUserByUsername(Username.Trim());
-        if(user == null) {
-            ErrorMessage = "User not found.";
-            Console.WriteLine(ErrorMessage);
-            return;
-        }
-        Password passwordCheck = App.UserManagement.GetPassword(user.Id);
-        bool successfulLogin = App.Authenticator.VerifyPassword(Password, passwordCheck);
-        if (!successfulLogin)
-        {
-            ErrorMessage = "Invalid username or password.";
-            Console.WriteLine(ErrorMessage);
-            return;
-        }
-        App.SessionManager.ActiveUser = user;
-        Console.WriteLine("Login successful.");
-    }
-
-    /// <summary>
-    /// Registers a new user
-    /// </summary>
-    /// <exception cref="ArgumentException">Thrown if the username is in use</exception>
-    [RelayCommand]
-    private void RegisterUser()
-    {
-        User newUser = GetNewUser();
-        App.UserManagement.AddNewUser(newUser);
-        (byte[] hash, byte[] salt) hashedPassword = App.Authenticator.HashPassword(Password);
-        Password password = new Password(newUser.Id, hashedPassword.hash, hashedPassword.salt);
-        App.UserManagement.AddNewPassword(password);
-        App.SessionManager.ActiveUser = newUser;
-
-        Console.WriteLine("Registration successful.");
     }
 
     /// <summary>
@@ -181,18 +137,22 @@ public partial class RegisterPageViewModel : ViewModelBase
         {
             case "Client":
                 newUser = new Client(
-                    App.UserManagement.FindNextUserId("Client"), Username, FirstName, LastName, Pronouns, DateOfBirth, Description
+                    App.UserManagement.FindNextUserId("Client"),
+                    Username, FirstName, LastName, Pronouns, DateOfBirth, Description
                     );
                 break;
             case "Employee":
                 List<Task> specialties = parseSelectedSpecialties();
                 newUser = new Employee(
-                    App.UserManagement.FindNextUserId("Employee"), Username, FirstName, LastName, Pronouns, DateOfBirth, Description, specialties, DateTimeListGenerator.GenerateWorkTimes(9, 0, 17, 0, DateTime.UtcNow.Year + 5), new List<Review>()
+                    App.UserManagement.FindNextUserId("Employee"), Username, FirstName,
+                    LastName, Pronouns, DateOfBirth, Description, specialties,
+                    DateTimeListGenerator.GenerateWorkTimes(9, 0, 17, 0, DateTime.UtcNow.Year + 5), new List<Review>()
                     );
                 break;
             case "Admin":
                 newUser = new Admin(
-                    App.UserManagement.FindNextUserId("Admin"), Username, FirstName, LastName, Pronouns, DateOfBirth, Description
+                    App.UserManagement.FindNextUserId("Admin"), Username, FirstName, LastName,
+                    Pronouns, DateOfBirth, Description
                     );
                 break;
             default:
@@ -231,40 +191,12 @@ public partial class RegisterPageViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Toggles between login and register status
-    /// </summary>
-    [RelayCommand]
-    private void ToggleLoginRegister()
-    {
-        if (LoginOrRegisterPrompt == "Login")
-        {
-            LoginOrRegisterPrompt = "Register";
-            ToggleLoginRegisterText = "Already have an account? Login here.";
-        }
-        else
-        {
-            LoginOrRegisterPrompt = "Login";
-            ToggleLoginRegisterText = "Don't have an account? Register here.";
-        }
-        ErrorMessage = string.Empty;
-    }
-
-    /// <summary>
     /// Called when the error message changed.
     /// </summary>
     /// <param name="value">The new value</param>
     partial void OnErrorMessageChanged(string value)
     {
         OnPropertyChanged(nameof(ErrorMessageExists));
-    }
-
-    /// <summary>
-    /// Called when the login or register prompt changed
-    /// </summary>
-    /// <param name="value">The new value</param>
-    partial void OnLoginOrRegisterPromptChanged(string value)
-    {
-        OnPropertyChanged(nameof(IsRegister));
     }
 
     /// <summary>

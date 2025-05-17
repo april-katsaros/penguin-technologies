@@ -24,8 +24,7 @@ public partial class LoginPageView : UserControl
     /// </summary>
     /// <param name="sender"></param>
     /// <param name="e"></param>
-    private void RegisterUser(object sender, RoutedEventArgs e)
-    {
+    private void RegisterUser(object sender, RoutedEventArgs e) {
         if (sender is Button)
             ViewModelNavigator.Instance.NavigateTo(new RegisterPageViewModel());
     }

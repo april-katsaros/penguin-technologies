@@ -1,6 +1,7 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using ITDesk.Models;
+using ITDesk.ViewModels;
 
 namespace ITDesk.Views;
 
@@ -23,9 +24,9 @@ public partial class ViewSpecificResourcePageView : UserControl
     /// </summary>
     /// <param name="sender"></param>
     /// <param name="e"></param>
-    private void GoBack(object sender, RoutedEventArgs e)
+    private void GoBackToManageResources(object sender, RoutedEventArgs e)
     {
-        ViewModelNavigator.Instance.GoBack();
+        ViewModelNavigator.Instance.NavigateTo(new ManageResourcesPageViewModel());
     }
 
 }

@@ -28,12 +28,11 @@ public partial class ManageResourcesPageViewModel : ViewModelBase
     [ObservableProperty]
     private ObservableCollection<Resource> _pagedResources = new();
 
-    public bool IsAdmin => App.SessionManager.ActiveUser is Admin;
-
-    [ObservableProperty] private SolidColorBrush _themeTextColour;
+    [ObservableProperty]
+    private SolidColorBrush _themeTextColour;
 
     /// <summary>
-    /// Constructor for the manage resources page view
+    /// Constructor for the manage resources page viewmodel
     /// </summary>
     public ManageResourcesPageViewModel()
     {

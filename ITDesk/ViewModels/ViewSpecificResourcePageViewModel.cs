@@ -26,9 +26,6 @@ public partial class ViewSpecificResourcePageViewModel : ViewModelBase
     private ResourceDataTemplate _selectedResourceData = new();
 
     [ObservableProperty]
-    private string _selectedResourceType = string.Empty;
-
-    [ObservableProperty]
     private double _newAvailableGas = 0;
     [ObservableProperty]
     private double _newGasCons = 0;
@@ -46,7 +43,7 @@ public partial class ViewSpecificResourcePageViewModel : ViewModelBase
     private SolidColorBrush _themeTextColour;
 
     /// <summary>
-    /// Constructor for the view specific resource page view
+    /// Constructor for the view specific resource page viewmodel
     /// </summary>
     public ViewSpecificResourcePageViewModel(Resource resource)
     {

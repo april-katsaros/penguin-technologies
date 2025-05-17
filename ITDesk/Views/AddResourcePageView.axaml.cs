@@ -1,18 +1,18 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using ITDesk.ResourceClasses;
+using ITDesk.Models;
 using ITDesk.ViewModels;
 
 namespace ITDesk.Views;
 
 /// <summary>
 /// Author: Tin Tran
-/// Class that handles the code behind the manage resources page view
+/// Class that handles the code behind the add resource page view
 /// </summary>
 public partial class AddResourcePageView : UserControl
 {
     /// <summary>
-    /// Initializes the manage resources page view
+    /// Initializes the add resource page view
     /// </summary>
     public AddResourcePageView()
     {
@@ -20,13 +20,14 @@ public partial class AddResourcePageView : UserControl
     }
 
     /// <summary>
-    /// Gets the selected resource from the data grid
+    /// Navigates to the manage resources page view
     /// </summary>
     /// <param name="sender"></param>
     /// <param name="e"></param>
-    private void ViewSpecificResource(object? sender, RoutedEventArgs e)
+    private void GoBackToManageResources(object sender, RoutedEventArgs e)
     {
-
+        ViewModelNavigator.Instance.NavigateTo(new ManageResourcesPageViewModel());
     }
+
 
 }

@@ -1,0 +1,102 @@
+<UserControl
+    x:Class="ITDesk.Views.RegisterPageView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="clr-namespace:ITDesk.ViewModels"
+    d:DataContext="{d:DesignInstance Type=vm:RegisterPageViewModel,
+                                     IsDesignTimeCreatable=False}"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    x:CompileBindings="True"
+    x:DataType="vm:RegisterPageViewModel"
+    mc:Ignorable="d">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                FontWeight="Bold"
+                Foreground="{Binding ThemeTextColour}"
+                Text="Register" />
+            <Label Foreground="{Binding ThemeTextColour}">Username</Label>
+            <TextBox
+                Name="Username"
+                Foreground="{Binding ThemeTextColour}"
+                Text="{Binding Username}" />
+            <Label Foreground="{Binding ThemeTextColour}">Password</Label>
+            <TextBox
+                Name="Password"
+                Foreground="{Binding ThemeTextColour}"
+                PasswordChar="*"
+                Text="{Binding Password}" />
+
+            <Label Foreground="{Binding ThemeTextColour}">First Name</Label>
+            <TextBox
+                Name="FirstName"
+                Foreground="{Binding ThemeTextColour}"
+                Text="{Binding FirstName}" />
+            <Label Foreground="{Binding ThemeTextColour}">Last Name</Label>
+            <TextBox
+                Name="LastName"
+                Foreground="{Binding ThemeTextColour}"
+                Text="{Binding LastName}" />
+            <Label Foreground="{Binding ThemeTextColour}">Pronouns</Label>
+            <TextBox
+                Name="Pronouns"
+                Foreground="{Binding ThemeTextColour}"
+                Text="{Binding Pronouns}" />
+            <Label Foreground="{Binding ThemeTextColour}">Description</Label>
+            <TextBox
+                Name="Description"
+                Foreground="{Binding ThemeTextColour}"
+                Text="{Binding Description}" />
+            <Label Foreground="{Binding ThemeTextColour}">Date Of Birth</Label>
+            <CalendarDatePicker
+                DisplayDateEnd="{Binding MaxDate}"
+                Foreground="{Binding ThemeTextColour}"
+                SelectedDate="{Binding DateOfBirth}" />
+            <Label Foreground="{Binding ThemeTextColour}">Role</Label>
+            <ComboBox
+                Name="Role"
+                Foreground="{Binding ThemeTextColour}"
+                ItemsSource="{Binding AvailableRoles}"
+                SelectedItem="{Binding SelectedRole}" />
+            <StackPanel IsVisible="{Binding EmployeeSelected}">
+                <TextBlock Foreground="{Binding ThemeTextColour}">Specialties (Ctrl+Click)</TextBlock>
+                <ListBox
+                    Name="Specialties"
+                    Foreground="{Binding ThemeTextColour}"
+                    ItemsSource="{Binding AvailableSpecialties}"
+                    SelectedItems="{Binding SelectedSpecialties}"
+                    SelectionMode="Multiple" />
+            </StackPanel>
+
+            <Button
+                Name="RegisterButton"
+                Margin="15"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Command="{Binding RegisterUserCommand}"
+                Content="Register"
+                Foreground="{Binding ThemeTextColour}" />
+            <Button
+                Click="LoginUser"
+                Content="Already have an account? Login here."
+                Foreground="{Binding ThemeTextColour}" />
+            <TextBlock
+                Margin="10"
+                HorizontalAlignment="Center"
+                FontWeight="Bold"
+                IsVisible="{Binding ErrorMessageExists}"
+                Text="{Binding ErrorMessage}"
+                TextElement.Foreground="Red" />
+            <StackPanel.KeyBindings>
+                <KeyBinding Command="{Binding RegisterUserCommand}" Gesture="Enter" />
+            </StackPanel.KeyBindings>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

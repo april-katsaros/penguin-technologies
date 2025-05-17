@@ -91,6 +91,7 @@ public partial class AddResourcePageViewModel : ViewModelBase
     /// </summary>
     public AddResourcePageViewModel()
     {
+        Console.WriteLine("AddResourcePageViewModel");
         Resources = new ObservableCollection<Resource>(_resourceManager.GetResources());
         NextPageCommand = new RelayCommand(() => Navigate(_currentPageIndex + 1), () => CurrentPage + 1 <= TotalPages);
         PreviousPageCommand = new RelayCommand(() => Navigate(_currentPageIndex - 1), () => CurrentPage - 1 > 0);

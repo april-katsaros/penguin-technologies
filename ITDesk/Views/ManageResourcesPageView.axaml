@@ -68,6 +68,7 @@
                         Foreground="{Binding ThemeTextColour}"/>
                 </StackPanel>
                 <Button
+                    Name="ViewResourceBtn"
                     Margin="5"
                     HorizontalAlignment="Center"
                     Click="ViewSpecificResource"
@@ -75,6 +76,7 @@
                     View Selected Resource
                 </Button>
                 <Button
+                    Name="AddResourceBtn"
                     Margin="5"
                     HorizontalAlignment="Center"
                     Click="AddResource"

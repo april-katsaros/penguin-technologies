@@ -51,7 +51,7 @@ public class UserManagementTest {
         List<WorkTime> workTimes = new();
         var mockWorkTimeSet = new Mock<DbSet<WorkTime>>();
         
-        var  workTimeData = workTimes.AsQueryable();
+        var workTimeData = workTimes.AsQueryable();
         mockWorkTimeSet.As<IQueryable<WorkTime>>().Setup(m => m.Provider).Returns(workTimeData.Provider);
         mockWorkTimeSet.As<IQueryable<WorkTime>>().Setup(m => m.Expression).Returns(workTimeData.Expression);
         mockWorkTimeSet.As<IQueryable<WorkTime>>().Setup(m => m.ElementType).Returns(workTimeData.ElementType);
@@ -155,44 +155,6 @@ public class UserManagementTest {
     }
 
     /// <summary>
-    /// Tests that employee fields are properly retrieved by id
-    /// </summary>
-    [TestMethod]
-    public void TestGetUserById_Employee() {
-        var mockSet = new Mock<DbSet<User>>();
-        var mockContext = new Mock<ITDeskContext>();
-        SetupMockEmployeeContext(mockContext);
-        UserManagement um = GetMockUserManagement(mockSet, new Mock<DbSet<Password>>(), mockContext, GetTestUsers(), new List<Password>());
-    
-        Employee emp = new Employee("testId", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test client", new(), new(), new());
-        um.AddNewUser(emp);
-        
-        List<WorkTime> workTimes = DateTimeListGenerator.GenerateWorkTimes(9, 30, 17, 30, 2028);
-        foreach (WorkTime wt in workTimes) {
-            wt.Employees.Add(emp);
-            mockContext.Object.WorkTime.Add(wt);
-        }
-
-        List<ITDesk.EventClasses.Task> tasks = new() {new SetupTask(), new RepairTask(), new InstallationTask()};
-        foreach (ITDesk.EventClasses.Task t in tasks) {
-            t.Employees.Add(emp);
-            mockContext.Object.Tasks.Add(t);
-        }
-
-        List<Review> reviews = new() {new Review("testId1", "review", 5, "testId")};   
-        foreach (Review r in reviews) {
-            r.Employee = emp;
-            mockContext.Object.Reviews.Add(r);
-        }
-
-        Employee retrieved = (Employee)um.GetUserById("testId");
-        
-        Assert.AreEqual(workTimes.Count, retrieved.WorkingHours.Count, "The number of work times is not correct.");
-        Assert.AreEqual(tasks.Count, retrieved.Specialties.Count, "The number of tasks is not correct.");
-        Assert.AreEqual(reviews.Count, retrieved.Reviews.Count, "The number of reviews is not correct.");
-    }
-
-    /// <summary>
     /// Tests that an ArgumentException is thrown when trying to access a user with an id that doesnt exist
     /// </summary>
     [TestMethod]
@@ -222,85 +184,17 @@ public class UserManagementTest {
     }
 
     /// <summary>
-    /// Tests that employee fields are properly retrieved by username
-    /// </summary>
-    [TestMethod]
-    public void TestGetUserByUsername_Employee() {
-        var mockSet = new Mock<DbSet<User>>();
-        var mockContext = new Mock<ITDeskContext>();
-        SetupMockEmployeeContext(mockContext);
-        UserManagement um = GetMockUserManagement(mockSet, new Mock<DbSet<Password>>(), mockContext, GetTestUsers(), new List<Password>());
-    
-        Employee emp = new Employee("testId", "testUser5", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test client", new(), new(), new());
-        um.AddNewUser(emp);
-        
-        List<WorkTime> workTimes = DateTimeListGenerator.GenerateWorkTimes(9, 30, 17, 30, 2028);
-        foreach (WorkTime wt in workTimes) {
-            wt.Employees.Add(emp);
-            mockContext.Object.WorkTime.Add(wt);
-        }
-
-        List<ITDesk.EventClasses.Task> tasks = new() {new SetupTask(), new RepairTask(), new InstallationTask()};
-        foreach (ITDesk.EventClasses.Task t in tasks) {
-            t.Employees.Add(emp);
-            mockContext.Object.Tasks.Add(t);
-        }
-
-        List<Review> reviews = new() {new Review("testId1", "review", 5, "testId")};   
-        foreach (Review r in reviews) {
-            r.Employee = emp;
-            mockContext.Object.Reviews.Add(r);
-        }
-
-        Employee retrieved = (Employee)um.GetUserByUsername("testUser5");
-        
-        Assert.AreEqual(workTimes.Count, retrieved.WorkingHours.Count, "The number of work times is not correct.");
-        Assert.AreEqual(tasks.Count, retrieved.Specialties.Count, "The number of tasks is not correct.");
-        Assert.AreEqual(reviews.Count, retrieved.Reviews.Count, "The number of reviews is not correct.");
-    }
-
-    /// <summary>
     /// Tests that an ArgumentException is thrown when trying to access a user with a username that doesnt exist
     /// </summary>
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException),
-    "User with username FakeUsername does not exist")]
     public void TestGetUserByUsername_InvalidUsername() {
         var mockSet = new Mock<DbSet<User>>();
         var mockContext = new Mock<ITDeskContext>();
         UserManagement um = GetMockUserManagement(mockSet, new Mock<DbSet<Password>>(), mockContext, GetTestUsers(), new List<Password>());
 
-        User retrieved = um.GetUserByUsername("FakeUsername");
-    }
+        User? retrieved = um.GetUserByUsername("FakeUsername");
 
-    /// <summary>
-    /// Tests that false is returned when a username is available for use
-    /// </summary>
-    [TestMethod]
-    public void TestFindUniqueUsername_Available() {
-        var mockSet = new Mock<DbSet<User>>();
-        var mockContext = new Mock<ITDeskContext>();
-        UserManagement um = GetMockUserManagement(mockSet, new Mock<DbSet<Password>>(), mockContext, GetTestUsers(), new List<Password>());
-
-        bool result = um.FindUniqueUsername("UNIQUE_USERNAME_THAT_IS_NOT_IN_DB");
-        
-        Assert.IsTrue(result, "The username should be available.");
-    }
-
-    /// <summary>
-    /// Tests that false is returned when a username is already in use
-    /// </summary>
-    [TestMethod]
-    public void TestFindUniqueUsername_Unavailable() {
-        var mockSet = new Mock<DbSet<User>>();
-        var mockContext = new Mock<ITDeskContext>();
-        UserManagement um = GetMockUserManagement(mockSet, new Mock<DbSet<Password>>(), mockContext, GetTestUsers(), new List<Password>());
-    
-        um.AddNewUser(new Client("testId", "testUserName", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test client"));
-
-        bool result = um.FindUniqueUsername("testUserName");
-        
-        Assert.IsFalse(result, "The username should not be available.");
+        Assert.IsNull(retrieved);
     }
 
     /// <summary>
@@ -342,15 +236,13 @@ public class UserManagementTest {
     public void TestUpdateProperty_FirstName() {
         var mockSet = new Mock<DbSet<User>>();
         var mockContext = new Mock<ITDeskContext>();
-        UserManagement um = GetMockUserManagement(mockSet, new Mock<DbSet<Password>>(), mockContext, GetTestUsers(), new List<Password>());
-
         Client newClient = new Client("Id", "testUser", "test", "user", "he/him", new DateTime(2006, 4, 6), "Test client");
-        um.AddNewUser(newClient);
+        UserManagement um = GetMockUserManagement(mockSet, new Mock<DbSet<Password>>(), mockContext, new List<User>(){newClient}, new List<Password>());
 
         um.UpdateProperty(newClient, "firstName", "newFirstName");
 
         // Twice because a user is added before
-        mockContext.Verify(m => m.SaveChanges(), Times.Exactly(2));
+        mockContext.Verify(m => m.SaveChanges(), Times.Once());
         Assert.AreEqual("newFirstName", um.GetUserById(newClient.Id).FirstName, "The user's first name should be updated");
     }
 

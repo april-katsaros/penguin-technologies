@@ -15,6 +15,7 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel HorizontalAlignment="Center">
             <TextBlock
+                HorizontalAlignment="Center"
                 Margin="0,25,0,0"
                 FontSize="25"
                 FontWeight="Bold"
@@ -62,6 +63,7 @@
             </Border>
 
             <TextBlock
+                HorizontalAlignment="Center"
                 Margin="0,25,0,0"
                 FontSize="25"
                 FontWeight="Bold"
@@ -90,21 +92,14 @@
                 IsVisible="{Binding IsVisibleDescriptionMessage}"
                 Text="{Binding DescriptionMessage}" />
             <TextBlock
+                HorizontalAlignment="Center"
                 Margin="0,25,0,0"
                 FontSize="25"
                 FontWeight="Bold"
                 Text="Password Information" 
                 Foreground="{Binding ThemeTextColour}"/>
-            <Label Margin="0,10,0,0" Foreground="{Binding ThemeTextColour}">Current Password</Label>
-            <Border
-                Padding="10"
-                BorderBrush="White"
-                BorderThickness="1"
-                CornerRadius="2">
-                <TextBlock MinWidth="50" Text="{Binding PasswordPlaceHolder}" Foreground="{Binding ThemeTextColour}"/>
-            </Border>
             <Label Margin="0,10,0,0" Foreground="{Binding ThemeTextColour}">New Password</Label>
-            <StackPanel Margin="0,0,0,25" Orientation="Horizontal">
+            <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
                 <TextBox
                     Name="NewPassword"
                     MinWidth="250"
@@ -123,6 +118,48 @@
                 Foreground="{Binding Colour}"
                 IsVisible="{Binding IsVisiblePasswordMessage}"
                 Text="{Binding PasswordMessage}" />
+
+            <StackPanel IsVisible="{Binding IsEmployee}">
+            <StackPanel HorizontalAlignment="Center">
+                <TextBlock
+                HorizontalAlignment="Center"
+                Margin="0,25,0,0"
+                FontSize="25"
+                FontWeight="Bold"
+                Text="Employee Information" />
+                <Label Margin="0,10,0,0" Foreground="{Binding ThemeTextColour}">Start Time</Label>
+                <TimePicker ClockIdentifier="24HourClock"
+                            MinuteIncrement="30"
+                            SelectedTime="{Binding NewStartTime}"
+                            Foreground="{Binding ThemeTextColour}"/>
+            </StackPanel>
+            <StackPanel HorizontalAlignment="Center">
+                <Label Margin="0,10,0,0" Foreground="{Binding ThemeTextColour}">End Time</Label>
+                <TimePicker ClockIdentifier="24HourClock"
+                            MinuteIncrement="30"
+                            SelectedTime="{Binding NewEndTime}"
+                            Foreground="{Binding ThemeTextColour}"/>
+            </StackPanel>
+            <StackPanel HorizontalAlignment="Center">
+                <Label Margin="0,10,0,0" Foreground="{Binding ThemeTextColour}">Year</Label>
+                <DatePicker Margin="0,0,0,10"
+                            DayVisible="False"
+                            MonthVisible="False"
+                            YearFormat="yyyy"
+                            SelectedDate="{Binding NewYear}"
+                            Foreground="{Binding ThemeTextColour}"/>
+            </StackPanel>
+            <TextBlock
+                Margin="0,0,0,10"
+                Foreground="{Binding Colour}"
+                IsVisible="{Binding IsVisibleWorkTimeMessage}"
+                Text="{Binding WorkTimeMessage}" />
+            <Button
+                    Margin="0,0,0,25"
+                    HorizontalAlignment="Center"
+                    Command="{Binding SubmitWorkTimeCommand}"
+                    Content="Update" />
+            </StackPanel>
             <StackPanel>
                 <Button Command="{Binding LogoutUserCommand}" Content="Logout" HorizontalAlignment="Center" Margin="0, 0, 0, 25" Foreground="{Binding ThemeTextColour}"/>
             </StackPanel>

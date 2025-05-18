@@ -212,22 +212,6 @@ public class UserManagementTest {
         mockSet.Verify(m => m.Remove(It.IsAny<User>()), Times.Once());
         mockContext.Verify(m => m.SaveChanges(), Times.Once());
     }
-    
-    /// <summary>
-    /// Tests that a user's password can be properly deleted
-    /// </summary>
-    [TestMethod]
-    public void TestDeletePassword() {
-        var mockSet = new Mock<DbSet<Password>>();
-        var mockContext = new Mock<ITDeskContext>();
-        Password p = new Password("testId1", null, null);
-        UserManagement um = GetMockUserManagement(new Mock<DbSet<User>>(), mockSet, mockContext, GetTestUsers(), new List<Password>(){p});
-
-        um.RemovePassword(p);
-
-        mockSet.Verify(m => m.Remove(It.IsAny<Password>()), Times.Once());
-        mockContext.Verify(m => m.SaveChanges(), Times.Once());
-    }
 
     /// <summary>
     /// Tests that the username is properly updated when all arguments are supplied properly

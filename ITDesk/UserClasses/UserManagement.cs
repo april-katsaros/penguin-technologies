@@ -76,15 +76,6 @@ public class UserManagement {
     }
 
     /// <summary>
-    /// Removes a password from the database
-    /// </summary>
-    /// <param name="password">The password to be removed</param>
-    public void RemovePassword(Password password) {
-        _context.Passwords.Remove(password);
-        _context.SaveChanges();
-    }
-
-    /// <summary>
     /// Updates property 'property' to value 'value'
     /// </summary>
     /// <param name="user">user object</param>

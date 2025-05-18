@@ -43,18 +43,6 @@ public class UserManagement {
     }
 
     /// <summary>
-    /// Gets the work times, specialties, events, and reviews for an employee
-    /// </summary>
-    /// <param name="user">The employee</param>
-    public void GetEmployeeFields(User user) {
-        Employee employee = (Employee)user;
-        employee.WorkingHours = _context.WorkTime.Where(w => w.Employees.Contains(employee)).ToList();
-        employee.Specialties = _context.Tasks.Where(t => t.Employees.Contains(employee)).ToList();
-        employee.Reviews = _context.Reviews.Where(r => r.EmployeeId == user.Id).ToList();
-        employee.Events = _context.Events.Where(e => e.EmployeeId == employee.Id).ToList();
-    }
-
-    /// <summary>
     /// Gets the password for the user with the given id
     /// </summary>
     /// <param name="id">User id</param>
@@ -64,13 +52,6 @@ public class UserManagement {
         Password? password = _context.Passwords.FirstOrDefault(p => p.UserId == id);
         return password;
     }
-
-    /// <summary>
-    /// Searches Users property for a user with input username, returns true if the username is available and false if it's not
-    /// </summary>
-    /// <param name="username">That will be searched</param>
-    /// <returns>True if the username is available, false if the username is already in use</returns>
-    public bool FindUniqueUsername(string username) => _context.Users.FirstOrDefault(u => u.Username == username) == null;
 
     /// <summary>
     /// Adds a new user to the database
@@ -95,22 +76,13 @@ public class UserManagement {
     }
 
     /// <summary>
-    /// Removes a password from the database
-    /// </summary>
-    /// <param name="password">The password to be removed</param>
-    public void RemovePassword(Password password) {
-        _context.Passwords.Remove(password);
-        _context.SaveChanges();
-    }
-
-    /// <summary>
     /// Updates property 'property' to value 'value'
     /// </summary>
     /// <param name="user">user object</param>
     /// <param name="property">property to be updated</param>
     /// <param name="value">value to update property to</param>
     public void UpdateProperty(User user, string property, string value) {
-        User u = App.Context.Users.First(u => u.Id == user.Id);
+        User u = _context.Users.First(u => u.Id == user.Id);
         switch (property.ToLower()) {
             case "firstname":
                 u.FirstName = value;

@@ -45,7 +45,7 @@
                         VerticalAlignment="Center"
                         TextWrapping="Wrap"
                         Margin="10"
-                        Text="Worked on Event functionality. I had a ton of fun working with April and Tin and am proud of the work we all acomplished. My favourite part was Avalonia, which seems to be everyone else's most hated." 
+                        Text="Worked on Event functionality. I had a ton of fun working with April and Tin and am proud of the work we all accomplished. My favourite part was Avalonia, which seems to be everyone else's most hated." 
                         Foreground="{Binding ThemeTextColour}"/>
             </StackPanel>
             <StackPanel Grid.Row="2" Grid.Column="1">

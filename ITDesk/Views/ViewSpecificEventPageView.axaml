@@ -1,0 +1,145 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="ITDesk.Views.ViewSpecificEventPageView"
+             xmlns:vm="clr-namespace:ITDesk.ViewModels"
+             d:DataContext="{d:DesignInstance Type=vm:ViewSpecificEventPageViewModel, IsDesignTimeCreatable=False}"
+             x:DataType="vm:ViewSpecificEventPageViewModel">
+       <Grid RowDefinitions="Auto, *">
+              <StackPanel Grid.Row="0">
+                     <StackPanel Margin="10">
+                            <Button HorizontalAlignment="Left" 
+                                    VerticalAlignment="Top"
+                                    Click="Back">
+                                   <Button.Content>
+                                          <StackPanel Orientation="Vertical">
+                                                 <PathIcon Data="{StaticResource back_arrow}"/>
+                                                 <TextBlock Text="Back" 
+                                                            Foreground="{Binding ThemeTextColour}"/>
+                                          </StackPanel>
+                                   </Button.Content>
+                            </Button>
+                     </StackPanel>
+                     <TextBlock 
+                                HorizontalAlignment="Center" 
+                                VerticalAlignment="Top"
+                                FontSize="50"
+                                FontWeight="Bold"
+                                Text="{Binding CurrentEventTemplate.EventId}" 
+                                Foreground="{Binding ThemeTextColour}"/>
+              </StackPanel>
+              <ScrollViewer Grid.Row="1"
+                            VerticalAlignment="Center">
+                     <Grid RowDefinitions="75*, 25*">
+                            <StackPanel Grid.Row="0"
+                                         Margin="0 , 20"
+                                         VerticalAlignment="Top"
+                                         HorizontalAlignment="Center" >
+                                 <TextBlock HorizontalAlignment="Center"
+                                            Text="{Binding CurrentEventTemplate.Status, StringFormat='Status: {0}'}"
+                                            FontSize="25" 
+                                            Margin="0, 0, 0, 5"
+                                            Foreground="{Binding ThemeTextColour}"/>
+                                 <TextBlock HorizontalAlignment="Center"
+                                            Text="{Binding CurrentEventTemplate.TaskName, StringFormat='Task: {0}'}"
+                                            FontSize="25" 
+                                            Margin="0, 0, 0, 5"
+                                            Foreground="{Binding ThemeTextColour}"/>
+                                 <TextBlock HorizontalAlignment="Center"
+                                            Text="{Binding CurrentEventTemplate.ClientName, StringFormat='Client: {0}'}"
+                                            FontSize="25" 
+                                            Margin="0, 0, 0, 5"
+                                            Foreground="{Binding ThemeTextColour}"/>
+                                 <TextBlock HorizontalAlignment="Center"
+                                            Text="{Binding CurrentEventTemplate.EmployeeName, StringFormat='Employee: {0}'}"
+                                            FontSize="25" 
+                                            Margin="0, 0, 0, 5"
+                                            Foreground="{Binding ThemeTextColour}"/>
+                                 <Label HorizontalAlignment="Center"
+                                        Content="Description:"
+                                        FontSize="25" Foreground="{Binding ThemeTextColour}"/>
+                                 <Border Background="{Binding BorderColour}"
+                                         CornerRadius="10"
+                                         Padding="10"
+                                         MinWidth="400"
+                                         MinHeight="100"
+                                         Opacity="75" 
+                                         Margin="0, 0, 0, 5">
+                                     <TextBlock HorizontalAlignment="Left"
+                                                Text="{Binding CurrentEventTemplate.Description}" 
+                                                Foreground="{Binding ThemeTextColour}"/>
+                                 </Border>
+                                 <StackPanel IsVisible="{Binding CurrentEventTemplate.HasResources}">
+                                     <Label HorizontalAlignment="Center"
+                                            Content="Resources:"
+                                            FontSize="25" Foreground="{Binding ThemeTextColour}"/>
+                                     <Border Background="{Binding BorderColour}"
+                                             CornerRadius="10"
+                                             Padding="10"
+                                             MinWidth="400"
+                                             MinHeight="100"
+                                             Opacity="75" 
+                                             Margin="0, 0, 0, 5">
+                                         <TextBlock HorizontalAlignment="Left"
+                                                    Text="{Binding CurrentEventTemplate.ResourcesList}" 
+                                                    Foreground="{Binding ThemeTextColour}"/>
+                                     </Border>
+                                 </StackPanel>
+                                 <TextBlock HorizontalAlignment="Center"
+                                            Text="{Binding CurrentEventTemplate.Date, StringFormat='Date: {0}'}"
+                                            FontSize="25" 
+                                            Margin="0, 0, 0, 5" 
+                                            Foreground="{Binding ThemeTextColour}"/>
+                                 <TextBlock HorizontalAlignment="Center"
+                                            Text="{Binding CurrentEventTemplate.Location, StringFormat='Location: {0}'}"
+                                            FontSize="25" 
+                                            Margin="0, 0, 0, 5" 
+                                            Foreground="{Binding ThemeTextColour}"/>
+                                 <StackPanel IsVisible="{Binding CurrentEventTemplate.IsRemote}">
+                                     <TextBlock HorizontalAlignment="Center"
+                                                Text="{Binding CurrentEventTemplate.RemoteDistance, StringFormat='Distance: {0}'}"
+                                                FontSize="25" 
+                                                Margin="0, 0, 0, 5" 
+                                                Foreground="{Binding ThemeTextColour}"/>
+                                     <TextBlock HorizontalAlignment="Center"
+                                                Text="{Binding CurrentEventTemplate.RemoteDuration, StringFormat='Duration: {0}'}"
+                                                FontSize="25" 
+                                                Margin="0, 0, 0, 5" 
+                                                Foreground="{Binding ThemeTextColour}"/>
+                                 </StackPanel>
+                                 <TextBlock HorizontalAlignment="Center"
+                                            Text="{Binding CurrentEventTemplate.Cost, StringFormat='Cost: {0}'}"
+                                            FontSize="25" Foreground="{Binding ThemeTextColour}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Row="1"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Orientation="Vertical">
+                                   <StackPanel Orientation="Horizontal">
+                                          <Button Margin="5, 0"
+                                                  IsVisible="{Binding IsEmployeeOrAdmin}"
+                                                  Command="{Binding CompleteEventCommand}"
+                                                  Content="Mark Event As Complete" Foreground="{Binding ThemeTextColour}"/>
+                                          <Button Margin="5, 0"
+                                                  IsVisible="{Binding IsClientForCancel}"
+                                                  Command="{Binding CancelEventCommand}"
+                                                  Content="Cancel Event" Foreground="{Binding ThemeTextColour}"/>
+                                          <Button Margin="5, 0"
+                                                  IsVisible="{Binding HasEmployee}"
+                                                  Command="{Binding RemoveEmployeeCommand}"
+                                                  Content="Remove Employee From Event" Foreground="{Binding ThemeTextColour}"/>
+                                          <Button Margin="5, 0"
+                                                  IsVisible="{Binding IsEmployee}"
+                                                  Command="{Binding JoinEventCommand}"
+                                                  Content="Join this event" Foreground="{Binding ThemeTextColour}"/>
+                                   </StackPanel>
+                                   <TextBlock IsVisible="{Binding VisibleMessage}"
+                                              Text="{Binding MessageBox}"
+                                              Foreground="{Binding MessageColour}"/>
+                            </StackPanel>
+                     </Grid>
+              </ScrollViewer>
+       </Grid>
+</UserControl>

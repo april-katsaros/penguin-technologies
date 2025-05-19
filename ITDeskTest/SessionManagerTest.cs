@@ -1,3 +1,6 @@
+using ITDesk;
+using ITDesk.UserClasses;
+
 namespace ITDeskTest;
 /// <summary>
 /// Author: April Katsaros
@@ -10,7 +13,15 @@ public class SessionManagerTest {
     /// </summary>
     [TestMethod]
     public void TestLoginUser() {
+        SessionManager s = new SessionManager();
+        Admin a = new Admin("1", "username", "firstname", "lastname", "she/her", new DateTime(0), "description");
 
+        s.LoginUser(a);
+
+        User expected = a;
+        User? actual = s.ActiveUser;
+
+        Assert.AreEqual(expected, actual);
     }
 
     /// <summary>
@@ -18,63 +29,16 @@ public class SessionManagerTest {
     /// </summary>
     [TestMethod]
     public void TestLogoutUser() {
+        SessionManager s = new SessionManager();
+        Admin a = new Admin("1", "username", "firstname", "lastname", "she/her", new DateTime(0), "description");
 
-    }
+        s.LoginUser(a);
+        s.LogoutUser();
 
-    /// <summary>
-    /// Tests that a user is successfully created when all information they supply is valid
-    /// </summary>
-    [TestMethod]
-    public void TestRegisterNewUser_ValidInformation() {
+        User? expected = null;
+        User? actual = s.ActiveUser;
 
-    }
-
-    /// <summary>
-    /// Tests that the correct error is given when their username is of invalid length
-    /// </summary>
-    [TestMethod]
-    public void TestRegisterNewUser_InvalidUsernameLength() {
-
-    }
-
-    /// <summary>
-    /// Tests that the correct error is given when their username is the same as one already in the database
-    /// </summary>
-    [TestMethod]
-    public void TestRegisterNewUser_DuplicateUsername() {
-
-    }
-
-    /// <summary>
-    /// Tests that the correct error is given when their first name is of invalid length
-    /// </summary>
-    [TestMethod]
-    public void TestRegisterNewUser_InvalidFirstNameLength() {
-
-    }
-
-    /// <summary>
-    /// Tests that the correct error is given when their last name is of invalid length
-    /// </summary>
-    [TestMethod]
-    public void TestRegisterNewUser_InvalidLastNameLength() {
-
-    }
-
-    /// <summary>
-    /// Tests that the correct error is given when their date of birth is invalid
-    /// </summary>
-    [TestMethod]
-    public void TestRegisterNewUser_InvalidDateOfBirth() {
-
-    }
-
-    /// <summary>
-    /// Tests that the correct error is given when their description is of invalid length
-    /// </summary>
-    [TestMethod]
-    public void TestRegisterNewUser_InvalidDescriptionLength() {
-
+        Assert.AreEqual(expected, actual);
     }
 
 }

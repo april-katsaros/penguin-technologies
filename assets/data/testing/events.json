@@ -1,0 +1,40 @@
+[
+  {
+    "IsLocal": false,
+    "RouteResultId": null,
+    "RouteResult": {
+      "Id": null,
+      "Duration": "14 mins",
+      "Distance": 4919,
+      "RemoteEvent": null
+    },
+    "Location": "3905 Edouard Montpetit Blvd, Montreal, QC H3T 1L1",
+    "Id": "E001",
+    "TaskId": null,
+    "Task": {
+      "Name": "Setup Task",
+      "Rate": 50.0,
+      "Hours": 0.0,
+      "Id": null,
+      "PaymentType": 0,
+      "Event": null,
+      "Employees": []
+    },
+    "EmployeeId": "UE001",
+    "Employee": null,
+    "ClientId": "UC001",
+    "Client": null,
+    "ResourceIds": [
+      "CAR01"
+    ],
+    "Resources": [],
+    "Description": "Need help with my minecraft servers",
+    "WorkTimeId": null,
+    "Date": {
+      "Id": null,
+      "StartTime": "2025-04-01T10:00:00",
+      "EndTime": "2025-04-01T13:00:00"
+    },
+    "Status": 2
+  }
+]

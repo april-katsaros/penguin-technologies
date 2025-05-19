@@ -1,0 +1,169 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             xmlns:vm="clr-namespace:ITDesk.ViewModels"
+             d:DataContext="{d:DesignInstance Type=vm:ViewMarkEventAsActivePageViewModel, IsDesignTimeCreatable=False}"
+             x:DataType="vm:ViewMarkEventAsActivePageViewModel"
+             x:Class="ITDesk.Views.ViewMarkEventAsActivePageView">
+    <Grid RowDefinitions="20*, 10*, 70*">
+        <StackPanel Grid.Row="0">
+            <Button HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Click="Back"
+                    Margin="10, 10, 0, 0">
+                <Button.Content>
+                    <StackPanel Orientation="Vertical">
+                        <PathIcon Data="{StaticResource back_arrow}" />
+                        <TextBlock Text="Back" Foreground="{Binding ThemeTextColour}"/>
+                    </StackPanel>
+                </Button.Content>
+            </Button>
+            <TextBlock HorizontalAlignment="Center"
+                       VerticalAlignment="Top"
+                       FontSize="50"
+                       FontWeight="Bold"
+                       Text="Mark Event as Active" Foreground="{Binding ThemeTextColour}"/>
+        </StackPanel>
+        <TextBlock Grid.Row="1"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Top"
+                   FontSize="35"
+                   FontWeight="Bold"
+                   Text="{Binding CurrentEvent.EventId}" 
+                   Foreground="{Binding ThemeTextColour}"/>
+        <StackPanel Grid.Row="2"
+                    Orientation="Vertical"
+                    VerticalAlignment="Center">
+            <Grid ColumnDefinitions="33*, Auto, 50*">
+                <ScrollViewer Name="Event"
+                            Grid.Column="0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top"
+                            Margin="20">
+                    <StackPanel>
+                        <TextBlock HorizontalAlignment="Center"
+                                   Text="{Binding CurrentEvent.Status, StringFormat='Status: {0}'}" 
+                                   FontSize="15"
+                                   Margin="0, 2.5" Foreground="{Binding ThemeTextColour}"/>
+                        <TextBlock HorizontalAlignment="Center"
+                                   Text="{Binding CurrentEvent.TaskName, StringFormat='Task: {0}'}"
+                                    FontSize="15"
+                                   Margin="0, 2.5" Foreground="{Binding ThemeTextColour}"/>
+                        <TextBlock HorizontalAlignment="Center"
+                                   Text="{Binding CurrentEvent.ClientName, StringFormat='Client: {0}'}"
+                                   FontSize="15" 
+                                   Margin="0, 2.5" Foreground="{Binding ThemeTextColour}"/>
+                        <TextBlock HorizontalAlignment="Center"
+                                   Text="{Binding CurrentEvent.EmployeeName, StringFormat='Employee: {0}'}"
+                                   FontSize="15" 
+                                   Margin="0, 2.5" Foreground="{Binding ThemeTextColour}"/>
+                        <Label HorizontalAlignment="Center"
+                               Content="Description:"
+                               FontSize="15" Foreground="{Binding ThemeTextColour}"/>
+                        <Border Background="{Binding BorderColour}"
+                                CornerRadius="10"
+                                Padding="10"
+                                MinWidth="400"
+                                MinHeight="100"
+                                Opacity="75" 
+                                Margin="0, 2.5">
+                            <TextBlock HorizontalAlignment="Left"
+                                       Text="{Binding CurrentEvent.Description}" 
+                                       Foreground="{Binding ThemeTextColour}"/>
+                        </Border>
+                        <TextBlock HorizontalAlignment="Center"
+                                   Text="{Binding CurrentEvent.Date, StringFormat='Date: {0}'}"
+                                   FontSize="15" 
+                                   Margin="0, 2.5" 
+                                   Foreground="{Binding ThemeTextColour}"/>
+                        <TextBlock HorizontalAlignment="Center"
+                                   Text="{Binding CurrentEvent.Location, StringFormat='Location: {0}'}"
+                                   FontSize="15" 
+                                   Margin="0, 2.5" 
+                                   Foreground="{Binding ThemeTextColour}"/>
+                        <StackPanel IsVisible="{Binding CurrentEvent.IsRemote}">
+                            <TextBlock HorizontalAlignment="Center"
+                                       Text="{Binding CurrentEvent.RemoteDistance, StringFormat='Distance: {0}'}"
+                                       FontSize="15" 
+                                       Margin="0, 2.5" 
+                                       Foreground="{Binding ThemeTextColour}"/>
+                            <TextBlock HorizontalAlignment="Center"
+                                       Text="{Binding CurrentEvent.RemoteDuration, StringFormat='Duration: {0}'}"
+                                       FontSize="15" 
+                                       Margin="0, 2.5" 
+                                       Foreground="{Binding ThemeTextColour}"/>
+                        </StackPanel>
+                        <TextBlock HorizontalAlignment="Center"
+                                   Text="{Binding CurrentEvent.Cost, StringFormat='Cost: {0}'}"
+                                   FontSize="15" 
+                                   Foreground="{Binding ThemeTextColour}"/>
+                    </StackPanel>
+                </ScrollViewer>
+                <ScrollViewer Grid.Column="2"
+                              Name="Marking"
+                              VerticalAlignment="Top"
+                              Margin="20">
+                    <Grid RowDefinitions="80*, 10*, Auto">
+                        <StackPanel Grid.Row="0" 
+                                    Orientation="Vertical"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Top">
+                            <StackPanel HorizontalAlignment="Center"
+                                        Name="DateTime">
+                            <DatePicker YearVisible="False" 
+                                        DayFormat="ddd dd" 
+                                        SelectedDate="{Binding Date}"
+                                        Foreground="{Binding ThemeTextColour}"/>
+                            <StackPanel>
+                                <Label Content="Start Time" 
+                                       HorizontalAlignment="Left" Foreground="{Binding ThemeTextColour}"/>
+                                <TimePicker ClockIdentifier="24HourClock"
+                                            MinuteIncrement="1"
+                                            SelectedTime="{Binding StartTime}"
+                                            Foreground="{Binding ThemeTextColour}"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <Label Content="End Time" 
+                                       HorizontalAlignment="Left" Foreground="{Binding ThemeTextColour}"/>
+                                <TimePicker ClockIdentifier="24HourClock"
+                                            MinuteIncrement="1"
+                                            SelectedTime="{Binding EndTime}"
+                                            Foreground="{Binding ThemeTextColour}"/>
+                            </StackPanel>
+                            </StackPanel>
+                            <Label HorizontalAlignment="Left"
+                                   Content="Resources (Ctrl+Click)" Foreground="{Binding ThemeTextColour}"/>
+                            <Border Background="{Binding BorderColour}"
+                                    CornerRadius="10"
+                                    Padding="10">
+                                <ListBox Name="Resources"
+                                         Height="200"
+                                         Width="400"
+                                         SelectionMode="Multiple"
+                                         ItemsSource="{Binding ResourceList}"
+                                         SelectedItems="{Binding SelectedResources}" 
+                                         Foreground="{Binding ThemeTextColour}"/>
+                            </Border>
+                            <Button Content="Submit"
+                                    Command="{Binding SubmitMarkEventCommand}"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Margin="5" Foreground="{Binding ThemeTextColour}"/>
+                        </StackPanel>
+                        
+                        <StackPanel Grid.Row="2"
+                                    IsVisible="{Binding VisibleMessage}"
+                                    HorizontalAlignment="Center">
+                            <TextBlock HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Text="{Binding MessageBox}"
+                                       Foreground="{Binding MessageColour}" />
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </Grid>
+        </StackPanel>
+    </Grid>
+</UserControl>

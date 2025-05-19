@@ -1,0 +1,169 @@
+<UserControl
+    x:Class="ITDesk.Views.ProfilePageView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="clr-namespace:ITDesk.ViewModels"
+    d:DataContext="{d:DesignInstance Type=vm:ProfilePageViewModel,
+                                     IsDesignTimeCreatable=False}"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    x:CompileBindings="True"
+    x:DataType="vm:ProfilePageViewModel"
+    mc:Ignorable="d">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel HorizontalAlignment="Center">
+            <TextBlock
+                HorizontalAlignment="Center"
+                Margin="0,25,0,0"
+                FontSize="25"
+                FontWeight="Bold"
+                Text="General Information" />
+            <Label Margin="0,10,0,0" Foreground="{Binding ThemeTextColour}">Username</Label>
+            <Border
+                Padding="10"
+                BorderBrush="White"
+                BorderThickness="1"
+                CornerRadius="2">
+                <TextBlock MinWidth="50" Text="{Binding Username}" Foreground="{Binding ThemeTextColour}"/>
+            </Border>
+            <Label Margin="0,10,0,0" Foreground="{Binding ThemeTextColour}">First Name</Label>
+            <Border
+                Padding="10"
+                BorderBrush="White"
+                BorderThickness="1"
+                CornerRadius="2">
+                <TextBlock MinWidth="50" Text="{Binding FirstName}" Foreground="{Binding ThemeTextColour}"/>
+            </Border>
+            <Label Margin="0,10,0,0" Foreground="{Binding ThemeTextColour}">Last Name</Label>
+            <Border
+                Padding="10"
+                BorderBrush="White"
+                BorderThickness="1"
+                CornerRadius="2">
+                <TextBlock MinWidth="50" Text="{Binding LastName}"
+                           Foreground="{Binding ThemeTextColour}"/>
+            </Border>
+            <Label Margin="0,10,0,0" Foreground="{Binding ThemeTextColour}">Pronouns</Label>
+            <Border
+                Padding="10"
+                BorderBrush="White"
+                BorderThickness="1"
+                CornerRadius="2">
+                <TextBlock MinWidth="50" Text="{Binding Pronouns}" Foreground="{Binding ThemeTextColour}"/>
+            </Border>
+            <Label Margin="0,10,0,0" Foreground="{Binding ThemeTextColour}">Date of Birth</Label>
+            <Border
+                Padding="10"
+                BorderBrush="White"
+                BorderThickness="1"
+                CornerRadius="2">
+                <TextBlock MinWidth="50" Text="{Binding DateOfBirth}" Foreground="{Binding ThemeTextColour}"/>
+            </Border>
+
+            <TextBlock
+                HorizontalAlignment="Center"
+                Margin="0,25,0,0"
+                FontSize="25"
+                FontWeight="Bold"
+                Text="Extra Information" 
+                Foreground="{Binding ThemeTextColour}"/>
+            <Label Margin="0,10,0,0" Foreground="{Binding ThemeTextColour}">Description</Label>
+            <StackPanel Orientation="Horizontal">
+                <TextBox
+                    Name="NewDescription"
+                    Height="150"
+                    MinWidth="250"
+                    MaxWidth="250"
+                    AcceptsReturn="True"
+                    Text="{Binding NewDescription}"
+                    TextWrapping="Wrap" 
+                    Foreground="{Binding ThemeTextColour}"/>
+                <Button
+                    Margin="5,0,0,0"
+                    HorizontalAlignment="Right"
+                    Command="{Binding SubmitDescriptionCommand}"
+                    Content="Update" 
+                    Foreground="{Binding ThemeTextColour}"/>
+            </StackPanel>
+            <TextBlock
+                Foreground="{Binding Colour}"
+                IsVisible="{Binding IsVisibleDescriptionMessage}"
+                Text="{Binding DescriptionMessage}" />
+            <TextBlock
+                HorizontalAlignment="Center"
+                Margin="0,25,0,0"
+                FontSize="25"
+                FontWeight="Bold"
+                Text="Password Information" 
+                Foreground="{Binding ThemeTextColour}"/>
+            <Label Margin="0,10,0,0" Foreground="{Binding ThemeTextColour}">New Password</Label>
+            <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                <TextBox
+                    Name="NewPassword"
+                    MinWidth="250"
+                    MaxWidth="250"
+                    PasswordChar="*"
+                    Text="{Binding NewPassword}"
+                    TextWrapping="Wrap" 
+                    Foreground="{Binding ThemeTextColour}"/>
+                <Button
+                    Margin="5,0,0,0"
+                    HorizontalAlignment="Right"
+                    Command="{Binding SubmitPasswordCommand}"
+                    Content="Update" />
+            </StackPanel>
+            <TextBlock
+                Foreground="{Binding Colour}"
+                IsVisible="{Binding IsVisiblePasswordMessage}"
+                Text="{Binding PasswordMessage}" />
+
+            <StackPanel IsVisible="{Binding IsEmployee}">
+            <StackPanel HorizontalAlignment="Center">
+                <TextBlock
+                HorizontalAlignment="Center"
+                Margin="0,25,0,0"
+                FontSize="25"
+                FontWeight="Bold"
+                Text="Employee Information" />
+                <Label Margin="0,10,0,0" Foreground="{Binding ThemeTextColour}">Start Time</Label>
+                <TimePicker ClockIdentifier="24HourClock"
+                            MinuteIncrement="30"
+                            SelectedTime="{Binding NewStartTime}"
+                            Foreground="{Binding ThemeTextColour}"/>
+            </StackPanel>
+            <StackPanel HorizontalAlignment="Center">
+                <Label Margin="0,10,0,0" Foreground="{Binding ThemeTextColour}">End Time</Label>
+                <TimePicker ClockIdentifier="24HourClock"
+                            MinuteIncrement="30"
+                            SelectedTime="{Binding NewEndTime}"
+                            Foreground="{Binding ThemeTextColour}"/>
+            </StackPanel>
+            <StackPanel HorizontalAlignment="Center">
+                <Label Margin="0,10,0,0" Foreground="{Binding ThemeTextColour}">Year</Label>
+                <DatePicker Margin="0,0,0,10"
+                            DayVisible="False"
+                            MonthVisible="False"
+                            YearFormat="yyyy"
+                            SelectedDate="{Binding NewYear}"
+                            Foreground="{Binding ThemeTextColour}"/>
+            </StackPanel>
+            <TextBlock
+                Margin="0,0,0,10"
+                Foreground="{Binding Colour}"
+                IsVisible="{Binding IsVisibleWorkTimeMessage}"
+                Text="{Binding WorkTimeMessage}" />
+            <Button
+                    Margin="0,0,0,25"
+                    HorizontalAlignment="Center"
+                    Command="{Binding SubmitWorkTimeCommand}"
+                    Content="Update" />
+            </StackPanel>
+            <StackPanel>
+                <Button Command="{Binding LogoutUserCommand}" Content="Logout" HorizontalAlignment="Center" Margin="0, 0, 0, 25" Foreground="{Binding ThemeTextColour}"/>
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,135 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             xmlns:vm="clr-namespace:ITDesk.ViewModels"
+             d:DataContext="{d:DesignInstance Type=vm:ViewEventsPageViewModel, IsDesignTimeCreatable=False}"
+             x:Class="ITDesk.Views.ViewEventsPageView"
+             x:DataType="vm:ViewEventsPageViewModel">
+    <Grid RowDefinitions="10*, 30*, 50*, 10*">
+        <TextBlock Grid.Row="0"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Top"
+                   FontSize="50"
+                   FontWeight="Bold"
+                   Text="All Events" Foreground="{Binding ThemeTextColour}"/>
+        <StackPanel Grid.Row="1"
+                    Name="Filters"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top"
+                    Orientation="Horizontal">
+            <Grid ColumnDefinitions="33*, 33*, 33*"
+                  RowDefinitions="90*, Auto">
+                <StackPanel Grid.Row="0" Grid.Column="0">
+                    <Label Content="Filter by Resource:" 
+                           HorizontalAlignment="Left" Foreground="{Binding ThemeTextColour}"/>
+                    <Border Background="{Binding BorderColour}"
+                            CornerRadius="10"
+                            Padding="10"
+                            MinWidth="125"
+                            MinHeight="125"
+                            Opacity="75" 
+                            Margin="0, 0, 0, 5">
+                        <StackPanel Orientation="Vertical">
+                            <ComboBox ItemsSource="{Binding ResourceFilterOptions}" 
+                                      SelectedItem="{Binding SelectedResourceFilter, Mode=TwoWay}" Foreground="{Binding ThemeTextColour}"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+                <StackPanel Grid.Row="0" Grid.Column="2">
+                    <Label Content="Filter by day range:" 
+                           HorizontalAlignment="Left" Foreground="{Binding ThemeTextColour}"/>
+                    <Border Background="{Binding BorderColour}"
+                            CornerRadius="10"
+                            Padding="10"
+                            MinWidth="125"
+                            MinHeight="125"
+                            Opacity="75"
+                            Margin="0, 0, 0, 5">
+                        <StackPanel Orientation="Vertical">
+                            <CheckBox Content="Filter by day range?" 
+                                      IsChecked="{Binding FilterByTimeFrame}"
+                                      Foreground="{Binding ThemeTextColour}"/>
+                            <DatePicker DayFormat="ddd dd" 
+                                        SelectedDate="{Binding StartFilter}" 
+                                        Foreground="{Binding ThemeTextColour}"/>
+                            <DatePicker DayFormat="ddd dd"
+                                        SelectedDate="{Binding EndFilter}" 
+                                        Foreground="{Binding ThemeTextColour}"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+                <Button Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
+                        HorizontalAlignment="Center"
+                        Content="Filter" 
+                        Command="{Binding SubmitFilterCommand}"
+                        Foreground="{Binding ThemeTextColour}"/>
+            </Grid>
+        </StackPanel>
+        <DataGrid Grid.Row="2"
+                  Margin="10"
+                  ItemsSource="{Binding PagedEvents}"
+                  IsReadOnly="True"
+                  CanUserResizeColumns="True"
+                  CanUserReorderColumns="True"
+                  GridLinesVisibility="All"
+                  BorderThickness="1"
+                  BorderBrush="DodgerBlue"
+                  VerticalAlignment="Top"
+                  HorizontalAlignment="Center">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Event Id" Binding="{Binding EventId}" Foreground="{Binding ThemeTextColour}"/>
+                <DataGridTextColumn Header="Date" Binding="{Binding Date}" Foreground="{Binding ThemeTextColour}"/>
+                <DataGridTextColumn Header="Task Type" Binding="{Binding TaskName}" Foreground="{Binding ThemeTextColour}"/>
+                <DataGridTextColumn Header="Client" Binding="{Binding ClientName}" Foreground="{Binding ThemeTextColour}"/>
+                <DataGridTextColumn Header="Employee" Binding="{Binding EmployeeName}" Foreground="{Binding ThemeTextColour}"/>
+                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Foreground="{Binding ThemeTextColour}"/>
+                <DataGridTextColumn Header="Cost" Binding="{Binding Cost}" Foreground="{Binding ThemeTextColour}"/>
+                <DataGridTextColumn Header="Location" Binding="{Binding Location}" Foreground="{Binding ThemeTextColour}"/>
+                <DataGridTextColumn Header="Distance" Binding="{Binding RemoteDistance}" Foreground="{Binding ThemeTextColour}"/>
+                <DataGridTextColumn Header="Travel Time" Binding="{Binding RemoteDuration}" Foreground="{Binding ThemeTextColour}"/>
+                <DataGridTemplateColumn Header="View">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="View" 
+                                    Click="ViewSpecificEvent" 
+                                    Tag="{Binding}" 
+                                    HorizontalAlignment="Center" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="Mark As Active"
+                                        IsVisible="{Binding IsEmployee}">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="Mark" 
+                                    IsEnabled="{Binding CanMark}"
+                                    Click="MarkActiveSetup" 
+                                    Tag="{Binding}" 
+                                    HorizontalAlignment="Center" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+        <StackPanel Grid.Row="3"
+                    Name="Pages"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal">
+            <Button Content="Back"
+                    Command="{Binding PreviousPageCommand}" 
+                    Margin="5, 0" Foreground="{Binding ThemeTextColour}"/>
+            <TextBlock Text="{Binding CurrentPage}" 
+                       Margin="5, 0" Foreground="{Binding ThemeTextColour}"/>
+            <TextBlock Text="of" 
+                       Margin="5, 0" Foreground="{Binding ThemeTextColour}"/>
+            <TextBlock Text="{Binding TotalPages}" 
+                       Margin="5, 0" Foreground="{Binding ThemeTextColour}"/>
+            <Button Content="Next"
+                    Command="{Binding NextPageCommand}"
+                    Margin="5, 0" Foreground="{Binding ThemeTextColour}"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

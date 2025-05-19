@@ -1,0 +1,146 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:ITDesk.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="ITDesk.Views.SettingsPageView"
+             d:DataContext="{d:DesignInstance Type=vm:SettingsPageViewModel, IsDesignTimeCreatable=False}"
+             x:DataType="vm:SettingsPageViewModel">
+    <Grid RowDefinitions="15*, 85*"
+          Margin="10">
+        <TextBlock Grid.Row="0"
+                   Text="Choose Your Theme"
+                   FontSize="50"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Top" Foreground="{Binding ThemeTextColour}"/>
+        <StackPanel Grid.Row="1"
+                    Margin="5">
+            <Grid ColumnDefinitions="25*, 25*, 25*, 25*"
+                  RowDefinitions="50*, 50*"
+                  VerticalAlignment="Center">
+                <Button Grid.Row="0" Grid.Column="0"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Command="{Binding ChangeThemeCommand}"
+                        CommandParameter="DarkTheme"
+                        Margin="5">
+                    <Button.Content>
+                        <StackPanel>
+                        <Image Source="avares://ITDesk/Assets/DarkTheme.png" />
+                        <Label Content="Dark Theme (Default)" 
+                               HorizontalAlignment="Center"
+                               Foreground="{Binding ThemeTextColour}"/>
+                        </StackPanel>
+                    </Button.Content>
+                </Button>
+                <Button Grid.Row="0" Grid.Column="1"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Command="{Binding ChangeThemeCommand}"
+                        CommandParameter="BlueTheme"
+                        Margin="5">
+                    <Button.Content>
+                        <StackPanel>
+                        <Image Source="avares://ITDesk/Assets/BlueTheme.png" />
+                        <Label Content="Blue Theme (April)" 
+                               HorizontalAlignment="Center"
+                               Foreground="{Binding ThemeTextColour}"/>
+                        </StackPanel>
+                    </Button.Content>
+                </Button>
+                <Button Grid.Row="0" Grid.Column="2"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Command="{Binding ChangeThemeCommand}"
+                        CommandParameter="SuperTheme"
+                        Margin="5">
+                    <Button.Content>
+                        <StackPanel>
+                            <Image Source="avares://ITDesk/Assets/SuperTheme.png" />
+                            <Label Content="Super Theme (Inspired by Omnivox)" 
+                                   HorizontalAlignment="Center"
+                                   Foreground="{Binding ThemeTextColour}"/>
+                        </StackPanel>
+                    </Button.Content>
+                </Button>
+                <Button Grid.Row="0" Grid.Column="3"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Command="{Binding ChangeThemeCommand}"
+                        CommandParameter="PinkTheme"
+                        Margin="5">
+                    <Button.Content>
+                        <StackPanel>
+                            <Image Source="avares://ITDesk/Assets/PinkTheme.png" />
+                            <Label Content="Pink Theme (Tin)" 
+                                   HorizontalAlignment="Center"
+                                   Foreground="{Binding ThemeTextColour}"/>
+                        </StackPanel>
+                    </Button.Content>
+                </Button>
+                <Button Grid.Row="1" Grid.Column="0"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Command="{Binding ChangeThemeCommand}"
+                        CommandParameter="ChocoMint"
+                        Margin="5">
+                    <Button.Content>
+                        <StackPanel>
+                            <Image Source="avares://ITDesk/Assets/ChocoMint.png" />
+                            <Label Content="Chocolate Mint (April)" 
+                                   HorizontalAlignment="Center"
+                                   Foreground="{Binding ThemeTextColour}"/>
+                        </StackPanel>
+                    </Button.Content>
+                </Button>
+                <Button Grid.Row="1" Grid.Column="1"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Command="{Binding ChangeThemeCommand}"
+                        CommandParameter="CottonCandy"
+                        Margin="5">
+                    <Button.Content>
+                        <StackPanel>
+                            <Image Source="avares://ITDesk/Assets/CottonCandy.png" />
+                            <Label Content="Cotton Candy (April)" 
+                                   HorizontalAlignment="Center"
+                                   Foreground="{Binding ThemeTextColour}"/>
+                        </StackPanel>
+                    </Button.Content>
+                </Button>
+                <Button Grid.Row="1" Grid.Column="2"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Command="{Binding ChangeThemeCommand}"
+                        CommandParameter="Swamp"
+                        Margin="5">
+                    <Button.Content>
+                        <StackPanel>
+                            <Image Source="avares://ITDesk/Assets/Swamp.png" />
+                            <Label Content="Swamp Realness (April)" 
+                                   HorizontalAlignment="Center"
+                                   Foreground="{Binding ThemeTextColour}"/>
+                        </StackPanel>
+                    </Button.Content>
+                </Button>
+                <Button Grid.Row="1" Grid.Column="3"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Command="{Binding ChangeThemeCommand}"
+                        CommandParameter="AshyCap"
+                        Margin="5">
+                    <Button.Content>
+                        <StackPanel>
+                            <Image Source="avares://ITDesk/Assets/AshyCap.png" />
+                            <Label Content="Ashy Cappuccino (April)" 
+                                   HorizontalAlignment="Center"
+                                   Foreground="{Binding ThemeTextColour}"/>
+                        </StackPanel>
+                    </Button.Content>
+                </Button>
+            </Grid>
+        </StackPanel>
+    </Grid>
+</UserControl>

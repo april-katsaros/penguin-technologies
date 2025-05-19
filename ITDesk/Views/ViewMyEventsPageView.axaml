@@ -1,0 +1,62 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             xmlns:vm="clr-namespace:ITDesk.ViewModels"
+             d:DataContext="{d:DesignInstance Type=vm:ViewMyEventsPageViewModel, IsDesignTimeCreatable=False}"
+             x:Class="ITDesk.Views.ViewMyEventsPageView"
+             x:DataType="vm:ViewMyEventsPageViewModel">
+    <Grid RowDefinitions="10*, 80*, 15*">
+        <TextBlock Grid.Row="0"
+                   HorizontalAlignment="Center" 
+                   VerticalAlignment="Top"
+                   FontSize="50"
+                   FontWeight="Bold"
+                   Text="My Events" Foreground="{Binding ThemeTextColour}"/>
+        <StackPanel Grid.Row="1"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center">
+            <Label Content="Not seeing an event of yours? Try refreshing"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Bottom" Foreground="{Binding ThemeTextColour}"/>
+            <DataGrid Margin="10"
+                      ItemsSource="{Binding EventsDisplay}"
+                      IsReadOnly="True"
+                      CanUserResizeColumns="True"
+                      CanUserReorderColumns="True"
+                      GridLinesVisibility="All"
+                      BorderThickness="1"
+                      BorderBrush="DodgerBlue"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Center">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Event Id" Binding="{Binding EventId}" Foreground="{Binding ThemeTextColour}"/>
+                    <DataGridTextColumn Header="Date" Binding="{Binding Date}" Foreground="{Binding ThemeTextColour}"/>
+                    <DataGridTextColumn Header="Task Type" Binding="{Binding TaskName}" Foreground="{Binding ThemeTextColour}"/>
+                    <DataGridTextColumn Header="{Binding DisplayUserType}" Binding="{Binding DisplayUserName}" Foreground="{Binding ThemeTextColour}"/>
+                    <DataGridTextColumn Header="Status" Binding="{Binding Status}" Foreground="{Binding ThemeTextColour}"/>
+                    <DataGridTextColumn Header="Cost" Binding="{Binding Cost}" Foreground="{Binding ThemeTextColour}"/>
+                    <DataGridTextColumn Header="Location" Binding="{Binding Location}" Foreground="{Binding ThemeTextColour}"/>
+                    <DataGridTemplateColumn Header="View">
+                           <DataGridTemplateColumn.CellTemplate>
+                                  <DataTemplate>
+                                         <Button Content="View" 
+                                                 Click="ViewSpecificEvent" 
+                                                 Tag="{Binding}" 
+                                                 HorizontalAlignment="Center"/>
+                                  </DataTemplate>
+                           </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </StackPanel>
+        <Button Grid.Row="2"
+                Content="Refresh"
+                Click="Refresh" 
+                HorizontalAlignment="Center"
+                VerticalAlignment="Bottom"
+                Margin="20"
+                Foreground="{Binding ThemeTextColour}"/>
+    </Grid>
+</UserControl>

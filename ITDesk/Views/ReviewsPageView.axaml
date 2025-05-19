@@ -1,0 +1,106 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:ITDesk.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             d:DataContext="{d:DesignInstance Type=vm:ReviewsPageViewModel, IsDesignTimeCreatable=False}"
+             x:Class="ITDesk.Views.ReviewsPageView"
+             x:DataType="vm:ReviewsPageViewModel">
+    <Grid RowDefinitions="10*, 30*, 50*, 10*">
+        <TextBlock Grid.Row="0"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Top"
+                   FontSize="50"
+                   FontWeight="Bold"
+                   Text="All Reviews" 
+                   Foreground="{Binding ThemeTextColour}"/>
+        <StackPanel Grid.Row="1"
+                    Name="Filters"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top"
+                    Orientation="Vertical">
+            <!-- Filter go here -->
+            <Grid ColumnDefinitions="33*, 33*, 33*"
+                  RowDefinitions="90*, Auto">
+                <StackPanel Grid.Column="1" Grid.Row="0">
+                    <Label Content="Filter by Employee:"
+                           HorizontalAlignment="Left" 
+                           Foreground="{Binding ThemeTextColour}"/>
+                    <Border Background="{Binding BorderColour}"
+                            CornerRadius="10"
+                            Padding="10"
+                            MinWidth="125"
+                            MinHeight="50"
+                            Opacity="75" 
+                            Margin="0, 0, 0, 5">
+                        <StackPanel Orientation="Vertical">
+                            <ComboBox ItemsSource="{Binding EmployeeFilterOptions}" 
+                                      SelectedItem="{Binding SelectedEmployeeFilter, Mode=TwoWay}" 
+                                      HorizontalAlignment="Center"
+                                      Foreground="{Binding ThemeTextColour}"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+                <Button Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
+                        HorizontalAlignment="Center"
+                        Content="Filter"
+                        Command="{Binding SubmitFilterCommand}" 
+                        Foreground="{Binding ThemeTextColour}"/>
+            </Grid>
+        </StackPanel>
+        <StackPanel Grid.Row="2">
+            <StackPanel IsVisible="{Binding HasFilter}">
+                <TextBlock HorizontalAlignment="Center"
+                           FontSize="25"
+                           Text="{Binding EmployeeRating}" 
+                           Foreground="{Binding ThemeTextColour}"/>
+            </StackPanel>
+            <DataGrid Margin="5"
+                      ItemsSource="{Binding PagedReviews}"
+                      IsReadOnly="True"
+                      CanUserResizeColumns="True"
+                      CanUserReorderColumns="True"
+                      GridLinesVisibility="All"
+                      BorderThickness="1"
+                      BorderBrush="DodgerBlue"
+                      VerticalAlignment="Top"
+                      HorizontalAlignment="Center">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Client" Binding="{Binding ClientName}" Foreground="{Binding ThemeTextColour}"/>
+                    <DataGridTextColumn Header="Employee" Binding="{Binding EmployeeName}" Foreground="{Binding ThemeTextColour}"/>
+                    <DataGridTextColumn Header="Rating" Binding="{Binding Rating}" Foreground="{Binding ThemeTextColour}"/>
+                    <DataGridTemplateColumn Header="View">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="View"
+                                        Click="ViewSpecificReview"
+                                        Tag="{Binding}"
+                                        HorizontalAlignment="Center"
+                                        Margin="5" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </StackPanel>
+        <StackPanel Grid.Row="3"
+                    Name="Pages"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal">
+            <Button Content="Back"
+                    Command="{Binding PreviousPageCommand}"
+                    Margin="5, 0" Foreground="{Binding ThemeTextColour}"/>
+            <TextBlock Text="{Binding CurrentPage}" 
+                       Margin="5, 0" Foreground="{Binding ThemeTextColour}"/>
+            <TextBlock Text="of" 
+                       Margin="5, 0" Foreground="{Binding ThemeTextColour}"/>
+            <TextBlock Text="{Binding TotalPages}" 
+                       Margin="5, 0" Foreground="{Binding ThemeTextColour}"/>
+            <Button Content="Next"
+                    Command="{Binding NextPageCommand}"
+                    Margin="5, 0" Foreground="{Binding ThemeTextColour}"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -164,6 +164,19 @@ public class ViewModelNavigator
                     _mainView.ThemeNavColour = SolidColorBrush.Parse("#FFFFFF");
                     break;
                 }
+            case "AshyCap":
+                {
+                    _mainView.NavColour = SolidColorBrush.Parse("#393646");
+                    _mainView.TopColour = SolidColorBrush.Parse("#4F4557");
+                    _mainView.ContentColour = SolidColorBrush.Parse("#6D5D6E");
+                    _mainView.ThemeTextColour = SolidColorBrush.Parse("#F4EEE0");
+                    _mainView.ThemeNavColour = SolidColorBrush.Parse("#F4EEE0");
+                    break;
+                }
+            default:
+                {
+                    throw new ArgumentException("Unknown theme");
+                }
         }
 
         //Needed to reload the settings page after a theme is selected

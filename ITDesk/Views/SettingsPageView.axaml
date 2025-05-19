@@ -125,6 +125,21 @@
                         </StackPanel>
                     </Button.Content>
                 </Button>
+                <Button Grid.Row="1" Grid.Column="3"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Command="{Binding ChangeThemeCommand}"
+                        CommandParameter="AshyCap"
+                        Margin="5">
+                    <Button.Content>
+                        <StackPanel>
+                            <Image Source="avares://ITDesk/Assets/AshyCap.png" />
+                            <Label Content="Ashy Cappuccino (April)" 
+                                   HorizontalAlignment="Center"
+                                   Foreground="{Binding ThemeTextColour}"/>
+                        </StackPanel>
+                    </Button.Content>
+                </Button>
             </Grid>
         </StackPanel>
     </Grid>
